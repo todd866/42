@@ -1,5 +1,5 @@
 {
-  "verified_utc": "2026-12-07T13:17:58Z",
+  "verified_utc": "2026-12-07T15:53:08Z",
   "policy": "Public-domain and openly licensed sources only. Zero copyrighted translations ingested. Every formal reading is labelled CONJECTURE.",
   "sources": {
     "sefaria_tanakh": {
@@ -210,6 +210,240 @@
       "translation_year": 1793,
       "source_sha256": "7337c26b7069423556ee5ee6637b39f19990779bb63645e3199df61d10e0db71",
       "notes": "Verified Public Domain original English work by William Blake (1757-1827) via Project Gutenberg eBook #45315; full cached text SHA-256 = 7337c26b7069423556ee5ee6637b39f19990779bb63645e3199df61d10e0db71."
+    },
+    "gutenberg_oedipus_rex": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Sophocles, Oedipus the King (Oedipus Rex), trans. Francis Storr (1912), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/31",
+      "translator": "Francis Storr",
+      "translation_year": 1912,
+      "source_sha256": "0a44c5561decef2945d4a7c6bc559694ba3ad11926f4fd52e5a235169cc618d9",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain translation (Loeb Classical Library, 1912) via Project Gutenberg #31."
+    },
+    "gutenberg_bacchae": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Euripides, The Bacchae, trans. Gilbert Murray (1906), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/35173",
+      "translator": "Gilbert Murray",
+      "translation_year": 1906,
+      "source_sha256": "b71f007775384439f43b5076b8b6a7415fca3807c710abc7b77a401e197596b3",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain translation (Gilbert Murray, 1904/1906) via Project Gutenberg #35173."
+    },
+    "gutenberg_inferno": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Dante Alighieri, Inferno (The Divine Comedy, Cantos III, XXVI, XXXIII), trans. Henry Francis Cary (1814), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/8800",
+      "translator": "Henry Francis Cary",
+      "translation_year": 1814,
+      "source_sha256": "862098f6f36565ba82d402bd1393695933db840a570e24cd60dbd109effe62e6",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain translation (Henry Francis Cary, 1814) via Project Gutenberg #8800."
+    },
+    "gutenberg_paradise_lost": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "John Milton, Paradise Lost (1674), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/26",
+      "translator": null,
+      "translation_year": 1674,
+      "source_sha256": "2a9d17d82f7d9a94967122d7c705f0d23c7e3a5616ddb8862cb38c3b50e3fc99",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain original English epic (1667/1674) via Project Gutenberg #26."
+    },
+    "gutenberg_gullivers_travels": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Jonathan Swift, Gulliver's Travels (Part I: A Voyage to Lilliput) (1726), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/829",
+      "translator": null,
+      "translation_year": 1726,
+      "source_sha256": "e9cbfd745b18f9423541fa764678d91e99f08c958331c20cf1d10b328f543b5b",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain original English text (1726) via Project Gutenberg #829."
+    },
+    "gutenberg_bleak_house": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Charles Dickens, Bleak House (1853), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/1023",
+      "translator": null,
+      "translation_year": 1853,
+      "source_sha256": "2fc7bda5cfc9c2eaee4c9dfb1a76a7500fa196a3d5b901f99efa8972af3f2adc",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain original English novel (1853) via Project Gutenberg #1023."
+    },
+    "wikisource_ivan_ilyich_maude": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Leo Tolstoy, The Death of Ivan Ilyich, trans. Louise and Aylmer Maude (1935), Public Domain",
+      "source_url": "https://en.wikisource.org/wiki/The_Death_of_Ivan_Ilych",
+      "translator": "Louise and Aylmer Maude",
+      "translation_year": 1935,
+      "source_sha256": "629cfee6494329ea1ad517dea55a7d9a37f55466bbb36e36a44c857acb281fa2",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain English translation by Louise Maude (d. 1939) and Aylmer Maude (d. 1938), original Russian 1886; verified PD (Wikisource PD/US|1939, >70 years p.m.a. worldwide)."
+    },
+    "gutenberg_heart_of_darkness": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Joseph Conrad, Heart of Darkness (1899), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/219",
+      "translator": null,
+      "translation_year": 1899,
+      "source_sha256": "652926e88d342a0241c31bc3af6d5cd3f9056d81ada7887dc1ceb7f812169395",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain original English novella (1899/1902) via Project Gutenberg #219."
+    },
+    "gutenberg_frankenstein": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Mary Wollstonecraft Shelley, Frankenstein; or, The Modern Prometheus (1818), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/84",
+      "translator": null,
+      "translation_year": 1818,
+      "source_sha256": "c81dab38cf527498f1d6ad6328f12254d759e49a1e64217e68fb1c0ebbfec908",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain original English novel (1818/1831) via Project Gutenberg #84."
+    },
+    "gutenberg_bhagavad_gita_arnold": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Bhagavad Gita (The Song Celestial), trans. Sir Edwin Arnold (1885), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/2388",
+      "translator": "Sir Edwin Arnold",
+      "translation_year": 1885,
+      "source_sha256": "38e499ca8cadb46c4b289c2810fa54de23d54af8f8ab66ec2b4e4bc469586ac3",
+      "verified_utc": "2026-12-07T15:29:31Z",
+      "notes": "Public Domain translation (Sir Edwin Arnold, 1885) via Project Gutenberg #2388."
+    },
+    "gutenberg_analects_legge": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/3330",
+      "attribution": "Project Gutenberg eBook #3330: Confucius, The Analects (Lunyu), translated by James Legge (1861/1893, d. 1897, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+      "translator": "James Legge",
+      "translation_year": 1893,
+      "source_sha256": "a42433a069290280b52f13cd5832a74aa6ecd6cd4e881fa572ccb34e92e5807a",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain translation by James Legge (1815-1897, >125 yrs p.m.a.) via Project Gutenberg #3330; cached SHA-256 = a42433a069290280b52f13cd5832a74aa6ecd6cd4e881fa572ccb34e92e5807a."
+    },
+    "sacred_texts_mencius_legge": {
+      "name": "Public Domain",
+      "url": "https://sacred-texts.com/cfu/menc/index.htm",
+      "attribution": "Mencius, The Works of Mencius (The Chinese Classics, Vol. II), translated by James Legge (1895, d. 1897, Public Domain), hosted by Internet Sacred Text Archive.",
+      "source_url": "https://sacred-texts.com/cfu/menc/index.htm",
+      "translator": "James Legge",
+      "translation_year": 1895,
+      "source_sha256": "6d24413c252f9b100b1231705e83075b3a6d0e69b067d65574f0f71ae8597d56",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain translation by James Legge (1815-1897, >125 yrs p.m.a.) via sacred-texts.com/cfu/menc/ (menc01-menc28); cached SHA-256 = 6d24413c252f9b100b1231705e83075b3a6d0e69b067d65574f0f71ae8597d56."
+    },
+    "wikisource_hanfeizi_lzh": {
+      "name": "Public Domain (Classical Chinese Original Only)",
+      "url": "https://zh.wikisource.org/wiki/%E9%9F%93%E9%9D%9E%E5%AD%90",
+      "attribution": "Han Fei (d. 233 BCE), Han Feizi (韓非子), Classical Chinese original text via Chinese Wikisource (Public Domain). Zero copyrighted English translation stored.",
+      "source_url": "https://zh.wikisource.org/wiki/%E9%9F%93%E9%9D%9E%E5%AD%90",
+      "translator": null,
+      "translation_year": -233,
+      "source_sha256": "9803ff062a0884a0670ba765e59a2aba6bfed1cf213342d82d2e64837e35a7a1",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain Classical Chinese original (Han Fei, d. 233 BCE). No unambiguously worldwide PD English translation exists; english_excerpt is empty ('') and analytical_gloss is our own structural summary. Cached SHA-256 = 9803ff062a0884a0670ba765e59a2aba6bfed1cf213342d82d2e64837e35a7a1."
+    },
+    "gutenberg_daodejing_legge": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/216",
+      "attribution": "Project Gutenberg eBook #216: Laozi, The Tao Teh King (Daodejing), translated by James Legge (1891, SBE Vol. 39, d. 1897, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+      "translator": "James Legge",
+      "translation_year": 1891,
+      "source_sha256": "041568f8dfef3ac6c2deb7699756f9d26d6aa8669647f4ce611b0ed4a95b0db6",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain translation by James Legge (1815-1897, SBE Vol. 39, 1891) via Project Gutenberg #216; cached SHA-256 = 041568f8dfef3ac6c2deb7699756f9d26d6aa8669647f4ce611b0ed4a95b0db6."
+    },
+    "gutenberg_epictetus_long": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/10661",
+      "attribution": "Project Gutenberg eBook #10661: Epictetus, A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (1877, d. 1879, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "translator": "George Long",
+      "translation_year": 1877,
+      "source_sha256": "7915eac7442daed1fbc461b8a281ecc315c5e619126d50d914c29c39fa3b2209",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain translation by George Long (1800-1879, >145 yrs p.m.a.) via Project Gutenberg #10661; cached SHA-256 = 7915eac7442daed1fbc461b8a281ecc315c5e619126d50d914c29c39fa3b2209."
+    },
+    "gutenberg_marcus_aurelius_long": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/15877",
+      "attribution": "Project Gutenberg eBook #15877: Marcus Aurelius Antoninus, Thoughts (Meditations), translated by George Long (1862, d. 1879, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+      "translator": "George Long",
+      "translation_year": 1862,
+      "source_sha256": "6584df7e90d6035eece30d8028527290bf2508076963ee0376cb41db9cf88d5b",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain translation by George Long (1800-1879, >145 yrs p.m.a.) via Project Gutenberg #15877; cached SHA-256 = 6584df7e90d6035eece30d8028527290bf2508076963ee0376cb41db9cf88d5b."
+    },
+    "sacred_texts_manu_buhler": {
+      "name": "Public Domain",
+      "url": "https://sacred-texts.com/hin/manu.htm",
+      "attribution": "The Laws of Manu (Manusmṛti), translated by Georg Bühler (1886, The Sacred Books of the East Vol. 25, Clarendon Press, Oxford; d. 1898, Public Domain), hosted by Internet Sacred Text Archive.",
+      "source_url": "https://sacred-texts.com/hin/manu.htm",
+      "translator": "Georg Bühler",
+      "translation_year": 1886,
+      "source_sha256": "f5afe90c6afa44aeeb1643a01c33cb76f91df553e5348288f62f26f3a79c6af0",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain translation by Georg Bühler (1837-1898, SBE Vol. 25, 1886, >125 yrs p.m.a.) via sacred-texts.com/hin/manu/ (manu01-manu12); cached SHA-256 = f5afe90c6afa44aeeb1643a01c33cb76f91df553e5348288f62f26f3a79c6af0."
+    },
+    "gutenberg_havamal_thorpe": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/14726",
+      "attribution": "Project Gutenberg eBook #14726: The Elder Eddas of Saemund Sigfusson (Hávamál), translated by Benjamin Thorpe (1866, d. 1870, Public Domain); Old Norse text from Codex Regius via Icelandic Wikisource (Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/14726/pg14726.txt",
+      "translator": "Benjamin Thorpe",
+      "translation_year": 1866,
+      "source_sha256": "3655e5d8c9cd0a3221fa9c7b5da26334cd1f69c440d7f264eadf09ad59813839",
+      "source_sha256_old_norse": "c7f8950d2b5a7b1df9e3a400707379a61382d8433e916f55cc137bef753c50ca",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain translation by Benjamin Thorpe (1782-1870, >155 yrs p.m.a.) via Project Gutenberg #14726; Old Norse Codex Regius via is.wikisource.org/wiki/Hávamál. Cached SHA-256 = 3655e5d8c9cd0a3221fa9c7b5da26334cd1f69c440d7f264eadf09ad59813839."
+    },
+    "ia_gragas_finsen_1852": {
+      "name": "Public Domain (Old Icelandic Original Only)",
+      "url": "https://archive.org/details/grgsislndernesl01icelgoog",
+      "attribution": "Grágás: Islændernes lovbog i fristatens tid (Konungsbók, GKS 1157 fol.), edited by Vilhjálmur Finsen (1852, Copenhagen; d. 1892, Public Domain), via Internet Archive. Zero copyrighted English translation stored.",
+      "source_url": "https://archive.org/download/grgsislndernesl01icelgoog/grgsislndernesl01icelgoog_djvu.txt",
+      "translator": null,
+      "translation_year": 1852,
+      "source_sha256": "1f09cc38237ba29423a63ead4ad87e655d51a4f1b95c4b7e74fb341e356bdbba",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain 1852 Old Icelandic edition by Vilhjálmur Finsen (1823-1892, >130 yrs p.m.a.). Modern English translations (Dennis/Foote/Perkins 1980-2000) are copyrighted and NOT used; english_excerpt is empty ('') and analytical_gloss is our own structural summary. Cached SHA-256 = 1f09cc38237ba29423a63ead4ad87e655d51a4f1b95c4b7e74fb341e356bdbba."
+    },
+    "scott_twelve_tables_1932": {
+      "name": "Public Domain",
+      "url": "https://constitution.org/2-Authors/sps/sps01_1.htm",
+      "attribution": "The Laws of the Twelve Tables (Leges Duodecim Tabularum, c. 450 BCE), translated by Samuel Parsons Scott in The Civil Law, Vol. I (1932; author died 1929, Public Domain worldwide); Latin text from Bruns/Schoell reconstruction via The Latin Library (Public Domain).",
+      "source_url": "https://constitution.org/2-Authors/sps/sps01_1.htm",
+      "source_url_latin": "https://www.thelatinlibrary.com/12tables.html",
+      "translator": "Samuel Parsons Scott",
+      "translation_year": 1932,
+      "source_sha256": "45e5689ac394fcd911cc61167bf21ab0e6887661cca6e43983c10227b3f4c61d",
+      "source_sha256_latin": "a17829e22cdb9bbd8b27ccf55194c48e71b726954a49d7f24f216b7c2a918eb3",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain translation by Samuel Parsons Scott (1846-1929, >95 yrs p.m.a.; posthumously published 1932, unrenewed US PD and >70 yrs p.m.a. worldwide). Avalon's 1961 Pharr/Coleman-Norton edition is copyrighted and NOT used. Cached SHA-256 = 45e5689ac394fcd911cc61167bf21ab0e6887661cca6e43983c10227b3f4c61d."
+    },
+    "wikisource_benedict_henderson_1892": {
+      "name": "Public Domain (Wikisource)",
+      "url": "https://en.wikisource.org/wiki/Select_Historical_Documents_of_the_Middle_Ages/Book_III/The_Rule_of_St._Benedict",
+      "attribution": "Benedict of Nursia, The Rule of St. Benedict (c. 516 CE), translated by Ernest Flagg Henderson in Select Historical Documents of the Middle Ages (London: George Bell and Sons, 1892; d. 1928, Public Domain worldwide), via English Wikisource.",
+      "source_url": "https://en.wikisource.org/wiki/Select_Historical_Documents_of_the_Middle_Ages/Book_III/The_Rule_of_St._Benedict",
+      "translator": "Ernest Flagg Henderson",
+      "translation_year": 1892,
+      "source_sha256": "75e7698dfaa67a376327cc8e1401a80b4d21920e9f84378fbbaa0a0e790f315b",
+      "verified_utc": "2026-12-07T15:53:08Z",
+      "notes": "Verified worldwide Public Domain translation by Ernest Flagg Henderson (1861-1928, >95 yrs p.m.a.; 1892 publication). Project Gutenberg #50040 (Leonard Doyle 1948, d. 1986) was intentionally skipped to ensure unambiguous worldwide PD. Cached SHA-256 = 75e7698dfaa67a376327cc8e1401a80b4d21920e9f84378fbbaa0a0e790f315b."
     }
   }
 }

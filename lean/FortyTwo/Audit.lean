@@ -9,9 +9,13 @@ import FortyTwo.Law.Medicolegal.ConsentCode
 import FortyTwo.Law.Medicolegal.Causation
 import FortyTwo.Law.GuardrailBridge
 import FortyTwo.Bridge.Functor
+import FortyTwo.Alignment.Disclosure
 import FortyTwo.Catalogue.Structures
 import FortyTwo.Catalogue.Matcher
 import FortyTwo.Catalogue.OpaqueTrials
+import FortyTwo.Catalogue.LiteratureBatch2Trials
+import FortyTwo.Catalogue.TraditionsBatch2Trials
+import FortyTwo.Traditions.CrossTradition
 
 /-!
 # FortyTwo Axiom Audit

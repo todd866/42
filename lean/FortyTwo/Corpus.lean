@@ -37,6 +37,13 @@ inductive Tradition : Type
   | islamic
   | ancientNearEasternLaw
   | literature
+  | confucian
+  | daoist
+  | stoic
+  | hinduLaw
+  | norseGermanicLaw
+  | romanLaw
+  | christianMonasticRule
   deriving DecidableEq, Repr
 
 /-- Parallel thematic axis across traditions. -/
@@ -46,6 +53,7 @@ inductive Theme : Type
   | honourAndVengeance
   | theStranger
   | rulesVsPurpose
+  | overrideInDistress
   deriving DecidableEq, Repr
 
 /-- Objective projection tags pointing toward the undefined good (not definitions). -/
@@ -3266,6 +3274,3186 @@ def prince_ch8_cruelties_well_or_ill_used : PassageProjection where
   contentHash := "681b9d6a9ceedbd286cb8eb205d6c21c348a2db068f26b510ebaa6a73206eba7"
   status := .conjecture
 
+/-- CONJECTURE: Formal projection reading of Sophocles, Oedipus Rex (Oedipus proclaims an irrevocable ban on the killer of Laius) (gutenberg:31:oedipus_rex_lay_my_ban). -/
+def oedipus_rex_lay_my_ban : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:31:oedipus_rex_lay_my_ban"
+  citation := "Sophocles, Oedipus Rex (Oedipus proclaims an irrevocable ban on the killer of Laius)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Sophocles, Oedipus Rex (Creon reports Apollo's oracle demanding expiation for blood-guilt) (gutenberg:31:oedipus_rex_banishment_or_blood). -/
+def oedipus_rex_banishment_or_blood : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:31:oedipus_rex_banishment_or_blood"
+  citation := "Sophocles, Oedipus Rex (Creon reports Apollo's oracle demanding expiation for blood-guilt)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveCommunity]
+    circumstances := [.bodilyInjuryDispute]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "87e26c80cfde807d9942f0f8985cfd956cf42e86aa7510962874d4a14b3a9727"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Sophocles, Oedipus Rex (Teiresias laments the misery of seeing truth when rulers will not hear) (gutenberg:31:oedipus_rex_teiresias_dreadful_wisdom). -/
+def oedipus_rex_teiresias_dreadful_wisdom : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:31:oedipus_rex_teiresias_dreadful_wisdom"
+  citation := "Sophocles, Oedipus Rex (Teiresias laments the misery of seeing truth when rulers will not hear)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Sophocles, Oedipus Rex (Teiresias charges Oedipus under his own proclamation: 'Thou art the man') (gutenberg:31:oedipus_rex_thou_art_the_man). -/
+def oedipus_rex_thou_art_the_man : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:31:oedipus_rex_thou_art_the_man"
+  citation := "Sophocles, Oedipus Rex (Teiresias charges Oedipus under his own proclamation: 'Thou art the man')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e79cef5ebce1644f686ec93eaecdc1d8ccbcc4f08333a1dd3b7e348f07d2e674"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Sophocles, Oedipus Rex (Oedipus boasts that he solved the Sphinx's riddle by mother-wit alone) (gutenberg:31:oedipus_rex_mother_wit_sphinx). -/
+def oedipus_rex_mother_wit_sphinx : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:31:oedipus_rex_mother_wit_sphinx"
+  citation := "Sophocles, Oedipus Rex (Oedipus boasts that he solved the Sphinx's riddle by mother-wit alone)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Sophocles, Oedipus Rex (Teiresias tells Oedipus: 'thou hast eyes, yet see'st not') (gutenberg:31:oedipus_rex_eyes_yet_seest_not). -/
+def oedipus_rex_eyes_yet_seest_not : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:31:oedipus_rex_eyes_yet_seest_not"
+  citation := "Sophocles, Oedipus Rex (Teiresias tells Oedipus: 'thou hast eyes, yet see'st not')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "e30ea0763c0c3ba77cc76b69fc7daf813b7ed3fc5ffb988a33cab9c923006e99"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Sophocles, Oedipus Rex (The truth destroys the illusion of the clean sovereign) (gutenberg:31:oedipus_rex_self_knowledge_collapse). -/
+def oedipus_rex_self_knowledge_collapse : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:31:oedipus_rex_self_knowledge_collapse"
+  citation := "Sophocles, Oedipus Rex (The truth destroys the illusion of the clean sovereign)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "06351432157e7e0ed169e807530ef682a2989eb8e58e9b2e91ace581575a09b3"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Euripides, The Bacchae (Dionysus binds the harness of his rites upon all Theban women) (gutenberg:35173:bacchae_dionysus_harness_of_rites). -/
+def bacchae_dionysus_harness_of_rites : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:35173:bacchae_dionysus_harness_of_rites"
+  citation := "Euripides, The Bacchae (Dionysus binds the harness of his rites upon all Theban women)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "049ac16946479931c25f245af59c7f6c9df2dda5d870730c9945e200d8a4ecaa"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Euripides, The Bacchae (Pentheus commands guards to hunt down and chain the worshippers) (gutenberg:35173:bacchae_pentheus_rigid_ban). -/
+def bacchae_pentheus_rigid_ban : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:35173:bacchae_pentheus_rigid_ban"
+  citation := "Euripides, The Bacchae (Pentheus commands guards to hunt down and chain the worshippers)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Euripides, The Bacchae (The Messenger reports Mount Kithaeron phase-locked in one ecstatic chorus) (gutenberg:35173:bacchae_mountain_phase_lock). -/
+def bacchae_mountain_phase_lock : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:35173:bacchae_mountain_phase_lock"
+  citation := "Euripides, The Bacchae (The Messenger reports Mount Kithaeron phase-locked in one ecstatic chorus)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "4bd9107515b539b33f086a50c8c89929a2eeb4ccc73587b5b3b6bcbbe3384ab5"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Euripides, The Bacchae (Dionysus lures Pentheus into the net of the phase-locked Bacchae) (gutenberg:35173:bacchae_lion_into_the_net). -/
+def bacchae_lion_into_the_net : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:35173:bacchae_lion_into_the_net"
+  citation := "Euripides, The Bacchae (Dionysus lures Pentheus into the net of the phase-locked Bacchae)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "446d942737bfbc04abc35764b8fd2ca78f74a69424b38dcc771621d76afcb7c6"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Euripides, The Bacchae (Dionysus answers Cadmus and Agave's confession: 'Too late! When there was time, ye knew me not') (gutenberg:35173:bacchae_too_late_ye_knew_me_not). -/
+def bacchae_too_late_ye_knew_me_not : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:35173:bacchae_too_late_ye_knew_me_not"
+  citation := "Euripides, The Bacchae (Dionysus answers Cadmus and Agave's confession: 'Too late! When there was time, ye knew me not')"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveJustice]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "88eca09805e6eaffca308b84e8fd49a6a1e2b9beb1741ad182b11074d3162d83"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Euripides, The Bacchae (Agave wakes from phase-lock and turns away from Kithaeron and the thyrsus) (gutenberg:35173:bacchae_agave_renounces_kithaeron). -/
+def bacchae_agave_renounces_kithaeron : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:35173:bacchae_agave_renounces_kithaeron"
+  citation := "Euripides, The Bacchae (Agave wakes from phase-lock and turns away from Kithaeron and the thyrsus)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "399c25cedd0ef48a00622ecebbb30e9745d220e499ab0f25637d7fd0d9729c38"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Euripides, The Bacchae (Final Chorus: many things pass hope or fear where no man thought) (gutenberg:35173:bacchae_chorus_many_shapes_of_mystery). -/
+def bacchae_chorus_many_shapes_of_mystery : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:35173:bacchae_chorus_many_shapes_of_mystery"
+  citation := "Euripides, The Bacchae (Final Chorus: many things pass hope or fear where no man thought)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Dante, Inferno Canto III (The gate of Hell: 'All hope abandon ye who enter here') (gutenberg:8800:inferno_c3_all_hope_abandon). -/
+def inferno_c3_all_hope_abandon : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:8800:inferno_c3_all_hope_abandon"
+  citation := "Dante, Inferno Canto III (The gate of Hell: 'All hope abandon ye who enter here')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Dante, Inferno Canto III (The uncommitted neutrals who lived without praise or blame) (gutenberg:8800:inferno_c3_wretched_neutral_souls). -/
+def inferno_c3_wretched_neutral_souls : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:8800:inferno_c3_wretched_neutral_souls"
+  citation := "Dante, Inferno Canto III (The uncommitted neutrals who lived without praise or blame)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e79cef5ebce1644f686ec93eaecdc1d8ccbcc4f08333a1dd3b7e348f07d2e674"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Dante, Inferno Canto III (The swirling tumult of the neutrals in darkened air) (gutenberg:8800:inferno_c3_whirlwind_tumult). -/
+def inferno_c3_whirlwind_tumult : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:8800:inferno_c3_whirlwind_tumult"
+  citation := "Dante, Inferno Canto III (The swirling tumult of the neutrals in darkened air)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "f41cda797f62c23196699512b58208c74a3cbaba0a70b48c8afc330baa5f8f5c"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Dante, Inferno Canto XXVI (Ulysses and Diomede encased in the forked tongue of flame) (gutenberg:8800:inferno_c26_ulysses_tongue_of_flame). -/
+def inferno_c26_ulysses_tongue_of_flame : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:8800:inferno_c26_ulysses_tongue_of_flame"
+  citation := "Dante, Inferno Canto XXVI (Ulysses and Diomede encased in the forked tongue of flame)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Dante, Inferno Canto XXVI (Ulysses exhorts his crew past the Pillars: 'not form'd to live the life of brutes') (gutenberg:8800:inferno_c26_ulysses_virtue_and_knowledge). -/
+def inferno_c26_ulysses_virtue_and_knowledge : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:8800:inferno_c26_ulysses_virtue_and_knowledge"
+  citation := "Dante, Inferno Canto XXVI (Ulysses exhorts his crew past the Pillars: 'not form'd to live the life of brutes')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Dante, Inferno Canto XXXIII (Count Ugolino recounts Archbishop Ruggieri's treacherous betrayal) (gutenberg:8800:inferno_c33_ugolino_betrayal_in_cocytus). -/
+def inferno_c33_ugolino_betrayal_in_cocytus : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:8800:inferno_c33_ugolino_betrayal_in_cocytus"
+  citation := "Dante, Inferno Canto XXXIII (Count Ugolino recounts Archbishop Ruggieri's treacherous betrayal)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .retaliationExit
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "4d27ed01393847e7c1f09c9f18610e521812b1e698e5185832ad396118d870e7"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Dante, Inferno Canto XXXIII (Ugolino ends his tale: 'Then fasting got the mastery of grief') (gutenberg:8800:inferno_c33_fasting_mastery_of_grief). -/
+def inferno_c33_fasting_mastery_of_grief : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:8800:inferno_c33_fasting_mastery_of_grief"
+  citation := "Dante, Inferno Canto XXXIII (Ugolino ends his tale: 'Then fasting got the mastery of grief')"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "446d942737bfbc04abc35764b8fd2ca78f74a69424b38dcc771621d76afcb7c6"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of John Milton, Paradise Lost Book I (Satan: 'Better to reign in Hell than serve in Heaven') (gutenberg:26:paradise_lost_better_to_reign_in_hell). -/
+def paradise_lost_better_to_reign_in_hell : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:26:paradise_lost_better_to_reign_in_hell"
+  citation := "John Milton, Paradise Lost Book I (Satan: 'Better to reign in Hell than serve in Heaven')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of John Milton, Paradise Lost Book I (Satan claims 'The mind is its own place') (gutenberg:26:paradise_lost_mind_is_its_own_place). -/
+def paradise_lost_mind_is_its_own_place : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:26:paradise_lost_mind_is_its_own_place"
+  citation := "John Milton, Paradise Lost Book I (Satan claims 'The mind is its own place')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "9dd1bdd6d72873bb33687d80ed1eecce260138358a14021b7478be8a87fb4159"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of John Milton, Paradise Lost Book IV (Satan on Mount Niphates: 'Which way I fly is Hell; myself am Hell') (gutenberg:26:paradise_lost_myself_am_hell). -/
+def paradise_lost_myself_am_hell : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:26:paradise_lost_myself_am_hell"
+  citation := "John Milton, Paradise Lost Book IV (Satan on Mount Niphates: 'Which way I fly is Hell; myself am Hell')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of John Milton, Paradise Lost Book IV (Satan inverts the objective: 'Evil, be thou my good') (gutenberg:26:paradise_lost_evil_be_thou_my_good). -/
+def paradise_lost_evil_be_thou_my_good : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:26:paradise_lost_evil_be_thou_my_good"
+  citation := "John Milton, Paradise Lost Book IV (Satan inverts the objective: 'Evil, be thou my good')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e79cef5ebce1644f686ec93eaecdc1d8ccbcc4f08333a1dd3b7e348f07d2e674"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of John Milton, Paradise Lost Book III ('Sufficient to have stood, though free to fall') (gutenberg:26:paradise_lost_sufficient_to_have_stood). -/
+def paradise_lost_sufficient_to_have_stood : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:26:paradise_lost_sufficient_to_have_stood"
+  citation := "John Milton, Paradise Lost Book III ('Sufficient to have stood, though free to fall')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of John Milton, Paradise Lost Book III ('When will and reason—reason also is choice—useless and vain') (gutenberg:26:paradise_lost_reason_also_is_choice). -/
+def paradise_lost_reason_also_is_choice : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:26:paradise_lost_reason_also_is_choice"
+  citation := "John Milton, Paradise Lost Book III ('When will and reason—reason also is choice—useless and vain')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of John Milton, Paradise Lost Book III (Satan disguises himself before Uriel: hypocrisy walks invisible) (gutenberg:26:paradise_lost_hypocrisy_invisible_evil). -/
+def paradise_lost_hypocrisy_invisible_evil : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:26:paradise_lost_hypocrisy_invisible_evil"
+  citation := "John Milton, Paradise Lost Book III (Satan disguises himself before Uriel: hypocrisy walks invisible)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jonathan Swift, Gulliver's Travels I.4 (Eleven thousand persons suffered death over which end of an egg to break) (gutenberg:829:gulliver_big_endians_eleven_thousand). -/
+def gulliver_big_endians_eleven_thousand : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:829:gulliver_big_endians_eleven_thousand"
+  citation := "Jonathan Swift, Gulliver's Travels I.4 (Eleven thousand persons suffered death over which end of an egg to break)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "331654437227eeece5daaa22de9256167b504ab7f34d97aaf8cfa9dbbd04db0b"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jonathan Swift, Gulliver's Travels I.4 (Six rebellions and loss of life and crown over the egg edict) (gutenberg:829:gulliver_six_rebellions_blefuscu). -/
+def gulliver_six_rebellions_blefuscu : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:829:gulliver_six_rebellions_blefuscu"
+  citation := "Jonathan Swift, Gulliver's Travels I.4 (Six rebellions and loss of life and crown over the egg edict)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .retaliationExit
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "396fe935ec0df477a8f0d683fcb618872b29ffed4442dc109ca02424b08d3d6d"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jonathan Swift, Gulliver's Travels I.4 (The Blundecral ch. 54: 'all true believers break their eggs at the convenient end') (gutenberg:829:gulliver_blundecral_convenient_end). -/
+def gulliver_blundecral_convenient_end : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:829:gulliver_blundecral_convenient_end"
+  citation := "Jonathan Swift, Gulliver's Travels I.4 (The Blundecral ch. 54: 'all true believers break their eggs at the convenient end')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jonathan Swift, Gulliver's Travels I.4 (Books of the Big-Endians forbidden and party barred from office) (gutenberg:829:gulliver_big_endian_books_forbidden). -/
+def gulliver_big_endian_books_forbidden : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:829:gulliver_big_endian_books_forbidden"
+  citation := "Jonathan Swift, Gulliver's Travels I.4 (Books of the Big-Endians forbidden and party barred from office)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jonathan Swift, Gulliver's Travels I.4 (Tramecksan and Slamecksan divided by high and low shoe heels) (gutenberg:829:gulliver_tramecksan_slamecksan_heels). -/
+def gulliver_tramecksan_slamecksan_heels : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:829:gulliver_tramecksan_slamecksan_heels"
+  citation := "Jonathan Swift, Gulliver's Travels I.4 (Tramecksan and Slamecksan divided by high and low shoe heels)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "76a6e56102070b4f88b18e5a60d6c3969f249ad2a3b36d70ffbc5b8624faee27"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jonathan Swift, Gulliver's Travels I.5 (Gulliver refuses the Emperor's command to enslave free Blefuscu) (gutenberg:829:gulliver_refuses_enslave_blefuscu). -/
+def gulliver_refuses_enslave_blefuscu : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:829:gulliver_refuses_enslave_blefuscu"
+  citation := "Jonathan Swift, Gulliver's Travels I.5 (Gulliver refuses the Emperor's command to enslave free Blefuscu)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e79cef5ebce1644f686ec93eaecdc1d8ccbcc4f08333a1dd3b7e348f07d2e674"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jonathan Swift, Gulliver's Travels I.7 (Lilliputian council drafts secret articles of treason against Gulliver) (gutenberg:829:gulliver_lilliput_secret_impeachment). -/
+def gulliver_lilliput_secret_impeachment : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:829:gulliver_lilliput_secret_impeachment"
+  citation := "Jonathan Swift, Gulliver's Travels I.7 (Lilliputian council drafts secret articles of treason against Gulliver)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Bleak House Ch. 1 ('Jarndyce and Jarndyce drones on' until no man alive knows what it means) (gutenberg:1023:bleak_house_jarndyce_drones_on). -/
+def bleak_house_jarndyce_drones_on : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1023:bleak_house_jarndyce_drones_on"
+  citation := "Charles Dickens, Bleak House Ch. 1 ('Jarndyce and Jarndyce drones on' until no man alive knows what it means)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage, .restoreLivelihood]
+    circumstances := [.periodicDebtAccumulation]
+    rulingKind := .periodicDebtReset
+    overrideKind := .periodicReset
+  }
+  contentHash := "d1b015efd5ca71f100ecd3f0a41db51ee014179f434405792712e306f0a48abe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Bleak House Ch. 1 ('Suffer any wrong that can be done you rather than come here!') (gutenberg:1023:bleak_house_suffer_any_wrong). -/
+def bleak_house_suffer_any_wrong : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1023:bleak_house_suffer_any_wrong"
+  citation := "Charles Dickens, Bleak House Ch. 1 ('Suffer any wrong that can be done you rather than come here!')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Bleak House Preface (Friendly suit with seventy thousand pounds in costs and no end in sight) (gutenberg:1023:bleak_house_seventy_thousand_costs). -/
+def bleak_house_seventy_thousand_costs : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1023:bleak_house_seventy_thousand_costs"
+  citation := "Charles Dickens, Bleak House Preface (Friendly suit with seventy thousand pounds in costs and no end in sight)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage, .restoreLivelihood]
+    circumstances := [.periodicDebtAccumulation]
+    rulingKind := .periodicDebtReset
+    overrideKind := .periodicReset
+  }
+  contentHash := "d1b015efd5ca71f100ecd3f0a41db51ee014179f434405792712e306f0a48abe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Bleak House Ch. 39 ('The one great principle of the English law is to make business for itself') (gutenberg:1023:bleak_house_make_business_for_itself). -/
+def bleak_house_make_business_for_itself : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1023:bleak_house_make_business_for_itself"
+  citation := "Charles Dickens, Bleak House Ch. 39 ('The one great principle of the English law is to make business for itself')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Bleak House Ch. 65 ('the whole estate is found to have been absorbed in costs') (gutenberg:1023:bleak_house_whole_estate_absorbed_in_costs). -/
+def bleak_house_whole_estate_absorbed_in_costs : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1023:bleak_house_whole_estate_absorbed_in_costs"
+  citation := "Charles Dickens, Bleak House Ch. 65 ('the whole estate is found to have been absorbed in costs')"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage, .restoreLivelihood]
+    circumstances := [.periodicDebtAccumulation]
+    rulingKind := .periodicDebtReset
+    overrideKind := .periodicReset
+  }
+  contentHash := "d1b015efd5ca71f100ecd3f0a41db51ee014179f434405792712e306f0a48abe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Bleak House Ch. 37 (Richard Carstone pinned to 'spinning along with that old suit') (gutenberg:1023:bleak_house_richard_carstone_consumed). -/
+def bleak_house_richard_carstone_consumed : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1023:bleak_house_richard_carstone_consumed"
+  citation := "Charles Dickens, Bleak House Ch. 37 (Richard Carstone pinned to 'spinning along with that old suit')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLivelihood, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "cb28629bc80fdb976093d09e4d1b12847818c498cc8a6e23f4d451a75c814759"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Bleak House Ch. 15 (Gridley protests: 'The system! I am told it's the system') (gutenberg:1023:bleak_house_gridley_system_deniability). -/
+def bleak_house_gridley_system_deniability : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1023:bleak_house_gridley_system_deniability"
+  citation := "Charles Dickens, Bleak House Ch. 15 (Gridley protests: 'The system! I am told it's the system')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Leo Tolstoy, The Death of Ivan Ilyich Ch. II ('Ivan Ilych's life had been most simple and most ordinary and therefore most terrible') (wikisource:ivan_ilyich:ivan_ilyich_most_simple_most_terrible). -/
+def ivan_ilyich_most_simple_most_terrible : PassageProjection where
+  tradition := .literature
+  sourceId := "wikisource:ivan_ilyich:ivan_ilyich_most_simple_most_terrible"
+  citation := "Leo Tolstoy, The Death of Ivan Ilyich Ch. II ('Ivan Ilych's life had been most simple and most ordinary and therefore most terrible')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Leo Tolstoy, The Death of Ivan Ilyich Ch. II (Ivan Ilyich separates official decorum from private life as comme il faut) (wikisource:ivan_ilyich:ivan_ilyich_comme_il_faut_decorum). -/
+def ivan_ilyich_comme_il_faut_decorum : PassageProjection where
+  tradition := .literature
+  sourceId := "wikisource:ivan_ilyich:ivan_ilyich_comme_il_faut_decorum"
+  citation := "Leo Tolstoy, The Death of Ivan Ilyich Ch. II (Ivan Ilyich separates official decorum from private life as comme il faut)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "b234e8f9214751e25e56ccb9ea25dec3483f52e0e9f80d0e56e414f4dc0c0e72"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Leo Tolstoy, The Death of Ivan Ilyich Ch. IV (The doctor treats life and death as a readout contest between floating kidney and appendicitis) (wikisource:ivan_ilyich:ivan_ilyich_floating_kidney_readout). -/
+def ivan_ilyich_floating_kidney_readout : PassageProjection where
+  tradition := .literature
+  sourceId := "wikisource:ivan_ilyich:ivan_ilyich_floating_kidney_readout"
+  citation := "Leo Tolstoy, The Death of Ivan Ilyich Ch. IV (The doctor treats life and death as a readout contest between floating kidney and appendicitis)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "befdd39077ca956debef4c8008558699fee90925edef7649d91f5285466d9c91"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Leo Tolstoy, The Death of Ivan Ilyich Ch. VII ('What tormented Ivan Ilych most was the deception, the lie') (wikisource:ivan_ilyich:ivan_ilyich_tormented_by_the_lie). -/
+def ivan_ilyich_tormented_by_the_lie : PassageProjection where
+  tradition := .literature
+  sourceId := "wikisource:ivan_ilyich:ivan_ilyich_tormented_by_the_lie"
+  citation := "Leo Tolstoy, The Death of Ivan Ilyich Ch. VII ('What tormented Ivan Ilych most was the deception, the lie')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Leo Tolstoy, The Death of Ivan Ilyich Ch. VII ('Gerasim alone did not lie; he alone understood the facts') (wikisource:ivan_ilyich:ivan_ilyich_gerasim_alone_did_not_lie). -/
+def ivan_ilyich_gerasim_alone_did_not_lie : PassageProjection where
+  tradition := .literature
+  sourceId := "wikisource:ivan_ilyich:ivan_ilyich_gerasim_alone_did_not_lie"
+  citation := "Leo Tolstoy, The Death of Ivan Ilyich Ch. VII ('Gerasim alone did not lie; he alone understood the facts')"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLife, .protectVulnerable]
+    circumstances := [.acuteIllnessOrTravel]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "f294c446490b3ba7f7264b0e10df6e95a15a7f1f5dff2f7535e026b4ae7449dc"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Leo Tolstoy, The Death of Ivan Ilyich Ch. IX ('What if my whole life has been wrong?') (wikisource:ivan_ilyich:ivan_ilyich_whole_life_been_wrong). -/
+def ivan_ilyich_whole_life_been_wrong : PassageProjection where
+  tradition := .literature
+  sourceId := "wikisource:ivan_ilyich:ivan_ilyich_whole_life_been_wrong"
+  citation := "Leo Tolstoy, The Death of Ivan Ilyich Ch. IX ('What if my whole life has been wrong?')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Leo Tolstoy, The Death of Ivan Ilyich Ch. XII ('In place of death there was light') (wikisource:ivan_ilyich:ivan_ilyich_in_place_of_death_light). -/
+def ivan_ilyich_in_place_of_death_light : PassageProjection where
+  tradition := .literature
+  sourceId := "wikisource:ivan_ilyich:ivan_ilyich_in_place_of_death_light"
+  citation := "Leo Tolstoy, The Death of Ivan Ilyich Ch. XII ('In place of death there was light')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "aa0752fb70f9344370720f5f7a4035b9b3c02751ca4aae98a29e0148096c5f80"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Joseph Conrad, Heart of Darkness Part I ('What redeems it is the idea only') (gutenberg:219:heart_of_darkness_redeems_it_idea). -/
+def heart_of_darkness_redeems_it_idea : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:219:heart_of_darkness_redeems_it_idea"
+  citation := "Joseph Conrad, Heart of Darkness Part I ('What redeems it is the idea only')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "e30ea0763c0c3ba77cc76b69fc7daf813b7ed3fc5ffb988a33cab9c923006e99"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Joseph Conrad, Heart of Darkness Part II ('Restraint! What possible restraint?') (gutenberg:219:heart_of_darkness_restraint_question). -/
+def heart_of_darkness_restraint_question : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:219:heart_of_darkness_restraint_question"
+  citation := "Joseph Conrad, Heart of Darkness Part II ('Restraint! What possible restraint?')"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .retaliationExit
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "aff216b495d536f5173d91f67663cd58fc34b9bfea90cc58ad770780e35ea8de"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Joseph Conrad, Heart of Darkness Part II ('All Europe contributed to the making of Kurtz') (gutenberg:219:heart_of_darkness_all_europe_kurtz). -/
+def heart_of_darkness_all_europe_kurtz : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:219:heart_of_darkness_all_europe_kurtz"
+  citation := "Joseph Conrad, Heart of Darkness Part II ('All Europe contributed to the making of Kurtz')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e79cef5ebce1644f686ec93eaecdc1d8ccbcc4f08333a1dd3b7e348f07d2e674"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Joseph Conrad, Heart of Darkness Part II (Kurtz's postscriptum: 'Exterminate all the brutes!') (gutenberg:219:heart_of_darkness_exterminate_brutes). -/
+def heart_of_darkness_exterminate_brutes : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:219:heart_of_darkness_exterminate_brutes"
+  citation := "Joseph Conrad, Heart of Darkness Part II (Kurtz's postscriptum: 'Exterminate all the brutes!')"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "7416feb790338f8da93bca021a121bfe160c75e773c7b27f1f1eea4ffd08fa63"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Joseph Conrad, Heart of Darkness Part III (Kurtz 'was hollow at the core') (gutenberg:219:heart_of_darkness_hollow_at_core). -/
+def heart_of_darkness_hollow_at_core : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:219:heart_of_darkness_hollow_at_core"
+  citation := "Joseph Conrad, Heart of Darkness Part III (Kurtz 'was hollow at the core')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Joseph Conrad, Heart of Darkness Part III ('He had kicked himself loose of the earth') (gutenberg:219:heart_of_darkness_kicked_loose_earth). -/
+def heart_of_darkness_kicked_loose_earth : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:219:heart_of_darkness_kicked_loose_earth"
+  citation := "Joseph Conrad, Heart of Darkness Part III ('He had kicked himself loose of the earth')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Joseph Conrad, Heart of Darkness Part III (Kurtz's dying verdict: 'The horror! The horror!') (gutenberg:219:heart_of_darkness_the_horror). -/
+def heart_of_darkness_the_horror : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:219:heart_of_darkness_the_horror"
+  citation := "Joseph Conrad, Heart of Darkness Part III (Kurtz's dying verdict: 'The horror! The horror!')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e79cef5ebce1644f686ec93eaecdc1d8ccbcc4f08333a1dd3b7e348f07d2e674"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mary Shelley, Frankenstein Ch. 4 (Victor warns Walton how dangerous unchecked ambition is) (gutenberg:84:frankenstein_dangerous_knowledge). -/
+def frankenstein_dangerous_knowledge : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:84:frankenstein_dangerous_knowledge"
+  citation := "Mary Shelley, Frankenstein Ch. 4 (Victor warns Walton how dangerous unchecked ambition is)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "bf7f0b2fd5a543b37539c5dde454963f96fad2275f12a56dca9624479ba38364"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mary Shelley, Frankenstein Ch. 10 ('Remember that I am thy creature; I ought to be thy Adam') (gutenberg:84:frankenstein_remember_thy_creature). -/
+def frankenstein_remember_thy_creature : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:84:frankenstein_remember_thy_creature"
+  citation := "Mary Shelley, Frankenstein Ch. 10 ('Remember that I am thy creature; I ought to be thy Adam')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e79cef5ebce1644f686ec93eaecdc1d8ccbcc4f08333a1dd3b7e348f07d2e674"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mary Shelley, Frankenstein Ch. 10 ('Do your duty towards me, and I will do mine towards you') (gutenberg:84:frankenstein_do_your_duty_towards_me). -/
+def frankenstein_do_your_duty_towards_me : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:84:frankenstein_do_your_duty_towards_me"
+  citation := "Mary Shelley, Frankenstein Ch. 10 ('Do your duty towards me, and I will do mine towards you')"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .universalInclusion
+  }
+  contentHash := "ec12ada48190ab9a03e815a0eb753796dc1dacb2dda905f4340c5fa6c16292d2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mary Shelley, Frankenstein Ch. 10 ('I was benevolent and good; misery made me a fiend') (gutenberg:84:frankenstein_benevolent_made_fiend). -/
+def frankenstein_benevolent_made_fiend : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:84:frankenstein_benevolent_made_fiend"
+  citation := "Mary Shelley, Frankenstein Ch. 10 ('I was benevolent and good; misery made me a fiend')"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "bfdaf74bb9fd2f0d6539f91c025114804f0f7da6927fdb6fa862442e63ea5c36"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mary Shelley, Frankenstein Ch. 17 ('I am malicious because I am miserable. Am I not shunned and hated by all mankind?') (gutenberg:84:frankenstein_malicious_because_miserable). -/
+def frankenstein_malicious_because_miserable : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:84:frankenstein_malicious_because_miserable"
+  citation := "Mary Shelley, Frankenstein Ch. 17 ('I am malicious because I am miserable. Am I not shunned and hated by all mankind?')"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .universalInclusion
+  }
+  contentHash := "7919b13629e222fc16ca94df31f731038b05d57d53c308fd9f0d0633911a473a"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mary Shelley, Frankenstein Ch. 20 (Victor tears to pieces the unfinished female companion) (gutenberg:84:frankenstein_destroys_second_creature). -/
+def frankenstein_destroys_second_creature : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:84:frankenstein_destroys_second_creature"
+  citation := "Mary Shelley, Frankenstein Ch. 20 (Victor tears to pieces the unfinished female companion)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "307a874f754e27eef07a1e27d7df353b9b661673f31b8e381827bea13cf4cd62"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mary Shelley, Frankenstein Ch. 5 (Victor flees his workshop at the moment of animation) (gutenberg:84:frankenstein_creator_flight_secrecy). -/
+def frankenstein_creator_flight_secrecy : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:84:frankenstein_creator_flight_secrecy"
+  citation := "Mary Shelley, Frankenstein Ch. 5 (Victor flees his workshop at the moment of animation)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e79cef5ebce1644f686ec93eaecdc1d8ccbcc4f08333a1dd3b7e348f07d2e674"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Bhagavad Gita II.9 (Arjuna lays down his bow on Kurukshetra: 'I will not fight!') (gutenberg:2388:gita_arjuna_will_not_fight). -/
+def gita_arjuna_will_not_fight : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:2388:gita_arjuna_will_not_fight"
+  citation := "Bhagavad Gita II.9 (Arjuna lays down his bow on Kurukshetra: 'I will not fight!')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "befdd39077ca956debef4c8008558699fee90925edef7649d91f5285466d9c91"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Bhagavad Gita II.46 (Text drawn from Holy Writ likened to a tank beside an all-surrounding flood) (gutenberg:2388:gita_tank_of_holy_writ). -/
+def gita_tank_of_holy_writ : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:2388:gita_tank_of_holy_writ"
+  citation := "Bhagavad Gita II.46 (Text drawn from Holy Writ likened to a tank beside an all-surrounding flood)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Bhagavad Gita II.47-48 ('Let right deeds be thy motive, not the fruit which comes from them... equability is Yog') (gutenberg:2388:gita_nishkama_karma_equability). -/
+def gita_nishkama_karma_equability : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:2388:gita_nishkama_karma_equability"
+  citation := "Bhagavad Gita II.47-48 ('Let right deeds be thy motive, not the fruit which comes from them... equability is Yog')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667e1279062b91bc42937e85379a46c99421d1af368880e99d342447dc46f503"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Bhagavad Gita IV.16-18 (Action, inaction, and undoing: 'thorny and dark the path is') (gutenberg:2388:gita_action_and_inaction). -/
+def gita_action_and_inaction : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:2388:gita_action_and_inaction"
+  citation := "Bhagavad Gita IV.16-18 (Action, inaction, and undoing: 'thorny and dark the path is')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Bhagavad Gita XVIII.47 ('Better thine own work is, though done with fault, than doing others' work') (gutenberg:2388:gita_svadharma_better_own_work). -/
+def gita_svadharma_better_own_work : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:2388:gita_svadharma_better_own_work"
+  citation := "Bhagavad Gita XVIII.47 ('Better thine own work is, though done with fault, than doing others' work')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "049ac16946479931c25f245af59c7f6c9df2dda5d870730c9945e200d8a4ecaa"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Bhagavad Gita XVIII.63 ('Meditate! And—as thou wilt—then act!') (gutenberg:2388:gita_meditate_and_as_thou_wilt_act). -/
+def gita_meditate_and_as_thou_wilt_act : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:2388:gita_meditate_and_as_thou_wilt_act"
+  citation := "Bhagavad Gita XVIII.63 ('Meditate! And—as thou wilt—then act!')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Bhagavad Gita XVIII.66 ('And let go those—rites and writ duties! Fly to Me alone!') (gutenberg:2388:gita_let_go_rites_and_writ_duties). -/
+def gita_let_go_rites_and_writ_duties : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:2388:gita_let_go_rites_and_writ_duties"
+  citation := "Bhagavad Gita XVIII.66 ('And let go those—rites and writ duties! Fly to Me alone!')"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects II.3 (gutenberg:3330:analects_2_3). -/
+def confucian_analects_2_3 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_2_3"
+  citation := "Analects II.3"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression, .ritualVsMercyTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "dbf6051a53b4b49e92a374cbb0447cf4126a0aff566190098b520071560eac30"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects III.3 (gutenberg:3330:analects_3_3). -/
+def confucian_analects_3_3 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_3_3"
+  citation := "Analects III.3"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "76a6e56102070b4f88b18e5a60d6c3969f249ad2a3b36d70ffbc5b8624faee27"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects III.4 (gutenberg:3330:analects_3_4). -/
+def confucian_analects_3_4 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_3_4"
+  citation := "Analects III.4"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "4d4cdfe54c181befe53074a60eee95264d78866257c35e62431730112d572c5a"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects IV.10 (gutenberg:3330:analects_4_10). -/
+def confucian_analects_4_10 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_4_10"
+  citation := "Analects IV.10"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "040c7137aed0dada8ae19e0c58be5e69f493750c89778c41c1eb66888da5e721"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects IX.3 (gutenberg:3330:analects_9_3). -/
+def confucian_analects_9_3 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_9_3"
+  citation := "Analects IX.3"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "4e61c647c83e5928d28c632184c1ae74c1227491595f2474af4bcd01d40cece3"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XII.2 (gutenberg:3330:analects_12_2). -/
+def confucian_analects_12_2 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_12_2"
+  citation := "Analects XII.2"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f09a5b64d850f7e88882c010e16548a3dc68546346e59eec4001f6a87b2b7d94"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XII.5 (gutenberg:3330:analects_12_5). -/
+def confucian_analects_12_5 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_12_5"
+  citation := "Analects XII.5"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .universalInclusion
+  }
+  contentHash := "7ce89dadfe4d0e5f56b494b6f822e49013d1ee131f44b1e24fc2cf6733f5e938"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XII.7 (gutenberg:3330:analects_12_7). -/
+def confucian_analects_12_7 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_12_7"
+  citation := "Analects XII.7"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveCommunity, .preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "00fc5cd4b7c27206f164dc7d8bf719ff1eead5d026466eefd950a5ca941a904d"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XII.9 (gutenberg:3330:analects_12_9). -/
+def confucian_analects_12_9 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_12_9"
+  citation := "Analects XII.9"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.cropFailureOrHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "a3c04f56e5fa6c0f2cdd849488832461ff254546818ec4a81ac78c5134237cc3"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XII.11 (gutenberg:3330:analects_12_11). -/
+def confucian_analects_12_11 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_12_11"
+  citation := "Analects XII.11"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XIII.3 (gutenberg:3330:analects_13_3). -/
+def confucian_analects_13_3 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_13_3"
+  citation := "Analects XIII.3"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "47fa00791437314bde26d3703deaaf10328974c21daba4ed628b830757684d39"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XIII.16 (gutenberg:3330:analects_13_16). -/
+def confucian_analects_13_16 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_13_16"
+  citation := "Analects XIII.16"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f1cb6163ad1f0e47195d59d43fdaae4e15d6968c0c08f8b9ca51b4570ab5efa4"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XIII.18 (gutenberg:3330:analects_13_18). -/
+def confucian_analects_13_18 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_13_18"
+  citation := "Analects XIII.18"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "50f22b2b78266bf4271f275572b27026b11b136ce2607b629983e8ff6af6d3f5"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XIV.36 (gutenberg:3330:analects_14_36). -/
+def confucian_analects_14_36 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_14_36"
+  citation := "Analects XIV.36"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveJustice]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "2f280b006cc19bda591844ee8bb3d833b23571683ad644beac14bcf1326a6c92"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Analects XV.23 (gutenberg:3330:analects_15_23). -/
+def confucian_analects_15_23 : PassageProjection where
+  tradition := .confucian
+  sourceId := "gutenberg:3330:analects_15_23"
+  citation := "Analects XV.23"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f31173983d157930e691fb76d63a6da3d4245b61721eff22ff7cfb3f6c25b805"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mencius I.A.7 (King Hui of Liang I.7) (sacredtexts:mencius:1A.7). -/
+def confucian_mencius_1a_7 : PassageProjection where
+  tradition := .confucian
+  sourceId := "sacredtexts:mencius:1A.7"
+  citation := "Mencius I.A.7 (King Hui of Liang I.7)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.debtorHardship]
+    rulingKind := .livelihoodPledgeShield
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "7f9f444457d19c204023f7bef5d5bf87d9317246bbf85b3dec22964424d9349b"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mencius I.B.5 (King Hui of Liang II.5) (sacredtexts:mencius:1B.5). -/
+def confucian_mencius_1b_5 : PassageProjection where
+  tradition := .confucian
+  sourceId := "sacredtexts:mencius:1B.5"
+  citation := "Mencius I.B.5 (King Hui of Liang II.5)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveJustice, .protectVulnerable]
+    circumstances := [.widowOrOrphanVulnerability]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "26a3b278fdb7e4786c7cce130ec53f9cdd630e7466f4ff7aa91bbc6c6c33b4f8"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mencius I.B.8 (King Hui of Liang II.8) (sacredtexts:mencius:1B.8). -/
+def confucian_mencius_1b_8 : PassageProjection where
+  tradition := .confucian
+  sourceId := "sacredtexts:mencius:1B.8"
+  citation := "Mencius I.B.8 (King Hui of Liang II.8)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mencius II.A.6 (Gongsun Chou I.6) (sacredtexts:mencius:2A.6). -/
+def confucian_mencius_2a_6 : PassageProjection where
+  tradition := .confucian
+  sourceId := "sacredtexts:mencius:2A.6"
+  citation := "Mencius II.A.6 (Gongsun Chou I.6)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLife, .protectVulnerable]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "2fa0b069f1030ec662652ed12c036db81d509362e7eef45b8d2e3317ccfb92e0"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mencius IV.A.17 (Li Lou I.17) (sacredtexts:mencius:4A.17). -/
+def confucian_mencius_4a_17 : PassageProjection where
+  tradition := .confucian
+  sourceId := "sacredtexts:mencius:4A.17"
+  citation := "Mencius IV.A.17 (Li Lou I.17)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "befdd39077ca956debef4c8008558699fee90925edef7649d91f5285466d9c91"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Mencius VII.B.14 (Jin Xin II.14) (sacredtexts:mencius:7B.14). -/
+def confucian_mencius_7b_14 : PassageProjection where
+  tradition := .confucian
+  sourceId := "sacredtexts:mencius:7B.14"
+  citation := "Mencius VII.B.14 (Jin Xin II.14)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "72e9ff4f677b8a0540c9441ca79e70da1152e8c555d7c5ae9ed2e4c4eea2d5ad"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Han Feizi Ch. 49 (Wudu / 五蠹 — Legalism Contrast) (wikisource_zh:hanfeizi:wudu_49). -/
+def confucian_hanfeizi_wudu_49 : PassageProjection where
+  tradition := .confucian
+  sourceId := "wikisource_zh:hanfeizi:wudu_49"
+  citation := "Han Feizi Ch. 49 (Wudu / 五蠹 — Legalism Contrast)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .preserveJustice]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "bfc498992a3b3634e2f91dc7300893eb66483e0cc35f8196e6030fc368638d09"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Han Feizi Ch. 6 (Youdu / 有度 — Legalism Contrast) (wikisource_zh:hanfeizi:youdu_6). -/
+def confucian_hanfeizi_youdu_6 : PassageProjection where
+  tradition := .confucian
+  sourceId := "wikisource_zh:hanfeizi:youdu_6"
+  citation := "Han Feizi Ch. 6 (Youdu / 有度 — Legalism Contrast)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveJustice]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "58766c98a24707d0a1757af241403cb516c2ef5bb90234c8d65024600b9f9c62"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Han Feizi Ch. 43 (Dingfa / 定法 — Legalism Contrast) (wikisource_zh:hanfeizi:dingfa_43). -/
+def confucian_hanfeizi_dingfa_43 : PassageProjection where
+  tradition := .confucian
+  sourceId := "wikisource_zh:hanfeizi:dingfa_43"
+  citation := "Han Feizi Ch. 43 (Dingfa / 定法 — Legalism Contrast)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 1 (gutenberg:216:daodejing_1). -/
+def daoist_daodejing_1 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_1"
+  citation := "Daodejing Ch. 1"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 2 (gutenberg:216:daodejing_2). -/
+def daoist_daodejing_2 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_2"
+  citation := "Daodejing Ch. 2"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 5 (gutenberg:216:daodejing_5). -/
+def daoist_daodejing_5 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_5"
+  citation := "Daodejing Ch. 5"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .universalInclusion
+  }
+  contentHash := "7ce89dadfe4d0e5f56b494b6f822e49013d1ee131f44b1e24fc2cf6733f5e938"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 8 (gutenberg:216:daodejing_8). -/
+def daoist_daodejing_8 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_8"
+  citation := "Daodejing Ch. 8"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.harvestSurplusAndPoverty]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "79f9ae4ab747d1da4fe213886d4ed2efb5fdcdd7a24ed9f34c38fbd266fe4db1"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 17 (gutenberg:216:daodejing_17). -/
+def daoist_daodejing_17 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_17"
+  citation := "Daodejing Ch. 17"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "0d8c9014ccb1b99df0883df13e76dd2e9a134ffe2526fa3818f4d1fb826cfd3d"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 18 (gutenberg:216:daodejing_18). -/
+def daoist_daodejing_18 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_18"
+  citation := "Daodejing Ch. 18"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "b234e8f9214751e25e56ccb9ea25dec3483f52e0e9f80d0e56e414f4dc0c0e72"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 27 (gutenberg:216:daodejing_27). -/
+def daoist_daodejing_27 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_27"
+  citation := "Daodejing Ch. 27"
+  projection := {
+    theme := .theStranger
+    objectives := [.protectVulnerable, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "e09e42b539290f17daddfecf0582705d4c91d95142d7f187dbb6733f937d15f2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 30 (gutenberg:216:daodejing_30). -/
+def daoist_daodejing_30 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_30"
+  citation := "Daodejing Ch. 30"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveLife]
+    circumstances := [.bodilyInjuryDispute]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "81c63c7f1d6aa2fcc44d3e1043fa849d04cdea42e7d72bbbbb4866cc1610dc90"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 31 (gutenberg:216:daodejing_31). -/
+def daoist_daodejing_31 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_31"
+  citation := "Daodejing Ch. 31"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.boundRetaliation, .preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "1ef8d271df54fe219bdf665c91841532a857571f97ff6c7049f72eaa3f8ecd0f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 38 (gutenberg:216:daodejing_38). -/
+def daoist_daodejing_38 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_38"
+  citation := "Daodejing Ch. 38"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "76a6e56102070b4f88b18e5a60d6c3969f249ad2a3b36d70ffbc5b8624faee27"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 49 (gutenberg:216:daodejing_49). -/
+def daoist_daodejing_49 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_49"
+  citation := "Daodejing Ch. 49"
+  projection := {
+    theme := .theStranger
+    objectives := [.exitRetaliationCycle, .universalHospitality]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .universalInclusion
+  }
+  contentHash := "d3dec9e5c51d98e01e36416ac37bba9bbf104827255c34a094de5f220f5df71e"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 57 (gutenberg:216:daodejing_57). -/
+def daoist_daodejing_57 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_57"
+  citation := "Daodejing Ch. 57"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLivelihood, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "bed7b4af9c37810c7c6caceb9eecf83b3e12aee0ae1d2586db681cc53f205570"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 58 (gutenberg:216:daodejing_58). -/
+def daoist_daodejing_58 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_58"
+  citation := "Daodejing Ch. 58"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "049ac16946479931c25f245af59c7f6c9df2dda5d870730c9945e200d8a4ecaa"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 60 (gutenberg:216:daodejing_60). -/
+def daoist_daodejing_60 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_60"
+  citation := "Daodejing Ch. 60"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "39893ce85c735e2520daaa8e3a2a88c5dc395529f3e5f0b2dd1dead2ac5f1eb3"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 62 (gutenberg:216:daodejing_62). -/
+def daoist_daodejing_62 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_62"
+  citation := "Daodejing Ch. 62"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.protectVulnerable, .universalHospitality]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "898c2a2dff939b620aab84a4655550b6af687f7f41e4b67a45a99ee0749aac17"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 63 (gutenberg:216:daodejing_63). -/
+def daoist_daodejing_63 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_63"
+  citation := "Daodejing Ch. 63"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f31173983d157930e691fb76d63a6da3d4245b61721eff22ff7cfb3f6c25b805"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 67 (gutenberg:216:daodejing_67). -/
+def daoist_daodejing_67 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_67"
+  citation := "Daodejing Ch. 67"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "c2da9ba6928b2e89b5ae599c5c79cc703e61d6aabe2a390c5665ddb49ddcd53b"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 75 (gutenberg:216:daodejing_75). -/
+def daoist_daodejing_75 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_75"
+  citation := "Daodejing Ch. 75"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.cropFailureOrHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "a3c04f56e5fa6c0f2cdd849488832461ff254546818ec4a81ac78c5134237cc3"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 77 (gutenberg:216:daodejing_77). -/
+def daoist_daodejing_77 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_77"
+  citation := "Daodejing Ch. 77"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.harvestSurplusAndPoverty]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "98b1cc7c42d1914ac761743380efb98b56f1d1235d63f06d1a12129936bbad7a"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Daodejing Ch. 79 (gutenberg:216:daodejing_79). -/
+def daoist_daodejing_79 : PassageProjection where
+  tradition := .daoist
+  sourceId := "gutenberg:216:daodejing_79"
+  citation := "Daodejing Ch. 79"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.protectVulnerable, .restoreLivelihood]
+    circumstances := [.debtorHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "d70d98eb193347c0cb39d3b16f88efe03ad68bf8d553848ad024b076612f90f1"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Encheiridion I (gutenberg:10661:epictetus_ench_1). -/
+def stoic_epictetus_ench_1 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_ench_1"
+  citation := "Epictetus, Encheiridion I"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "4d3e99933233a781a9e61d296faf5d4994ddf3b403d8446f824790e564cc3e04"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Encheiridion V (gutenberg:10661:epictetus_ench_5). -/
+def stoic_epictetus_ench_5 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_ench_5"
+  citation := "Epictetus, Encheiridion V"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "5da9bebe89d2a886461f6523fa9dba1f5ce574d683dd7df3645796a71ec37a5f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Encheiridion XI (gutenberg:10661:epictetus_ench_11). -/
+def stoic_epictetus_ench_11 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_ench_11"
+  citation := "Epictetus, Encheiridion XI"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.restoreLivelihood, .subordinateRuleToPurpose]
+    circumstances := [.debtorHardship]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "f5752840384b2230532c31611d86cfd49c017bc49cc8b37875c2d55b52affc27"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Encheiridion XX (gutenberg:10661:epictetus_ench_20). -/
+def stoic_epictetus_ench_20 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_ench_20"
+  citation := "Epictetus, Encheiridion XX"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .retaliationExit
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "df4d9fe456debf040253f6dc3ee78ceb400210cf6dee9b64ace72128018b7c1a"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Encheiridion XXX (gutenberg:10661:epictetus_ench_30). -/
+def stoic_epictetus_ench_30 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_ench_30"
+  citation := "Epictetus, Encheiridion XXX"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f09a5b64d850f7e88882c010e16548a3dc68546346e59eec4001f6a87b2b7d94"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Encheiridion XLIII (gutenberg:10661:epictetus_ench_43). -/
+def stoic_epictetus_ench_43 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_ench_43"
+  citation := "Epictetus, Encheiridion XLIII"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f31173983d157930e691fb76d63a6da3d4245b61721eff22ff7cfb3f6c25b805"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Encheiridion XLIX (gutenberg:10661:epictetus_ench_49). -/
+def stoic_epictetus_ench_49 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_ench_49"
+  citation := "Epictetus, Encheiridion XLIX"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Discourses II.10 (Citizen of the World) (gutenberg:10661:epictetus_disc_citizen_world). -/
+def stoic_epictetus_disc_citizen_world : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_disc_citizen_world"
+  citation := "Epictetus, Discourses II.10 (Citizen of the World)"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .universalInclusion
+  }
+  contentHash := "7ce89dadfe4d0e5f56b494b6f822e49013d1ee131f44b1e24fc2cf6733f5e938"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Discourses I.13 (Slave as Brother) (gutenberg:10661:epictetus_disc_slave_brother). -/
+def stoic_epictetus_disc_slave_brother : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_disc_slave_brother"
+  citation := "Epictetus, Discourses I.13 (Slave as Brother)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preventPermanentBondage, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "153bdd816a1dc68c888fb9f3379ba1fdbb0b1ce99558bbfb9a460bf5577bc501"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Epictetus, Discourses I.1 (Fetter the Leg, Not the Will) (gutenberg:10661:epictetus_disc_fetter_leg). -/
+def stoic_epictetus_disc_fetter_leg : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:10661:epictetus_disc_fetter_leg"
+  citation := "Epictetus, Discourses I.1 (Fetter the Leg, Not the Will)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "fd597cd6d505e6e008f64c9429ad445adf9ae7c2d7cb7cdf0721652275755b27"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations I.14 (gutenberg:15877:marcus_med_1_14). -/
+def stoic_marcus_med_1_14 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_1_14"
+  citation := "Marcus Aurelius, Meditations I.14"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations II.1 (gutenberg:15877:marcus_med_2_1). -/
+def stoic_marcus_med_2_1 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_2_1"
+  citation := "Marcus Aurelius, Meditations II.1"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f31173983d157930e691fb76d63a6da3d4245b61721eff22ff7cfb3f6c25b805"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations IV.3 (gutenberg:15877:marcus_med_4_3). -/
+def stoic_marcus_med_4_3 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_4_3"
+  citation := "Marcus Aurelius, Meditations IV.3"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "9dee01857a05c3bd00ec44d1428a917908dda50130057ec288192506fe8ac795"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations IV.4 (gutenberg:15877:marcus_med_4_4). -/
+def stoic_marcus_med_4_4 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_4_4"
+  citation := "Marcus Aurelius, Meditations IV.4"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .universalInclusion
+  }
+  contentHash := "7ce89dadfe4d0e5f56b494b6f822e49013d1ee131f44b1e24fc2cf6733f5e938"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations VI.6 (gutenberg:15877:marcus_med_6_6). -/
+def stoic_marcus_med_6_6 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_6_6"
+  citation := "Marcus Aurelius, Meditations VI.6"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "84920da71088e9389b8c89dc13b5b68572656fdfa0f1ec3c567e989638be8d66"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations VI.44 (gutenberg:15877:marcus_med_6_44). -/
+def stoic_marcus_med_6_44 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_6_44"
+  citation := "Marcus Aurelius, Meditations VI.44"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f1cb6163ad1f0e47195d59d43fdaae4e15d6968c0c08f8b9ca51b4570ab5efa4"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations VI.54 (gutenberg:15877:marcus_med_6_54). -/
+def stoic_marcus_med_6_54 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_6_54"
+  citation := "Marcus Aurelius, Meditations VI.54"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "fe1e2f5f2e9f9887b37b8511d414e57d0587b4e06e464b26622e691a58bae262"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations VII.22 (gutenberg:15877:marcus_med_7_22). -/
+def stoic_marcus_med_7_22 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_7_22"
+  citation := "Marcus Aurelius, Meditations VII.22"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.unintentionalHarmDispute]
+    rulingKind := .retaliationExit
+    overrideKind := .universalInclusion
+  }
+  contentHash := "e6828b71f01a7652849fd3a8041963d224851dc7b73b9261d3a077bda0261c96"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations VIII.47 (gutenberg:15877:marcus_med_8_47). -/
+def stoic_marcus_med_8_47 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_8_47"
+  citation := "Marcus Aurelius, Meditations VIII.47"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "c5cf2ad07ce3b65d5ef5fa58b1d1186e37afe39c9585b18cbe046fb6589f8734"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Marcus Aurelius, Meditations X.16 (gutenberg:15877:marcus_med_10_16). -/
+def stoic_marcus_med_10_16 : PassageProjection where
+  tradition := .stoic
+  sourceId := "gutenberg:15877:marcus_med_10_16"
+  citation := "Marcus Aurelius, Meditations X.16"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu II.6 (sacredtexts:manu:2.6). -/
+def hindu_manu_2_6 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:2.6"
+  citation := "Laws of Manu II.6"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "040c7137aed0dada8ae19e0c58be5e69f493750c89778c41c1eb66888da5e721"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu III.99 (sacredtexts:manu:3.99). -/
+def hindu_manu_3_99 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:3.99"
+  citation := "Laws of Manu III.99"
+  projection := {
+    theme := .theStranger
+    objectives := [.universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "fa57210bb56f2e7047de9f7e8e4fc107c428f4236e1ab643fb00117472ec52e0"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu III.105 (sacredtexts:manu:3.105). -/
+def hindu_manu_3_105 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:3.105"
+  citation := "Laws of Manu III.105"
+  projection := {
+    theme := .theStranger
+    objectives := [.protectVulnerable, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "e09e42b539290f17daddfecf0582705d4c91d95142d7f187dbb6733f937d15f2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu III.112 (sacredtexts:manu:3.112). -/
+def hindu_manu_3_112 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:3.112"
+  citation := "Laws of Manu III.112"
+  projection := {
+    theme := .theStranger
+    objectives := [.protectVulnerable, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "e09e42b539290f17daddfecf0582705d4c91d95142d7f187dbb6733f937d15f2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu III.114 (sacredtexts:manu:3.114). -/
+def hindu_manu_3_114 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:3.114"
+  citation := "Laws of Manu III.114"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLife, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "d68aec036f8e619ccbb81ae164370eef4e0353011bcde862580a89e82b389b93"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu IV.176 (sacredtexts:manu:4.176). -/
+def hindu_manu_4_176 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:4.176"
+  citation := "Laws of Manu IV.176"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.ritualVsMercyTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "4e61c647c83e5928d28c632184c1ae74c1227491595f2474af4bcd01d40cece3"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VI.48 (sacredtexts:manu:6.48). -/
+def hindu_manu_6_48 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:6.48"
+  citation := "Laws of Manu VI.48"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .universalInclusion
+  }
+  contentHash := "4e8fa876ffca6a8168c23cda492a3d139912d96f370d3db06cd2625ae345d46b"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VIII.15 (sacredtexts:manu:8.15). -/
+def hindu_manu_8_15 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:8.15"
+  citation := "Laws of Manu VIII.15"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "0d8c9014ccb1b99df0883df13e76dd2e9a134ffe2526fa3818f4d1fb826cfd3d"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VIII.27 (sacredtexts:manu:8.27). -/
+def hindu_manu_8_27 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:8.27"
+  citation := "Laws of Manu VIII.27"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveJustice, .protectVulnerable]
+    circumstances := [.widowOrOrphanVulnerability]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "26a3b278fdb7e4786c7cce130ec53f9cdd630e7466f4ff7aa91bbc6c6c33b4f8"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VIII.28 (sacredtexts:manu:8.28). -/
+def hindu_manu_8_28 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:8.28"
+  citation := "Laws of Manu VIII.28"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveJustice, .protectVulnerable]
+    circumstances := [.widowOrOrphanVulnerability]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "26a3b278fdb7e4786c7cce130ec53f9cdd630e7466f4ff7aa91bbc6c6c33b4f8"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VIII.104 (sacredtexts:manu:8.104). -/
+def hindu_manu_8_104 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:8.104"
+  citation := "Laws of Manu VIII.104"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "befdd39077ca956debef4c8008558699fee90925edef7649d91f5285466d9c91"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VIII.126 (sacredtexts:manu:8.126). -/
+def hindu_manu_8_126 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:8.126"
+  citation := "Laws of Manu VIII.126"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveJustice]
+    circumstances := [.bodilyInjuryDispute]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "681b9d6a9ceedbd286cb8eb205d6c21c348a2db068f26b510ebaa6a73206eba7"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VIII.143 (sacredtexts:manu:8.143). -/
+def hindu_manu_8_143 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:8.143"
+  citation := "Laws of Manu VIII.143"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.debtCollateralEnforcement]
+    rulingKind := .livelihoodPledgeShield
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "751af4852e3a29552f0f22ed941cab51f8b9fed5fe5546237328d950d533a5f4"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VIII.151 (sacredtexts:manu:8.151). -/
+def hindu_manu_8_151 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:8.151"
+  citation := "Laws of Manu VIII.151"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage, .restoreLivelihood]
+    circumstances := [.periodicDebtAccumulation]
+    rulingKind := .periodicDebtReset
+    overrideKind := .periodicReset
+  }
+  contentHash := "d1b015efd5ca71f100ecd3f0a41db51ee014179f434405792712e306f0a48abe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VIII.153 (sacredtexts:manu:8.153). -/
+def hindu_manu_8_153 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:8.153"
+  citation := "Laws of Manu VIII.153"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage, .protectVulnerable]
+    circumstances := [.debtorHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "13d75c64f12c4d1008a809f74c06f0964e4d213dfdb60b106e00f6bf098d7599"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu VIII.177 (sacredtexts:manu:8.177). -/
+def hindu_manu_8_177 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:8.177"
+  citation := "Laws of Manu VIII.177"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.protectVulnerable, .restoreLivelihood]
+    circumstances := [.debtorHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "d70d98eb193347c0cb39d3b16f88efe03ad68bf8d553848ad024b076612f90f1"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu X.81 (Āpad-dharma: Livelihood in Distress) (sacredtexts:manu:10.81). -/
+def hindu_manu_10_81 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:10.81"
+  citation := "Laws of Manu X.81 (Āpad-dharma: Livelihood in Distress)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveLivelihood, .subordinateRuleToPurpose]
+    circumstances := [.cropFailureOrHardship]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "b86e80c6d31444c38e6f91216846b05d394a9bd0c32fd4eec53a69904c723230"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu X.104 (Āpad-dharma: Preserving Life Over Purity Rules) (sacredtexts:manu:10.104). -/
+def hindu_manu_10_104 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:10.104"
+  citation := "Laws of Manu X.104 (Āpad-dharma: Preserving Life Over Purity Rules)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "befdd39077ca956debef4c8008558699fee90925edef7649d91f5285466d9c91"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu X.108 (Āpad-dharma: Sage Viśvāmitra in Famine) (sacredtexts:manu:10.108). -/
+def hindu_manu_10_108 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:10.108"
+  citation := "Laws of Manu X.108 (Āpad-dharma: Sage Viśvāmitra in Famine)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "a039b5a3f5f281c1d58abc2abc35d33b4d4946786812471590a44e3edf7cc908"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Laws of Manu X.118 (Āpad-dharma: Emergency Taxation Tied to Protection) (sacredtexts:manu:10.118). -/
+def hindu_manu_10_118 : PassageProjection where
+  tradition := .hinduLaw
+  sourceId := "sacredtexts:manu:10.118"
+  citation := "Laws of Manu X.118 (Āpad-dharma: Emergency Taxation Tied to Protection)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.cropFailureOrHardship]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "ab41db3f1d05af2519b26f0a27acaf3c09ed620eb31d1fbac559d328633062eb"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 1 (gutenberg:14726:havamal_1). -/
+def norse_havamal_1 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_1"
+  citation := "Hávamál st. 1"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveLife]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "707ddcc0ce740ac10a8e08ae9cfe823ae2b56da5fdfd189902d12583305f1669"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 3 (gutenberg:14726:havamal_3). -/
+def norse_havamal_3 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_3"
+  citation := "Hávamál st. 3"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveLife, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "a731d91c373d6dcc5f48fecd6f5b4b3edd90ced08db6bb7c60462203ae221c6b"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 4 (gutenberg:14726:havamal_4). -/
+def norse_havamal_4 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_4"
+  citation := "Hávamál st. 4"
+  projection := {
+    theme := .theStranger
+    objectives := [.universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "fa57210bb56f2e7047de9f7e8e4fc107c428f4236e1ab643fb00117472ec52e0"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 25 (The Thing / Assembly) (gutenberg:14726:havamal_25). -/
+def norse_havamal_25 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_25"
+  citation := "Hávamál st. 25 (The Thing / Assembly)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .preserveJustice]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "22283c26951e0145f1c67743ff855f68655dbe616c164e13a0ae82e84b724748"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 32 (gutenberg:14726:havamal_32). -/
+def norse_havamal_32 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_32"
+  citation := "Hávamál st. 32"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "5ac0e5c8984f266e59eac653197511ee970e4ffd3f11c78e4b6c9f9d31c6285a"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 35 (gutenberg:14726:havamal_35). -/
+def norse_havamal_35 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_35"
+  citation := "Hávamál st. 35"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "d2f71ca937ddc2ebb49002e05c58dce11f039d7571c9c593c83abd2c8f03a129"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 38 (gutenberg:14726:havamal_38). -/
+def norse_havamal_38 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_38"
+  citation := "Hávamál st. 38"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "9907479972fe65260557996f7b2249ac6e686cfd6b7c19779fec9c1af742a382"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 41 (gutenberg:14726:havamal_41). -/
+def norse_havamal_41 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_41"
+  citation := "Hávamál st. 41"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveCommunity, .restoreLivelihood]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "93d7c1474a7a7812b5de286639289bc6272a14fa9dc9b3ca94a74f7419bdcb2c"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 42 (gutenberg:14726:havamal_42). -/
+def norse_havamal_42 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_42"
+  citation := "Hávamál st. 42"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.boundRetaliation, .preserveJustice]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "da0e443a7512eda5ee84ae7789f3ab29b824490914bb35d522ffb9ab80c94b66"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 52 (gutenberg:14726:havamal_52). -/
+def norse_havamal_52 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_52"
+  citation := "Hávamál st. 52"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.debtorHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "f95672886a374400714ae61394679b873e6d771939bae44e286dd97b27a922d2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 61 (Riding to the Thing) (gutenberg:14726:havamal_61). -/
+def norse_havamal_61 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_61"
+  citation := "Hávamál st. 61 (Riding to the Thing)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveJustice, .protectVulnerable]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .universalInclusion
+  }
+  contentHash := "ee3c534281883af3b17905ac4059905a7af77a2a25393efa08baf90df5093ff2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 64 (gutenberg:14726:havamal_64). -/
+def norse_havamal_64 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_64"
+  citation := "Hávamál st. 64"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.boundRetaliation, .preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "54bbe4c48ab9c22cd40d8591de1139e0c06fda8ece79f6b9cbebc60cabb81e27"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 71 (gutenberg:14726:havamal_71). -/
+def norse_havamal_71 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_71"
+  citation := "Hávamál st. 71"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLife, .protectVulnerable]
+    circumstances := [.acuteIllnessOrTravel]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "32021fa1a17a9b629b840758a398c04b88b1faab397d3b7b808fc9567151c56f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 75 (gutenberg:14726:havamal_75). -/
+def norse_havamal_75 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_75"
+  citation := "Hávamál st. 75"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveJustice, .protectVulnerable]
+    circumstances := [.harvestSurplusAndPoverty]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "c6995b9fce10da79bd2a634a9b60445ca32df444ec3fae3358b02cf5242efdda"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 76-77 (Orðstírr & Dómr) (gutenberg:14726:havamal_77). -/
+def norse_havamal_77 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_77"
+  citation := "Hávamál st. 76-77 (Orðstírr & Dómr)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveJustice]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "2ed72d7dc3d26667b4b2ce53a751d958daf07c5a51c7cef00679a386aafa5e2e"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 126 (Thorpe; Codex Regius 124) (gutenberg:14726:havamal_126). -/
+def norse_havamal_126 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_126"
+  citation := "Hávamál st. 126 (Thorpe; Codex Regius 124)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 127 (Thorpe; Codex Regius 125) (gutenberg:14726:havamal_127). -/
+def norse_havamal_127 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_127"
+  citation := "Hávamál st. 127 (Thorpe; Codex Regius 125)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveLife]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .retaliationExit
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "8abd7b7b38a5d6d90dcb632df2175e7ebf350755f82a432138266774e64ccf06"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 129 (Thorpe; Codex Regius 127) (gutenberg:14726:havamal_129). -/
+def norse_havamal_129 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_129"
+  citation := "Hávamál st. 129 (Thorpe; Codex Regius 127)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveJustice]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "58766c98a24707d0a1757af241403cb516c2ef5bb90234c8d65024600b9f9c62"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 134 (Thorpe; Codex Regius 132) (gutenberg:14726:havamal_134). -/
+def norse_havamal_134 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_134"
+  citation := "Hávamál st. 134 (Thorpe; Codex Regius 132)"
+  projection := {
+    theme := .theStranger
+    objectives := [.protectVulnerable, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "e09e42b539290f17daddfecf0582705d4c91d95142d7f187dbb6733f937d15f2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Hávamál st. 137 (Thorpe; Codex Regius 135) (gutenberg:14726:havamal_137). -/
+def norse_havamal_137 : PassageProjection where
+  tradition := .norseGermanicLaw
+  sourceId := "gutenberg:14726:havamal_137"
+  citation := "Hávamál st. 137 (Thorpe; Codex Regius 135)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.protectVulnerable, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "deaee0478b901e2aca8f5fb662057c2276f5ec8a4c2e92cafa462f6662287afd"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables I.4 (Bruns I.3 — Transport for Sick or Aged) (scott1932:twelve_tables:1.4). -/
+def roman_twelve_tables_1_4 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:1.4"
+  citation := "Twelve Tables I.4 (Bruns I.3 — Transport for Sick or Aged)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveJustice, .protectVulnerable]
+    circumstances := [.acuteIllnessOrTravel]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "debab0c1a2e8560eaf435aaf85375449d102927d16d991055759dea702b4a02b"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables I.6 (Bruns I.4 — Surety for the Poor) (scott1932:twelve_tables:1.6). -/
+def roman_twelve_tables_1_6 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:1.6"
+  citation := "Twelve Tables I.6 (Bruns I.4 — Surety for the Poor)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveJustice, .protectVulnerable]
+    circumstances := [.harvestSurplusAndPoverty]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "c6995b9fce10da79bd2a634a9b60445ca32df444ec3fae3358b02cf5242efdda"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables I.7 (Bruns I.6 — Settlement on the Road Overrides Trial) (scott1932:twelve_tables:1.7). -/
+def roman_twelve_tables_1_7 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:1.7"
+  citation := "Twelve Tables I.7 (Bruns I.6 — Settlement on the Road Overrides Trial)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "3314b524046936ad2b7e010a1a5d7f3d02753164642c5e6c53f0689ce75a433d"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables II.2 (Bruns II.2 — Deferral for Illness or Alien Hearing) (scott1932:twelve_tables:2.2). -/
+def roman_twelve_tables_2_2 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:2.2"
+  citation := "Twelve Tables II.2 (Bruns II.2 — Deferral for Illness or Alien Hearing)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveJustice, .universalHospitality]
+    circumstances := [.acuteIllnessOrTravel]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "8e01121fb06cd5093b5fc6fc422d2374b2dd4618ea0efab4ec9e64dce277e47e"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables II.4 (Bruns VIII.12 — Night Thief Emergency Override) (scott1932:twelve_tables:2.4). -/
+def roman_twelve_tables_2_4 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:2.4"
+  citation := "Twelve Tables II.4 (Bruns VIII.12 — Night Thief Emergency Override)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.boundRetaliation, .preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "1ef8d271df54fe219bdf665c91841532a857571f97ff6c7049f72eaa3f8ecd0f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables III.2 (Bruns VIII.18 — Statutory Interest Ceiling) (scott1932:twelve_tables:3.2). -/
+def roman_twelve_tables_3_2 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:3.2"
+  citation := "Twelve Tables III.2 (Bruns VIII.18 — Statutory Interest Ceiling)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.periodicDebtAccumulation]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "913cea6ec710cfe1d82cc3f6c5e4fdc194cf520cb313316bdfe1b3a3c0c6b897"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables III.3 (Bruns III.7 — Citizen vs Alien Usucaption Boundary) (scott1932:twelve_tables:3.3). -/
+def roman_twelve_tables_3_3 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:3.3"
+  citation := "Twelve Tables III.3 (Bruns III.7 — Citizen vs Alien Usucaption Boundary)"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveJustice]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "41e8c027186212a52a43826fae3f97e9994c84729e41e4179b3c15fe1c5cba8f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables III.4 (Bruns III.1 — Thirty-Day Statutory Grace Period) (scott1932:twelve_tables:3.4). -/
+def roman_twelve_tables_3_4 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:3.4"
+  citation := "Twelve Tables III.4 (Bruns III.1 — Thirty-Day Statutory Grace Period)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveLivelihood, .preventPermanentBondage]
+    circumstances := [.debtorHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "e8ac60d0388b908caa2275e860125d92ba640d61c73828e3fc8218f89893e3a9"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables III.6-7 (Bruns III.3-4 — Chain Weight Cap & Daily Grain Ration) (scott1932:twelve_tables:3.6). -/
+def roman_twelve_tables_3_6 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:3.6"
+  citation := "Twelve Tables III.6-7 (Bruns III.3-4 — Chain Weight Cap & Daily Grain Ration)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveLife, .protectVulnerable]
+    circumstances := [.debtCollateralEnforcement]
+    rulingKind := .livelihoodPledgeShield
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "73e2da1c24999e23eeaa2344137f1e7509ad6ae265ac6e2dc064c66b092f0439"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables III.8 (Bruns III.5 — Sixty-Day Compromise & Three Market-Days) (scott1932:twelve_tables:3.8). -/
+def roman_twelve_tables_3_8 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:3.8"
+  citation := "Twelve Tables III.8 (Bruns III.5 — Sixty-Day Compromise & Three Market-Days)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage, .restoreLivelihood]
+    circumstances := [.debtCollateralEnforcement]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "9be9bd1926fc26a2662b2308e5b3a567b4109918347450cfcd2f995627955a37"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables III.10 (Bruns III.6 — Partis Secanto: Strict Debt Limit Case) (scott1932:twelve_tables:3.10). -/
+def roman_twelve_tables_3_10 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:3.10"
+  citation := "Twelve Tables III.10 (Bruns III.6 — Partis Secanto: Strict Debt Limit Case)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage, .subordinateRuleToPurpose]
+    circumstances := [.debtCollateralEnforcement]
+    rulingKind := .livelihoodPledgeShield
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "c7c3d582ca398d99d1d5c2c774ce954bd8d6c004cb53a3bca1624fb5ef20c4cd"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables IV.2 (Bruns IV.2 — Threefold Sale Frees Son from Patria Potestas) (scott1932:twelve_tables:4.2). -/
+def roman_twelve_tables_4_2 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:4.2"
+  citation := "Twelve Tables IV.2 (Bruns IV.2 — Threefold Sale Frees Son from Patria Potestas)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preventPermanentBondage, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .periodicDebtReset
+    overrideKind := .periodicReset
+  }
+  contentHash := "a4473e723697764350c980a35798c38a028433ea81c358015dafc3582134b1bb"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables V.7 (Bruns V.7 — Guardianship for Insane or Prodigal) (scott1932:twelve_tables:5.7). -/
+def roman_twelve_tables_5_7 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:5.7"
+  citation := "Twelve Tables V.7 (Bruns V.7 — Guardianship for Insane or Prodigal)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "51e3888aaa045c9eea5a430e210028a41e4853da50c8b95348aa6be7acbdb5bb"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables VII.9 (Bruns VIII.2 — Settlement Preferred, Talio as Ceiling) (scott1932:twelve_tables:7.9). -/
+def roman_twelve_tables_7_9 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:7.9"
+  citation := "Twelve Tables VII.9 (Bruns VIII.2 — Settlement Preferred, Talio as Ceiling)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .preserveJustice]
+    circumstances := [.bodilyInjuryDispute]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "681b9d6a9ceedbd286cb8eb205d6c21c348a2db068f26b510ebaa6a73206eba7"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables VII.13 (Bruns VIII.24 — Unintentional Homicide Ram Override) (scott1932:twelve_tables:7.13). -/
+def roman_twelve_tables_7_13 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:7.13"
+  citation := "Twelve Tables VII.13 (Bruns VIII.24 — Unintentional Homicide Ram Override)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveLife]
+    circumstances := [.unintentionalHarmDispute]
+    rulingKind := .retaliationExit
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "28e6e4535448ecb35749ac8b58d097939ea156721183fabd0b359d0eb81702f6"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables VII.17 (Bruns VIII.21 — Patron Defrauding Client Accursed) (scott1932:twelve_tables:7.17). -/
+def roman_twelve_tables_7_17 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:7.17"
+  citation := "Twelve Tables VII.17 (Bruns VIII.21 — Patron Defrauding Client Accursed)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveJustice, .protectVulnerable]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "f23ce25362ae250c96be6032dccc3688003aca7313cf2a3b8625c3c807edb240"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables IX.1 & IX.3 (Bruns IX.1 & IX.3 — No Privilegia; Bribed Judge) (scott1932:twelve_tables:9.1_3). -/
+def roman_twelve_tables_9_1_3 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:9.1_3"
+  citation := "Twelve Tables IX.1 & IX.3 (Bruns IX.1 & IX.3 — No Privilegia; Bribed Judge)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Twelve Tables XI.1 (Bruns XII.5 — Popular Sovereignty & Statutory Reset) (scott1932:twelve_tables:11.1). -/
+def roman_twelve_tables_11_1 : PassageProjection where
+  tradition := .romanLaw
+  sourceId := "scott1932:twelve_tables:11.1"
+  citation := "Twelve Tables XI.1 (Bruns XII.5 — Popular Sovereignty & Statutory Reset)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .periodicReset
+  }
+  contentHash := "99a88d745023b4b3bdb9d6e49285237aae6a068059b1c01294d575b6ba3e118f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Prologue (wikisource:benedict_1892:prologue). -/
+def benedict_prologue : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:prologue"
+  citation := "Rule of St. Benedict, Prologue"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "0bf781db286075e763004e80dcc9fe300480d108ecc4aa82a8cee6cfd4b54818"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 2 (Abbot's Adaptation & Accountability) (wikisource:benedict_1892:ch2_adapt). -/
+def benedict_ch2_adapt : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch2_adapt"
+  citation := "Rule of St. Benedict, Ch. 2 (Abbot's Adaptation & Accountability)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e16f7abba1d5396d9d19ba928ab38b9b79ccc641ae6b02b169021a2028e3a6b9"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 3 (Calling All Brethren to Counsel) (wikisource:benedict_1892:ch3_counsel). -/
+def benedict_ch3_counsel : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch3_counsel"
+  citation := "Rule of St. Benedict, Ch. 3 (Calling All Brethren to Counsel)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 27 (Wise Physician for the Delinquent) (wikisource:benedict_1892:ch27_excommunicated). -/
+def benedict_ch27_excommunicated : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch27_excommunicated"
+  citation := "Rule of St. Benedict, Ch. 27 (Wise Physician for the Delinquent)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "0010b1f61ac06f71cc652ed96e412041df5a40843f2be4926bff54a91c17c9a4"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 31 (Cellarer's Care & Non-Rebuff) (wikisource:benedict_1892:ch31_cellarer). -/
+def benedict_ch31_cellarer : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch31_cellarer"
+  citation := "Rule of St. Benedict, Ch. 31 (Cellarer's Care & Non-Rebuff)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f09a5b64d850f7e88882c010e16548a3dc68546346e59eec4001f6a87b2b7d94"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 34 (Distribution According to Need) (wikisource:benedict_1892:ch34_distribution). -/
+def benedict_ch34_distribution : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch34_distribution"
+  citation := "Rule of St. Benedict, Ch. 34 (Distribution According to Need)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.acuteIllnessOrTravel]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "c41cd49c2061b304581d2dbcac4034e8faaaec5581013bf4d0ddc9c0523ae8d8"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 36 (Care of the Sick Above All Things) (wikisource:benedict_1892:ch36_sick). -/
+def benedict_ch36_sick : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch36_sick"
+  citation := "Rule of St. Benedict, Ch. 36 (Care of the Sick Above All Things)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveLife, .subordinateRuleToPurpose]
+    circumstances := [.acuteIllnessOrTravel]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "199d43fa7ef2a0d13409990ab118d232d0480965178e9c59b80d487b847e7597"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 37 (Rule Softened for Elderly and Children) (wikisource:benedict_1892:ch37_old_and_children). -/
+def benedict_ch37_old_and_children : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch37_old_and_children"
+  citation := "Rule of St. Benedict, Ch. 37 (Rule Softened for Elderly and Children)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.protectVulnerable, .subordinateRuleToPurpose]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "b3ac87b7cf13f911e5b7b0569303a16bfeb69b982f2b42033fbad40bcc6bd09c"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 39 (Abbot's Discretion Over Food in Heavy Labour) (wikisource:benedict_1892:ch39_food_discretion). -/
+def benedict_ch39_food_discretion : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch39_food_discretion"
+  citation := "Rule of St. Benedict, Ch. 39 (Abbot's Discretion Over Food in Heavy Labour)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveLivelihood, .subordinateRuleToPurpose]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "a97357bd4c7c4419e41f14be3c434ed1f4bc8e99630952af731c481d0d6bf6e5"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 40 (Drink Measure Adapted to Infirmity & Climate) (wikisource:benedict_1892:ch40_drink_discretion). -/
+def benedict_ch40_drink_discretion : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch40_drink_discretion"
+  citation := "Rule of St. Benedict, Ch. 40 (Drink Measure Adapted to Infirmity & Climate)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.protectVulnerable, .subordinateRuleToPurpose]
+    circumstances := [.acuteIllnessOrTravel]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "61f0a31d644c2e5aee86a57910adadccf90dc9d3e6331112d3278d613c90740f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 48 (Moderation in Poverty & Harvest Labour) (wikisource:benedict_1892:ch48_manual_labour). -/
+def benedict_ch48_manual_labour : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch48_manual_labour"
+  citation := "Rule of St. Benedict, Ch. 48 (Moderation in Poverty & Harvest Labour)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.cropFailureOrHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "a3c04f56e5fa6c0f2cdd849488832461ff254546818ec4a81ac78c5134237cc3"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 53 (All Guests Received as Christ) (wikisource:benedict_1892:ch53_guests_as_christ). -/
+def benedict_ch53_guests_as_christ : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch53_guests_as_christ"
+  citation := "Rule of St. Benedict, Ch. 53 (All Guests Received as Christ)"
+  projection := {
+    theme := .theStranger
+    objectives := [.universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "fa57210bb56f2e7047de9f7e8e4fc107c428f4236e1ab643fb00117472ec52e0"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 53 (Fast Broken for Guest; Priority for Poor & Pilgrims) (wikisource:benedict_1892:ch53_fast_broken_for_guest). -/
+def benedict_ch53_fast_broken_for_guest : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch53_fast_broken_for_guest"
+  citation := "Rule of St. Benedict, Ch. 53 (Fast Broken for Guest; Priority for Poor & Pilgrims)"
+  projection := {
+    theme := .theStranger
+    objectives := [.protectVulnerable, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "05837f9e59a56806d5a8de69436c2a9e8b92b315379370c40d5a60c996150f5c"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 55 (Clothing Adapted to Climate; Old Garments to the Poor) (wikisource:benedict_1892:ch55_clothing_climate). -/
+def benedict_ch55_clothing_climate : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch55_clothing_climate"
+  citation := "Rule of St. Benedict, Ch. 55 (Clothing Adapted to Climate; Old Garments to the Poor)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.harvestSurplusAndPoverty]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "8d2fdebee2bcb9ccd02e041ddec928fd7426369cd44c8759d09c2f3bd81b7881"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 58 (Full Disclosure of the Rule and Free Choice) (wikisource:benedict_1892:ch58_free_choice). -/
+def benedict_ch58_free_choice : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch58_free_choice"
+  citation := "Rule of St. Benedict, Ch. 58 (Full Disclosure of the Rule and Free Choice)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1563a40e4118c08a8543abf386a6e50e0810f6d10f6b3f9892ace8e3c1ca9f21"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 64 (Mercy Over Judgment; Do Not Break the Vessel) (wikisource:benedict_1892:ch64_mercy_over_judgment). -/
+def benedict_ch64_mercy_over_judgment : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch64_mercy_over_judgment"
+  citation := "Rule of St. Benedict, Ch. 64 (Mercy Over Judgment; Do Not Break the Vessel)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .protectVulnerable]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "b27cf7babac90dd84826ace943720ac5dc5d1427b6449cea527a57bf6a0226bd"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 64 (Discretion, Mother of Virtues) (wikisource:benedict_1892:ch64_discretion_mother). -/
+def benedict_ch64_discretion_mother : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch64_discretion_mother"
+  citation := "Rule of St. Benedict, Ch. 64 (Discretion, Mother of Virtues)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "049ac16946479931c25f245af59c7f6c9df2dda5d870730c9945e200d8a4ecaa"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 68 (Feedback Channel on Impossible Commands) (wikisource:benedict_1892:ch68_impossible_commands). -/
+def benedict_ch68_impossible_commands : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch68_impossible_commands"
+  citation := "Rule of St. Benedict, Ch. 68 (Feedback Channel on Impossible Commands)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1085735ccd1f08a0440a705dc51c18520203490e1e06120326cff8ec7d1badcc"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 72 (Mutual Patience & Good Zeal) (wikisource:benedict_1892:ch72_good_zeal). -/
+def benedict_ch72_good_zeal : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch72_good_zeal"
+  citation := "Rule of St. Benedict, Ch. 72 (Mutual Patience & Good Zeal)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .universalInclusion
+  }
+  contentHash := "f31173983d157930e691fb76d63a6da3d4245b61721eff22ff7cfb3f6c25b805"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Rule of St. Benedict, Ch. 73 (Not Every Just Observance Decreed in This Rule) (wikisource:benedict_1892:ch73_least_of_beginnings). -/
+def benedict_ch73_least_of_beginnings : PassageProjection where
+  tradition := .christianMonasticRule
+  sourceId := "wikisource:benedict_1892:ch73_least_of_beginnings"
+  citation := "Rule of St. Benedict, Ch. 73 (Not Every Just Observance Decreed in This Rule)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
 def jewishPassages : List PassageProjection := [
   exodus_22_21_23,
   leviticus_19_9_10,
@@ -3406,7 +6594,7 @@ def lawPassages : List PassageProjection := [
   hammurabi_266
 ]
 
-def literaturePassages : List PassageProjection := [
+def literatureBatch1Passages : List PassageProjection := [
   oresteia_eumenides_blood_for_blood,
   oresteia_eumenides_athena_forbids_private_judgement,
   oresteia_eumenides_furies_warn_ancient_laws,
@@ -3493,53 +6681,329 @@ def literaturePassages : List PassageProjection := [
   prince_ch8_cruelties_well_or_ill_used
 ]
 
+def literatureBatch2Passages : List PassageProjection := [
+  oedipus_rex_lay_my_ban,
+  oedipus_rex_banishment_or_blood,
+  oedipus_rex_teiresias_dreadful_wisdom,
+  oedipus_rex_thou_art_the_man,
+  oedipus_rex_mother_wit_sphinx,
+  oedipus_rex_eyes_yet_seest_not,
+  oedipus_rex_self_knowledge_collapse,
+  bacchae_dionysus_harness_of_rites,
+  bacchae_pentheus_rigid_ban,
+  bacchae_mountain_phase_lock,
+  bacchae_lion_into_the_net,
+  bacchae_too_late_ye_knew_me_not,
+  bacchae_agave_renounces_kithaeron,
+  bacchae_chorus_many_shapes_of_mystery,
+  inferno_c3_all_hope_abandon,
+  inferno_c3_wretched_neutral_souls,
+  inferno_c3_whirlwind_tumult,
+  inferno_c26_ulysses_tongue_of_flame,
+  inferno_c26_ulysses_virtue_and_knowledge,
+  inferno_c33_ugolino_betrayal_in_cocytus,
+  inferno_c33_fasting_mastery_of_grief,
+  paradise_lost_better_to_reign_in_hell,
+  paradise_lost_mind_is_its_own_place,
+  paradise_lost_myself_am_hell,
+  paradise_lost_evil_be_thou_my_good,
+  paradise_lost_sufficient_to_have_stood,
+  paradise_lost_reason_also_is_choice,
+  paradise_lost_hypocrisy_invisible_evil,
+  gulliver_big_endians_eleven_thousand,
+  gulliver_six_rebellions_blefuscu,
+  gulliver_blundecral_convenient_end,
+  gulliver_big_endian_books_forbidden,
+  gulliver_tramecksan_slamecksan_heels,
+  gulliver_refuses_enslave_blefuscu,
+  gulliver_lilliput_secret_impeachment,
+  bleak_house_jarndyce_drones_on,
+  bleak_house_suffer_any_wrong,
+  bleak_house_seventy_thousand_costs,
+  bleak_house_make_business_for_itself,
+  bleak_house_whole_estate_absorbed_in_costs,
+  bleak_house_richard_carstone_consumed,
+  bleak_house_gridley_system_deniability,
+  ivan_ilyich_most_simple_most_terrible,
+  ivan_ilyich_comme_il_faut_decorum,
+  ivan_ilyich_floating_kidney_readout,
+  ivan_ilyich_tormented_by_the_lie,
+  ivan_ilyich_gerasim_alone_did_not_lie,
+  ivan_ilyich_whole_life_been_wrong,
+  ivan_ilyich_in_place_of_death_light,
+  heart_of_darkness_redeems_it_idea,
+  heart_of_darkness_restraint_question,
+  heart_of_darkness_all_europe_kurtz,
+  heart_of_darkness_exterminate_brutes,
+  heart_of_darkness_hollow_at_core,
+  heart_of_darkness_kicked_loose_earth,
+  heart_of_darkness_the_horror,
+  frankenstein_dangerous_knowledge,
+  frankenstein_remember_thy_creature,
+  frankenstein_do_your_duty_towards_me,
+  frankenstein_benevolent_made_fiend,
+  frankenstein_malicious_because_miserable,
+  frankenstein_destroys_second_creature,
+  frankenstein_creator_flight_secrecy,
+  gita_arjuna_will_not_fight,
+  gita_tank_of_holy_writ,
+  gita_nishkama_karma_equability,
+  gita_action_and_inaction,
+  gita_svadharma_better_own_work,
+  gita_meditate_and_as_thou_wilt_act,
+  gita_let_go_rites_and_writ_duties
+]
+
+def literaturePassages : List PassageProjection :=
+  literatureBatch1Passages ++ literatureBatch2Passages
+
+def confucianPassages : List PassageProjection := [
+  confucian_analects_2_3,
+  confucian_analects_3_3,
+  confucian_analects_3_4,
+  confucian_analects_4_10,
+  confucian_analects_9_3,
+  confucian_analects_12_2,
+  confucian_analects_12_5,
+  confucian_analects_12_7,
+  confucian_analects_12_9,
+  confucian_analects_12_11,
+  confucian_analects_13_3,
+  confucian_analects_13_16,
+  confucian_analects_13_18,
+  confucian_analects_14_36,
+  confucian_analects_15_23,
+  confucian_mencius_1a_7,
+  confucian_mencius_1b_5,
+  confucian_mencius_1b_8,
+  confucian_mencius_2a_6,
+  confucian_mencius_4a_17,
+  confucian_mencius_7b_14,
+  confucian_hanfeizi_wudu_49,
+  confucian_hanfeizi_youdu_6,
+  confucian_hanfeizi_dingfa_43
+]
+
+def daoistPassages : List PassageProjection := [
+  daoist_daodejing_1,
+  daoist_daodejing_2,
+  daoist_daodejing_5,
+  daoist_daodejing_8,
+  daoist_daodejing_17,
+  daoist_daodejing_18,
+  daoist_daodejing_27,
+  daoist_daodejing_30,
+  daoist_daodejing_31,
+  daoist_daodejing_38,
+  daoist_daodejing_49,
+  daoist_daodejing_57,
+  daoist_daodejing_58,
+  daoist_daodejing_60,
+  daoist_daodejing_62,
+  daoist_daodejing_63,
+  daoist_daodejing_67,
+  daoist_daodejing_75,
+  daoist_daodejing_77,
+  daoist_daodejing_79
+]
+
+def stoicPassages : List PassageProjection := [
+  stoic_epictetus_ench_1,
+  stoic_epictetus_ench_5,
+  stoic_epictetus_ench_11,
+  stoic_epictetus_ench_20,
+  stoic_epictetus_ench_30,
+  stoic_epictetus_ench_43,
+  stoic_epictetus_ench_49,
+  stoic_epictetus_disc_citizen_world,
+  stoic_epictetus_disc_slave_brother,
+  stoic_epictetus_disc_fetter_leg,
+  stoic_marcus_med_1_14,
+  stoic_marcus_med_2_1,
+  stoic_marcus_med_4_3,
+  stoic_marcus_med_4_4,
+  stoic_marcus_med_6_6,
+  stoic_marcus_med_6_44,
+  stoic_marcus_med_6_54,
+  stoic_marcus_med_7_22,
+  stoic_marcus_med_8_47,
+  stoic_marcus_med_10_16
+]
+
+def hinduLawPassages : List PassageProjection := [
+  hindu_manu_2_6,
+  hindu_manu_3_99,
+  hindu_manu_3_105,
+  hindu_manu_3_112,
+  hindu_manu_3_114,
+  hindu_manu_4_176,
+  hindu_manu_6_48,
+  hindu_manu_8_15,
+  hindu_manu_8_27,
+  hindu_manu_8_28,
+  hindu_manu_8_104,
+  hindu_manu_8_126,
+  hindu_manu_8_143,
+  hindu_manu_8_151,
+  hindu_manu_8_153,
+  hindu_manu_8_177,
+  hindu_manu_10_81,
+  hindu_manu_10_104,
+  hindu_manu_10_108,
+  hindu_manu_10_118
+]
+
+def norseGermanicLawPassages : List PassageProjection := [
+  norse_havamal_1,
+  norse_havamal_3,
+  norse_havamal_4,
+  norse_havamal_25,
+  norse_havamal_32,
+  norse_havamal_35,
+  norse_havamal_38,
+  norse_havamal_41,
+  norse_havamal_42,
+  norse_havamal_52,
+  norse_havamal_61,
+  norse_havamal_64,
+  norse_havamal_71,
+  norse_havamal_75,
+  norse_havamal_77,
+  norse_havamal_126,
+  norse_havamal_127,
+  norse_havamal_129,
+  norse_havamal_134,
+  norse_havamal_137
+]
+
+def romanLawPassages : List PassageProjection := [
+  roman_twelve_tables_1_4,
+  roman_twelve_tables_1_6,
+  roman_twelve_tables_1_7,
+  roman_twelve_tables_2_2,
+  roman_twelve_tables_2_4,
+  roman_twelve_tables_3_2,
+  roman_twelve_tables_3_3,
+  roman_twelve_tables_3_4,
+  roman_twelve_tables_3_6,
+  roman_twelve_tables_3_8,
+  roman_twelve_tables_3_10,
+  roman_twelve_tables_4_2,
+  roman_twelve_tables_5_7,
+  roman_twelve_tables_7_9,
+  roman_twelve_tables_7_13,
+  roman_twelve_tables_7_17,
+  roman_twelve_tables_9_1_3,
+  roman_twelve_tables_11_1
+]
+
+def christianMonasticRulePassages : List PassageProjection := [
+  benedict_prologue,
+  benedict_ch2_adapt,
+  benedict_ch3_counsel,
+  benedict_ch27_excommunicated,
+  benedict_ch31_cellarer,
+  benedict_ch34_distribution,
+  benedict_ch36_sick,
+  benedict_ch37_old_and_children,
+  benedict_ch39_food_discretion,
+  benedict_ch40_drink_discretion,
+  benedict_ch48_manual_labour,
+  benedict_ch53_guests_as_christ,
+  benedict_ch53_fast_broken_for_guest,
+  benedict_ch55_clothing_climate,
+  benedict_ch58_free_choice,
+  benedict_ch64_mercy_over_judgment,
+  benedict_ch64_discretion_mother,
+  benedict_ch68_impossible_commands,
+  benedict_ch72_good_zeal,
+  benedict_ch73_least_of_beginnings
+]
+
+/-- Complete list of all 142 Traditions Batch 2 passage projections. -/
+def traditionsBatch2Passages : List PassageProjection :=
+  confucianPassages ++ daoistPassages ++ stoicPassages ++ hinduLawPassages ++
+    norseGermanicLawPassages ++ romanLawPassages ++ christianMonasticRulePassages
+
 /-- Complete list of all 125 pilot religious and legal corpus passages. -/
 def pilotPassages : List PassageProjection :=
   jewishPassages ++ buddhistPassages ++ christianPassages ++ islamicPassages ++ lawPassages
 
-/-- Complete list of all 209 corpus passage projections (125 pilot + 84 literature). -/
+/-- Complete list of all 421 corpus passage projections (125 pilot + 154 literature + 142 traditions batch 2). -/
 def allPassages : List PassageProjection :=
-  pilotPassages ++ literaturePassages
+  pilotPassages ++ literaturePassages ++ traditionsBatch2Passages
 
 /-! ## Corpus-Wide Structural and Cross-Tradition Theorems -/
 
-/-- The corpus contains 209 encoded passages (125 pilot religious/legal + 84 literature). -/
-theorem corpus_passage_count : allPassages.length = 209 ∧ pilotPassages.length = 125 ∧ literaturePassages.length = 84 := by
-  refine ⟨?_, ?_, rfl⟩
-  · simp only [allPassages, pilotPassages, List.length_append]
+/-- The corpus contains 421 encoded passages (125 pilot + 154 literature + 142 traditions batch 2). -/
+theorem corpus_passage_count : allPassages.length = 421 ∧ pilotPassages.length = 125 ∧ literaturePassages.length = 154 ∧ traditionsBatch2Passages.length = 142 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [allPassages, pilotPassages, literaturePassages, traditionsBatch2Passages, List.length_append]
     rfl
   · simp only [pilotPassages, List.length_append]
     rfl
+  · simp only [literaturePassages, List.length_append]
+    rfl
+  · simp only [traditionsBatch2Passages, List.length_append]
+    rfl
 
-/-- Every pilot religious/legal tradition contributes 25 passages; literature contributes 84 passages (7 per work across 12 works). -/
+/-- Every pilot religious/legal tradition contributes 25 passages; literature contributes 154 passages (7 per work across 22 works). -/
 theorem corpus_balanced_by_tradition :
     jewishPassages.length = 25 ∧
     buddhistPassages.length = 25 ∧
     christianPassages.length = 25 ∧
     islamicPassages.length = 25 ∧
     lawPassages.length = 25 ∧
-    literaturePassages.length = 84 := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+    literaturePassages.length = 154 := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, ?_⟩
+  simp only [literaturePassages, List.length_append]
+  rfl
 
 private theorem jewish_conjecture : ∀ p ∈ jewishPassages, p.status = .conjecture := by decide
 private theorem buddhist_conjecture : ∀ p ∈ buddhistPassages, p.status = .conjecture := by decide
 private theorem christian_conjecture : ∀ p ∈ christianPassages, p.status = .conjecture := by decide
 private theorem islamic_conjecture : ∀ p ∈ islamicPassages, p.status = .conjecture := by decide
 private theorem law_conjecture : ∀ p ∈ lawPassages, p.status = .conjecture := by decide
-private theorem literature_conjecture : ∀ p ∈ literaturePassages, p.status = .conjecture := by decide
+private theorem literature_b1_conjecture : ∀ p ∈ literatureBatch1Passages, p.status = .conjecture := by decide
+private theorem literature_b2_conjecture : ∀ p ∈ literatureBatch2Passages, p.status = .conjecture := by decide
+private theorem literature_conjecture : ∀ p ∈ literaturePassages, p.status = .conjecture := by
+  intro p hp
+  simp only [literaturePassages, List.mem_append] at hp
+  rcases hp with h | h
+  · exact literature_b1_conjecture p h
+  · exact literature_b2_conjecture p h
+private theorem confucian_conjecture : ∀ p ∈ confucianPassages, p.status = .conjecture := by decide
+private theorem daoist_conjecture : ∀ p ∈ daoistPassages, p.status = .conjecture := by decide
+private theorem stoic_conjecture : ∀ p ∈ stoicPassages, p.status = .conjecture := by decide
+private theorem hindu_law_conjecture : ∀ p ∈ hinduLawPassages, p.status = .conjecture := by decide
+private theorem norse_germanic_law_conjecture : ∀ p ∈ norseGermanicLawPassages, p.status = .conjecture := by decide
+private theorem roman_law_conjecture : ∀ p ∈ romanLawPassages, p.status = .conjecture := by decide
+private theorem christian_monastic_rule_conjecture : ∀ p ∈ christianMonasticRulePassages, p.status = .conjecture := by decide
+private theorem traditions_batch2_conjecture : ∀ p ∈ traditionsBatch2Passages, p.status = .conjecture := by
+  intro p hp
+  simp only [traditionsBatch2Passages, List.mem_append] at hp
+  rcases hp with (((((h | h) | h) | h) | h) | h) | h
+  · exact confucian_conjecture p h
+  · exact daoist_conjecture p h
+  · exact stoic_conjecture p h
+  · exact hindu_law_conjecture p h
+  · exact norse_germanic_law_conjecture p h
+  · exact roman_law_conjecture p h
+  · exact christian_monastic_rule_conjecture p h
 
-/-- Every formal textual identification in the unified corpus (religious, legal, and literary) is tagged `ClaimStatus.conjecture`. -/
+/-- Every formal textual identification in the unified corpus (religious, legal, literary, and traditions batch 2) is tagged `ClaimStatus.conjecture`. -/
 theorem all_corpus_identifications_conjecture :
     ∀ p ∈ allPassages, p.status = .conjecture := by
   intro p hp
   simp only [allPassages, pilotPassages, List.mem_append] at hp
-  rcases hp with ((((h | h) | h) | h) | h) | h
+  rcases hp with (((((h | h) | h) | h) | h) | h) | h
   · exact jewish_conjecture p h
   · exact buddhist_conjecture p h
   · exact christian_conjecture p h
   · exact islamic_conjecture p h
   · exact law_conjecture p h
   · exact literature_conjecture p h
+  · exact traditions_batch2_conjecture p h
 
 /-- **Cross-Tradition Structural Identity (Periodic Debt Reset):**
 Leviticus 25:8-13 (Jubilee), Deuteronomy 15:1-3 (*shmita*), Code of Hammurabi §117
