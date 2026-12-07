@@ -43,7 +43,7 @@ jobs:
           use-mathlib-cache: 'false'
           use-github-cache: 'false'
 
-      - name: Mathlib dependencies cache
+      - name: Lake packages cache
         id: packages
         uses: actions/cache@v4
         with:

@@ -1,5 +1,6 @@
-//! Compare all 8 `pe eval` games against the executable Lean 4 golden export.
-//! Rationals, integers, booleans, and strings must match identically; floats within `1e-12`.
+//! Compare all 12 `pe eval` evaluators (11 modules + repeated honour) against the executable
+//! Lean 4 golden export. Rationals, integers, booleans, and strings must match identically;
+//! floats within `1e-12`.
 
 #![allow(clippy::expect_used)]
 
@@ -39,7 +40,12 @@ fn compare(actual: &Value, expected: &Value, path: &str) {
         for (i, (a, e)) in actual.iter().zip(items).enumerate() {
             compare(a, e, &format!("{path}[{i}]"));
         }
-    } else if [".optimal_code_strength", ".optimal_code_welfare"]
+    } else if [
+        ".optimal_code_strength",
+        ".optimal_code_welfare",
+        ".optimal_debt_enforcement",
+        ".optimal_jubilee_cadence",
+    ]
         .iter()
         .any(|suffix| path.ends_with(suffix))
     {
@@ -55,18 +61,22 @@ fn compare(actual: &Value, expected: &Value, path: &str) {
 }
 
 #[test]
-fn all_eight_games_match_lean_goldens() {
+fn all_political_economy_games_match_lean_goldens() {
     let fixture: Value = serde_json::from_str(include_str!("golden/political_economy_ref.json"))
         .expect("parse Lean golden JSON");
     for game in [
         "monopoly",
         "honour",
+        "honour_repeated",
         "weapons",
         "scapegoat",
         "religion",
         "rules",
         "authority",
         "stack",
+        "debt",
+        "history",
+        "signal",
     ] {
         let cases = fixture[game].as_array().expect("game cases array");
         assert!(!cases.is_empty(), "empty cases for {game}");

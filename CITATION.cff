@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or its machine-checked proofs, please cite it as below."
 type: software
 title: "42"
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-07
 authors:
   - family-names: Todd
@@ -14,4 +14,6 @@ keywords:
   - game-theory
   - political-economy
   - social-choice
+  - deontic-logic
   - ethics
+  - legal-formalisation

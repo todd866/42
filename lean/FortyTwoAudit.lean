@@ -1,0 +1,145 @@
+/-
+Copyright (c) 2026 Ian Todd. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+-/
+
+import FortyTwo
+import Lean
+
+/-!
+# Axiom Audit for `FortyTwo`
+
+Verifies that every constant defined in every exported module of `42`
+(`Signalling.*`, `Anthro.*`, `Ethics.*`, and `FortyTwo.*`) depends exclusively
+on the three standard Lean / Mathlib axioms
+`[propext, Classical.choice, Quot.sound]`, with zero `sorryAx`, zero
+`Lean.ofReduceBool` (`native_decide`), and zero custom axioms.
+-/
+
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let exportedModules : Array Name := #[
+    `Signalling.ByResolution,
+    `Signalling.PhysicsLinks.Honesty,
+    `Signalling.Resolution,
+    `Anthro.Badge,
+    `Anthro.PoliticalEconomy.AuthorityGradient,
+    `Anthro.PoliticalEconomy.DebtCodeLayer,
+    `Anthro.PoliticalEconomy.HistoryStack,
+    `Anthro.PoliticalEconomy.HonourCulture,
+    `Anthro.PoliticalEconomy.LayeredStack,
+    `Anthro.PoliticalEconomy.Monopoly,
+    `Anthro.PoliticalEconomy.PoliticalReligion,
+    `Anthro.PoliticalEconomy.RulesAndGood,
+    `Anthro.PoliticalEconomy.Scapegoat,
+    `Anthro.PoliticalEconomy.Tiers,
+    `Anthro.PoliticalEconomy.VoluntarySignal,
+    `Anthro.PoliticalEconomy.WeaponsBadges,
+    `Anthro.Swarm.CertifiedCompression,
+    `Anthro.Swarm.MissionCommand,
+    `Anthro.Swarm.Readout,
+    `Anthro.Swarm.Veto,
+    `Ethics.DyadicDeontic,
+    `Ethics.FortyTwoBridge,
+    `Ethics.GewirthPGC,
+    `Ethics.GodelOntological,
+    `Ethics.InputOutput,
+    `Ethics.SemanticalEmbedding,
+    `FortyTwo.Bridge.Ageing,
+    `FortyTwo.Bridge.Aviation,
+    `FortyTwo.Bridge.Ethics,
+    `FortyTwo.Bridge.Functor,
+    `FortyTwo.Bridge.Historiography,
+    `FortyTwo.Bridge.Immune,
+    `FortyTwo.Bridge.Quantum,
+    `FortyTwo.Bridge.Schema,
+    `FortyTwo.Catalogue.Matcher,
+    `FortyTwo.Catalogue.OpaqueTrials,
+    `FortyTwo.Catalogue.Structures,
+    `FortyTwo.Corpus,
+    `FortyTwo.DebtOverride,
+    `FortyTwo.Guardrails,
+    `FortyTwo.Law.GuardrailBridge,
+    `FortyTwo.Law.Medicolegal.Causation,
+    `FortyTwo.Law.Medicolegal.Consent,
+    `FortyTwo.Law.Medicolegal.ConsentCode,
+    `FortyTwo.Literature.Antigone,
+    `FortyTwo.Literature.BillyBudd,
+    `FortyTwo.Literature.CrossWork,
+    `FortyTwo.Literature.DerProcess,
+    `FortyTwo.Literature.DonQuixote,
+    `FortyTwo.Literature.GrandInquisitor,
+    `FortyTwo.Literature.Iliad,
+    `FortyTwo.Literature.LesMiserables,
+    `FortyTwo.Literature.MeasureForMeasure,
+    `FortyTwo.Literature.MerchantOfVenice,
+    `FortyTwo.Literature.NjalsSaga,
+    `FortyTwo.Literature.Oresteia,
+    `FortyTwo.Literature.ThePrince,
+    `FortyTwo.PoliticalEconomy,
+    `FortyTwo.Primitives
+  ]
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let mut idxToMod : Std.HashMap Nat Name := {}
+  for modName in exportedModules do
+    match env.getModuleIdx? modName with
+    | some idx => idxToMod := idxToMod.insert idx.toNat modName
+    | none => throwError "Exported module {modName} not loaded in environment"
+
+  let mut modDecls : Std.HashMap Name (Array Name) := {}
+  for modName in exportedModules do
+    modDecls := modDecls.insert modName #[]
+
+  for (name, _) in env.constants.map₁ do
+    if let some idx := env.getModuleIdxFor? name then
+      if let some modName := idxToMod[idx.toNat]? then
+        let arr := modDecls[modName]?.getD #[]
+        modDecls := modDecls.insert modName (arr.push name)
+
+  let mut totalKernel : Nat := 0
+  let mut totalUserDecls : Nat := 0
+  let mut totalTheorems : Nat := 0
+  let mut usedAll : Array Name := #[]
+
+  for modName in exportedModules do
+    let names := (modDecls[modName]?.getD #[]).qsort (fun a b => a.toString < b.toString)
+    let mut modUser : Nat := 0
+    let mut modThms : Nat := 0
+    let mut modUsed : Array Name := #[]
+    for name in names do
+      let axioms ← collectAxioms name
+      let unexpected := axioms.filter fun ax => !allowed.contains ax
+      unless unexpected.isEmpty do
+        throwError "UNEXPECTED AXIOMS in {modName} :: {name}: {unexpected.toList}"
+      totalKernel := totalKernel + 1
+      for ax in axioms do
+        unless modUsed.contains ax do
+          modUsed := modUsed.push ax
+        unless usedAll.contains ax do
+          usedAll := usedAll.push ax
+      let isAux :=
+        name.isInternalDetail ||
+        isAuxRecursor env name ||
+        isNoConfusion env name ||
+        (match name with
+         | .str _ s =>
+           s.startsWith "_cstage" || s.startsWith "_closed" || s.startsWith "_boxed" ||
+           s.startsWith "match_" || s.startsWith "eq_" || s.endsWith "_eq_1" ||
+           s == "rec" || s == "recOn" || s == "casesOn" || s == "brecOn" ||
+           s == "below" || s == "noConfusion" || s == "noConfusionType" ||
+           s == "ctorIdx" || s == "toCtorIdx" || s == "elim" || s == "sizeOf_spec" ||
+           s == "inj" || s == "injEq" || s == "mk"
+         | _ => false)
+      unless isAux do
+        modUser := modUser + 1
+        totalUserDecls := totalUserDecls + 1
+        if let some info := env.find? name then
+          if info.isTheorem then
+            modThms := modThms + 1
+            totalTheorems := totalTheorems + 1
+    let foundMod := allowed.filter modUsed.contains
+    logInfo m!"[OK] {modName}: {modUser} decls ({modThms} theorems, {names.size} kernel constants), axioms={foundMod.toList}"
+
+  let foundAll := allowed.filter usedAll.contains
+  logInfo m!"AUDIT_SUMMARY: {exportedModules.size} modules, {totalUserDecls} declarations, {totalTheorems} theorems, {totalKernel} kernel constants, axioms={foundAll.toList}, unexpected=0"

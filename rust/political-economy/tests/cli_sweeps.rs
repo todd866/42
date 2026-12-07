@@ -1,4 +1,4 @@
-//! Verify that the `pe` CLI writes valid CSV sweeps for all eight games.
+//! Verify that the `pe` CLI writes valid CSV sweeps for all eleven games.
 
 #![allow(clippy::expect_used)]
 
@@ -15,6 +15,9 @@ fn pe_sweep_stdout_all_games() {
         ("rules", 100),
         ("authority", 40),
         ("stack", 25),
+        ("debt", 28),
+        ("history", 30),
+        ("signal", 40),
     ] {
         let out = Command::new(env!("CARGO_BIN_EXE_pe"))
             .args(["sweep", game])
@@ -65,6 +68,9 @@ fn pe_sweep_all_writes_directory() {
         "rules",
         "authority",
         "stack",
+        "debt",
+        "history",
+        "signal",
     ] {
         let path = tmp.join(format!("{game}.csv"));
         let contents = std::fs::read_to_string(&path).expect("read sweep CSV");

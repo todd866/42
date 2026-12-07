@@ -51,4 +51,4 @@ if hits:
 print(f"token scan: OK ({len(lean_files)} Lean files, 0 sorry/admit/axiom/native_decide)")
 PYTHON
 
-lake env lean Audit.lean
+lake env lean FortyTwoAudit.lean

@@ -1,19 +1,23 @@
 name = "FortyTwo"
-defaultTargets = ["FortyTwo", "Audit"]
+defaultTargets = ["Signalling", "Anthro", "Ethics", "FortyTwo", "FortyTwoAudit"]
 
 [[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.36.0"
+name = "whole"
+git = "https://github.com/todd866/nine-fourths.git"
+rev = "v2026.12.07-42"
+subDir = "lean/mathlib"
 
 [[lean_lib]]
-name = "Whole"
+name = "Signalling"
 
 [[lean_lib]]
-name = "Unification"
+name = "Anthro"
+
+[[lean_lib]]
+name = "Ethics"
 
 [[lean_lib]]
 name = "FortyTwo"
 
 [[lean_lib]]
-name = "Audit"
+name = "FortyTwoAudit"

@@ -2,7 +2,7 @@
 
 ## 1. Formal Verification & Axiom Audit (Lean 4 / Mathlib)
 
-Four modules live under `lean/Unification/Anthro/Swarm/` and are imported by `lean/FortyTwo.lean`, reusing `Unification.Anthro.Badge`, `Unification.Anthro.Nested`, `Unification.Anthro.ErrorManagement`, and `Unification.Signalling` (`Classical`, `SelfOpaque`, `Record`, `Resolution`, `ByResolution`).
+Four modules live under `lean/Anthro/Swarm/` and are imported by `lean/FortyTwo.lean`, reusing `Unification.Anthro.Badge`, `Unification.Anthro.Nested`, `Unification.Anthro.ErrorManagement`, and `Unification.Signalling` (`Classical`, `SelfOpaque`, `Record`, `Resolution`, `ByResolution`).
 
 | Module | Public theorems / lemmas | Total declarations (`collectAxioms`) | Axioms used |
 | --- | ---: | ---: | --- |
@@ -81,7 +81,7 @@ Parameters for the default sweep (`results/sweep.csv`, `N = 24` agents, `D = 8` 
 
 ## 4. Certified Compression CLI & Worked GP-Style Synthetic Screening Example (Part 2)
 
-Because `crates/Cargo.lock` contains no vetted cryptographic hash crate (only `serde` / `serde_json`) and builds run offline, `rust/honour-swarm/src/sha256_ref.rs` provides a clearly labelled, pure-`std`, zero-`unsafe` reference implementation of **FIPS 180-4 SHA-256** and **RFC 2104 HMAC-SHA256**, verified by unit tests against official NIST FIPS 180-4 and RFC 4231 test vectors.
+Because `rust/Cargo.lock` contains no vetted cryptographic hash crate (only `serde` / `serde_json`) and builds run offline, `rust/honour-swarm/src/sha256_ref.rs` provides a clearly labelled, pure-`std`, zero-`unsafe` reference implementation of **FIPS 180-4 SHA-256** and **RFC 2104 HMAC-SHA256**, verified by unit tests against official NIST FIPS 180-4 and RFC 4231 test vectors.
 
 - **Commitments**: salted binary SHA-256 Merkle root over canonical per-record digests bound to the declared `criteria_digest` and batch length (`commit_cohort`).
 - **Certificates & CLI pair**:

@@ -3,6 +3,30 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
+      "url": "https://github.com/todd866/nine-fourths.git",
+      "type": "git",
+      "subDir": "lean/mathlib",
+      "scope": "",
+      "rev": "d55788e4db03d2ca3f7cf1e850d541fd51106468",
+      "name": "whole",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "v2026.12.07-42",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/physlib",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "1b49d81f276190985bdbfa272af364e2db43965d",
+      "name": "Physlib",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "1b49d81f276190985bdbfa272af364e2db43965d",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
       "url": "https://github.com/leanprover-community/mathlib4.git",
       "type": "git",
       "subDir": null,
@@ -11,7 +35,7 @@
       "name": "mathlib",
       "manifestFile": "lake-manifest.json",
       "inputRev": "v4.36.0",
-      "inherited": false,
+      "inherited": true,
       "configFile": "lakefile.lean"
     },
     {

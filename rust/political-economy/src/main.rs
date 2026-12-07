@@ -1,6 +1,8 @@
 //! Command-line interface `pe` for Political Economy sweeps (CSV) and exact evaluation (JSON).
 
-use political_economy::{authority, honour, monopoly, religion, rules, scapegoat, stack, weapons};
+use political_economy::{
+    authority, debt, history, honour, monopoly, religion, rules, scapegoat, signal, stack, weapons,
+};
 use serde::{Serialize, de::DeserializeOwned};
 use std::fs::{self, File};
 use std::io::{self, BufWriter, Write};
@@ -12,9 +14,9 @@ usage:
   pe sweep <game|all> [--out PATH]
   pe eval <game> < input.json
 
-games: monopoly, honour, weapons, scapegoat, religion, rules, authority, stack";
+games: monopoly, honour, honour_repeated, weapons, scapegoat, religion, rules, authority, stack, debt, history, signal";
 
-const GAMES: [&str; 8] = [
+const GAMES: [&str; 11] = [
     "monopoly",
     "honour",
     "weapons",
@@ -23,6 +25,9 @@ const GAMES: [&str; 8] = [
     "rules",
     "authority",
     "stack",
+    "debt",
+    "history",
+    "signal",
 ];
 
 fn write_csv_monopoly(w: &mut impl Write) -> io::Result<()> {
@@ -193,6 +198,72 @@ fn write_csv_stack(w: &mut impl Write) -> io::Result<()> {
     Ok(())
 }
 
+fn write_csv_debt(w: &mut impl Write) -> io::Result<()> {
+    writeln!(
+        w,
+        "cadence,optimal_cadence,jubilee_avg_welfare,no_reset_avg_welfare,enforcement_strength,optimal_enforcement,enforcement_welfare,jubilee_beats_no_reset"
+    )?;
+    for r in debt::sweep() {
+        writeln!(
+            w,
+            "{:.4},{:.6},{:.6},{:.6},{:.4},{:.4},{:.6},{}",
+            r.cadence,
+            r.optimal_cadence,
+            r.jubilee_avg_welfare,
+            r.no_reset_avg_welfare,
+            r.enforcement_strength,
+            r.optimal_enforcement,
+            r.enforcement_welfare,
+            r.jubilee_beats_no_reset
+        )?;
+    }
+    Ok(())
+}
+
+fn write_csv_history(w: &mut impl Write) -> io::Result<()> {
+    writeln!(
+        w,
+        "stranger_share,mobile_violence,local_reliability,loss_credit,loss_bullion,credit_advantage,regime,stack_depth,reflexive_branches"
+    )?;
+    for r in history::sweep() {
+        writeln!(
+            w,
+            "{:.4},{:.4},{:.6},{:.6},{:.4},{:.6},{},{},{}",
+            r.stranger_share,
+            r.mobile_violence,
+            r.local_reliability,
+            r.loss_credit,
+            r.loss_bullion,
+            r.credit_advantage,
+            r.regime,
+            r.stack_depth,
+            r.reflexive_branches
+        )?;
+    }
+    Ok(())
+}
+
+fn write_csv_signal(w: &mut impl Write) -> io::Result<()> {
+    writeln!(
+        w,
+        "exposure,info_value,status_reward,voluntary_welfare,mandate_welfare,forced_loss,voluntarily_signals"
+    )?;
+    for r in signal::sweep() {
+        writeln!(
+            w,
+            "{:.4},{:.4},{:.4},{:.6},{:.6},{:.6},{}",
+            r.exposure,
+            r.info_value,
+            r.status_reward,
+            r.voluntary_welfare,
+            r.mandate_welfare,
+            r.forced_loss,
+            r.voluntarily_signals
+        )?;
+    }
+    Ok(())
+}
+
 fn write_game_csv(game: &str, w: &mut impl Write) -> Result<(), Box<dyn std::error::Error>> {
     match game {
         "monopoly" => write_csv_monopoly(w)?,
@@ -203,6 +274,9 @@ fn write_game_csv(game: &str, w: &mut impl Write) -> Result<(), Box<dyn std::err
         "rules" => write_csv_rules(w)?,
         "authority" => write_csv_authority(w)?,
         "stack" => write_csv_stack(w)?,
+        "debt" => write_csv_debt(w)?,
+        "history" => write_csv_history(w)?,
+        "signal" => write_csv_signal(w)?,
         _ => return Err(format!("unknown game '{game}'\n{USAGE}").into()),
     }
     w.flush()?;
@@ -231,6 +305,10 @@ fn run_eval(game: &str) -> Result<(), Box<dyn std::error::Error>> {
             let input: honour::HonourParams = read_json()?;
             write_json(&honour::evaluate(input)?)
         }
+        "honour_repeated" => {
+            let input: honour::RepeatedHonourParams = read_json()?;
+            write_json(&honour::evaluate_repeated(input)?)
+        }
         "weapons" => {
             let input: weapons::WeaponsInput = read_json()?;
             write_json(&weapons::evaluate(input)?)
@@ -254,6 +332,18 @@ fn run_eval(game: &str) -> Result<(), Box<dyn std::error::Error>> {
         "stack" => {
             let input: stack::StackInput = read_json()?;
             write_json(&stack::evaluate(input)?)
+        }
+        "debt" => {
+            let input: debt::DebtInput = read_json()?;
+            write_json(&debt::evaluate(input)?)
+        }
+        "history" => {
+            let input: history::HistoryInput = read_json()?;
+            write_json(&history::evaluate(input)?)
+        }
+        "signal" => {
+            let input: signal::SignalInput = read_json()?;
+            write_json(&signal::evaluate(input)?)
         }
         _ => Err(format!("unknown game '{game}'\n{USAGE}").into()),
     }

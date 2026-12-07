@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-party notices:
+- `lean/Ethics/GewirthPGC.lean` is a Lean 4 port of the BSD-3-Clause Isabelle
+  AFP entry `GewirthPGCProof`; see `lean/Ethics/NOTICE` and the file header for
+  the full BSD-3-Clause notice and copyright holders.
+- `data/corpus.jsonl` collects public-domain and openly licensed primary-source
+  excerpts; per-source licences and attributions are recorded in
+  `data/licences.json` and `data/TANZIL_NOTICE.txt`.

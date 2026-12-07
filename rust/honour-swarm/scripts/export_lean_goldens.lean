@@ -1,7 +1,7 @@
-import Unification.Anthro.Swarm.Readout
-import Unification.Anthro.Swarm.MissionCommand
-import Unification.Anthro.Swarm.Veto
-import Unification.Anthro.Swarm.CertifiedCompression
+import Anthro.Swarm.Readout
+import Anthro.Swarm.MissionCommand
+import Anthro.Swarm.Veto
+import Anthro.Swarm.CertifiedCompression
 import Lean.Data.Json
 
 /-!

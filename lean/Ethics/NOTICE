@@ -1,0 +1,61 @@
+NOTICE — Third-Party Licensed Formalisations in Unification/Ethics
+
+This directory contains original clean-room Lean 4 formalisations (licensed
+under Apache 2.0 / MIT as described in the repository LICENSE) together with
+one close port of a BSD-licensed entry from the Isabelle Archive of Formal
+Proofs (AFP):
+
+1. `Unification/Ethics/GewirthPGC.lean`
+   - Ported from the Isabelle/HOL Archive of Formal Proofs (AFP) entry
+     `GewirthPGCProof`:
+     David Fuenmayor and Christoph Benzmüller, "Formalisation and Evaluation of
+     Alan Gewirth's Proof for the Principle of Generic Consistency in
+     Isabelle/HOL", Archive of Formal Proofs, 2018-10-30,
+     https://www.isa-afp.org/entries/GewirthPGCProof.html
+   - Source files ported: `CJDDLplus.thy`, `ExtendedDDL.thy`, `GewirthArgument.thy`.
+   - License: BSD-3-Clause License (https://www.isa-afp.org/LICENSE).
+   - Copyright (c) 2018, David Fuenmayor and Christoph Benzmüller.
+   - Copyright (c) 2004, Gerwin Klein, Tobias Nipkow, Lawrence C. Paulson
+     (Archive of Formal Proofs).
+   - Modifications in the Lean 4 port: translated Isabelle/HOL definitions and
+     proofs to Lean 4 (`v4.36.0`), packaged all Isabelle `axiomatization`
+     declarations as explicit fields of Lean structures (`CJDDLPlusModel`,
+     `GewirthModel`) so zero global axioms are introduced, added an explicit
+     kernel-checked two-world consistency model (`gewirthTwoWorldModel`), and
+     added a premise-audit diagnostic theorem (`pgc_unconditional_from_goodness3`).
+
+   Full BSD-3-Clause License Text (from https://www.isa-afp.org/LICENSE):
+
+   Redistribution and use in source and binary forms, with or without
+   modification, are permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+   2. Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+   3. Neither the name of the Archive of Formal Proofs nor the names of its
+      contributors may be used to endorse or promote products derived from this
+      software without specific prior written permission.
+
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+   AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+   IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+   ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+   LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+   CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+   SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+   INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+   CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+   POSSIBILITY OF SUCH DAMAGE.
+
+2. Clean-room modules (no third-party source code copied or derived):
+   - `Unification/Ethics/SemanticalEmbedding.lean`
+   - `Unification/Ethics/DyadicDeontic.lean`
+   - `Unification/Ethics/InputOutput.lean`
+   - `Unification/Ethics/GodelOntological.lean`
+   - `Unification/Ethics/FortyTwoBridge.lean`
+   These modules are original Lean 4 formalisations written clean-room from the
+   published mathematical literature (no source code was downloaded, inspected,
+   or translated from any unlicensed repository).

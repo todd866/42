@@ -182,6 +182,140 @@ pub fn sweep() -> Vec<HonourSweepRow> {
     rows
 }
 
+/// Parameters for the Part 2 repeated/sequential honour equilibrium with third-party
+/// visibility and common-knowledge reputation value.
+///
+/// Mirrors `Unification.Anthro.PoliticalEconomy.HonourCulture.RepeatedHonourParams`.
+/// Note: universal theorems over all histories, strategies, belief hierarchies, and finite
+/// rule lists live in Lean; the history sampling below is for concrete illustration only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RepeatedHonourParams {
+    /// Third-party observation probability `v in [0, 1]`.
+    pub visibility: Rational,
+    /// Common-knowledge honour continuation value `V_rep >= 0`.
+    pub rep_value: Rational,
+    /// Perceived state legitimacy `L in [0, 1]`.
+    pub state_legitimacy: Rational,
+    /// State enforcement reliability `r in [0, 1]`.
+    pub state_reliability: Rational,
+    /// Direct conflict cost of retaliation `cH >= 0`.
+    pub conflict_cost: Rational,
+    /// State sanction penalty `sPen >= 0`.
+    pub state_sanction: Rational,
+    /// Immediate dispute stakes `D > 0`.
+    pub stakes: Rational,
+    /// Personal deterrence efficacy `eta in (0, 1]`.
+    pub deterrence: Rational,
+}
+
+/// Exact output for the Part 2 repeated honour equilibrium check.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RepeatedHonourOutput {
+    /// Continuation payoff margin `payoff(retaliate) - payoff(yield)` on an honourable history.
+    pub honourable_margin: Rational,
+    /// Continuation payoff margin `payoff(retaliate) - payoff(yield)` on a dishonoured history.
+    pub dishonoured_margin: Rational,
+    /// Minimum third-party visibility `v_min` required for an honour equilibrium (when `V_rep > 0`).
+    pub visibility_threshold: Option<Rational>,
+    /// Whether a subgame-perfect honour equilibrium exists (when immediate self-help is net-costly
+    /// or weakly beats yielding on honourable histories).
+    pub honour_equilibrium_exists: bool,
+}
+
+/// Evaluate exact Part 2 repeated honour equilibrium conditions.
+pub fn evaluate_repeated(p: RepeatedHonourParams) -> Result<RepeatedHonourOutput> {
+    if !p.visibility.is_unit()
+        || !p.state_legitimacy.is_unit()
+        || !p.state_reliability.is_unit()
+        || p.rep_value < Rational::ZERO
+        || p.conflict_cost < Rational::ZERO
+        || p.state_sanction < Rational::ZERO
+        || p.stakes <= Rational::ZERO
+        || p.deterrence <= Rational::ZERO
+        || p.deterrence > Rational::ONE
+    {
+        return Err(Error::InvalidDomain("invalid repeated honour parameters"));
+    }
+
+    let state_enforce = p
+        .state_reliability
+        .checked_mul(
+            p.state_legitimacy
+                .checked_mul(p.stakes)?
+                .checked_add(p.state_sanction)?,
+        )?
+        .checked_add(p.conflict_cost)?;
+    let imm_det = p.deterrence.checked_mul(p.stakes)?;
+    let vis_rep = p.visibility.checked_mul(p.rep_value)?;
+
+    let honourable_margin = imm_det.checked_add(vis_rep)?.checked_sub(state_enforce)?;
+    let dishonoured_margin = imm_det.checked_sub(state_enforce)?;
+    let visibility_threshold = if p.rep_value > Rational::ZERO {
+        let req = state_enforce.checked_sub(imm_det)?;
+        Some(req.checked_div(p.rep_value)?)
+    } else {
+        None
+    };
+    let honour_equilibrium_exists = honourable_margin >= Rational::ZERO;
+
+    Ok(RepeatedHonourOutput {
+        honourable_margin,
+        dishonoured_margin,
+        visibility_threshold,
+        honour_equilibrium_exists,
+    })
+}
+
+/// One event in an illustrative sampled interaction history (for demonstration only;
+/// universal claims over all histories live in Lean).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SampledEvent {
+    /// Provocation / affront index `sigma`.
+    pub situation: usize,
+    /// Whether the focal individual retaliated (`true`) or yielded (`false`).
+    pub retaliated: bool,
+    /// Whether third parties observed the event.
+    pub observed: bool,
+}
+
+/// Illustrative sample summary comparing the predicate-based honour disposition against
+/// a finite lookup rule table of bounded size `k` over sampled histories.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct HistorySampleSummary {
+    /// Total sampled events in the history.
+    pub events: usize,
+    /// Whether canonical third-party common-knowledge honour (`NoObservedYield`) still holds.
+    pub is_honourable: bool,
+    /// Number of unanticipated situations where a `k`-entry finite rule table fails.
+    pub finite_rule_mismatches: usize,
+}
+
+/// Sample a deterministic history of `n` events (illustrative only; the universal proofs
+/// over all histories and finite rule lists live in `HonourCulture.lean`).
+pub fn sample_history_illustration(
+    events: &[SampledEvent],
+    rule_table_cap: usize,
+) -> HistorySampleSummary {
+    let is_honourable = events.iter().all(|e| !e.observed || e.retaliated);
+    // Escalation disposition on unbroken chains: retaliate iff situation >= history length.
+    // A finite lookup table storing only the first `rule_table_cap` history lengths fails on
+    // every novel length >= rule_table_cap when queried at sigma = length (default = yield).
+    let mut mismatches = 0_usize;
+    for len in 0..events.len() {
+        let true_retaliates = true; // sigma = len >= len on unbroken chain
+        let finite_table_retaliates = len < rule_table_cap;
+        if true_retaliates != finite_table_retaliates {
+            mismatches += 1;
+        }
+    }
+    HistorySampleSummary {
+        events: events.len(),
+        is_honourable,
+        finite_rule_mismatches: mismatches,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -218,5 +352,62 @@ mod tests {
             assert!(lo.honour_advantage > Rational::ZERO);
             assert!(hi.honour_advantage < Rational::ZERO);
         }
+    }
+
+    #[test]
+    fn repeated_honour_requires_visibility_and_history_sample_breaks_on_observed_yield() {
+        let invisible = RepeatedHonourParams {
+            visibility: Rational::ZERO,
+            rep_value: q(10, 1),
+            state_legitimacy: q(4, 5),
+            state_reliability: q(4, 5),
+            conflict_cost: q(2, 1),
+            state_sanction: q(4, 1),
+            stakes: q(10, 1),
+            deterrence: q(7, 10),
+        };
+        let visible = RepeatedHonourParams {
+            visibility: q(4, 5),
+            ..invisible
+        };
+        let o_inv = evaluate_repeated(invisible);
+        let o_vis = evaluate_repeated(visible);
+        assert!(o_inv.is_ok() && o_vis.is_ok());
+        if let (Ok(inv), Ok(vis)) = (o_inv, o_vis) {
+            assert!(!inv.honour_equilibrium_exists);
+            assert!(vis.honour_equilibrium_exists);
+        }
+
+        let intact = [
+            SampledEvent {
+                situation: 1,
+                retaliated: true,
+                observed: true,
+            },
+            SampledEvent {
+                situation: 2,
+                retaliated: false,
+                observed: false,
+            },
+            SampledEvent {
+                situation: 3,
+                retaliated: true,
+                observed: true,
+            },
+        ];
+        let s1 = sample_history_illustration(&intact, 1);
+        assert!(s1.is_honourable);
+        assert_eq!(s1.finite_rule_mismatches, 2);
+
+        let broken = [
+            intact[0],
+            SampledEvent {
+                situation: 4,
+                retaliated: false,
+                observed: true,
+            },
+        ];
+        let s2 = sample_history_illustration(&broken, 1);
+        assert!(!s2.is_honourable);
     }
 }

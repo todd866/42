@@ -205,7 +205,54 @@ def main() -> None:
         "Combined loss (truth MSE + verdict cost)",
         series,
     )
-    print(f"Wrote 8 SVG figures to {FIGS}")
+
+    # 9. Debt as a code layer: jubilee average welfare vs cadence T
+    dbt = load_csv("debt")
+    pts_jub = [(float(r["cadence"]), float(r["jubilee_avg_welfare"])) for r in dbt]
+    no_reset_val = float(dbt[0]["no_reset_avg_welfare"])
+    svg_line_plot(
+        "09_debt_jubilee_optimum.svg",
+        "Module 9: Periodic Clean-Slate Jubilee Welfare vs Cadence T",
+        "Jubilee reset cadence T (periods)",
+        "Average per-period welfare",
+        [("jubilee avg welfare (T* ≈ 8.49)", "#0f766e", pts_jub)],
+        hlines=[
+            (0.0, "#57534e", "zero net welfare"),
+            (no_reset_val, "#dc2626", f"never reset (H=40: {no_reset_val:.2f})"),
+        ],
+    )
+
+    # 10. History as a stack of code layers: credit advantage vs stranger share across mobile violence
+    hist = load_csv("history")
+    series = []
+    for c, mv in zip(["#0f766e", "#d97706", "#dc2626"], ["0.1000", "0.4000", "0.7000"]):
+        pts = [(float(r["stranger_share"]), float(r["credit_advantage"])) for r in hist if r["mobile_violence"] == mv]
+        series.append((f"mobile_violence={float(mv):.1f}", c, pts))
+    svg_line_plot(
+        "10_history_regime_stack.svg",
+        "Module 10: Virtual Credit Advantage vs Stranger Share & Violence",
+        "Stranger encounter share q",
+        "Credit advantage (loss_bullion - loss_credit)",
+        series,
+        hlines=[(0.0, "#1c1917", "regime boundary (credit > 0 > bullion)")],
+    )
+
+    # 11. Voluntary signal vs enforced rule: voluntary vs mandated welfare across exposure
+    sig = load_csv("signal")
+    sub_sig = [r for r in sig if r["info_value"] == "5.0000"]
+    series = [
+        ("voluntary (opt-out protected)", "#0f766e", [(float(r["exposure"]), float(r["voluntary_welfare"])) for r in sub_sig]),
+        ("enforced mandate (pooling)", "#dc2626", [(float(r["exposure"]), float(r["mandate_welfare"])) for r in sub_sig]),
+    ]
+    svg_line_plot(
+        "11_voluntary_vs_mandated_signal.svg",
+        "Module 11: Voluntary Signal vs Enforced Mandate Across Exposure (ΔI=5, S=4)",
+        "Individual risk exposure lambda",
+        "Individual net welfare",
+        series,
+        hlines=[(0.0, "#57534e", "opt-out baseline (0)")],
+    )
+    print(f"Wrote 11 SVG figures to {FIGS}")
 
 
 if __name__ == "__main__":

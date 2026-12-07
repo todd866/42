@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="100%" height="100%" fill="#faf9f6"/>
+<text x="68" y="25" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1c1917">Module 11: Voluntary Signal vs Enforced Mandate Across Exposure (ΔI=5, S=4)</text>
+<rect x="68" y="42" width="548" height="266" fill="#ffffff" stroke="#d6d3d1"/>
+<line x1="68" y1="308.0" x2="616" y2="308.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="312.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-16.44</text>
+<line x1="68.0" y1="42" x2="68.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="68.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.20</text>
+<line x1="68" y1="241.5" x2="616" y2="241.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="245.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-11.22</text>
+<line x1="205.0" y1="42" x2="205.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="205.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.90</text>
+<line x1="68" y1="175.0" x2="616" y2="175.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="179.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-6.00</text>
+<line x1="342.0" y1="42" x2="342.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="342.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">1.60</text>
+<line x1="68" y1="108.5" x2="616" y2="108.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="112.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-0.78</text>
+<line x1="479.0" y1="42" x2="479.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="479.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">2.30</text>
+<line x1="68" y1="42.0" x2="616" y2="42.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="46.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">4.44</text>
+<line x1="616.0" y1="42" x2="616.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="616.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">3.00</text>
+<line x1="68" y1="98.6" x2="616" y2="98.6" stroke="#57534e" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="612" y="94.6" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#57534e">opt-out baseline (0)</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" points="68.0,60.3 107.1,73.1 146.3,85.8 185.4,98.6 224.6,98.6 263.7,98.6 302.9,98.6 342.0,98.6 381.1,98.6 420.3,98.6 459.4,98.6 498.6,98.6 537.7,98.6 576.9,98.6 616.0,98.6"/>
+<line x1="80" y1="55" x2="96" y2="55" stroke="#0f766e" stroke-width="2.5"/>
+<text x="102" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">voluntary (opt-out protected)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="68.0,111.3 107.1,124.0 146.3,136.8 185.4,149.5 224.6,162.3 263.7,175.0 302.9,187.7 342.0,200.5 381.1,213.2 420.3,226.0 459.4,238.7 498.6,251.4 537.7,264.2 576.9,276.9 616.0,289.7"/>
+<line x1="265" y1="55" x2="281" y2="55" stroke="#dc2626" stroke-width="2.5"/>
+<text x="287" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">enforced mandate (pooling)</text>
+<text x="342.0" y="348" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c">Individual risk exposure lambda</text>
+<text x="16" y="175.0" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c" transform="rotate(-90 16 175.0)">Individual net welfare</text>
+</svg>

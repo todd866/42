@@ -1,11 +1,14 @@
-import Unification.Anthro.PoliticalEconomy.Monopoly
-import Unification.Anthro.PoliticalEconomy.HonourCulture
-import Unification.Anthro.PoliticalEconomy.WeaponsBadges
-import Unification.Anthro.PoliticalEconomy.Scapegoat
-import Unification.Anthro.PoliticalEconomy.PoliticalReligion
-import Unification.Anthro.PoliticalEconomy.RulesAndGood
-import Unification.Anthro.PoliticalEconomy.AuthorityGradient
-import Unification.Anthro.PoliticalEconomy.LayeredStack
+import Anthro.PoliticalEconomy.Monopoly
+import Anthro.PoliticalEconomy.HonourCulture
+import Anthro.PoliticalEconomy.WeaponsBadges
+import Anthro.PoliticalEconomy.Scapegoat
+import Anthro.PoliticalEconomy.PoliticalReligion
+import Anthro.PoliticalEconomy.RulesAndGood
+import Anthro.PoliticalEconomy.AuthorityGradient
+import Anthro.PoliticalEconomy.LayeredStack
+import Anthro.PoliticalEconomy.DebtCodeLayer
+import Anthro.PoliticalEconomy.HistoryStack
+import Anthro.PoliticalEconomy.VoluntarySignal
 import Lean.Data.Json
 
 /-!
@@ -256,6 +259,125 @@ private def stackCase (name : String) (wVar bVar q eLow eHigh cFP cFN lam : ℚ)
           ("stack_weakly_dominates", toJson (decide (cSt ≤ cCens ∧ cSt ≤ cUnc))),
           ("stack_strictly_dominates", toJson (decide (cSt < cCens ∧ cSt < cUnc)))])
 
+/-! ### Module 2 (Part 2 upgrade): Repeated honour equilibrium -/
+
+private def honourRepeatedCase (name : String) (v vRep L r cH sPen D η : ℚ) : Json :=
+  let stEnf := r * (L * D + sPen) + cH
+  let immDet := η * D
+  let hMargin := immDet + v * vRep - stEnf
+  let dMargin := immDet - stEnf
+  let vThresh : Option ℚ := if 0 < vRep then some ((stEnf - immDet) / vRep) else none
+  row name
+    (obj [("visibility", rat v), ("rep_value", rat vRep),
+          ("state_legitimacy", rat L), ("state_reliability", rat r),
+          ("conflict_cost", rat cH), ("state_sanction", rat sPen),
+          ("stakes", rat D), ("deterrence", rat η)])
+    (obj [("honourable_margin", rat hMargin),
+          ("dishonoured_margin", rat dMargin),
+          ("visibility_threshold", optRat vThresh),
+          ("honour_equilibrium_exists", toJson (decide (0 ≤ hMargin)))])
+
+/-! ### Module 9: Debt as a code layer -/
+
+private def debtCase (name : String)
+    (P R V e F cE q uLoc uStr s M cDist g κ δ cReset T H stigma rent u0
+     σ vC pC aC vS pS aS kProt cAct : ℚ) : Json :=
+  let lend := R - P - cE
+  let bRep := V - R
+  let bDef := V - e * (R + F)
+  let rThresh := R / (R + F)
+  let eq := decide (0 < lend ∧ bDef < bRep)
+  let relS := (1 - q) * uLoc
+  let strG := q * (uStr - cE)
+  let qSurp := relS + strG
+  let enfW := M * s / (1 + s) - cDist * s
+  let sOpt := Float.sqrt (f64 M / f64 cDist) - 1.0
+  let jAvg := g - (κ * δ / 2) * (T - 1) - cReset / T
+  let noR := g - (κ * δ / 2) * (H - 1)
+  let tOpt := Float.sqrt (2.0 * f64 cReset / (f64 κ * f64 δ))
+  let jBeats := decide (noR < jAvg)
+  let cHold := u0 + rent - stigma
+  let uncomp := u0 - stigma
+  let cEq := decide (0 < stigma ∧ stigma < rent)
+  let cScap := σ * vC * aC - kProt * pC - cAct
+  let sScap := σ * vS * aS - kProt * pS - cAct
+  let cSel := decide (sScap < cScap)
+  row name
+    (obj [("principal", rat P), ("repayment", rat R), ("project_value", rat V),
+          ("enforce_rel", rat e), ("default_penalty", rat F), ("contract_cost", rat cE),
+          ("stranger_share", rat q), ("local_surplus", rat uLoc), ("stranger_surplus", rat uStr),
+          ("enforcement_strength", rat s), ("trade_ceiling", rat M), ("distortion_cost", rat cDist),
+          ("period_gain", rat g), ("distortion_severity", rat κ), ("overhang_drift", rat δ),
+          ("reset_cost", rat cReset), ("jubilee_cadence", rat T), ("horizon", rat H),
+          ("caste_stigma", rat stigma), ("caste_rent", rat rent), ("mainstream_payoff", rat u0),
+          ("debt_stress", rat σ), ("caste_visibility", rat vC), ("caste_protection", rat pC),
+          ("caste_attribution", rat aC), ("sovereign_visibility", rat vS),
+          ("sovereign_protection", rat pS), ("sovereign_attribution", rat aS),
+          ("scapegoat_prot_cost", rat kProt), ("scapegoat_action_cost", rat cAct)])
+    (obj [("lender_payoff", rat lend), ("borrower_repay_payoff", rat bRep),
+          ("borrower_default_payoff", rat bDef), ("repayment_threshold", rat rThresh),
+          ("stranger_credit_equilibrium", toJson eq),
+          ("relational_surplus", rat relS), ("quantified_surplus", rat qSurp),
+          ("stranger_gain", rat strG), ("enforcement_welfare", rat enfW),
+          ("optimal_debt_enforcement", floating sOpt),
+          ("jubilee_avg_welfare", rat jAvg), ("no_reset_avg_welfare", rat noR),
+          ("optimal_jubilee_cadence", floating tOpt),
+          ("jubilee_beats_no_reset", toJson jBeats),
+          ("caste_holder_payoff", rat cHold), ("uncompensated_payoff", rat uncomp),
+          ("caste_equilibrium", toJson cEq),
+          ("caste_scapegoat_payoff", rat cScap), ("sovereign_scapegoat_payoff", rat sScap),
+          ("caste_selected_over_sovereign", toJson cSel)])
+
+/-! ### Module 10: History as a stack of code layers -/
+
+private def historyCase (name : String) (obs leg q v army cBull stake : ℚ)
+    (depth : Nat) (instCov overhang : ℚ) : Json :=
+  let branches : Nat := 2 ^ depth
+  let isCam : Bool := decide (depth = 0)
+  let pLoc := obs * leg * (1 - q) * (1 - v)
+  let lCred := (1 - pLoc) * stake
+  let lBull := cBull - army
+  let cAdv := lBull - lCred
+  let baseReg := if lCred < lBull then "virtual_credit" else "bullion"
+  let pStack := pLoc + instCov * (1 - pLoc)
+  let lStack := (1 - pStack) * stake
+  let stReg := if lStack < lBull then "virtual_credit" else "bullion"
+  let cancRest := decide (lBull ≤ lCred + overhang ∧ lCred < lBull)
+  row name
+    (obj [("local_obs", rat obs), ("local_leg", rat leg), ("stranger_share", rat q),
+          ("mobile_violence", rat v), ("army_coin_demand", rat army),
+          ("bullion_cost", rat cBull), ("stake", rat stake),
+          ("stack_depth", toJson depth), ("inst_coverage", rat instCov),
+          ("overhang", rat overhang)])
+    (obj [("reflexive_branches", toJson branches), ("is_camera", toJson isCam),
+          ("local_credit_reliability", rat pLoc), ("loss_credit", rat lCred),
+          ("loss_bullion", rat lBull), ("credit_advantage", rat cAdv),
+          ("base_regime", toJson baseReg), ("stacked_credit_reliability", rat pStack),
+          ("loss_credit_stacked", rat lStack), ("stacked_regime", toJson stReg),
+          ("cancellation_restores_credit", toJson cancRest)])
+
+/-! ### Module 11: Voluntary signal vs enforced rule -/
+
+private def signalCase (name : String) (eL eH dI S : ℚ) : Json :=
+  let cL := eL * dI
+  let cH := eH * dI
+  let vL := S - cL
+  let vMim := S - cH
+  let vSep := decide (cL < S ∧ S < cH)
+  let mL := -cL
+  let mH := -cH
+  let gap := cH - cL
+  let lux := vL - mH
+  row name
+    (obj [("exposure_low", rat eL), ("exposure_high", rat eH),
+          ("info_value", rat dI), ("status_reward", rat S)])
+    (obj [("cost_low", rat cL), ("cost_high", rat cH),
+          ("voluntary_payoff_low", rat vL), ("voluntary_mimic_high", rat vMim),
+          ("voluntary_separates", toJson vSep),
+          ("mandate_payoff_low", rat mL), ("mandate_payoff_high", rat mH),
+          ("mandate_separates", toJson false),
+          ("exposure_cost_gap", rat gap), ("luxury_belief_gap", rat lux)])
+
 /-! ### Rational-to-Real cast sanity checks against the proved modules -/
 
 private theorem honour_lossRule_coe (L r cW D : ℚ) :
@@ -285,6 +407,29 @@ private theorem scapegoat_payoff_coe (σ α κ cAct vis prot attr : ℚ) :
       Unification.Anthro.PoliticalEconomy.Scapegoat.scapegoatPayoff
         ⟨σ, α, κ, cAct, 1⟩ ⟨vis, prot, attr, 0⟩ := by
   unfold Unification.Anthro.PoliticalEconomy.Scapegoat.scapegoatPayoff
+  push_cast
+  ring
+
+private theorem debt_jubilee_avg_coe (g κ δ cReset T : ℚ) :
+    ((g - (κ * δ / 2) * (T - 1) - cReset / T : ℚ) : ℝ) =
+      Unification.Anthro.PoliticalEconomy.DebtCodeLayer.jubileeAvgWelfare g κ δ cReset T := by
+  unfold Unification.Anthro.PoliticalEconomy.DebtCodeLayer.jubileeAvgWelfare
+  push_cast
+  ring
+
+private theorem history_lossCredit_coe (obs leg q v stake : ℚ) :
+    (((1 - obs * leg * (1 - q) * (1 - v)) * stake : ℚ) : ℝ) =
+      Unification.Anthro.PoliticalEconomy.HistoryStack.lossCredit ⟨obs, leg, q, v, 0, 1, stake⟩ := by
+  unfold Unification.Anthro.PoliticalEconomy.HistoryStack.lossCredit
+    Unification.Anthro.PoliticalEconomy.HistoryStack.localCreditReliability
+  push_cast
+  ring
+
+private theorem signal_voluntaryPayoff_coe (e dI S : ℚ) :
+    ((S - e * dI : ℚ) : ℝ) =
+      Unification.Anthro.PoliticalEconomy.VoluntarySignal.voluntarySignalPayoff e dI S := by
+  unfold Unification.Anthro.PoliticalEconomy.VoluntarySignal.voluntarySignalPayoff
+    Unification.Anthro.PoliticalEconomy.VoluntarySignal.forgoneCost
   push_cast
   ring
 
@@ -338,6 +483,31 @@ private def fixture : Json := obj [
     stackCase "zero_between_var" 100 0 (1/4) (1/5) (1/10) 50 80 1,
     stackCase "perfect_applier" 150 30 (1/3) (3/10) 0 90 120 (1/2),
     stackCase "no_applier_gain" 120 40 (1/5) (1/4) (1/4) 100 150 1
+  ]),
+  ("honour_repeated", .arr #[
+    honourRepeatedCase "invisible_destroys_equilibrium" 0 10 (4/5) (4/5) 2 4 10 (7/10),
+    honourRepeatedCase "visible_sustains_honour" (4/5) 10 (4/5) (4/5) 2 4 10 (7/10),
+    honourRepeatedCase "strong_state_eliminates_honour" (1/2) 6 1 1 3 8 10 (7/10),
+    honourRepeatedCase "exact_visibility_boundary" (9/25) 10 (4/5) (4/5) 2 4 10 (7/10)
+  ]),
+  ("debt", .arr #[
+    debtCase "jubilee_and_caste_worked" 10 12 20 (4/5) 8 1 (1/2) 6 10 2 9 1 8 1 (1/2) 18 6 40 3 5 4 4 (4/5) (1/5) (3/4) (1/10) (9/10) (1/4) 2 (1/2),
+    debtCase "no_enforcement_breaks_credit" 10 12 20 0 8 1 (1/2) 6 10 (1/2) 9 1 8 1 (1/2) 18 10 40 3 5 4 4 (4/5) (1/5) (3/4) (1/10) (9/10) (1/4) 2 (1/2),
+    debtCase "overfrequent_reset_negative" 10 12 20 (4/5) 8 1 (1/4) 6 10 5 9 1 8 1 (1/2) 18 1 20 3 5 4 1 (4/5) (1/5) (3/4) (1/10) (9/10) (1/4) 2 (1/2),
+    debtCase "uncompensated_no_caste" 10 12 20 (9/10) 8 1 (3/4) 6 10 2 16 1 8 1 (1/2) 18 8 40 5 3 4 4 (4/5) (1/5) (3/4) (1/10) (9/10) (1/4) 2 (1/2)
+  ]),
+  ("history", .arr #[
+    historyCase "era1_agrarian_empires" (9/10) (9/10) (1/10) (1/10) (1/2) 6 10 0 0 3,
+    historyCase "era2_axial_age" (2/5) (1/2) (3/5) (7/10) 3 6 10 1 0 0,
+    historyCase "era3_middle_ages" (9/10) (4/5) (1/5) (1/5) (1/2) 6 10 1 0 2,
+    historyCase "era4_capitalist_empires" (1/2) (3/5) (7/10) (3/5) 3 6 10 3 0 0,
+    historyCase "era5_post1971_misfit_and_stack" (3/10) (3/5) (9/10) (1/5) 1 6 10 4 (9/10) 0
+  ]),
+  ("signal", .arr #[
+    signalCase "luxury_belief_separating" (1/5) 2 5 4,
+    signalCase "reward_too_low_no_signal" (1/2) 2 5 1,
+    signalCase "reward_too_high_both_signal" (1/5) (1/2) 4 3,
+    signalCase "high_info_gap_widens_incidence" (1/10) 3 8 5
   ])
 ]
 

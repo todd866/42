@@ -1,6 +1,6 @@
 //! Std-only reference implementation of FIPS 180-4 SHA-256 and RFC 2104 HMAC-SHA256.
 //!
-//! **Explicit label:** `crates/Cargo.lock` contains no vetted cryptographic hash crate
+//! **Explicit label:** `rust/Cargo.lock` contains no vetted cryptographic hash crate
 //! (only `serde` / `serde_json`), and network package installs are disabled. This module
 //! therefore provides a pure-`std`, zero-`unsafe` reference implementation of FIPS 180-4
 //! SHA-256 and RFC 2104 HMAC-SHA256 verified against official NIST FIPS 180-4 and

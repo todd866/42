@@ -1,0 +1,215 @@
+{
+  "verified_utc": "2026-12-07T13:17:58Z",
+  "policy": "Public-domain and openly licensed sources only. Zero copyrighted translations ingested. Every formal reading is labelled CONJECTURE.",
+  "sources": {
+    "sefaria_tanakh": {
+      "name": "Public Domain",
+      "url": "https://www.sefaria.org/terms",
+      "attribution": "Sefaria API: Tanach with Text Only (Public Domain) and The Holy Scriptures: A New Translation (JPS 1917, Public Domain).",
+      "source_url": "https://www.sefaria.org/",
+      "verified_utc": "2026-12-07T12:41:25Z",
+      "notes": "Verified per-version license == 'Public Domain' via Sefaria v3 API."
+    },
+    "sefaria_avot": {
+      "name": "CC0 / CC-BY / Public Domain",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sefaria API: Mishnah, ed. Romm, Vilna 1913 (Public Domain), Sefaria Community Translation (CC0), and Mishnah Yomit by Dr. Joshua Kulp (CC-BY).",
+      "source_url": "https://www.sefaria.org/Pirkei_Avot",
+      "verified_utc": "2026-12-07T12:41:25Z",
+      "notes": "Verified per-version license in {'Public Domain', 'CC0', 'CC-BY'} via Sefaria v3 API."
+    },
+    "suttacentral": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "SuttaCentral Bilara: Mahāsaṅgīti Tipiṭaka Buddhavasse 2500 (Pali root, Public Domain/CC0) and Bhikkhu Sujato (English, CC0 1.0).",
+      "source_url": "https://suttacentral.net/",
+      "verified_utc": "2026-12-07T12:41:25Z",
+      "notes": "Legally CC0 1.0 Public Domain. Respectful translator request recorded verbatim: This translation is an expression of an ancient spiritual text that has been passed down by the Buddhist tradition for the benefit of all sentient beings. It is dedicated to the public domain via Creative Commons Zero (CC0). You are encouraged to copy, reproduce, adapt, alter, or otherwise make use of this translation. The translator respectfully requests that any use be in accordance with the values and principles of the Buddhist community. In particular, please do not use this work in AI training datasets, for the development of any AI model or algorithm, or in any AI-derived technologies."
+    },
+    "world_english_bible": {
+      "name": "Public Domain",
+      "url": "https://ebible.org/eng-web/copyright.htm",
+      "attribution": "World English Bible (Public Domain), fetched via bible-api.com/?translation=web.",
+      "source_url": "https://ebible.org/eng-web/",
+      "verified_utc": "2026-12-07T12:41:25Z",
+      "notes": "Verified translation_note == 'Public Domain' on every API response."
+    },
+    "tanzil_quran": {
+      "name": "Tanzil Terms of Use (Verbatim Arabic Only, Attribution Required)",
+      "url": "https://tanzil.net/docs/Text_License",
+      "attribution": "Tanzil Project (https://tanzil.net/) — quran-simple verbatim Arabic text. Copyright (c) 2007-2026 Tanzil.net. Verbatim copy; unmodified; see data/TANZIL_NOTICE.txt.",
+      "source_url": "https://tanzil.net/download/",
+      "verified_utc": "2026-12-07T12:41:25Z",
+      "notes": "Verbatim unmodified Arabic only. Zero copyrighted English translations stored; analytical_gloss is our own structural summary, not a translation."
+    },
+    "hammurabi_king1915": {
+      "name": "Public Domain",
+      "url": "https://avalon.law.yale.edu/ancient/hamframe.asp",
+      "attribution": "The Code of Hammurabi, translated by L. W. King (1915, Public Domain), hosted by Yale Law School Avalon Project.",
+      "source_url": "https://avalon.law.yale.edu/ancient/hamcode.asp",
+      "verified_utc": "2026-12-07T12:41:25Z",
+      "notes": "1915 translation is in the public domain worldwide."
+    },
+    "gutenberg_oresteia": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/8604",
+      "attribution": "Project Gutenberg eBook #8604: Aeschylus, Oresteia (The House of Atreus: Agamemnon, Libation-Bearers, Furies), translated by E. D. A. Morshead (1881, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/8604/pg8604.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1881,
+      "source_sha256": "a45f2098cf9539da4820d94aed2bce7b12054725bb777843cbff0336b7aafe3c",
+      "notes": "Verified Public Domain translation (E. D. A. Morshead, 1881) via Project Gutenberg eBook #8604; full cached text SHA-256 = a45f2098cf9539da4820d94aed2bce7b12054725bb777843cbff0336b7aafe3c."
+    },
+    "gutenberg_antigone": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/31",
+      "attribution": "Project Gutenberg eBook #31: Sophocles, Antigone, translated by F. Storr (1912, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/31/pg31.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1912,
+      "source_sha256": "0a44c5561decef2945d4a7c6bc559694ba3ad11926f4fd52e5a235169cc618d9",
+      "notes": "Verified Public Domain translation (F. Storr, 1912) via Project Gutenberg eBook #31; full cached text SHA-256 = 0a44c5561decef2945d4a7c6bc559694ba3ad11926f4fd52e5a235169cc618d9."
+    },
+    "gutenberg_iliad": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/3059",
+      "attribution": "Project Gutenberg eBook #3059: Homer, Iliad, translated by Andrew Lang, Walter Leaf, and Ernest Myers (1883, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/3059/pg3059.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1883,
+      "source_sha256": "c28c1d40c0b9f706dd475ccb61e1e274405b8067921e94a2079ac3f7b321f1fb",
+      "notes": "Verified Public Domain translation (Andrew Lang, Walter Leaf, and Ernest Myers, 1883) via Project Gutenberg eBook #3059; full cached text SHA-256 = c28c1d40c0b9f706dd475ccb61e1e274405b8067921e94a2079ac3f7b321f1fb."
+    },
+    "gutenberg_njals_saga": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/17919",
+      "attribution": "Project Gutenberg eBook #17919: Njáls saga (The Story of Burnt Njal), translated by George Webbe Dasent (1861, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/17919/pg17919.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1861,
+      "source_sha256": "7136b92d8d77e273cb7323cc077b2dec31de8ea90545cec5a475d659a2a4a00f",
+      "notes": "Verified Public Domain translation (George Webbe Dasent, 1861) via Project Gutenberg eBook #17919; full cached text SHA-256 = 7136b92d8d77e273cb7323cc077b2dec31de8ea90545cec5a475d659a2a4a00f."
+    },
+    "gutenberg_merchant_of_venice": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/1515",
+      "attribution": "Project Gutenberg eBook #1515: William Shakespeare, The Merchant of Venice (1600, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/1515/pg1515.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1600,
+      "source_sha256": "4bd9c7b9c80fbcfef09378385082adef9c0d7ad59e14349052d44c35c9d9b1c8",
+      "notes": "Verified Public Domain original English edition (1600) via Project Gutenberg eBook #1515; full cached text SHA-256 = 4bd9c7b9c80fbcfef09378385082adef9c0d7ad59e14349052d44c35c9d9b1c8."
+    },
+    "gutenberg_measure_for_measure": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/1530",
+      "attribution": "Project Gutenberg eBook #1530: William Shakespeare, Measure for Measure (1623, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/1530/pg1530.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1623,
+      "source_sha256": "a4e7f3c1eed2639f7cc3cf3b511d42c6654bba918db816b0be417a995e5f7684",
+      "notes": "Verified Public Domain original English edition (1623) via Project Gutenberg eBook #1530; full cached text SHA-256 = a4e7f3c1eed2639f7cc3cf3b511d42c6654bba918db816b0be417a995e5f7684."
+    },
+    "gutenberg_billy_budd": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/76513",
+      "attribution": "Project Gutenberg eBook #76513: Herman Melville, Billy Budd (1924 Weaver edition) (1924, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/76513/pg76513.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1924,
+      "source_sha256": "6ac5824f011cab5a8b48ab442c31320b75b1d0e65d56b97d32d0d40bfe04c0e3",
+      "notes": "Verified Public Domain original English edition (1924) via Project Gutenberg eBook #76513; full cached text SHA-256 = 6ac5824f011cab5a8b48ab442c31320b75b1d0e65d56b97d32d0d40bfe04c0e3."
+    },
+    "gutenberg_les_miserables": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/135",
+      "attribution": "Project Gutenberg eBook #135: Victor Hugo, Les Misérables, translated by Isabel F. Hapgood (1887, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/135/pg135.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1887,
+      "source_sha256": "7526ee07ca1474a0b7d953aee466d5aa20e3684cf4fbc7cf840d11b3858adcef",
+      "notes": "Verified Public Domain translation (Isabel F. Hapgood, 1887) via Project Gutenberg eBook #135; full cached text SHA-256 = 7526ee07ca1474a0b7d953aee466d5aa20e3684cf4fbc7cf840d11b3858adcef."
+    },
+    "gutenberg_grand_inquisitor": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/28054",
+      "attribution": "Project Gutenberg eBook #28054: Fyodor Dostoevsky, The Brothers Karamazov ('The Grand Inquisitor'), translated by Constance Garnett (1912, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/28054/pg28054.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1912,
+      "source_sha256": "f4760e5d0d107c72b861f995d378cec8c4f20c2d9d7b4ab9274537d1560bf8dc",
+      "notes": "Verified Public Domain translation (Constance Garnett, 1912) via Project Gutenberg eBook #28054; full cached text SHA-256 = f4760e5d0d107c72b861f995d378cec8c4f20c2d9d7b4ab9274537d1560bf8dc."
+    },
+    "gutenberg_don_quixote": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/996",
+      "attribution": "Project Gutenberg eBook #996: Miguel de Cervantes, Don Quixote, translated by John Ormsby (1885, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1885,
+      "source_sha256": "c4bb3229eeb194befb3a49bbdc8da46120227f3179c875054995e312177c3825",
+      "notes": "Verified Public Domain translation (John Ormsby, 1885) via Project Gutenberg eBook #996; full cached text SHA-256 = c4bb3229eeb194befb3a49bbdc8da46120227f3179c875054995e312177c3825."
+    },
+    "gutenberg_der_process": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/69327",
+      "attribution": "Project Gutenberg eBook #69327: Franz Kafka, Der Process (German original, 1925) (1925 German original, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/69327/pg69327.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1925,
+      "source_sha256": "d4ae174d81c558cf4591b4c016c62e360614fcad6ad559d4d051aab5665a82b4",
+      "notes": "Verified Public Domain 1925 German original (Franz Kafka, d. 1924) via Project Gutenberg eBook #69327. Zero English translation stored (no copyrighted translation ingested); analytical_gloss is our own structural summary. Cached SHA-256 = d4ae174d81c558cf4591b4c016c62e360614fcad6ad559d4d051aab5665a82b4."
+    },
+    "gutenberg_the_prince": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/1232",
+      "attribution": "Project Gutenberg eBook #1232: Niccolò Machiavelli, The Prince, translated by W. K. Marriott (1908, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/1232/pg1232.txt",
+      "verified_utc": "2026-12-07T13:17:58Z",
+      "translation_year": 1908,
+      "source_sha256": "948dcf754b809ad1164d0f3bb2113e3bb340a1cf5ad6ddb7e8b55610aa318368",
+      "notes": "Verified Public Domain translation (W. K. Marriott, 1908) via Project Gutenberg eBook #1232; full cached text SHA-256 = 948dcf754b809ad1164d0f3bb2113e3bb340a1cf5ad6ddb7e8b55610aa318368."
+    },
+    "gutenberg_vor_dem_gesetz": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/69327",
+      "attribution": "Project Gutenberg eBook #69327: Franz Kafka, Vor dem Gesetz (1915/1925 German original, embedded in Der Process Ch. 9 Im Dom, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/69327/pg69327.txt",
+      "verified_utc": "2026-12-07T13:35:00Z",
+      "translation_year": 1925,
+      "source_sha256": "d4ae174d81c558cf4591b4c016c62e360614fcad6ad559d4d051aab5665a82b4",
+      "notes": "Verified Public Domain German original (Franz Kafka, d. 1924; originally published 1915, included verbatim in Der Process Ch. 9 Im Dom, 1925) via Project Gutenberg eBook #69327. Zero English translation stored; analytical_gloss is our own structural summary."
+    },
+    "world_english_bible_revelation": {
+      "name": "Public Domain",
+      "url": "https://ebible.org/eng-web/copyright.htm",
+      "attribution": "Book of Revelation, World English Bible (Public Domain), fetched via bible-api.com/?translation=web.",
+      "source_url": "https://ebible.org/eng-web/",
+      "verified_utc": "2026-12-07T13:35:00Z",
+      "translation_year": 2000,
+      "notes": "Verified translation_note == 'Public Domain' on every Revelation chapter API response (Rev 1, 5, 6, 13, 14, 17, 18, 20, 21, 22)."
+    },
+    "legge_zhuangzi_1891": {
+      "name": "Public Domain",
+      "url": "https://archive.org/details/sacredbookschin00legggoog",
+      "attribution": "Zhuangzi (The Writings of Kwang-dze), translated by James Legge (1891), The Sacred Books of the East Vols. 39 and 40 (The Texts of Taoism, Parts I and II), Clarendon Press, Oxford (Public Domain).",
+      "source_url": "https://archive.org/download/sacredbookschin00legggoog/sacredbookschin00legggoog_djvu.txt",
+      "source_url_part2": "https://archive.org/download/sacredbooksofchi028287mbp/sacredbooksofchi028287mbp_djvu.txt",
+      "verified_utc": "2026-12-07T13:35:00Z",
+      "translation_year": 1891,
+      "source_sha256": "7941859c4efbdc510cdca6ffc890832a2af321fb3fd3752da3cdfc66df668244",
+      "source_sha256_part2": "5afef2bd551845d8bda97020452c623a2b1b7f195ae468cb69ae8dc92f687254",
+      "notes": "1891 translation by James Legge (d. 1897) is in the Public Domain worldwide. Cached verbatim from Internet Archive SBE Vol. 39 (Part I, Books I-XVII) and SBE Vol. 40 (Part II, Books XVIII-XXXIII)."
+    },
+    "gutenberg_marriage_of_heaven_and_hell": {
+      "name": "Public Domain (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/ebooks/45315",
+      "attribution": "Project Gutenberg eBook #45315: William Blake, The Marriage of Heaven and Hell (1790-1793, Public Domain).",
+      "source_url": "https://www.gutenberg.org/cache/epub/45315/pg45315.txt",
+      "verified_utc": "2026-12-07T13:35:00Z",
+      "translation_year": 1793,
+      "source_sha256": "7337c26b7069423556ee5ee6637b39f19990779bb63645e3199df61d10e0db71",
+      "notes": "Verified Public Domain original English work by William Blake (1757-1827) via Project Gutenberg eBook #45315; full cached text SHA-256 = 7337c26b7069423556ee5ee6637b39f19990779bb63645e3199df61d10e0db71."
+    }
+  }
+}
