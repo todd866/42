@@ -5,17 +5,24 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.Badge
 import Anthro.PoliticalEconomy.AuthorityGradient
+import Anthro.PoliticalEconomy.ChannelSaturation
 import Anthro.PoliticalEconomy.DebtCodeLayer
 import Anthro.PoliticalEconomy.HistoryStack
 import Anthro.PoliticalEconomy.HonourCulture
 import Anthro.PoliticalEconomy.LayeredStack
 import Anthro.PoliticalEconomy.Monopoly
 import Anthro.PoliticalEconomy.PoliticalReligion
+import Anthro.PoliticalEconomy.RuleLifecycle
 import Anthro.PoliticalEconomy.RulesAndGood
 import Anthro.PoliticalEconomy.Scapegoat
+import Anthro.PoliticalEconomy.SynchronyPrimitive
 import Anthro.PoliticalEconomy.Tiers
 import Anthro.PoliticalEconomy.VoluntarySignal
 import Anthro.PoliticalEconomy.WeaponsBadges
+import Anthro.Religion
+import Anthro.Religion.ClassicalPilots
+import Anthro.Religion.RulingsAndDrift
+import Anthro.Religion.UndefinedGood
 import Anthro.Swarm.CertifiedCompression
 import Anthro.Swarm.MissionCommand
 import Anthro.Swarm.Readout
@@ -24,5 +31,5 @@ import Anthro.Swarm.Veto
 /-!
 # Anthro
 
-Badges, eleven-module multilevel political economy, and honour-swarm formalisations, importing `Unification.Anthro.{Price,Nested,ErrorManagement}` from `nine-fourths`.
+Badges, fourteen-module multilevel political economy (Parts 1–3), religious legal reasoning (pedagogical projections of an undefined good), and honour-swarm formalisations, importing `Unification.Anthro.{Price,Nested,ErrorManagement}` from `nine-fourths`.
 -/

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="100%" height="100%" fill="#faf9f6"/>
+<text x="68" y="25" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1c1917">Module 12: Effective Dimension (PR) vs Voluntary Coupling & Imposed Forcing (N=24)</text>
+<rect x="68" y="42" width="548" height="266" fill="#ffffff" stroke="#d6d3d1"/>
+<line x1="68" y1="308.0" x2="616" y2="308.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="312.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.28</text>
+<line x1="68.0" y1="42" x2="68.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="68.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.00</text>
+<line x1="68" y1="241.5" x2="616" y2="241.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="245.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">2.90</text>
+<line x1="205.0" y1="42" x2="205.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="205.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">2.00</text>
+<line x1="68" y1="175.0" x2="616" y2="175.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="179.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">5.53</text>
+<line x1="342.0" y1="42" x2="342.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="342.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">4.00</text>
+<line x1="68" y1="108.5" x2="616" y2="108.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="112.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">8.15</text>
+<line x1="479.0" y1="42" x2="479.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="479.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">6.00</text>
+<line x1="68" y1="42.0" x2="616" y2="42.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="46.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">10.78</text>
+<line x1="616.0" y1="42" x2="616.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="616.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">8.00</text>
+<line x1="68" y1="289.7" x2="616" y2="289.7" stroke="#1c1917" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="612" y="285.7" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#1c1917">full phase-lock limit (PR = 1)</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" points="68.0,75.2 85.1,77.1 102.2,83.1 119.4,95.1 136.5,112.6 153.6,112.6 170.8,138.5 187.9,175.3 205.0,244.3 222.1,257.5 239.2,262.5 256.4,267.2 273.5,269.6 290.6,271.5 307.8,273.0 324.9,274.7 342.0,276.8"/>
+<line x1="80" y1="55" x2="96" y2="55" stroke="#0f766e" stroke-width="2.5"/>
+<text x="102" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">voluntary phase PR</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="68.0,112.6 102.2,239.0 136.5,259.9 170.8,269.2 205.0,273.0 239.2,276.5 273.5,278.8 307.8,280.3 342.0,281.2 376.2,282.0 410.5,282.5 444.8,282.9 479.0,283.2 513.2,283.4 547.5,283.6 581.8,283.8 616.0,284.0"/>
+<line x1="265" y1="55" x2="281" y2="55" stroke="#dc2626" stroke-width="2.5"/>
+<text x="287" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">imposed forcing phase PR</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="68.0,60.3 102.2,65.4 136.5,67.2 170.8,91.4 205.0,94.5 239.2,94.0 273.5,109.2 307.8,119.6 342.0,131.7 376.2,139.5 410.5,145.6 444.8,155.2 479.0,161.1 513.2,173.5 547.5,186.1 581.8,196.3 616.0,207.1"/>
+<line x1="450" y1="55" x2="466" y2="55" stroke="#d97706" stroke-width="2.5"/>
+<text x="472" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">imposed forcing full-state PR</text>
+<text x="342.0" y="348" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c">Drive strength (K for voluntary, F for imposed forcing)</text>
+<text x="16" y="175.0" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c" transform="rotate(-90 16 175.0)">Participation ratio (effective dimension)</text>
+</svg>

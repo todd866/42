@@ -1,0 +1,24 @@
+[package]
+name = "religion-objectives"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Religious law as pedagogical projections of an undefined good plus circumstances, verified against Lean 4 theorems."
+license = "MIT"
+
+[[bin]]
+name = "ro"
+path = "src/main.rs"
+
+[dependencies]
+published-papers = { path = "../published-papers" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "float_roundtrip"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

@@ -2,6 +2,12 @@
 
 All notable changes to `42` are recorded here.
 
+## 0.3.0 — 2026-12-07
+
+- **Political Economy Part 3 (`Anthro.PoliticalEconomy.{SynchronyPrimitive,ChannelSaturation,RuleLifecycle}`)**: added modules 12–14 — synchrony as primitive (importing `Unification.{AlignmentArrow,OrderParameter,NeuroMeasure,TwoOscillatorLock,WeakEntrainment}` from `nine-fourths`), finite-channel saturation and faster-is-slower jamming (`Unification.Landauer`), and the three-stage rule lifecycle (aligned youth, informal override / grease regime, terminal breakdown, dimensionless age scaling, and clean-slate resets); updated `rust/political-economy` (`pe` CLI, 63 Lean-verified golden vectors across all 14 modules + repeated-history honour, 14 CSV sweeps, and 14 SVG figures).
+- **Religious Law as Pedagogical Projections (`Anthro.Religion.*` + `rust/religion-objectives`)**: added `UndefinedGood`, `RulingsAndDrift`, and `ClassicalPilots` (plus aggregator `Anthro.Religion` and `lean/Anthro/Religion/README.md`) formalising classical legal-reasoning structures across traditions (explicitly tagged `ClaimStatus.conjecture`, never issuing rulings on contested questions), paired with the standalone `religion-objectives` Rust crate (`ro` CLI, 20 Lean-verified exact rational golden vectors across 5 evaluators, and 4 CSV sweeps).
+- **`FortyTwo` library & open corpus refresh**: verified current `FortyTwo.*` (including the 6-domain `Bridge` unification with `Immune` and `Ageing` instances and non-trivial `Functor` transports) and verified public-domain/open `data/corpus.jsonl` with the SuttaCentral Pāli-only guard enforced (zero translator English text and canonical Mahāsaṅgīti Pāli passage references only).
+
 ## 0.2.0 — 2026-12-07
 
 - **Upstream `nine-fourths` dependency**: `lean/lakefile.toml` now requires [`nine-fourths`](https://github.com/todd866/nine-fourths/tree/v2026.12.07-42) (`whole` package at `lean/mathlib`, tag `v2026.12.07-42`) instead of vendoring the 40 shared foundation, signalling, readout, Price, Nested, ErrorManagement, and whole-vs-cut modules.

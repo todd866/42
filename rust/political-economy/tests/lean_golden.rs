@@ -77,6 +77,9 @@ fn all_political_economy_games_match_lean_goldens() {
         "debt",
         "history",
         "signal",
+        "synchrony",
+        "channel",
+        "lifecycle",
     ] {
         let cases = fixture[game].as_array().expect("game cases array");
         assert!(!cases.is_empty(), "empty cases for {game}");

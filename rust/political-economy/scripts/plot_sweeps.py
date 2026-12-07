@@ -252,7 +252,55 @@ def main() -> None:
         series,
         hlines=[(0.0, "#57534e", "opt-out baseline (0)")],
     )
-    print(f"Wrote 11 SVG figures to {FIGS}")
+
+    # 12. Synchrony as the primitive: effective dimension & welfare across coupling/forcing
+    syn = load_csv("synchrony")
+    vol = [r for r in syn if r["regime"] == "voluntary_coupling"]
+    frc = [r for r in syn if r["regime"] == "imposed_forcing"]
+    svg_line_plot(
+        "12_synchrony_dimension_vs_forcing.svg",
+        "Module 12: Effective Dimension (PR) vs Voluntary Coupling & Imposed Forcing (N=24)",
+        "Drive strength (K for voluntary, F for imposed forcing)",
+        "Participation ratio (effective dimension)",
+        [
+            ("voluntary phase PR", "#0f766e", [(float(r["coupling"]), float(r["phase_pr"])) for r in vol]),
+            ("imposed forcing phase PR", "#dc2626", [(float(r["forcing"]), float(r["phase_pr"])) for r in frc]),
+            ("imposed forcing full-state PR", "#d97706", [(float(r["forcing"]), float(r["full_state_pr"])) for r in frc]),
+        ],
+        hlines=[(1.0, "#1c1917", "full phase-lock limit (PR = 1)")],
+    )
+
+    # 13. Channel saturation: faster-is-slower jam vs multi-channel throughput restoration
+    chn = load_csv("channel")
+    series = []
+    for c, m in zip(["#dc2626", "#d97706", "#0f766e"], ["1", "2", "4"]):
+        pts = [(float(r["drive"]), float(r["sim_throughput"])) for r in chn if r["num_channels"] == m]
+        series.append((f"m={m} channel(s) (sim)", c, pts))
+    svg_line_plot(
+        "13_channel_saturation_jam_and_fix.svg",
+        "Module 13: Faster-is-Slower Jam vs Multi-Channel Throughput (C=4, u_crit=4)",
+        "Total upstream push drive U",
+        "Realized effective throughput",
+        series,
+        hlines=[(4.0, "#57534e", "single-channel capacity C = 4")],
+    )
+
+    # 14. Rule lifecycle, corruption, politics, and post-reset drop
+    lfc = load_csv("lifecycle")
+    svg_line_plot(
+        "14_rule_lifecycle_corruption_reset.svg",
+        "Module 14: Rule Lifecycle Welfare & Post-Reset Recovery (reset at t=24)",
+        "Time t (code reset at t = 24)",
+        "Welfare (and corruption share × 10)",
+        [
+            ("strict enforcement", "#dc2626", [(float(r["time"]), float(r["strict_welfare"])) for r in lfc]),
+            ("grease (informal override)", "#d97706", [(float(r["time"]), float(r["grease_welfare"])) for r in lfc]),
+            ("politics (continuous override)", "#0f766e", [(float(r["time"]), float(r["politics_welfare"])) for r in lfc]),
+            ("corruption share × 10", "#1d4ed8", [(float(r["time"]), 10.0 * float(r["corruption_share"])) for r in lfc]),
+        ],
+        hlines=[(4.0, "#57534e", "break / reset threshold (W0 - cBreak = 4)")],
+    )
+    print(f"Wrote 14 SVG figures to {FIGS}")
 
 
 if __name__ == "__main__":

@@ -9,6 +9,9 @@ import Anthro.PoliticalEconomy.LayeredStack
 import Anthro.PoliticalEconomy.DebtCodeLayer
 import Anthro.PoliticalEconomy.HistoryStack
 import Anthro.PoliticalEconomy.VoluntarySignal
+import Anthro.PoliticalEconomy.SynchronyPrimitive
+import Anthro.PoliticalEconomy.ChannelSaturation
+import Anthro.PoliticalEconomy.RuleLifecycle
 import Lean.Data.Json
 
 /-!
@@ -378,6 +381,91 @@ private def signalCase (name : String) (eL eH dI S : ℚ) : Json :=
           ("mandate_separates", toJson false),
           ("exposure_cost_gap", rat gap), ("luxury_belief_gap", rat lux)])
 
+/-! ### Module 12: Synchrony as the primitive -/
+
+private def synchronyCase (name : String) (nOsc : ℕ) (B k θ K₀ K F cH cL : ℚ) : Json :=
+  let drive := K + F
+  let r := drive / (K₀ + drive)
+  let nQ : ℚ := (nOsc : ℚ)
+  let effDim := nQ / (1 + (nQ - 1) * r ^ 2)
+  let fullDim : ℚ := 1
+  let rOpt := (1 + 2 * k * (1 - θ)) / (2 * (1 + k))
+  let kOpt := K₀ * rOpt / (1 - rOpt)
+  let w := B ^ 2 * (r * (1 - r) - k * ((1 - θ) - r) ^ 2)
+  let wOpt := B ^ 2 * (rOpt * (1 - rOpt) - k * ((1 - θ) - rOpt) ^ 2)
+  let wLock := -(k * (θ * B) ^ 2)
+  let wUnc := -(k * ((1 - θ) * B) ^ 2)
+  let pH := B * r - cH * K
+  let pL := B * r - cL * K
+  row name
+    (obj [("n_oscillators", toJson nOsc), ("budget", rat B), ("sensitivity", rat k),
+          ("condition", rat θ), ("half_sat", rat K₀), ("coupling", rat K),
+          ("forcing", rat F), ("cost_high", rat cH), ("cost_low", rat cL)])
+    (obj [("coherence", rat r), ("effective_dim", rat effDim), ("full_lock_dim", rat fullDim),
+          ("optimal_coherence", rat rOpt), ("optimal_coupling", rat kOpt),
+          ("welfare", rat w), ("optimal_welfare", rat wOpt),
+          ("full_lock_welfare", rat wLock), ("uncoupled_welfare", rat wUnc),
+          ("projected_payoff_high", rat pH), ("projected_payoff_low", rat pL),
+          ("screens_mismatched", toJson (decide (0 < pH ∧ pL < 0))),
+          ("in_good_region", toJson (decide (0 < w))),
+          ("retains_high_dimension", toJson (decide (1 < effDim))),
+          ("overshot_optimum", toJson (decide (kOpt < drive)))])
+
+/-! ### Module 13: Channel saturation and faster-is-slower jamming -/
+
+private def channelCase (name : String) (H C uCrit U : ℚ) (m : ℕ) : Json :=
+  let sOver := max (H - C) 0
+  let exRat := sOver / C
+  let disFrac := sOver / H
+  let sJam := (2 * C * uCrit * U) / (uCrit ^ 2 + U ^ 2)
+  let sDiss := U - sJam
+  let mQ : ℚ := (m : ℚ)
+  let mOver := max (H - mQ * C) 0
+  let uPer := U / mQ
+  let mJam := mQ * ((2 * C * uCrit * uPer) / (uCrit ^ 2 + uPer ^ 2))
+  let gain := mJam - sJam
+  row name
+    (obj [("upstream_entropy", rat H), ("channel_capacity", rat C),
+          ("threshold_drive", rat uCrit), ("drive", rat U), ("num_channels", toJson m)])
+    (obj [("single_overflow", rat sOver), ("excess_ratio", rat exRat),
+          ("dissipated_fraction", rat disFrac),
+          ("single_jam_throughput", rat sJam), ("single_jam_dissipated", rat sDiss),
+          ("in_faster_is_slower", toJson (decide (uCrit < U))),
+          ("multi_overflow", rat mOver), ("multi_jam_throughput", rat mJam),
+          ("throughput_gain", rat gain), ("multi_relieves_jam", toJson (decide (sJam < mJam)))])
+
+/-! ### Module 14: Rule lifecycle, corruption, and politics -/
+
+private def lifecycleCase (name : String) (W₀ κ v τ cInf cBreak p cPol : ℚ) : Json :=
+  let δ := v * τ
+  let gap := κ * δ ^ 2
+  let wStrict := W₀ - gap
+  let corr := gap / (gap + cInf)
+  let gLoss := (gap * cInf) / (gap + cInf)
+  let wGrease := W₀ - gLoss
+  let gGain := wGrease - wStrict
+  let wBreak := W₀ - cBreak
+  let lag := v / p
+  let polGap := κ * lag ^ 2
+  let wPol := W₀ - polGap - cPol
+  let polCorr := polGap / (polGap + cInf)
+  let reg :=
+    if wStrict ≥ wBreak then "young_rule"
+    else if wGrease ≥ wBreak then "grease_empire"
+    else "break_crossover"
+  row name
+    (obj [("baseline_welfare", rat W₀), ("sensitivity", rat κ), ("drift_rate", rat v),
+          ("rule_age", rat τ), ("informal_cost", rat cInf), ("break_cost", rat cBreak),
+          ("politics_rate", rat p), ("politics_cost", rat cPol)])
+    (obj [("drift", rat δ), ("welfare_gap", rat gap), ("strict_welfare", rat wStrict),
+          ("corruption_share", rat corr), ("grease_welfare", rat wGrease),
+          ("grease_gain", rat gGain), ("break_welfare", rat wBreak),
+          ("politics_welfare", rat wPol), ("politics_corruption", rat polCorr),
+          ("regime", toJson reg),
+          ("corruption_raises_welfare", toJson (decide (wStrict < wGrease))),
+          ("breaking_beats_grease", toJson (decide (wGrease < wBreak))),
+          ("politics_dominates_both", toJson (decide (wGrease < wPol ∧ wStrict ≤ wGrease)))])
+
 /-! ### Rational-to-Real cast sanity checks against the proved modules -/
 
 private theorem honour_lossRule_coe (L r cW D : ℚ) :
@@ -430,6 +518,28 @@ private theorem signal_voluntaryPayoff_coe (e dI S : ℚ) :
       Unification.Anthro.PoliticalEconomy.VoluntarySignal.voluntarySignalPayoff e dI S := by
   unfold Unification.Anthro.PoliticalEconomy.VoluntarySignal.voluntarySignalPayoff
     Unification.Anthro.PoliticalEconomy.VoluntarySignal.forgoneCost
+  push_cast
+  ring
+
+private theorem synchrony_effectiveDim_coe (N : ℕ) (r : ℚ) :
+    (((N : ℚ) / (1 + ((N : ℚ) - 1) * r ^ 2) : ℚ) : ℝ) =
+      Unification.Anthro.PoliticalEconomy.SynchronyPrimitive.syncEffectiveDim N r := by
+  unfold Unification.Anthro.PoliticalEconomy.SynchronyPrimitive.syncEffectiveDim
+  push_cast
+  ring
+
+private theorem channel_jamThroughput_coe (C uCrit u : ℚ) :
+    (((2 * C * uCrit * u) / (uCrit ^ 2 + u ^ 2) : ℚ) : ℝ) =
+      Unification.Anthro.PoliticalEconomy.ChannelSaturation.jamThroughput C uCrit u := by
+  unfold Unification.Anthro.PoliticalEconomy.ChannelSaturation.jamThroughput
+  push_cast
+  ring
+
+private theorem lifecycle_corruptionShare_coe (κ cInf δ : ℚ) :
+    (((κ * δ ^ 2) / (κ * δ ^ 2 + cInf) : ℚ) : ℝ) =
+      Unification.Anthro.PoliticalEconomy.RuleLifecycle.corruptionShare κ cInf δ := by
+  unfold Unification.Anthro.PoliticalEconomy.RuleLifecycle.corruptionShare
+    Unification.Anthro.PoliticalEconomy.RuleLifecycle.ruleWelfareGap
   push_cast
   ring
 
@@ -508,6 +618,24 @@ private def fixture : Json := obj [
     signalCase "reward_too_low_no_signal" (1/2) 2 5 1,
     signalCase "reward_too_high_both_signal" (1/5) (1/2) 4 3,
     signalCase "high_info_gap_widens_incidence" (1/10) 3 8 5
+  ]),
+  ("synchrony", .arr #[
+    synchronyCase "partial_sync_interior_optimum" 10 10 2 (1/2) 2 2 0 1 4,
+    synchronyCase "uncoupled_zero_drive" 10 10 2 (1/2) 2 0 0 1 4,
+    synchronyCase "mass_rally_forcing_overshoot" 24 10 2 (1/2) 2 1 17 1 4,
+    synchronyCase "shifted_condition_voluntary" 12 10 2 (1/4) 2 4 0 1 3
+  ]),
+  ("channel", .arr #[
+    channelCase "peak_unjammed_single_channel" 4 4 4 4 1,
+    channelCase "faster_is_slower_jam_vs_4_exits" 16 4 4 12 4,
+    channelCase "severe_panic_vs_8_channels" 32 4 4 24 8,
+    channelCase "underloaded_below_threshold" 3 4 4 2 2
+  ]),
+  ("lifecycle", .arr #[
+    lifecycleCase "introduction_optimal_zero_corruption" 10 1 (1/2) 0 12 6 1 1,
+    lifecycleCase "middle_grease_empire" 10 1 (1/2) 6 12 6 1 1,
+    lifecycleCase "degenerate_break_crossover" 10 1 (1/2) 8 12 6 1 1,
+    lifecycleCase "dimensionless_age_rescaled" 10 1 1 3 12 6 2 1
   ])
 ]
 

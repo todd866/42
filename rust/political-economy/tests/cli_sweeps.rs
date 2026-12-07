@@ -18,6 +18,9 @@ fn pe_sweep_stdout_all_games() {
         ("debt", 28),
         ("history", 30),
         ("signal", 40),
+        ("synchrony", 30),
+        ("channel", 55),
+        ("lifecycle", 35),
     ] {
         let out = Command::new(env!("CARGO_BIN_EXE_pe"))
             .args(["sweep", game])
@@ -71,6 +74,9 @@ fn pe_sweep_all_writes_directory() {
         "debt",
         "history",
         "signal",
+        "synchrony",
+        "channel",
+        "lifecycle",
     ] {
         let path = tmp.join(format!("{game}.csv"));
         let contents = std::fs::read_to_string(&path).expect("read sweep CSV");

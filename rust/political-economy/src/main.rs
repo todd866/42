@@ -1,7 +1,8 @@
 //! Command-line interface `pe` for Political Economy sweeps (CSV) and exact evaluation (JSON).
 
 use political_economy::{
-    authority, debt, history, honour, monopoly, religion, rules, scapegoat, signal, stack, weapons,
+    authority, channel, debt, history, honour, lifecycle, monopoly, religion, rules, scapegoat,
+    signal, stack, synchrony, weapons,
 };
 use serde::{Serialize, de::DeserializeOwned};
 use std::fs::{self, File};
@@ -14,9 +15,9 @@ usage:
   pe sweep <game|all> [--out PATH]
   pe eval <game> < input.json
 
-games: monopoly, honour, honour_repeated, weapons, scapegoat, religion, rules, authority, stack, debt, history, signal";
+games: monopoly, honour, honour_repeated, weapons, scapegoat, religion, rules, authority, stack, debt, history, signal, synchrony, channel, lifecycle";
 
-const GAMES: [&str; 11] = [
+const GAMES: [&str; 14] = [
     "monopoly",
     "honour",
     "weapons",
@@ -28,6 +29,9 @@ const GAMES: [&str; 11] = [
     "debt",
     "history",
     "signal",
+    "synchrony",
+    "channel",
+    "lifecycle",
 ];
 
 fn write_csv_monopoly(w: &mut impl Write) -> io::Result<()> {
@@ -264,6 +268,75 @@ fn write_csv_signal(w: &mut impl Write) -> io::Result<()> {
     Ok(())
 }
 
+fn write_csv_synchrony(w: &mut impl Write) -> io::Result<()> {
+    writeln!(
+        w,
+        "regime,coupling,forcing,order_parameter,phase_pr,full_state_pr,analytic_pr,cooperation,welfare"
+    )?;
+    for r in synchrony::sweep() {
+        writeln!(
+            w,
+            "{},{:.4},{:.4},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6}",
+            r.regime,
+            r.coupling,
+            r.forcing,
+            r.order_parameter,
+            r.phase_pr,
+            r.full_state_pr,
+            r.analytic_pr,
+            r.cooperation,
+            r.welfare
+        )?;
+    }
+    Ok(())
+}
+
+fn write_csv_channel(w: &mut impl Write) -> io::Result<()> {
+    writeln!(
+        w,
+        "num_channels,drive,analytic_throughput,sim_throughput,evacuation_time,overflow,apparent_cost_ratio,jammed"
+    )?;
+    for r in channel::sweep() {
+        writeln!(
+            w,
+            "{},{:.4},{:.6},{:.6},{:.4},{:.4},{:.6},{}",
+            r.num_channels,
+            r.drive,
+            r.analytic_throughput,
+            r.sim_throughput,
+            r.evacuation_time,
+            r.overflow,
+            r.apparent_cost_ratio,
+            r.jammed
+        )?;
+    }
+    Ok(())
+}
+
+fn write_csv_lifecycle(w: &mut impl Write) -> io::Result<()> {
+    writeln!(
+        w,
+        "time,rule_age,drift,welfare_gap,strict_welfare,grease_welfare,break_welfare,politics_welfare,corruption_share,regime"
+    )?;
+    for r in lifecycle::sweep() {
+        writeln!(
+            w,
+            "{:.4},{:.4},{:.4},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{}",
+            r.time,
+            r.rule_age,
+            r.drift,
+            r.welfare_gap,
+            r.strict_welfare,
+            r.grease_welfare,
+            r.break_welfare,
+            r.politics_welfare,
+            r.corruption_share,
+            r.regime
+        )?;
+    }
+    Ok(())
+}
+
 fn write_game_csv(game: &str, w: &mut impl Write) -> Result<(), Box<dyn std::error::Error>> {
     match game {
         "monopoly" => write_csv_monopoly(w)?,
@@ -277,6 +350,9 @@ fn write_game_csv(game: &str, w: &mut impl Write) -> Result<(), Box<dyn std::err
         "debt" => write_csv_debt(w)?,
         "history" => write_csv_history(w)?,
         "signal" => write_csv_signal(w)?,
+        "synchrony" => write_csv_synchrony(w)?,
+        "channel" => write_csv_channel(w)?,
+        "lifecycle" => write_csv_lifecycle(w)?,
         _ => return Err(format!("unknown game '{game}'\n{USAGE}").into()),
     }
     w.flush()?;
@@ -344,6 +420,18 @@ fn run_eval(game: &str) -> Result<(), Box<dyn std::error::Error>> {
         "signal" => {
             let input: signal::SignalInput = read_json()?;
             write_json(&signal::evaluate(input)?)
+        }
+        "synchrony" => {
+            let input: synchrony::SynchronyInput = read_json()?;
+            write_json(&synchrony::evaluate(input)?)
+        }
+        "channel" => {
+            let input: channel::ChannelInput = read_json()?;
+            write_json(&channel::evaluate(input)?)
+        }
+        "lifecycle" => {
+            let input: lifecycle::LifecycleInput = read_json()?;
+            write_json(&lifecycle::evaluate(input)?)
         }
         _ => Err(format!("unknown game '{game}'\n{USAGE}").into()),
     }

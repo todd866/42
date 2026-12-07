@@ -2,13 +2,13 @@
 
 **9/4 is the maths, 42 is the meaning-of-life layer.**
 
-**Status (v0.2.0):** Built directly on top of upstream [`nine-fourths`](https://github.com/todd866/nine-fourths/tree/v2026.12.07-42) (tag `v2026.12.07-42`, Lake package `whole` at `lean/mathlib`).
+**Status (v0.3.0):** Built directly on top of upstream [`nine-fourths`](https://github.com/todd866/nine-fourths/tree/v2026.12.07-42) (tag `v2026.12.07-42`, Lake package `whole` at `lean/mathlib`).
 
 If `9/4` is the mathematical layer of this research programme, `42` is the meaning-of-life layer: the spiritual, religious, ethical, ontological, legal, and political-economy structure of social life, formalised in Lean 4 and game theory.
 
-The central thesis is a two-sided discipline. First, a large share of human social, ethical, legal, and religious structure is genuinely **low-dimensional**: partitions of individuals into nested groups, enforcement budgets, honour thresholds, costly badges, scapegoating incentives under debt stress, political religions, authority gradients, layered decision stacks, dimension-limited readouts, mission command, append-only audit logs, command vetoes, deontic and contrary-to-duty override rules, informed-consent codes, and AI guardrail taxonomies. Those low-dimensional structures can be stated cleanly and checked mechanically in Lean 4. Second, the formalism makes explicit **where the high-dimensional whole that we cannot measure exists**. The whole enters here as an object the formalism refers to, bounds from outside, and proves no finite low-dimensional rule set can capture, while refusing to pretend that a finite definition can exhaust it.
+The central thesis is a two-sided discipline. First, a large share of human social, ethical, legal, and religious structure is genuinely **low-dimensional**: partitions of individuals into nested groups, enforcement budgets, honour thresholds, costly badges, scapegoating incentives under debt stress, political religions, authority gradients, layered decision stacks, coupled synchrony and channel capacity, rule lifecycles and informal workarounds, pedagogical projections in religious legal reasoning, dimension-limited readouts, mission command, append-only audit logs, command vetoes, deontic and contrary-to-duty override rules, informed-consent codes, and AI guardrail taxonomies. Those low-dimensional structures can be stated cleanly and checked mechanically in Lean 4. Second, the formalism makes explicit **where the high-dimensional whole that we cannot measure exists**. The whole enters here as an object the formalism refers to, bounds from outside, and proves no finite low-dimensional rule set can capture, while refusing to pretend that a finite definition can exhaust it.
 
-The **relationships between the two** — in a category-theory sense, the projections, partitions, factorisations, pullbacks, functors, and failure modes connecting a low-dimensional rule or readout to a high-dimensional whole — are the subject of this repository. Every module keeps players strictly as individuals (groups enter only as partition cells with structural parameters, never as primitive identity agents) and marks every empirical, literary, or historical identification explicitly as a **CONJECTURE** (`ClaimStatus.conjecture`) rather than a theorem.
+The **relationships between the two** — in a category-theory sense, the projections, partitions, factorisations, pullbacks, functors, and failure modes connecting a low-dimensional rule or readout to a high-dimensional whole — are the subject of this repository. Every module keeps players strictly as individuals (groups enter only as partition cells with structural parameters, never as primitive identity agents) and marks every empirical, literary, scriptural, or historical identification explicitly as a **CONJECTURE** (`ClaimStatus.conjecture`) rather than a theorem.
 
 Machine-checked Lean proofs also serve as an exact, inspectable signal for AI judgement on the low-dimensional structure of ethics, law, and governance, while marking where formal rules stop. A further stage for AI would require capturing the high-dimensional sense directly; that likely requires consciousness, which is not on the near horizon. In the meantime, getting the low-dimensional layer right — and knowing where its boundary sits — is concrete engineering work.
 
@@ -16,7 +16,7 @@ Machine-checked Lean proofs also serve as an exact, inspectable signal for AI ju
 
 ## Upstream Dependency (`nine-fourths`)
 
-`42` imports its mathematical foundation directly from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths/tree/v2026.12.07-42) at tag **`v2026.12.07-42`** (`lean/lakefile.toml` requires Lake package `whole` with `subDir = "lean/mathlib"`). The shared foundation — `Whole.*`, `Unification.Landauer`, `Unification.TimeFromReversibleWhole`, `Unification.Alignment.Readout`, `Unification.Anthro.{Price,Nested,ErrorManagement}`, `Unification.Signalling.{Classical,Record,SelfOpaque}`, and `Unification.Engine.{Performativity,PublicPrediction}` — lives upstream in `nine-fourths` and is no longer duplicated here.
+`42` imports its mathematical foundation directly from [`todd866/nine-fourths`](https://github.com/todd866/nine-fourths/tree/v2026.12.07-42) at tag **`v2026.12.07-42`** (`lean/lakefile.toml` requires Lake package `whole` with `subDir = "lean/mathlib"`). The shared foundation — `Whole.*`, `Unification.Landauer`, `Unification.TimeFromReversibleWhole`, `Unification.Alignment.Readout`, `Unification.{AlignmentArrow,OrderParameter,NeuroMeasure,TwoOscillatorLock,WeakEntrainment}`, `Unification.Anthro.{Price,Nested,ErrorManagement}`, `Unification.Signalling.{Classical,Record,SelfOpaque}`, and `Unification.Engine.{Performativity,PublicPrediction}` — lives upstream in `nine-fourths` and is no longer duplicated here.
 
 ---
 
@@ -27,17 +27,17 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 | Library (`lean/`) | Substantive Modules | Declarations | Theorems | Kernel Constants | Focus |
 |---|---:|---:|---:|---:|---|
 | `Signalling` | 3 | 104 | 72 | 192 | Resolution-indexed signalling & thermodynamic honesty |
-| `Anthro` | 17 | 792 | 320 | 1,681 | Badges, Political Economy (11 modules + Tiers), Honour Swarm (4 modules incl. Certified Compression) |
+| `Anthro` | 23 | 1,120 | 465 | 2,308 | Badges, Political Economy (14 modules + Tiers), Religious Law (3 modules), Honour Swarm (4 modules incl. Certified Compression) |
 | `Ethics` | 6 | 242 | 138 | 413 | Modal/deontic SSE, Åqvist E & Carmo–Jones DDL, I/O logic, Gewirth PGC (BSD AFP port), Gödel–Scott ontological proof, `42` bridge |
 | `FortyTwo` | 33 | 1,952 | 534 | 4,461 | Guardrails, DebtOverride, Corpus, 13 Literature works, 4 Medicolegal Law modules, 8 Cross-Domain Bridge & Functor modules (6 domains), 3 Structural Catalogue modules |
-| **Total (`42` v0.2.0)** | **59** | **3,090** | **1,064** | **6,747** | **65 `.lean` files (incl. 4 aggregators + 2 audit scripts); standard axioms only, 0 unexpected** |
+| **Total (`42` v0.3.0)** | **65** | **3,418** | **1,209** | **7,374** | **72 `.lean` files (incl. 5 aggregators + 2 audit scripts); standard axioms only, 0 unexpected** |
 
 ---
 
 ## Repository Layout
 
-- `lean/` — Standalone Lean 4 / Mathlib project (`FortyTwo`, pinned to Lean `v4.36.0`, requiring `whole` from `nine-fourths@v2026.12.07-42`), containing `Signalling/`, `Anthro/`, `Ethics/` (including `NOTICE` and `ETHICS_PRIOR_ART.md`), `FortyTwo/`, root aggregator `FortyTwo.lean`, exhaustive axiom auditor `FortyTwoAudit.lean`, and `verify.sh`.
-- `rust/` — Standalone Cargo workspace containing `political-economy` (CLI binary `pe`, 51 Lean golden vectors across all 11 modules + repeated-history honour), `honour-swarm` (CLI binary `swarm`, 18 Lean golden vectors + SHA-256/HMAC certified compression + `gp-demo`), and `published-papers` (exact rational support).
+- `lean/` — Standalone Lean 4 / Mathlib project (`FortyTwo`, pinned to Lean `v4.36.0`, requiring `whole` from `nine-fourths@v2026.12.07-42`), containing `Signalling/`, `Anthro/` (`Badge`, `PoliticalEconomy/`, `Religion/`, `Swarm/`), `Ethics/` (including `NOTICE` and `ETHICS_PRIOR_ART.md`), `FortyTwo/`, root aggregator `FortyTwo.lean`, exhaustive axiom auditor `FortyTwoAudit.lean`, and `verify.sh`.
+- `rust/` — Standalone Cargo workspace containing `political-economy` (CLI binary `pe`, 63 Lean golden vectors across all 14 modules + repeated-history honour, 14 CSV sweeps, 14 SVG figures), `religion-objectives` (CLI binary `ro`, 20 Lean golden vectors across 5 evaluators, 4 CSV sweeps), `honour-swarm` (CLI binary `swarm`, 18 Lean golden vectors + SHA-256/HMAC certified compression + `gp-demo`), and `published-papers` (exact rational support).
 - `LITERATURE.md` — Formal game-theoretic readings of 12 classic literary works (explicitly labelled **CONJECTURE**, with limits stated for each).
 - `UNIFICATION.md` — One shared Lean structure (`WholeWithReadouts`) and functor (`WholeMorphism`) unifying six domains: quantum measurement, aviation safety, ethics/guardrails, historiography, immune surveillance, and complex-systems ageing.
 - `STRUCTURE_CATALOGUE.md` — Structural motif catalogue and opaque-trial matching analysis.
@@ -55,10 +55,10 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 - **`Signalling.PhysicsLinks.Honesty`** — Links Spence–Grafen signalling (`Unification.Signalling.Classical`) to Clausius/Landauer irreversibility (`Unification.Landauer`): fully retractable signals carry zero heat floor and pool, whereas irreversible one-bit commitments carry at least `k_B T ln 2`.
 - **`Signalling.Resolution` & `Signalling.ByResolution`** — Variable-resolution self-knowledge, stationary character entropy versus step-to-step trajectory entropy rate, and how sunk-cost commitments lower the rate bound while leaving trajectory freedom open.
 
-### Badges, Political Economy, and Honour Swarm (`Anthro.*`, importing `Unification.Anthro.*` from `nine-fourths`)
+### Badges, Political Economy, Religious Law, and Honour Swarm (`Anthro.*`, importing `Unification.Anthro.*` from `nine-fourths`)
 
 - **`Anthro.Badge`** — Cell-level membership badges versus noisy cues on a finite partition: avoided misclassification costs `(1 - q) * e * cFP`, adoption thresholds, Spence–Grafen separating windows, and antitone encounter overlap under partition refinement.
-- **`Anthro.PoliticalEconomy.*`** (12 modules — see also [`lean/Anthro/PoliticalEconomy/README.md`](lean/Anthro/PoliticalEconomy/README.md)):
+- **`Anthro.PoliticalEconomy.*`** (15 modules — `Tiers` + Parts 1–3, modules 1–14; see also [`lean/Anthro/PoliticalEconomy/README.md`](lean/Anthro/PoliticalEconomy/README.md)):
   - `Tiers` — Shared five-tier polity (`individual ≤ unit ≤ band ≤ community ≤ state`) built on `Unification.Anthro.Nested.MultilevelSociety`.
   - `Monopoly` — Enforcement conservation, tier relocation, and exact realized-violence delta `e_state * (κ * v_lower - v_state)`.
   - `HonourCulture` — Institutional legitimacy/reliability thresholds plus Part 2 history-predicate honour (`IsHonourable` over full histories and iterated belief hierarchies, Myhill–Nerode non-finiteness).
@@ -71,6 +71,13 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
   - `DebtCodeLayer` (Part 2) — Stranger credit thresholds, scalar-debt distortion of multidimensional obligations, interior enforcement optimum, optimal clean-slate jubilee cadence `T* = √(2 * cReset / (κ * δ))`, and stigmatised specialist castes.
   - `HistoryStack` (Part 2) — Five-tier agrarian-to-modern code-layer stack bridged to `Unification.Engine.{Performativity,PublicPrediction}` (`2^k` reflexive branches, credit vs bullion regimes).
   - `VoluntarySignal` (Part 2) — Voluntary feature-forgoing separation vs enforced universal mandates that pool signals and transfer cost onto exposed non-choosers.
+  - `SynchronyPrimitive` (Part 3) — Synchrony as the coordination primitive bridged to `Unification.{AlignmentArrow,OrderParameter,NeuroMeasure,TwoOscillatorLock,WeakEntrainment}`: interior partial-synchrony welfare optimum versus forced phase lock compressing effective state dimension.
+  - `ChannelSaturation` (Part 3) — Finite channel capacity, faster-is-slower jamming overflow above critical drive, Landauer dissipation link (`Unification.Landauer`), and parallel multi-channel relief.
+  - `RuleLifecycle` (Part 3) — Three-stage lifecycle of fixed rules under world drift (aligned youth, middle informal-override / "grease" regime, terminal breakdown), dimensionless age scaling `v * τ`, clean-slate resets, and continuous political adjustment.
+- **`Anthro.Religion.*`** (3 substantive modules + `Anthro.Religion` aggregator — see also [`lean/Anthro/Religion/README.md`](lean/Anthro/Religion/README.md) and [`rust/religion-objectives/RESULTS.md`](rust/religion-objectives/RESULTS.md)):
+  - `UndefinedGood` — Undefined-good primitive (`g₀` / `good`), non-exhaustion by any finite projection family, monotone/strict shrinking of consistent regions and curriculum residuals without finite arrival, and the finger-for-moon authority-gradient trap (reusing `RulesAndGood` and `AuthorityGradient`).
+  - `RulingsAndDrift` — Circumstance-dependent optimal rulings from fixed pedagogical projection weights, exact bridge to `RuleLifecycle.strictRuleWelfare`, drift decay of frozen codes versus informal workarounds, and active interpretive override (*ijtihād* counterfactual, citing Hallaq 1984 on the historiographical debate).
+  - `ClassicalPilots` — Uncontested classical pilots (Ramadan fasting *rukhṣah*, shortened travel prayer *qaṣr al-ṣalāh*), Christian rule-code compressions (Matthew 22:37–40; Augustine *In epistulam Ioannis* 7.8), and Talmudic structures (*Mishnah Eduyot* 1:5 minority preservation; *Bavli Sanhedrin* 21b / Maimonides *Guide* III.26 *taʿamei ha-mitzvot* exposed-definition override risk); formalises each tradition's own reasoning structure without issuing rulings on contested questions, with all textual mappings tagged `ClaimStatus.conjecture`.
 - **`Anthro.Swarm.*`** (4 modules — see also [`rust/honour-swarm/RESULTS.md`](rust/honour-swarm/RESULTS.md)):
   - `Readout` — Sharp `d`-feature readout MSE floor and strict cost of banning noticing.
   - `MissionCommand` — Honour dispositions over histories, ontology-summary commander directives, forgery breakdown, and `AppendOnlyLog` recovery.
@@ -127,10 +134,11 @@ Requires a Rust toolchain supporting edition 2024.
 cargo test --locked --manifest-path rust/Cargo.toml
 ```
 
-Run the political-economy and honour-swarm simulators directly:
+Run the political-economy, religion-objectives, and honour-swarm simulators directly:
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --bin pe -- sweep all --out /tmp/pe-sweeps
+cargo run --manifest-path rust/Cargo.toml --bin ro -- sweep all --out /tmp/ro-sweeps
 cargo run --manifest-path rust/Cargo.toml --bin swarm -- sweep --steps 1000 --seed 20261207 --out /tmp/swarm-sweep.csv
 cargo run --manifest-path rust/Cargo.toml --bin swarm -- gp-demo
 ```

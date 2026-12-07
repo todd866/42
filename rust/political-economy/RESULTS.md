@@ -3,7 +3,7 @@
 Generated directly from `pe sweep all --out rust/political-economy/sweeps` and
 plotted by `rust/political-economy/scripts/plot_sweeps.py`. Every underlying exact
 evaluator (`pe eval <game>`) matches the Lean 4 golden export
-(`tests/golden/political_economy_ref.json`, 51 cases across all 11 modules plus
+(`tests/golden/political_economy_ref.json`, 63 cases across all 14 modules plus
 `honour_repeated`) with exact rational equality and `< 1e-12` floating-point agreement.
 All empirical identifications below remain **CONJECTURE**.
 
@@ -22,6 +22,9 @@ All empirical identifications below remain **CONJECTURE**.
 | 9 | Debt as a code layer | `debt.csv` (30 rows) | With `g = 8, κ = 1, δ = 0.5, cReset = 18, H = 40`, never resetting drops average welfare to `-1.75`; periodic clean-slate jubilees peak at `T* = √72 ≈ 8.485` (`W = +4.00` at `T ∈ {8, 9}`), while resetting every period (`T = 1`) collapses welfare to `-10.00`. Paired enforcement welfare (`M = 9, c = 1`) peaks uniquely at `s* = 2.0` (`W = 4.00`). | `09_debt_jubilee_optimum.svg` |
 | 10 | History as a stack of code layers | `history.csv` (33 rows) | With `obs = L = 0.85, cBull = 6, army = 1, S = 10`, virtual credit beats bullion at low violence (`v = 0.1`) for `q ≤ 0.2` (`+1.50` to `+0.20`), flipping to bullion for `q ≥ 0.3` (`-0.45` to `-5.00`) and everywhere at `v ≥ 0.4`. Reflexive equilibrium branches double per performative layer (`1 → 2 → 4 → 8 → 16` across depths `0..4`). On Graeber's 5 eras (**CONJECTURE**), the base model fits Eras 1–4 and explicitly misfits Era 5 (Post-1971), which flips to virtual credit once the stacked institutional clearing layer (`inst_coverage = 0.9`) is active. | `10_history_regime_stack.svg` |
 | 11 | Voluntary signal vs enforced rule | `signal.csv` (45 rows) | At `ΔI = 5, S = 4`, insulated types (`λ ≤ 0.6`) voluntarily signal (`W = +3.0` at `λ = 0.2`) while exposed types (`λ ≥ 0.8`) opt out at `W = 0.0`. Under a universal mandate, separation vanishes (`pooling`) and net welfare drops linearly with exposure (`-1.0` at `λ = 0.2` to `-10.0` at `λ = 2.0` and `-15.0` at `λ = 3.0`), creating a `+13.0` luxury-belief welfare gap at `(λ_H = 0.2, λ_L = 2.0)`. | `11_voluntary_vs_mandated_signal.svg` |
+| 12 | Synchrony as the primitive | `synchrony.csv` (34 rows) | Simulating `N = 24` coupled oscillators with `d = 3` internal modes each (Lorentzian natural frequencies, `γ = 0.6`): voluntary coupling peaks in the interior partial-synchrony window (`K = 1.75`, `r = 0.437`, `phase_pr = 5.51`, `full_state_pr = 9.96`, `W = +23.82`). Escalating external forcing at `K = 1.0` (`F: 0 → 8.0`) drives coherence toward lock (`r = 0.909`), squeezes `phase_pr` from `7.99` to `1.22` and `full_state_pr` from `10.05` to `4.26`, and pushes welfare to `-25.14`. | `12_synchrony_dimension_vs_forcing.svg` |
+| 13 | Channel saturation & jamming | `channel.csv` (60 rows) | At `C = 4, u_crit = 4` (`N = 120` agents), single-channel throughput peaks at `U = 4` (`T = 4.00`, evacuation `30.0s`) and enters the faster-is-slower regime above `U = 4`: raising drive to `U = 10` cuts throughput to `2.76` (`43.5s`, apparent cost ratio `1.50`) and `U = 16` further slows exit. Splitting the same drive across `m = 4` parallel channels eliminates overflow up to `U = 16` and raises realized throughput at `U = 10` from `2.76` to `14.12` (`8.5s`, `> 5×` faster). | `13_channel_saturation_jam_and_fix.svg` |
+| 14 | Rule lifecycle & corruption | `lifecycle.csv` (37 rows) | With `W_0 = 10, κ = 1, v = 0.25, cInf = 12, cBreak = 6, p = 0.5, cPol = 1`, a young rule (`t ≤ 9`) starts at `W = 10.0, φ* = 0`. In the middle grease-empire regime (`t = 10..13`), strict enforcement drops below the break threshold (`W_strict = 3.75 → -0.56 < 4.0`) while informal override holds welfare above `4.0` (`5.89 → 4.38`, `φ* = 0.34 → 0.47`). Past `t = 14`, even optimal corruption falls below `4.0` (`1.20` at `t = 23`, `φ* = 0.73`). Resetting at `t = 24` drops corruption back to `0.00` and restores `W = 10.0`, while continuous politics holds `W = 8.75` throughout. | `14_rule_lifecycle_corruption_reset.svg` |
 
 ## Part 2 Module 2 Upgrade Note (`honour_repeated`)
 
@@ -45,3 +48,6 @@ state enforcement (`L = r = 1, sPen = 8`) eliminates the equilibrium (`margin = 
 ![Module 9: Debt as a code layer](figures/09_debt_jubilee_optimum.svg)
 ![Module 10: History as a stack of code layers](figures/10_history_regime_stack.svg)
 ![Module 11: Voluntary signal versus enforced rule](figures/11_voluntary_vs_mandated_signal.svg)
+![Module 12: Synchrony as the primitive](figures/12_synchrony_dimension_vs_forcing.svg)
+![Module 13: Channel saturation and faster-is-slower jamming](figures/13_channel_saturation_jam_and_fix.svg)
+![Module 14: Rule lifecycle, corruption, and post-reset recovery](figures/14_rule_lifecycle_corruption_reset.svg)

@@ -1,9 +1,9 @@
 # Political Economy in Lean 4 and Rust
 
-Machine-checked formalizations of eleven multilevel political-economy modules under
-`Unification.Anthro.PoliticalEconomy.*` (1,061 declarations, 382 theorems, standard
+Machine-checked formalizations of fourteen multilevel political-economy modules under
+`Unification.Anthro.PoliticalEconomy.*` (1,306 declarations, 538 theorems, standard
 axioms `[propext, Classical.choice, Quot.sound]` only), paired with an exact rational
-and simulation crate in `rust/political-economy` (CLI binary `pe`, 51 Lean-verified
+and simulation crate in `rust/political-economy` (CLI binary `pe`, 63 Lean-verified
 golden vectors). Every module rests on a
 five-tier chain of nested partitions of individuals (`individual ≤ unit ≤ band ≤
 community ≤ state`, instantiated as `Polity s := Nested.MultilevelSociety s 4` in
@@ -341,6 +341,132 @@ linking this asymmetric status-vs-exposure transfer to Rob Henderson's "luxury b
 
 ---
 
+## Module 12: Synchrony as the Primitive (`SynchronyPrimitive.lean`)
+
+Rebuilds costly signalling from a coupled-oscillator primitive: each individual carries a
+collective ritual/movement phase `θ_i`, heterogeneous natural frequency `ω_i` (natural
+variation, never noise), and `d` internal degrees of freedom (`CoupledIndividual d`),
+reusing `AlignmentArrow.kuramotoField`, `AlignmentArrow.orderParamSq`,
+`AlignmentArrow.FullPhaseAlignment`, `OrderParameter.orderParameter`,
+`NeuroMeasure.prMatrix` / `prVec`, `TwoOscillatorLock.adler_fixed_point_iff`, and
+`WeakEntrainment.adler_no_lock`.
+(a) `payoff_projection_loses_internal_modes`, `sync_projects_to_weapons_badges_separating`,
+`sync_full_retraction_destroys_separation`, `sync_projects_to_strictness_screening`,
+`sync_projects_to_code_welfare_optimum`, `sync_projects_to_voluntary_signal_separating`,
+and `sync_mandate_destroys_separation` prove that projecting synchrony onto a 1D payoff
+axis (`B * r - cType * K`) discards internal degrees of freedom while recovering the
+signalling theorems of Modules 3 (`WeaponsBadges`), 5 (`PoliticalReligion`), and 11
+(`VoluntarySignal`) as direct corollaries.
+(b) `equiCorr_prMatrix_eq`, `equiCorr_prVec_eq`, `full_phase_lock_pr_eq_one`,
+`phaseCorrMatrix_pr_eq_one_of_fullAlignment`, `partial_sync_pr_gt_one`,
+`syncEffectiveDim_strictAnti`, `partial_sync_pr_strictly_above_threshold`, and
+`partial_sync_retains_internal_dimension` prove that the participation ratio
+`N / (1 + (N - 1) * r^2)` equals `1` at full phase-lock (`r = 1` or
+`FullPhaseAlignment θ`) and stays strictly above `1` (exceeding any threshold `M` with
+`M * r^2 < 1` at large `N`, plus retained internal modes) under partial synchrony.
+(c) `forcedKuramoto_divergence`, `forcedKuramoto_divergence_at_lock`,
+`strong_forcing_locks_all_individuals`, `strong_forcing_squeezes_phase_spread`,
+`weak_voluntary_preserves_variation`, `imposed_lock_rebuilds_module6_total_rule`,
+`uncoupled_extreme_rebuilds_module6_unconstrained_agency`, and
+`imposed_lock_collapses_behaviours_to_one` prove that external forcing
+`F * sin (ψ - θ_i)` drives every individual into phase lock and removes internal
+variation, rebuilding Module 6's override-removed rule (`a = 0`) as full phase-lock
+(`r = 1`), whereas weak voluntary coupling preserves individual dynamics.
+(d) `syncWelfare_diff_from_optimum`, `optimalCoherence_strictly_partial`,
+`sync_good_region_is_partial_synchrony`, `optimalCoupling_pos`,
+`syncCouplingWelfare_unique_interior_optimum`, and `good_optimum_preserves_high_dimension`
+prove that the positive-welfare good region is strictly partial synchrony (`0 < r < 1`),
+achieved uniquely at finite positive coupling `K* > 0` with effective dimension strictly
+above `1`.
+(e) `escalating_forcing_coherence_strictMono`, `escalating_forcing_overshoots_partial_sync`,
+`escalating_forcing_turns_welfare_negative`, and
+`escalating_forcing_squeezes_dimension_toward_one` prove that escalating mass-rally
+forcing `F_n = F₀ + n * ΔF` overshoots `r*`, drives welfare negative, and squeezes
+effective dimension arbitrarily close to `1`.
+**CONJECTURE** (`durkheimMcNeillWiltermuthConjecture`, `chimeraPartialSyncConjecture`,
+`massRallyForcingConjecture`): identifying collective effervescence (Durkheim 1912),
+muscular bonding (McNeill 1995), synchronous cooperation (Wiltermuth & Heath 2009),
+chimera partial synchrony (Kuramoto 1975, 1984; Abrams & Strogatz 2004), and fascist mass
+rallies (Gentile 1990) with these equations is explicitly tagged `ClaimStatus.conjecture`.
+
+---
+
+## Module 13: Channel Saturation and Faster-is-Slower Jamming (`ChannelSaturation.lean`)
+
+Models upstream high-dimensional sources with total entropy rate `H = ∑_i h_i` forced
+through a shared low-capacity channel (slogan, salute, badge, ritual, exit) of Shannon
+capacity `C` with `H ≫ C`.
+(a) `overflowRate_eq_sub`, `excessRatio_eq_load_sub_one`, `excessRatio_strictMono_load`,
+`dissipatedFraction_strictMono_load`, `overflowHeat_strictMono_upstream` (reusing
+`Unification.Landauer.ThermalBath`), and `channel_observer_reads_overflow_as_signalling_cost`
+prove that dissipated excess grows strictly with `H / C` (and carries a strictly rising
+Landauer heat floor), that an observer of the channel alone cannot distinguish pure
+bottleneck overflow (`designWaste = 0`) from intentionally designed costly signalling,
+and that widening `C` to `H` eliminates the apparent cost without changing upstream
+preferences (cost = overflow, not design).
+(b) `jamThroughput_shortfall`, `jamThroughput_unique_peak`,
+`jamThroughput_strictMono_below_threshold`, `faster_is_slower_above_threshold`,
+`jamDissipated_strictMono_above_threshold`, and
+`jamThroughput_arbitrarily_small_under_panic` prove that
+`jamThroughput C uCrit u = 2 * C * uCrit * u / (uCrit^2 + u^2)` peaks uniquely at
+`u = uCrit` (`T = C`) and enters a strict faster-is-slower regime for all `u > uCrit`,
+where higher push drive strictly reduces throughput toward `0` while escalating wasted
+dissipation.
+(c) `multiChannel_overflow_strictAnti`, `multiChannel_eliminates_overflow`,
+`multiChannel_relieves_jam`, `multiChannel_restores_full_capacity`,
+`multilevel_tiers_restore_throughput`, and `polity_cell_channels_eliminate_overflow`
+(reusing `Polity.sum_eq_sum_tier_parts`) prove that adding parallel channels or routing
+across the five nested tiers of `Polity s` restores throughput and eliminates overflow
+without reducing any individual's upstream complexity `h_i`.
+**CONJECTURE** (`escapePanicChannelConjecture`, `sloganBottleneckConjecture`): mapping
+escape-panic exit arching (Helbing, Farkas & Vicsek 2000) and slogan/salute/ritual
+bottlenecks onto this throughput law is explicitly tagged `ClaimStatus.conjecture`.
+
+---
+
+## Module 14: Rule Lifecycle, Corruption, and Politics (`RuleLifecycle.lean`)
+
+Models a rule code fixed at introduction (`r₀ = θ₀`, optimal at `τ = 0`) while the world
+drifts at rate `v > 0` (`δ = v * τ`).
+- **Drift-driven welfare gap (`rule_good_at_introduction`, `ruleWelfareGap_eq`,
+  `strictRuleWelfare_links_module6`, `welfareGap_strictMono_drift`,
+  `fixed_rule_degenerates_to_negative_welfare`):** aligned rules start at positive
+  welfare `W₀ > 0`, but the gap `κ * δ^2` (directly bridging Module 6's
+  `multilevelWelfare_diff_from_optimum`) grows strictly with drift and eventually turns
+  strict enforcement strictly negative.
+- **Corruption as informal override (`informalWelfare_diff_from_optimum`,
+  `greaseWelfare_eq_sub_loss`, `corruptionShare_bounds`, `corruptionShare_strictMono_drift`,
+  `corruption_raises_welfare_in_grease_regime`, `grease_vs_sand_threshold`):** routing
+  transaction share `φ` through informal override (personal relationships, *blat*, side
+  payments) yields unique equilibrium corruption `φ*(δ) = κ * δ^2 / (κ * δ^2 + cInf)`,
+  which starts at `0`, rises strictly with the welfare gap, and strictly raises welfare
+  above rigid strict enforcement by `(κ * δ^2)^2 / (κ * δ^2 + cInf) > 0` while formal
+  override is absent (with exact grease-vs-sand extraction threshold).
+- **Three-stage lifecycle and reset crossover (`strict_break_crossover_iff`,
+  `corrupt_empire_break_crossover_iff`, `grease_stretches_empire_middle_regime`,
+  `reset_eliminates_gap_and_corruption`):** young rules beat breaking; in the intermediate
+  grease-empire window (`cBreak < κ * δ^2 < cInf * cBreak / (cInf - cBreak)`), strict
+  enforcement already loses to breaking while corruption holds welfare above `W₀ - cBreak`;
+  beyond the crossover, breaking/resetting the rule strictly improves welfare and drops
+  corruption back to `0`.
+- **Politics as continuous override (`politics_beats_strict_enforcement_and_lowers_corruption`,
+  `politics_dominates_both_strict_and_corrupt`):** continuous bargaining at adjustment
+  rate `p > 0` bounds lag at `v / p`, keeping the gap small, lowering corruption, and
+  dominating both rigid enforcement and informal corruption when bargaining friction is
+  cheaper than grease loss.
+- **Falsifiable prediction (`prediction_corruption_scales_with_dimensionless_age_and_resets`):**
+  equilibrium corruption depends solely on dimensionless rule-set age `v * τ` (rule-set
+  age relative to the rate of change of its world), rises strictly with `τ` and `v`, and
+  falls back to `0` after resets.
+**CONJECTURE** (`greaseRegimeConjecture`, `crickPoliticsConjecture`,
+`graeberBureaucracyConjecture`, `empiricalAgeResetPrediction`): mapping these mechanisms
+to Leff (1964), Huntington (1968), Ledeneva (1998, Soviet *blat*), Scott (1985), Crick
+(1962), and Graeber's analyses of rigid quantified codes (*Debt*, 2011) and impersonal
+bureaucratic rules (*The Utopia of Rules*, 2015, without unverified quotations) is
+explicitly tagged `ClaimStatus.conjecture`.
+
+---
+
 ## Verified References
 
 All journal DOIs, volumes, issues, and page ranges below were verified against OpenAlex
@@ -375,3 +501,15 @@ on 7 December 2026; book monographs are cited by author, title, publisher, and y
 27. **Hudson, M. (1993).** *The Lost Tradition of Biblical Debt Cancellations* (Henry George School of Social Science); **Hudson, M. & Van De Mieroop, M., eds. (2002).** *Debt and Economic Renewal in the Ancient Near East* (CDL Press); **Hudson, M. (2018).** *...and Forgive Them Their Debts: Lending, Foreclosure and Redemption from Bronze Age Finance to the Jubilee Year.* ISLET-Verlag.
 28. **MacKenzie, D. (2006).** *An Engine, Not a Camera: How Financial Models Shape Markets.* MIT Press. doi `10.7551/mitpress/9780262134606.001.0001`.
 29. **Simon, H. A. (1954).** Bandwagon and Underdog Effects and the Possibility of Election Predictions. *Public Opinion Quarterly* **18**(3), 245–253. doi `10.1086/266513`.
+30. **Abrams, D. M. & Strogatz, S. H. (2004).** Chimera States for Coupled Oscillators. *Physical Review Letters* **93**, 174102. doi `10.1103/PhysRevLett.93.174102`.
+31. **Crick, B. (1962).** *In Defence of Politics.* Weidenfeld & Nicolson.
+32. **Durkheim, É. (1912).** *Les formes élémentaires de la vie religieuse* (*The Elementary Forms of Religious Life*). Félix Alcan.
+33. **Graeber, D. (2015).** *The Utopia of Rules: On Technology, Stupidity, and the Secret Joys of Bureaucracy.* Melville House.
+34. **Helbing, D., Farkas, I. & Vicsek, T. (2000).** Simulating dynamical features of escape panic. *Nature* **407**(6803), 487–490. doi `10.1038/35035023`.
+35. **Huntington, S. P. (1968).** *Political Order in Changing Societies.* Yale University Press.
+36. **Kuramoto, Y. (1975).** Self-entrainment of a population of coupled non-linear oscillators. In H. Araki (ed.), *International Symposium on Mathematical Problems in Theoretical Physics*, Lecture Notes in Physics **39**, 420–422, Springer; **Kuramoto, Y. (1984).** *Chemical Oscillations, Waves, and Turbulence.* Springer-Verlag.
+37. **Ledeneva, A. V. (1998).** *Russia's Economy of Favours: Blat, Networking and Informal Exchange.* Cambridge University Press.
+38. **Leff, N. H. (1964).** Economic Development Through Bureaucratic Corruption. *American Behavioral Scientist* **8**(3), 8–14. doi `10.1177/000276426400800303`.
+39. **McNeill, W. H. (1995).** *Keeping Together in Time: Dance and Drill in Human History.* Harvard University Press.
+40. **Scott, J. C. (1985).** *Weapons of the Weak: Everyday Forms of Peasant Resistance.* Yale University Press.
+41. **Wiltermuth, S. S. & Heath, C. (2009).** Synchrony and Cooperation. *Psychological Science* **20**(1), 1–5. doi `10.1111/j.1467-9280.2008.02253.x`.
