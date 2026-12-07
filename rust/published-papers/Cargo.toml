@@ -1,0 +1,13 @@
+[package]
+name = "published-papers"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Zero-dependency Rust computational mirror of Ian Todd's published papers, bit-checked against Lean 4 golden vectors in Published.*."
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="100%" height="100%" fill="#faf9f6"/>
+<text x="68" y="25" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1c1917">Module 8: Layered Stack Dominance (between_var=20, eGFR CONJECTURE)</text>
+<rect x="68" y="42" width="548" height="266" fill="#ffffff" stroke="#d6d3d1"/>
+<line x1="68" y1="308.0" x2="616" y2="308.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="312.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">176.20</text>
+<line x1="68.0" y1="42" x2="68.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="68.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.00</text>
+<line x1="68" y1="241.5" x2="616" y2="241.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="245.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">189.97</text>
+<line x1="205.0" y1="42" x2="205.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="205.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.06</text>
+<line x1="68" y1="175.0" x2="616" y2="175.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="179.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">203.75</text>
+<line x1="342.0" y1="42" x2="342.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="342.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.12</text>
+<line x1="68" y1="108.5" x2="616" y2="108.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="112.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">217.53</text>
+<line x1="479.0" y1="42" x2="479.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="479.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.19</text>
+<line x1="68" y1="42.0" x2="616" y2="42.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="46.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">231.30</text>
+<line x1="616.0" y1="42" x2="616.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="616.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.25</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="68.0,193.1 177.6,166.6 287.2,140.0 396.8,113.4 506.4,86.9 616.0,60.3"/>
+<line x1="80" y1="55" x2="96" y2="55" stroke="#d97706" stroke-width="2.5"/>
+<text x="102" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">censored truth + applier</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="68.0,156.9 177.6,156.9 287.2,156.9 396.8,156.9 506.4,156.9 616.0,156.9"/>
+<line x1="265" y1="55" x2="281" y2="55" stroke="#dc2626" stroke-width="2.5"/>
+<text x="287" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">unconnected low-D verdicts</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" points="68.0,289.7 177.6,263.1 287.2,236.6 396.8,210.0 506.4,183.4 616.0,156.9"/>
+<line x1="450" y1="55" x2="466" y2="55" stroke="#0f766e" stroke-width="2.5"/>
+<text x="472" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">layered stack</text>
+<text x="342.0" y="348" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c">High-D applier verdict error e_app</text>
+<text x="16" y="175.0" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c" transform="rotate(-90 16 175.0)">Combined loss (truth MSE + verdict cost)</text>
+</svg>

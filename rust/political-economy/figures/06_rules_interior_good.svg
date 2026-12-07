@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="100%" height="100%" fill="#faf9f6"/>
+<text x="68" y="25" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1c1917">Module 6: Multilevel Welfare vs Agency (Both Extremes Collapse)</text>
+<rect x="68" y="42" width="548" height="266" fill="#ffffff" stroke="#d6d3d1"/>
+<line x1="68" y1="308.0" x2="616" y2="308.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="312.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-140.24</text>
+<line x1="68.0" y1="42" x2="68.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="68.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.00</text>
+<line x1="68" y1="241.5" x2="616" y2="241.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="245.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-95.87</text>
+<line x1="205.0" y1="42" x2="205.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="205.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">2.50</text>
+<line x1="68" y1="175.0" x2="616" y2="175.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="179.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-51.50</text>
+<line x1="342.0" y1="42" x2="342.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="342.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">5.00</text>
+<line x1="68" y1="108.5" x2="616" y2="108.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="112.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-7.13</text>
+<line x1="479.0" y1="42" x2="479.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="479.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">7.50</text>
+<line x1="68" y1="42.0" x2="616" y2="42.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="46.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">37.24</text>
+<line x1="616.0" y1="42" x2="616.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="616.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">10.00</text>
+<line x1="68" y1="97.8" x2="616" y2="97.8" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="612" y="93.8" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#dc2626">good-region boundary (W > 0)</text>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="68.0,109.8 95.4,97.4 122.8,87.3 150.2,79.5 177.6,73.8 205.0,70.5 232.4,69.3 259.8,70.5 287.2,73.8 314.6,79.5 342.0,87.3 369.4,97.4 396.8,109.8 424.2,124.4 451.6,141.3 479.0,160.4 506.4,181.7 533.8,205.3 561.2,231.2 588.6,259.3 616.0,289.7"/>
+<line x1="80" y1="55" x2="96" y2="55" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="102" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">theta=0.20</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" points="68.0,134.5 95.4,117.7 122.8,103.1 150.2,90.7 177.6,80.6 205.0,72.7 232.4,67.1 259.8,63.7 287.2,62.6 314.6,63.7 342.0,67.1 369.4,72.7 396.8,80.6 424.2,90.7 451.6,103.1 479.0,117.7 506.4,134.5 533.8,153.6 561.2,175.0 588.6,198.6 616.0,224.5"/>
+<line x1="265" y1="55" x2="281" y2="55" stroke="#0f766e" stroke-width="2.5"/>
+<text x="287" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">theta=0.35</text>
+<polyline fill="none" stroke="#57534e" stroke-width="2" points="68.0,172.8 95.4,151.4 122.8,132.3 150.2,115.4 177.6,100.8 205.0,88.4 232.4,78.3 259.8,70.5 287.2,64.8 314.6,61.5 342.0,60.3 369.4,61.5 396.8,64.8 424.2,70.5 451.6,78.3 479.0,88.4 506.4,100.8 533.8,115.4 561.2,132.3 588.6,151.4 616.0,172.8"/>
+<line x1="450" y1="55" x2="466" y2="55" stroke="#57534e" stroke-width="2.5"/>
+<text x="472" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">theta=0.50</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="68.0,224.5 95.4,198.6 122.8,175.0 150.2,153.6 177.6,134.5 205.0,117.7 232.4,103.1 259.8,90.7 287.2,80.6 314.6,72.7 342.0,67.1 369.4,63.7 396.8,62.6 424.2,63.7 451.6,67.1 479.0,72.7 506.4,80.6 533.8,90.7 561.2,103.1 588.6,117.7 616.0,134.5"/>
+<line x1="80" y1="71" x2="96" y2="71" stroke="#d97706" stroke-width="2.5"/>
+<text x="102" y="74" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">theta=0.65</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="68.0,289.7 95.4,259.3 122.8,231.2 150.2,205.3 177.6,181.7 205.0,160.4 232.4,141.3 259.8,124.4 287.2,109.8 314.6,97.4 342.0,87.3 369.4,79.5 396.8,73.8 424.2,70.5 451.6,69.3 479.0,70.5 506.4,73.8 533.8,79.5 561.2,87.3 588.6,97.4 616.0,109.8"/>
+<line x1="265" y1="71" x2="281" y2="71" stroke="#dc2626" stroke-width="2.5"/>
+<text x="287" y="74" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">theta=0.80</text>
+<text x="342.0" y="348" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c">Individual agency allocation a on [0, 10]</text>
+<text x="16" y="175.0" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c" transform="rotate(-90 16 175.0)">Multilevel welfare W(B, k, theta, a)</text>
+</svg>

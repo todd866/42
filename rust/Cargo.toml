@@ -1,0 +1,3 @@
+[workspace]
+members = ["honour-swarm", "political-economy", "published-papers"]
+resolver = "2"

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="100%" height="100%" fill="#faf9f6"/>
+<text x="68" y="25" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1c1917">Module 4: Scapegoat Payoff vs Debt Stress (Embodiment vs Ledger)</text>
+<rect x="68" y="42" width="548" height="266" fill="#ffffff" stroke="#d6d3d1"/>
+<line x1="68" y1="308.0" x2="616" y2="308.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="312.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-3.01</text>
+<line x1="68.0" y1="42" x2="68.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="68.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.00</text>
+<line x1="68" y1="241.5" x2="616" y2="241.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="245.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">-1.16</text>
+<line x1="205.0" y1="42" x2="205.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="205.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">1.50</text>
+<line x1="68" y1="175.0" x2="616" y2="175.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="179.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">0.70</text>
+<line x1="342.0" y1="42" x2="342.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="342.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">3.00</text>
+<line x1="68" y1="108.5" x2="616" y2="108.5" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="112.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">2.56</text>
+<line x1="479.0" y1="42" x2="479.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="479.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">4.50</text>
+<line x1="68" y1="42.0" x2="616" y2="42.0" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="60" y="46.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">4.41</text>
+<line x1="616.0" y1="42" x2="616.0" y2="308" stroke="#e7e5e4" stroke-dasharray="2,3"/>
+<text x="616.0" y="324" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#57534e">6.00</text>
+<line x1="68" y1="200.1" x2="616" y2="200.1" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="612" y="196.1" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#dc2626">violence trigger (payoff > 0)</text>
+<polyline fill="none" stroke="#57534e" stroke-width="2" points="68.0,232.3 113.7,229.5 159.3,226.6 205.0,223.7 250.7,220.9 296.3,218.0 342.0,215.1 387.7,212.3 433.3,209.4 479.0,206.5 524.7,203.7 570.3,200.8 616.0,197.9"/>
+<line x1="80" y1="55" x2="96" y2="55" stroke="#57534e" stroke-width="2.5"/>
+<text x="102" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">vis=0.2</text>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="68.0,232.3 113.7,226.6 159.3,220.9 205.0,215.1 250.7,209.4 296.3,203.7 342.0,197.9 387.7,192.2 433.3,186.5 479.0,180.7 524.7,175.0 570.3,169.3 616.0,163.5"/>
+<line x1="265" y1="55" x2="281" y2="55" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="287" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">vis=0.4</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" points="68.0,232.3 113.7,223.7 159.3,215.1 205.0,206.5 250.7,197.9 296.3,189.3 342.0,180.7 387.7,172.1 433.3,163.5 479.0,154.9 524.7,146.3 570.3,137.7 616.0,129.1"/>
+<line x1="450" y1="55" x2="466" y2="55" stroke="#0f766e" stroke-width="2.5"/>
+<text x="472" y="58" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">vis=0.6</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="68.0,232.3 113.7,220.9 159.3,209.4 205.0,197.9 250.7,186.5 296.3,175.0 342.0,163.5 387.7,152.1 433.3,140.6 479.0,129.1 524.7,117.7 570.3,106.2 616.0,94.7"/>
+<line x1="80" y1="71" x2="96" y2="71" stroke="#d97706" stroke-width="2.5"/>
+<text x="102" y="74" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">vis=0.8</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="68.0,232.3 113.7,218.0 159.3,203.7 205.0,189.3 250.7,175.0 296.3,160.7 342.0,146.3 387.7,132.0 433.3,117.7 479.0,103.3 524.7,89.0 570.3,74.7 616.0,60.3"/>
+<line x1="265" y1="71" x2="281" y2="71" stroke="#dc2626" stroke-width="2.5"/>
+<text x="287" y="74" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">vis=1.0</text>
+<polyline fill="none" stroke="#1c1917" stroke-width="2" points="68.0,289.7 113.7,289.6 159.3,289.5 205.0,289.4 250.7,289.3 296.3,289.2 342.0,289.1 387.7,289.0 433.3,288.9 479.0,288.8 524.7,288.8 570.3,288.7 616.0,288.6"/>
+<line x1="450" y1="71" x2="466" y2="71" stroke="#1c1917" stroke-width="2.5"/>
+<text x="472" y="74" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#292524">actual ledger</text>
+<text x="342.0" y="348" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c">State debt stress sigma</text>
+<text x="16" y="175.0" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#44403c" transform="rotate(-90 16 175.0)">Attacker expected payoff</text>
+</svg>
