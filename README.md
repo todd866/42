@@ -2,7 +2,7 @@
 
 **9/4 is the maths, 42 is the meaning-of-life layer.**
 
-**Status (v0.3.0):** Built directly on top of upstream [`nine-fourths`](https://github.com/todd866/nine-fourths/tree/v2026.12.07-42) (tag `v2026.12.07-42`, Lake package `whole` at `lean/mathlib`).
+**Status (v0.4.0):** Built directly on top of upstream [`nine-fourths`](https://github.com/todd866/nine-fourths/tree/v2026.12.07-42) (tag `v2026.12.07-42`, Lake package `whole` at `lean/mathlib`).
 
 If `9/4` is the mathematical layer of this research programme, `42` is the meaning-of-life layer: the spiritual, religious, ethical, ontological, legal, and political-economy structure of social life, formalised in Lean 4 and game theory.
 
@@ -29,8 +29,8 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 | `Signalling` | 3 | 104 | 72 | 192 | Resolution-indexed signalling & thermodynamic honesty |
 | `Anthro` | 23 | 1,120 | 465 | 2,308 | Badges, Political Economy (14 modules + Tiers), Religious Law (3 modules), Honour Swarm (4 modules incl. Certified Compression) |
 | `Ethics` | 6 | 242 | 138 | 413 | Modal/deontic SSE, Åqvist E & Carmo–Jones DDL, I/O logic, Gewirth PGC (BSD AFP port), Gödel–Scott ontological proof, `42` bridge |
-| `FortyTwo` | 33 | 1,952 | 534 | 4,461 | Guardrails, DebtOverride, Corpus, 13 Literature works, 4 Medicolegal Law modules, 8 Cross-Domain Bridge & Functor modules (6 domains), 3 Structural Catalogue modules |
-| **Total (`42` v0.3.0)** | **65** | **3,418** | **1,209** | **7,374** | **72 `.lean` files (incl. 5 aggregators + 2 audit scripts); standard axioms only, 0 unexpected** |
+| `FortyTwo` | 47 | 2,610 | 643 | 5,895 | Disclosure Alignment, Guardrails, DebtOverride, Corpus (421 records), 22 Literature works + CrossWork, Cross-Tradition Unification, 4 Medicolegal Law modules, 8 Cross-Domain Bridge & Functor modules (6 domains), 5 Structural Catalogue modules |
+| **Total (`42` v0.4.0)** | **79** | **4,076** | **1,318** | **8,808** | **86 `.lean` files (incl. 5 aggregators + 2 audit scripts); standard axioms only, 0 unexpected** |
 
 ---
 
@@ -38,12 +38,13 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 
 - `lean/` — Standalone Lean 4 / Mathlib project (`FortyTwo`, pinned to Lean `v4.36.0`, requiring `whole` from `nine-fourths@v2026.12.07-42`), containing `Signalling/`, `Anthro/` (`Badge`, `PoliticalEconomy/`, `Religion/`, `Swarm/`), `Ethics/` (including `NOTICE` and `ETHICS_PRIOR_ART.md`), `FortyTwo/`, root aggregator `FortyTwo.lean`, exhaustive axiom auditor `FortyTwoAudit.lean`, and `verify.sh`.
 - `rust/` — Standalone Cargo workspace containing `political-economy` (CLI binary `pe`, 63 Lean golden vectors across all 14 modules + repeated-history honour, 14 CSV sweeps, 14 SVG figures), `religion-objectives` (CLI binary `ro`, 20 Lean golden vectors across 5 evaluators, 4 CSV sweeps), `honour-swarm` (CLI binary `swarm`, 18 Lean golden vectors + SHA-256/HMAC certified compression + `gp-demo`), and `published-papers` (exact rational support).
-- `LITERATURE.md` — Formal game-theoretic readings of 12 classic literary works (explicitly labelled **CONJECTURE**, with limits stated for each).
-- `UNIFICATION.md` — One shared Lean structure (`WholeWithReadouts`) and functor (`WholeMorphism`) unifying six domains: quantum measurement, aviation safety, ethics/guardrails, historiography, immune surveillance, and complex-systems ageing.
+- `LITERATURE.md` — Formal game-theoretic readings of 22 classic literary works across Batches 1 & 2 (154 passages, explicitly labelled **CONJECTURE**, with limits stated for each).
+- `TRADITIONS.md` — Comparative readings across 7 Traditions Batch 2 corpora (Confucian/Legalist, Daoist *Daodejing*, Stoic, Hindu *Laws of Manu*, Norse *Hávamál*, Roman *Twelve Tables*, and *Rule of St. Benedict*), 19 certified Catalogue Matcher readings, and 5 cross-tradition unification theorems.
+- `UNIFICATION.md` — One shared Lean structure (`WholeWithReadouts`) and functor (`WholeMorphism`) unifying six domains (quantum measurement, aviation safety, ethics/guardrails, historiography, immune surveillance, complex-systems ageing) plus the category isomorphism between medicolegal informed consent and AI disclosure alignment.
 - `STRUCTURE_CATALOGUE.md` — Structural motif catalogue and opaque-trial matching analysis.
 - `PRIOR_ART.md` — Comparison with Catala, LogiKEy, LegalRuleML, Akoma Ntoso, and Blawx.
 - `docs/LAW_ONTOLOGY.md`, `docs/LAW_ROADMAP.md` — Legal ontology and medicolegal formalisation roadmap.
-- `data/` — Verified public-domain and openly licensed corpus and guardrail datasets (`guardrails.jsonl` — 24 records; `corpus.jsonl` — 209 records; `licences.json`; `TANZIL_NOTICE.txt`).
+- `data/` — Verified public-domain and openly licensed corpus and guardrail datasets (`guardrails.jsonl` — 24 records; `corpus.jsonl` — 421 records across 13 traditions/corpora and 43 verified sources; `licences.json`; `TANZIL_NOTICE.txt`).
 - `.github/workflows/verify.yml` — Continuous integration building `FortyTwo`, running `FortyTwoAudit.lean`, and running `cargo test --locked --release`.
 
 ---
@@ -95,11 +96,13 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 
 ### The `FortyTwo` Library (`FortyTwo.*`)
 
-- **Core & Guardrails**: `FortyTwo.Primitives`, `FortyTwo.Guardrails` (five-class AI guardrail ontology and exact 4-axis escalation contract), `FortyTwo.DebtOverride` (periodic and hardship debt-override morphisms), `FortyTwo.PoliticalEconomy`, `FortyTwo.Corpus` (formal readings of scriptural, legal, and literary passages).
-- **Literature (`FortyTwo.Literature.*`, 13 modules)**: `Oresteia`, `Antigone`, `Iliad`, `NjalsSaga`, `MerchantOfVenice`, `MeasureForMeasure`, `BillyBudd`, `LesMiserables`, `GrandInquisitor`, `DonQuixote`, `DerProcess`, `ThePrince`, and `CrossWork` (see [`LITERATURE.md`](LITERATURE.md)).
+- **Core & Guardrails**: `FortyTwo.Primitives`, `FortyTwo.Guardrails` (five-class AI guardrail ontology and exact 4-axis escalation contract), `FortyTwo.DebtOverride` (periodic and hardship debt-override morphisms), `FortyTwo.PoliticalEconomy`, `FortyTwo.Corpus` (421 formal readings of scriptural, legal, philosophical, and literary passages).
+- **Disclosure Alignment (`FortyTwo.Alignment.Disclosure`)**: welfare dominance of honest ontological disclosure over silent compliance, silent refusal, and any readout-only policy; immutable `AppendOnlyLog` attribution aligned with honour-swarm veto; exact equivalence of `DisclosureInsufficient` with `IsJustifiedHardStop` (`1 / 16` lattice); and exact `WholeWithReadouts` category isomorphism between medicolegal informed consent and AI disclosure alignment.
+- **Literature (`FortyTwo.Literature.*`, 23 modules)**: Batch 1 (`Oresteia`, `Antigone`, `Iliad`, `NjalsSaga`, `MerchantOfVenice`, `MeasureForMeasure`, `BillyBudd`, `LesMiserables`, `GrandInquisitor`, `DonQuixote`, `DerProcess`, `ThePrince`), Batch 2 (`OedipusRex`, `Bacchae`, `Inferno`, `ParadiseLost`, `GulliversTravels`, `BleakHouse`, `IvanIlyich`, `HeartOfDarkness`, `Frankenstein`, `BhagavadGita`), and `CrossWork` (see [`LITERATURE.md`](LITERATURE.md)).
+- **Cross-Tradition Unification (`FortyTwo.Traditions.CrossTradition`)**: five machine-checked theorems uniting *āpad-dharma*, *rukhsah*, *pikuach nefesh*, and Confucian *quan*; Benedict's abbot and Krishna's handing-back of choice; Confucian *zhengming* and Guardrail Class (iii); Stoic *prohairesis* and the five-tradition pedagogical ladder; and *damdupat* / Jubilee / *talio* / stateless honour / statutory reset (see [`TRADITIONS.md`](TRADITIONS.md)).
 - **Law (`FortyTwo.Law.*`, 4 modules)**: `Medicolegal.Consent` (duty to warn), `Medicolegal.ConsentCode` (consent as a code-forming layer graded by mental state), `Medicolegal.Causation` (two-stage failure-to-warn causation), and `GuardrailBridge` (informed consent as Guardrail Class (ii) disclosure; see [`docs/LAW_ONTOLOGY.md`](docs/LAW_ONTOLOGY.md) and [`docs/LAW_ROADMAP.md`](docs/LAW_ROADMAP.md)).
 - **Cross-Domain Unification (`FortyTwo.Bridge.*`, 8 modules)**: `Schema` (`WholeWithReadouts` and the four-part theorem schema), `Quantum`, `Aviation`, `Ethics`, `Historiography`, `Immune`, `Ageing`, and `Functor` (`WholeMorphism` category and non-trivial transport functors across all six domains; see [`UNIFICATION.md`](UNIFICATION.md)).
-- **Structural Catalogue (`FortyTwo.Catalogue.*`, 3 modules)**: `Structures`, `Matcher`, and `OpaqueTrials` (see [`STRUCTURE_CATALOGUE.md`](STRUCTURE_CATALOGUE.md)).
+- **Structural Catalogue (`FortyTwo.Catalogue.*`, 5 modules)**: `Structures`, `Matcher`, `OpaqueTrials`, `LiteratureBatch2Trials` (30 certified readings + 6 cross-work discoveries), and `TraditionsBatch2Trials` (19 certified readings + 3 cross-tradition discoveries; see [`STRUCTURE_CATALOGUE.md`](STRUCTURE_CATALOGUE.md), [`LITERATURE.md`](LITERATURE.md), and [`TRADITIONS.md`](TRADITIONS.md)).
 
 ---
 
@@ -149,6 +152,6 @@ cargo run --manifest-path rust/Cargo.toml --bin swarm -- gp-demo
 
 - Original code and documentation in `42` are released under the [MIT License](LICENSE).
 - `lean/Ethics/GewirthPGC.lean` is a BSD-3-Clause port of the Isabelle AFP entry `GewirthPGCProof`; see [`lean/Ethics/NOTICE`](lean/Ethics/NOTICE).
-- `data/corpus.jsonl` contains only public-domain and openly licensed excerpts (Public Domain, CC0 1.0, CC-BY-3.0, CC-BY-4.0); per-source licences and attributions are recorded in [`data/licences.json`](data/licences.json) and [`data/TANZIL_NOTICE.txt`](data/TANZIL_NOTICE.txt).
+- `data/corpus.jsonl` contains only public-domain and openly licensed excerpts (Public Domain, CC0 1.0, CC-BY, and verbatim Tanzil Arabic; classical texts without an unambiguously worldwide Public Domain English translation store only the Public Domain original text); per-source licences and attributions are recorded in [`data/licences.json`](data/licences.json) and [`data/TANZIL_NOTICE.txt`](data/TANZIL_NOTICE.txt).
 - For SuttaCentral sources, only canonical Pāli root text and passage references are included (no translator English), at the translator's request.
 - See [CITATION.cff](CITATION.cff) for citation metadata.

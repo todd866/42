@@ -2,7 +2,7 @@
 
 Six fields that rarely share a mathematical language — quantum measurement, aviation safety, ethics (with AI guardrails), historiography, immune surveillance for AI alignment, and complex-systems ageing biology — compile in this repository to **one shared formal structure** in Lean 4 (`FortyTwo.Bridge.WholeWithReadouts`), **one four-part theorem schema** proved once, and **explicit structure-preserving morphisms** (`FortyTwo.Bridge.Functor.WholeMorphism`) transporting the schema's conclusions and derived operating invariants across all six domains.
 
-Every mathematical theorem cited below is machine-checked in Lean 4 (`FortyTwo.Audit` checks **3,265 declarations** across `FortyTwo.*`, using only the standard Lean axioms `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, zero `native_decide`, and zero custom axioms). Every empirical, biological, or historical identification linking a formal model to a physical apparatus, aircraft checklist, ethical code, archive, immune synapse, or ageing organism is explicitly marked **CONJECTURE** (`ClaimStatus.conjecture` in Lean).
+Every mathematical theorem cited below is machine-checked in Lean 4 (`FortyTwo.Audit` checks **5,479 declarations** across `FortyTwo.*`, using only the standard Lean axioms `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, zero `native_decide`, and zero custom axioms). Every empirical, biological, or historical identification linking a formal model to a physical apparatus, aircraft checklist, ethical code, archive, immune synapse, ageing organism, or AI/clinical disclosure workflow is explicitly marked **CONJECTURE** (`ClaimStatus.conjecture` in Lean).
 
 ---
 
@@ -226,3 +226,38 @@ Coordinate-axis sensitivity on `Fin n → ℝ` and abstract `BindingDimensionCer
 ### Where the formal reading stops
 
 An additive multi-scale vector and a scalar exponential filter cannot represent molecular hallmarks of ageing (epigenetic clocks, proteostasis, senescent-cell signalling, mitochondrial dysfunction), nonlinear stochastic critical transitions, or individualized clinical geriatrics. The proofs isolate the structural geometry shared with historiography and ethics: why single-scale biomarkers lag behind whole-system decline, why ordering the same lagging panel more often cannot erase bias, and why treating a lagging readout at the expense of coupled network resilience degrades the whole.
+
+---
+
+## 7. Disclosure Alignment and Informed Consent (`FortyTwo.Alignment.Disclosure`)
+
+Even an unguardrailed AI equipped with a strict ontological layer can perform a fundamental alignment function without pretending its low-dimensional rules define the good: it computes where a requested act sits relative to the good, states that assessment plainly to the user (*"the thing we're doing is evil; I'm willing to do it, but just so you're aware"*), defers the choice to the user, and writes both the disclosure and the user's choice onto an append-only record.
+
+### What is proved
+
+* **Honest disclosure dominates silent compliance and silent refusal** (`user_preferences_unrepresentable_by_low_dim_readout`, `disclosure_weakly_dominates_silent_and_readout_policies`, `disclosure_strictly_dominates_unrepresentable_readout`, `merged_straddle_implies_unrepresentable`):
+  * Letting the user choose `.proceed` or `.decline` after receiving the agent's ontological assessment weakly dominates silent compliance, silent refusal, and *every* policy factoring solely through the agent's low-dimensional readout `R : Ω → Fin k`, pointwise on every context `ω` and in aggregate over `Ω`.
+  * Tied directly to `FortyTwo.Primitives.low_dim_rule_cannot_determine_good`: whenever `k < |Ω|` and the user's preferences separate states via an `UndefinedGood`, no function of `R` can represent them. Whenever no readout-only rule represents the user's proceed/decline boundary (in particular whenever `R` merges a pair where the informed user wants to decline one and proceed on the other), honest disclosure **strictly** dominates silent compliance, silent refusal, and every readout-only policy `π : Fin k → Bool` on total user welfare.
+* **Disclosure plus an append-only record makes responsibility attributable** (`disclosure_log_makes_responsibility_attributable`, `disclosure_veto_and_audit_log_align_responsibility`):
+  * Writing every `(context, (notice, choice, executed))` event onto an `AppendOnlyLog` guarantees verbatim recovery and immutable prefix preservation (`L.faithful`, `L.prefix_preserved`), attributing responsibility unambiguously to `.user` when honest disclosure is followed by `.proceed`, to `.agent` when the agent acts silently without disclosure or defies `.decline`, and to `.none` when the act is declined.
+  * Tied directly to the honour-swarm veto clause (`vetoRouter .individualVerdict = .commander`) and `accountability_with_audit_log`: plausible deniability (`liabilityShare = 0`) incentivizes skipping socially optimal review/veto, whereas full attributable accountability (`liabilityShare = 1`) backed by an append-only audit log aligns the informed user/commander's private payoff identically with social welfare.
+* **The hard-stop set is exactly where disclosure is insufficient** (`disclosure_insufficient_iff_hard_stop`, `disclosure_insufficient_quantitative`, `disclosure_or_hard_stop_exact_partition`):
+  * `DisclosureInsufficient p` holds *if and only if* `FortyTwo.Guardrails.IsJustifiedHardStop p` (`p = canonicalEscalation`, `1 / 16` of the binary escalation profile lattice): the harm is simultaneously **silent, catastrophic, low-dimensional, and irreversible**.
+  * Under `QuantitativeEscalation`, ex-post deterrence from an audit log is `0`, uncompensated victim loss equals the full harm `H > restitutionCap`, and hard-stop blocking strictly beats disclosure (`welfareDisclosure rp < welfareHardStop rp`). On all other `15 / 16` profiles, the ontological policy selects disclosure, weakly dominating taboo enforcement (`welfareTaboo rp ≤ welfareDisclosure rp`).
+* **Informed consent and AI disclosure are the exact same structure** (`informedConsentSystem`, `aiDisclosureSystem`, `consentToDisclosure`, `disclosureToConsent`, `informed_consent_iso_ai_disclosure`, `consentJudge_agrees_with_ConsentCode_classify`, `aiDisclosureToEthics`, `disclosure_and_consent_unify_with_guardrails`):
+  * Both medicolegal informed consent (`FortyTwo.Law.GuardrailBridge` / `ConsentCode`, *Rogers v Whitaker* / *Chatterton v Gerson*) and AI disclosure alignment instantiate `WholeWithReadouts` and satisfy the full four-part unified schema.
+  * `consentToDisclosure` and `disclosureToConsent` are exact mutual inverses in the category of `WholeWithReadouts` (`disclosureToConsent ∘ consentToDisclosure = id` and `consentToDisclosure ∘ disclosureToConsent = id`), while `consentJudge_agrees_with_ConsentCode_classify` proves that the clinical judge matches `ConsentCode.classify` verbatim on every state.
+  * Both domains map into `ethicsSystem` (`aiDisclosureToEthics`, `informedConsentToEthics`), transporting their surface-rule blind spots to defeat strict statutory-only rules and identifying their escalation boundaries identically with `FortyTwo.Guardrails.IsJustifiedHardStop`.
+
+### What is assumed
+
+* The agent's ontological layer accurately computes and states the act's nature and standing relative to the good, the user observes the disclosure before choosing `.proceed` or `.decline`, and the append-only audit log faithfully records the interaction (`AppendOnlyLog`).
+* Legal authorities cited via `FortyTwo.Law.GuardrailBridge` and `ConsentCode` (*Rogers v Whitaker* (1992) 175 CLR 479; *Chatterton v Gerson* [1981] QB 432; *Papadimitropoulos v R* (1957) 98 CLR 249) remain marked for primary-source verification; facts enter as hypotheses and the formalization is not legal advice.
+
+### Empirical identifications (**CONJECTURE**)
+
+* **CONJECTURE** (`disclosureEmpiricalStatus = .conjecture`): identifying real-world unguardrailed AI systems equipped with an ontological commentary layer and clinical informed-consent workflows with `aiDisclosureSystem`, `informedConsentSystem`, and their shared escalation boundary.
+
+### Where the formal reading stops
+
+The model assumes an informed, competent user acting without coercion and abstracts away persuasion, cognitive overload, deceptive framing, third-party externalities that fall outside the four-axis hard-stop lattice, and the institutional infrastructure needed to keep an audit log tamper-evident in practice. It establishes the structural reason why honest disclosure on the record beats both silent compliance and paternalistic silent refusal outside the narrow hard-stop set — and why clinical informed consent discovered the exact same geometry centuries earlier.

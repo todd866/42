@@ -6,6 +6,7 @@ Released under MIT license as described in the file LICENSE.
 import Signalling
 import Anthro
 import Ethics
+import FortyTwo.Alignment.Disclosure
 import FortyTwo.Audit
 import FortyTwo.Bridge.Ageing
 import FortyTwo.Bridge.Aviation
@@ -15,9 +16,11 @@ import FortyTwo.Bridge.Historiography
 import FortyTwo.Bridge.Immune
 import FortyTwo.Bridge.Quantum
 import FortyTwo.Bridge.Schema
+import FortyTwo.Catalogue.LiteratureBatch2Trials
 import FortyTwo.Catalogue.Matcher
 import FortyTwo.Catalogue.OpaqueTrials
 import FortyTwo.Catalogue.Structures
+import FortyTwo.Catalogue.TraditionsBatch2Trials
 import FortyTwo.Corpus
 import FortyTwo.DebtOverride
 import FortyTwo.Guardrails
@@ -26,20 +29,31 @@ import FortyTwo.Law.Medicolegal.Causation
 import FortyTwo.Law.Medicolegal.Consent
 import FortyTwo.Law.Medicolegal.ConsentCode
 import FortyTwo.Literature.Antigone
+import FortyTwo.Literature.Bacchae
+import FortyTwo.Literature.BhagavadGita
 import FortyTwo.Literature.BillyBudd
+import FortyTwo.Literature.BleakHouse
 import FortyTwo.Literature.CrossWork
 import FortyTwo.Literature.DerProcess
 import FortyTwo.Literature.DonQuixote
+import FortyTwo.Literature.Frankenstein
 import FortyTwo.Literature.GrandInquisitor
+import FortyTwo.Literature.GulliversTravels
+import FortyTwo.Literature.HeartOfDarkness
 import FortyTwo.Literature.Iliad
+import FortyTwo.Literature.Inferno
+import FortyTwo.Literature.IvanIlyich
 import FortyTwo.Literature.LesMiserables
 import FortyTwo.Literature.MeasureForMeasure
 import FortyTwo.Literature.MerchantOfVenice
 import FortyTwo.Literature.NjalsSaga
+import FortyTwo.Literature.OedipusRex
 import FortyTwo.Literature.Oresteia
+import FortyTwo.Literature.ParadiseLost
 import FortyTwo.Literature.ThePrince
 import FortyTwo.PoliticalEconomy
 import FortyTwo.Primitives
+import FortyTwo.Traditions.CrossTradition
 
 /-!
 # FortyTwo
