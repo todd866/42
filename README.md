@@ -141,5 +141,6 @@ cargo run --manifest-path rust/Cargo.toml --bin swarm -- gp-demo
 
 - Original code and documentation in `42` are released under the [MIT License](LICENSE).
 - `lean/Ethics/GewirthPGC.lean` is a BSD-3-Clause port of the Isabelle AFP entry `GewirthPGCProof`; see [`lean/Ethics/NOTICE`](lean/Ethics/NOTICE).
-- `data/corpus.jsonl` contains only public-domain and openly licensed excerpts (Public Domain, CC0 1.0, CC-BY-3.0, CC-BY-4.0); per-source licences and attributions are recorded in [`data/licences.json`](data/licences.json) and [`data/TANZIL_NOTICE.txt`](data/TANZIL_NOTICE.txt). Note that the 25 SuttaCentral passages are legally CC0 1.0 Public Domain and carry the translator's respectful non-binding request regarding AI training datasets (preserved verbatim in `data/licences.json`).
+- `data/corpus.jsonl` contains only public-domain and openly licensed excerpts (Public Domain, CC0 1.0, CC-BY-3.0, CC-BY-4.0); per-source licences and attributions are recorded in [`data/licences.json`](data/licences.json) and [`data/TANZIL_NOTICE.txt`](data/TANZIL_NOTICE.txt).
+- For SuttaCentral sources, only canonical Pāli root text and passage references are included (no translator English), at the translator's request.
 - See [CITATION.cff](CITATION.cff) for citation metadata.
