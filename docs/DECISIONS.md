@@ -44,10 +44,10 @@ Imported from upstream, not re-proved here:
 |---|---|---|---|
 | `lrCriterion`, `criterionShift` | Cost ratio times the prior odds of absence; the optimal criterion minus the midpoint of the two means. | DEFINITION | — |
 | `gaussian_likelihood_ratio` | For equal-variance Gaussians the likelihood ratio is `exp((μ₁ − μ₀)(x − (μ₀ + μ₁)/2)/v)`. | PROVED | — |
-| `sdt_optimal_criterion` | Acting minimises expected cost iff `x ≥ (μ₀ + μ₁)/2 + v·log((cFP/cFN)((1 − π)/π))/(μ₁ − μ₀)`. | BRIDGE | HB00 threshold on the GS66 axis |
+| `sdt_optimal_criterion` | The posterior of presence is at least the EMT threshold `emtThreshold cFP cFN` iff `x ≥ (μ₀ + μ₁)/2 + v·log((cFP/cFN)((1 − π)/π))/(μ₁ − μ₀)`. With the imported `emt_act_optimal_iff` this reads: acting has expected cost at most that of not acting iff that inequality holds. | BRIDGE | HB00 threshold on the GS66 axis |
 | `criterionShift_eq_zero_iff` | The optimal criterion is at the midpoint iff `cFP(1 − π) = cFN π`. | PROVED | — |
-| `criterionShift_neg_iff` | The optimal criterion is below the midpoint (more "present" responses) iff `cFP(1 − π) < cFN π`. | PROVED | — |
-| `equal_prior_biased_iff_costs_differ` | With equal priors, the cost-optimal judge has a nonzero criterion shift iff `cFP ≠ cFN`, and the shift is toward false positives iff `cFP < cFN`. | PROVED | — |
+| `criterionShift_neg_iff` | `criterionShift < 0` iff `cFP(1 − π) < cFN π`. | PROVED | — |
+| `equal_prior_biased_iff_costs_differ` | With `π = 1/2`, `criterionShift ≠ 0` iff `cFP ≠ cFN`, and `criterionShift < 0` iff `cFP < cFN`. | PROVED | — |
 
 Reading the shift as the bias index `c` of [MC] relies on the equal-variance identity
 `c = criterion − midpoint` (in SD units when `v = 1`). That identity is cited [verify], not
@@ -106,7 +106,11 @@ is the closed unit ball.
 | `scoring_gap_exists_of_ker` | Hilbert space; every readout with a nonzero kernel vector `k`, and every nonzero score through it. For the payoff `σ(P x) + ⟪k, x⟫`, the maximisers are exhibited (`c/‖c‖` for payoff, `a/‖a‖` for score) and the gap holds for all maximisers. The payoff maximiser's score is exactly `‖a‖²/‖a + k‖ < ‖a‖`. | PROVED | — |
 
 Upstream `Unification.Alignment.Readout.projection_goodhart` is one numerical instance on
-`ℕ × ℕ`. The results here cover every readout and every score.
+`ℕ × ℕ` (the numerical step is `feasible_step_is_projection`, `(0,5)` against `(3,0)`). Here
+every continuous linear readout with a nontrivial kernel, and every nonzero continuous
+linear score through it, admits the payoff `σ(P x) + ⟪k, x⟫` (`P k = 0`, `k ≠ 0`) with the
+stated gap, and a payoff that is a positive multiple of the score has none. An injective
+readout has no such `k`.
 
 ## 5. One decision rule at two resolutions (`TwoResolutions.lean`)
 
@@ -119,11 +123,11 @@ distinction of `Signalling.ByResolution`. For squared error the analogous monoto
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `cellCost`, `cellMin`, `bayesRisk`, `mergeGap` | The weighted loss of an action on a record cell; its minimum; the sum of the minima; the loss from merging the fine cells of one coarse cell. | DEFINITION | — |
-| `bayesRisk_le_coarsen` | A record never has higher Bayes risk than any coarsening of it. This is only the easy direction, for deterministic coarsening; it is not Blackwell's equivalence theorem. | BRIDGE | B53 [verify] |
+| `bayesRisk_le_coarsen` | For one weighted loss (`μ` unrestricted in sign or sum), a record never has higher Bayes risk than a deterministic coarsening `g ∘ r` of it. This is the easy deterministic case of the setting of B53 [verify]: no stochastic garbling, no converse; it is not Blackwell's equivalence theorem. | PROVED | — |
 | `cellMin_coarsen` | The coarse cell's minimum is the minimum over actions of the summed fine-cell costs. | PROVED | — |
 | `coarsen_gap_eq` | The risk gap equals the sum over coarse cells of `mergeGap`, a minimum of sums minus a sum of minima. | PROVED | — |
 | `bayesRisk_lt_coarsen_iff` | The coarse record does strictly worse iff some coarse cell contains no action that is optimal in every fine cell it merges. | PROVED | — |
-| (prose only) | Fast and slow judgement are the same expected-loss minimiser run on records of different resolution. | THESIS | — |
+| (prose only) | Fast and slow judgement are the same weighted-loss minimiser run on records of different resolution. | THESIS | — |
 
 ## Not done
 

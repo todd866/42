@@ -18,9 +18,10 @@ A coarser record is `g ∘ r` for some `g : R → R'`.
 
 * `bayesRisk` (DEFINITION): the minimum weighted loss attainable from a record,
   `∑ ρ, min_a ∑_{ω : r ω = ρ} μ ω * L ω a`.
-* `bayesRisk_le_coarsen` (BRIDGE: D. Blackwell (1953), *Equivalent comparisons of
-  experiments*, Ann. Math. Statist. **24**, 265–272 [verify]; this is only the easy
-  direction, for a deterministic coarsening of a partition, not Blackwell's equivalence):
+* `bayesRisk_le_coarsen` (PROVED; the easy deterministic case of the setting of
+  D. Blackwell (1953), *Equivalent comparisons of experiments*, Ann. Math. Statist.
+  **24**, 265–272 [verify]: no stochastic garbling and no converse, so not Blackwell's
+  equivalence theorem):
   the finer record never does worse, `bayesRisk r ≤ bayesRisk (g ∘ r)`. No sign condition
   on `μ` or `L` is needed.
 * `cellMin_coarsen` (PROVED): the coarse cell's minimum is
@@ -38,9 +39,9 @@ error and group-level verdicts the analogous monotonicity is
 `Unification.Anthro.Swarm.Readout.refinement_lowers_withinVar`; this module states it for
 an arbitrary finite loss and gives the exact strictness condition.
 
-THESIS (not a theorem here): fast and slow judgement are the same expected-loss
+THESIS (not a theorem here): fast and slow judgement are the same weighted-loss
 minimiser run on records of different resolution. The theorems say what the formal
-version delivers: both rules optimise one loss under one prior; the coarse rule loses
+version delivers: both rules optimise one weighted loss; the coarse rule loses
 exactly the per-cell gaps of `coarsen_gap_eq`; and it loses nothing at all when one
 action serves every distinction the finer record draws inside each coarse cell.
 -/
@@ -119,8 +120,9 @@ lemma mergeGap_nonneg (μ : Ω → ℝ) (L : Ω → A → ℝ) (r : Ω → R) (g
   rw [cellCost_coarsen]
   exact sum_le_sum fun ρ _ => Finset.inf'_le _ (mem_univ a)
 
-/-- BRIDGE (Blackwell 1953, easy direction for a deterministic coarsening). A finer record
-never has higher Bayes risk than a coarsening of it. -/
+/-- PROVED (the easy deterministic case of the setting of Blackwell 1953; no stochastic
+garbling, no converse). For one weighted loss, a finer record never has higher Bayes risk
+than a deterministic coarsening of it. -/
 theorem bayesRisk_le_coarsen (μ : Ω → ℝ) (L : Ω → A → ℝ) (r : Ω → R) (g : R → R') :
     bayesRisk μ L r ≤ bayesRisk μ L (g ∘ r) := by
   have h := coarsen_gap_eq μ L r g

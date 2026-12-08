@@ -30,7 +30,7 @@ ball (a budget on the norm of the state).
   `‖c‖`, the score maximiser earns `⟪c, a⟫ / ‖a‖ < ‖c‖`.
 * `readout_scoring_gap` (PROVED): if the payoff reads some direction `k` the readout
   discards (`P k = 0`, `⟪c, k⟫ ≠ 0`) and the score is not identically zero, the gap
-  of `scoring_gap_iff` occurs, for every readout and every score.
+  of `scoring_gap_iff` occurs, for every readout, score and payoff meeting those conditions.
 * `scoring_gap_exists_of_ker` (PROVED): for every readout with nontrivial kernel and
   every nonzero score through it, there is a payoff of the form
   `u x = σ (P x) + ⟪k, x⟫` with `P k = 0` (the score plus a term the readout cannot
@@ -41,7 +41,11 @@ ball (a budget on the norm of the state).
   multiple of the score, every payoff maximiser is a score maximiser.
 
 Upstream `Unification.Alignment.Readout.projection_goodhart` is a single numerical
-instance on `ℕ × ℕ`; the results here hold for every readout and every score.
+instance on `ℕ × ℕ`. Here
+every continuous linear readout with a nontrivial kernel, and every nonzero continuous
+linear score through it, admits the payoff `σ(P x) + ⟪k, x⟫` (`P k = 0`, `k ≠ 0`) with the
+stated gap, and a payoff that is a positive multiple of the score has none. An injective
+readout has no such `k`.
 -/
 
 namespace Unification.Anthro.Decisions.ScoringGap

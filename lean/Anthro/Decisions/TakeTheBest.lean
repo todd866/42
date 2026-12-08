@@ -31,8 +31,8 @@ object is a cue profile `a : Fin n → Bool`.
 * `noncompensatory_of_linear_eq_ttb` (PROVED): conversely, if a weighted linear rule
   agrees with take-the-best on every pair, its weights are non-compensatory. Witness
   pair: the profile with only cue `i` against the profile with exactly the cues after `i`.
-* `linear_eq_ttb_iff` (PROVED): the two together. Non-compensatory weights are exactly
-  the linear rules that take-the-best reproduces.
+* `linear_eq_ttb_iff` (PROVED): the two together. A weighted linear rule agrees with
+  take-the-best on every pair of profiles iff its weights are non-compensatory.
 * `Noncompensatory.pos` (PROVED): non-compensatory weights are positive.
 -/
 

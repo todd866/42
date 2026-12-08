@@ -32,18 +32,20 @@ equal-variance Gaussian signal-detection model (D. M. Green, J. A. Swets (1966),
 
 * `gaussian_likelihood_ratio` (PROVED): the likelihood ratio is
   `exp ((μ₁ - μ₀) (x - (μ₀ + μ₁) / 2) / v)`.
-* `sdt_optimal_criterion` (BRIDGE: Haselton & Buss 2000 on the Green & Swets axis): acting minimises expected cost iff
-  `x ≥ (μ₀ + μ₁) / 2 + v · log ((cFP / cFN) · ((1 - π) / π)) / (μ₁ - μ₀)`.
+* `sdt_optimal_criterion` (BRIDGE: Haselton & Buss 2000 on the Green & Swets axis): the
+  posterior of presence is at least `emtThreshold cFP cFN` iff
+  `x ≥ (μ₀ + μ₁) / 2 + v · log ((cFP / cFN) · ((1 - π) / π)) / (μ₁ - μ₀)`. With the
+  imported `emt_act_optimal_iff`, acting then has expected cost at most not acting.
 * `criterionShift` (DEFINITION): the optimal criterion minus the midpoint
   `(μ₀ + μ₁) / 2`. In the equal-variance model this offset is what the standard bias
   index `c` measures (in units of the standard deviation when `v = 1`) [verify against
   N. A. Macmillan, C. D. Creelman, *Detection Theory: A User's Guide*].
 * `criterionShift_eq_zero_iff`, `criterionShift_neg_iff` (PROVED): the optimal
-  criterion is unshifted iff `cFP (1 - π) = cFN π`, and shifted toward saying
-  "present" (a liberal criterion) iff `cFP (1 - π) < cFN π`.
+  criterion is unshifted iff `cFP (1 - π) = cFN π`, and `criterionShift < 0` iff
+  `cFP (1 - π) < cFN π`.
 * `equal_prior_biased_iff_costs_differ` (PROVED): with equal priors, the expected-cost
-  optimal judge has a nonzero measured criterion shift iff `cFP ≠ cFN`, and the shift
-  is toward the cheaper error.
+  optimal judge has a nonzero criterion shift iff `cFP ≠ cFN`, and the shift is
+  negative iff `cFP < cFN`.
 -/
 
 namespace Unification.Anthro.Decisions.ErrorManagementSDT
@@ -77,8 +79,10 @@ means. -/
 def criterionShift (μ₀ μ₁ v cFP cFN pi : ℝ) : ℝ :=
   v * Real.log (lrCriterion cFP cFN pi) / (μ₁ - μ₀)
 
-/-- BRIDGE (Haselton & Buss 2000; Green & Swets 1966). The expected-cost-optimal rule in equal-variance Gaussian signal detection:
-acting is optimal iff the observation is at least the midpoint plus `criterionShift`. -/
+/-- BRIDGE (Haselton & Buss 2000; Green & Swets 1966). Equal-variance Gaussian signal
+detection: the posterior of presence is at least the EMT threshold iff the observation is
+at least the midpoint plus `criterionShift` (with `emt_act_optimal_iff`, acting then has
+expected cost at most not acting). -/
 theorem sdt_optimal_criterion {cFP cFN pi μ₀ μ₁ : ℝ} {v : ℝ≥0}
     (hFP : 0 < cFP) (hFN : 0 < cFN) (hpi0 : 0 < pi) (hpi1 : pi < 1)
     (hμ : μ₀ < μ₁) (hv : v ≠ 0) (x : ℝ) :
@@ -128,8 +132,7 @@ theorem criterionShift_eq_zero_iff {cFP cFN pi μ₀ μ₁ v : ℝ}
     · linarith
   · intro h; exact Or.inr (Or.inl h)
 
-/-- PROVED. The optimal criterion lies below the midpoint (the judge says "present" more
-readily than the midpoint rule) iff `cFP (1 - π) < cFN π`. -/
+/-- PROVED. The criterion shift is negative iff `cFP (1 - π) < cFN π`. -/
 theorem criterionShift_neg_iff {cFP cFN pi μ₀ μ₁ v : ℝ}
     (hFP : 0 < cFP) (hFN : 0 < cFN) (hpi0 : 0 < pi) (hpi1 : pi < 1)
     (hμ : μ₀ < μ₁) (hv : 0 < v) :
@@ -146,8 +149,7 @@ theorem criterionShift_neg_iff {cFP cFN pi μ₀ μ₁ v : ℝ}
     exact Or.inr ⟨mul_neg_of_pos_of_neg hv h, hd⟩
 
 /-- PROVED. Equal priors: the expected-cost-optimal judge shows a nonzero criterion shift
-iff the two error costs differ, and the shift is toward the cheaper error
-(below the midpoint, i.e. toward false positives, iff `cFP < cFN`). -/
+iff the two error costs differ, and the shift is negative iff `cFP < cFN`. -/
 theorem equal_prior_biased_iff_costs_differ {cFP cFN μ₀ μ₁ v : ℝ}
     (hFP : 0 < cFP) (hFN : 0 < cFN) (hμ : μ₀ < μ₁) (hv : 0 < v) :
     (criterionShift μ₀ μ₁ v cFP cFN (1 / 2) ≠ 0 ↔ cFP ≠ cFN) ∧
