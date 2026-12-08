@@ -23,6 +23,7 @@ run_cmd do
     `Anthro.Power,
     `Anthro.Power.Lanchester,
     `Anthro.Power.ReverseDominance,
+    `Anthro.Power.Asabiya,
     `Anthro.SocialStructure,
     `Anthro.SocialStructure.CulturalGroupSelection,
     `Anthro.SocialStructure.FissionFusion,
