@@ -331,7 +331,8 @@ lemma meanStep_affine {φ v κ p P δ S : ℝ} (hsum : v + κ + p = 1) (x : ℝ)
   subst this
   ring
 
-/-- PROVED. Closed form. With weights summing to one and `φ (1 - p) ≠ 1`, after `t`
+/-- CONDITIONAL (constant `S` across generations, a NAMED PREMISE). Closed form. With
+weights summing to one and `φ (1 - p) ≠ 1`, after `t`
 generations (constant `S`) the mean cultural value is
 `x* + (φ (1 - p))^t (x₀ - x*)`. -/
 theorem iterate_closed_form {φ v κ p P δ S : ℝ} (hsum : v + κ + p = 1)
@@ -347,7 +348,8 @@ theorem iterate_closed_form {φ v κ p P δ S : ℝ} (hsum : v + κ + p = 1)
     field_simp
     ring
 
-/-- PROVED. The stationary value is the unique fixed point of the mean map. -/
+/-- CONDITIONAL (constant `S`). The stationary value is the unique fixed point of the mean
+map. -/
 theorem stationary_unique_fixed {φ v κ p P δ S : ℝ} (hsum : v + κ + p = 1)
     (ha : φ * (1 - p) ≠ 1) (x : ℝ) :
     meanStep φ v κ p P δ S x = x ↔ x = stationary φ v p P δ S := by
@@ -399,7 +401,8 @@ theorem stationary_eq_model {v p P : ℝ} (hp : 0 < p) :
   rw [h, div_eq_iff hp.ne']
   ring
 
-/-- PROVED. Without prestige (`p = 0`) and with perfect fidelity, the mean cultural value
+/-- CONDITIONAL (constant `S`). Without prestige (`p = 0`) and with perfect fidelity, the
+mean cultural value
 does not settle: it moves by `v S + δ` every generation. -/
 theorem no_prestige_drift {v κ δ S P : ℝ} (hsum : v + κ = 1) (x₀ : ℝ) (t : ℕ) :
     (meanStep 1 v κ 0 P δ S)^[t] x₀ = x₀ + t * (v * S + δ) := by
