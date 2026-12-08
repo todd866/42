@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Anthro.Power.Lanchester
+import Anthro.Power.ReverseDominance
 
 /-!
 # Power and conflict between and within human groups
