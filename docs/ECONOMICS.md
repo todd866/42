@@ -115,3 +115,24 @@ in Akerlof's paper.
 
 Source: G. A. Akerlof (1970), "The market for 'lemons': quality uncertainty and the market mechanism",
 *Quarterly Journal of Economics* 84(3), 488–500. Prior art: none found in searches on 9 Dec 2026.
+
+## 4. First welfare theorem (`FortyTwo.Economics.Welfare`)
+
+Setting. Finitely many individuals `ι` and goods `G`; individual `i` has a consumption set
+`X i ⊆ ℝ^G`, a utility function `u i` and an endowment `e i`; prices `p : G → ℝ` (no sign
+restriction). Preferences are utility-represented (the textbook statement uses rational preference
+relations; this is their utility-representable case).
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Economy`, `value`, `Economy.Feasible`, `Economy.LocallyNonsatiated`, `Economy.IsCompetitiveEquilibrium`, `Economy.ParetoEfficient` | Exchange economy; value of a bundle; feasibility (total consumption = total endowment); local non-satiation (coordinatewise-close strictly better bundle in `X i`); competitive equilibrium (feasible, affordable, utility-maximising on the budget set); Pareto efficiency. | DEFINITION | Mas-Colell, Whinston and Green (1995), Ch. 16 [verify] |
+| `Economy.cost_ge_of_weakly_preferred` | Under local non-satiation, a bundle weakly preferred to the equilibrium bundle costs at least the individual's wealth (proved from local non-satiation). | PROVED | |
+| `Economy.cost_gt_of_strictly_preferred` | A strictly preferred bundle costs strictly more than wealth. | PROVED | |
+| `Economy.first_welfare_theorem` | If every individual's utility is locally non-satiated, every competitive-equilibrium allocation is Pareto efficient. | PROVED | Arrow (1951), Debreu (1959) [verify]; MWG Prop. 16.C.1 [verify] |
+
+Sources: K. J. Arrow (1951), "An extension of the basic theorems of classical welfare economics",
+*Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability*, 507–532
+[verify]; G. Debreu (1959), *Theory of Value*, Cowles Foundation Monograph 17 [verify]; A.
+Mas-Colell, M. D. Whinston and J. R. Green (1995), *Microeconomic Theory*, Oxford University Press.
+Prior art: Isabelle/HOL, Archive of Formal Proofs `First_Welfare_Theorem` (Parsert and Kaliszyk,
+2017) [verify]; no Lean formalisation found in searches on 9 Dec 2026.
