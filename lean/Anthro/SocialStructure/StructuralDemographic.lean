@@ -34,15 +34,15 @@ The state is not an agent here.
 ## Main results
 
 1. **Fixed points** (`step_eq_self_iff`, `interior_fixed_point_iff`): a state is a fixed point
-   exactly when it is empty (`pop = elite = 0`) or sits at carrying capacity with
-   `elite = μK/δ` **and** `τ · δ = σ · μ`. A fixed point with a positive population exists
-   if and only if `τ · δ = σ · μ`; for every other parameter set the fiscal ledger drifts.
+   exactly when `pop = elite = 0` (any `fisc`) or it sits at carrying capacity with
+   `elite = μK/δ` **and** `τ · δ = σ · μ` (any `fisc`). A fixed point with a positive
+   population exists if and only if `τ · δ = σ · μ`.
 2. **Population** (`pop_le_step_of_le`, `pop_orbit_mono`, `pop_orbit_tendsto`): for
    `0 < r ≤ 1` and `0 < pop₀ ≤ K` the population rises monotonically to `K`.
 3. **At carrying capacity** (`pop_orbit_const`, `elite_orbit_closed_form`): the population
    stays at `K` and elite numbers follow `E* + (1 - δ)^t (E₀ - E*)`, `E* = μK/δ`.
 4. **Elite overproduction threshold** (`elite_overproduction_iff`): starting at or below
-   `E*`, the elite share of the population ever exceeds `θ` if and only if `θ < μ/δ`, and
+   `E*`, the elite-to-commoner ratio `elite / pop` ever exceeds `θ` if and only if `θ < μ/δ`, and
    once it does it stays above.
 5. **Fiscal crisis** (`fiscal_crisis_iff`): from a non-negative reserve and elites at or
    below `E*`, the reserve eventually goes negative if and only if `τ · δ < σ · μ`: the
@@ -58,8 +58,8 @@ The state is not an agent here.
    `fiscal_crisis_of_imbalance`, `elite_overproduction_eventually`): with `0 < r ≤ 1`,
    `0 < δ < 1` and `0 < pop₀ ≤ K`, elite numbers converge to `E*`; `τ · δ < σ · μ` forces a
    fiscal crisis whatever the initial reserve and elite numbers; and `θ < μ/δ` forces the
-   elite share above `θ` from some time on. Only these sufficient directions hold in
-   general: below capacity the elite share can exceed `μ/δ`
+   ratio `elite / pop` above `θ` from some time on. Only these sufficient directions hold in
+   general: below capacity that ratio can exceed `μ/δ`
    (`share_above_ratio_below_capacity`), and the reserve can fall even when `τ · δ ≥ σ · μ`
    (`deficit_despite_balance_example`, ILLUSTRATION).
 -/
@@ -113,8 +113,8 @@ def eliteStar (p : Params) : ℝ := p.μ * p.K / p.δ
 
 section FixedPoints
 
-/-- Fixed points of the map: the empty state, or carrying capacity with `elite = μK/δ` and
-the fiscal balance condition `τ · δ = σ · μ`. -/
+/-- Fixed points of the map: `pop = elite = 0` with any reserve, or carrying capacity with
+`elite = μK/δ` and the fiscal balance condition `τ · δ = σ · μ`, again with any reserve. -/
 theorem step_eq_self_iff (p : Params) (hr : p.r ≠ 0) (hK : p.K ≠ 0) (hδ : p.δ ≠ 0)
     (x : State) :
     step p x = x ↔
@@ -270,7 +270,7 @@ lemma elite_monotone (hK : p.K ≠ 0) (hδ0 : 0 < p.δ) (hδ1 : p.δ < 1) (h0 : 
   nlinarith [mul_nonneg h1 h2]
 
 /-- **Elite overproduction threshold.** At carrying capacity, with `0 < δ < 1` and elites
-starting at or below `E*`, the elite share of the population exceeds `θ` at some time if and
+starting at or below `E*`, the elite-to-commoner ratio `elite / pop` exceeds `θ` at some time if and
 only if `θ < μ/δ`; and once it does, it stays above `θ`. -/
 theorem elite_overproduction_iff (hK : 0 < p.K) (hδ0 : 0 < p.δ) (hδ1 : p.δ < 1)
     (h0 : x₀.pop = p.K) (hE : x₀.elite ≤ eliteStar p) (θ : ℝ) :
@@ -463,9 +463,9 @@ theorem fiscal_crisis_of_imbalance (hK : 0 < p.K) (hr0 : 0 < p.r) (hr1 : p.r ≤
   linarith
 
 /-- **Elite overproduction from any start below capacity (sufficient condition).** With
-`0 < r ≤ 1`, `0 < δ < 1` and `0 < pop₀ ≤ K`, if `θ < μ/δ` then from some time on the elite
-share of the population stays above `θ`. The converse fails away from capacity: while the
-population is still small the share can exceed `μ/δ` (for example `elite₀ = E*` with
+`0 < r ≤ 1`, `0 < δ < 1` and `0 < pop₀ ≤ K`, if `θ < μ/δ` then from some time on the elite-to-commoner
+ratio `elite / pop` stays above `θ`. The converse fails away from capacity: while the
+population is still small the ratio can exceed `μ/δ` (for example `elite₀ = E*` with
 `pop₀ < K`), so the iff is stated only at capacity (`elite_overproduction_iff`). -/
 theorem elite_overproduction_eventually (hK : 0 < p.K) (hr0 : 0 < p.r) (hr1 : p.r ≤ 1)
     (hδ0 : 0 < p.δ) (hδ1 : p.δ < 1) (h0 : 0 < x₀.pop) (hK0 : x₀.pop ≤ p.K) {θ : ℝ}
@@ -498,7 +498,7 @@ theorem periodic_below_capacity_is_fixed (hK : 0 < p.K) (hr0 : 0 < p.r) (hr1 : p
       rwa [div_eq_one_iff_eq hK.ne'] at this
   exact periodic_at_capacity_is_fixed hK hδ0 hδ1 hpK hP hper
 
-/-- Below capacity the elite share can exceed `μ/δ`: at time zero, with `elite₀ = E*` and
+/-- Below capacity the elite-to-commoner ratio `elite / pop` can exceed `μ/δ`: at time zero, with `elite₀ = E*` and
 `0 < pop₀ < K`. This is why the overproduction iff is stated only at capacity. -/
 theorem share_above_ratio_below_capacity (hδ0 : 0 < p.δ) (hμ : 0 < p.μ)
     (h0 : 0 < x₀.pop) (hlt : x₀.pop < p.K) (hE : x₀.elite = eliteStar p) :

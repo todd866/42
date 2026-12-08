@@ -22,10 +22,11 @@ group-mean trait, since the individual cost also enters. Individuals are the bea
 fitness; a group is a cell of the partition `grp`, not an agent. The linear zero-sum term is
 our model of competition; contest functions with other shapes are not covered.
 
-The exact two-level Price identity and the linear public-goods result are upstream
-(`Unification.Anthro.Price.multilevel_price_expanded`, `linear_public_goods_price`,
-`costly_trait_rises_iff`; Price 1972, *Extension of covariance selection mathematics*,
-Annals of Human Genetics **35**(4), 485–490) and are used here as BRIDGE results. Group
+The exact two-level Price identity is upstream
+(`Unification.Anthro.Price.multilevel_price_expanded`; Price 1972, *Extension of covariance
+selection mathematics*, Annals of Human Genetics **35**(4), 485–490) and is used here as a
+BRIDGE result. The linear public-goods fitness model (`linear_public_goods_price`,
+`costly_trait_rises_iff`) is a separate upstream BRIDGE result, not Price's paper. Group
 competition as a route to costly cooperation in humans is argued by S. Bowles (2006),
 *Group Competition, Reproductive Leveling, and the Evolution of Human Altruism*, Science
 **314**(5805), 1569–1572, doi `10.1126/science.1134829`; nothing here reproduces his

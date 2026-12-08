@@ -35,21 +35,18 @@ Neither source states the formula below; it is our derivation under the stated a
    a group is sustainable if and only if `(n - 1) · τ ≤ T`, that is
    `n ≤ ⌊T / τ⌋ + 1`.
 2. **Fission into the fewest groups** (`fission_iff`): a population of `N` can be divided
-   into at most `m ≥ 1` sustainable groups if and only if `N ≤ m · (⌊T/τ⌋ + 1)`. So a group
-   that grows past the threshold must split, and needs at least `⌈N / (⌊T/τ⌋ + 1)⌉` daughter
-   groups.
+   into at most `m ≥ 1` sustainable groups if and only if `N ≤ m · (⌊T/τ⌋ + 1)`.
 3. **Binary fission** (`binary_fission_of_just_over`): a group that has just passed the
    threshold (size at most twice the threshold) can always split into two sustainable
    groups.
 4. **Fusion** (`fusion_iff`): two disjoint groups can merge into one sustainable group if and
    only if their sizes sum to at most the threshold.
-5. **Nesting alone does not relax the budget** (`layered_time_uniform`, `layered_time_ge`,
-   `layered_time_le`; ILLUSTRATION, elementary telescoping): if relationships at every layer
-   cost the same `τ`, the time an individual needs over nested layers of sizes
-   `1 = n₀ ≤ n₁ ≤ … ≤ n_k = N` telescopes to `(N - 1) · τ`. If every layer's relationships
-   cost at least `τ₀`, the time needed is at least `(N - 1) · τ₀`, so within budget `T` the
-   society is no larger than the uniform threshold; only cheaper outer relationships allow a
-   larger one, and then the time is at most `(N - 1) · τ₀` for the ceiling `τ₀`.
+5. **Layered time, telescoping** (`layered_time_uniform`, `layered_time_ge`,
+   `layered_time_le`; ILLUSTRATION): for any real sequence `n`,
+   `∑_{l<k} (n (l+1) - n l) · τ = (n k - n 0) · τ`; for non-decreasing `n` and per-layer
+   costs bounded below (above) by `τ₀` the sum is at least (at most) `(n k - n 0) · τ₀`.
+   These are statements about sums only; they do not mention `Sustainable`, `T` or a
+   society.
 -/
 
 namespace Unification.Anthro.SocialStructure
@@ -163,7 +160,7 @@ theorem fusion_iff {T τ : ℝ} (hT : 0 ≤ T) (hτ : 0 < τ) {a b : Finset ι} 
 
 /-- **Uniform cost across layers.** With every relationship costing `τ`, the time an
 individual needs over nested layers of sizes `n 0 ≤ … ≤ n k` telescopes to
-`(n k - n 0) · τ`: nesting alone does not reduce it. -/
+`(n k - n 0) · τ` (telescoping, for an arbitrary real sequence `n`). -/
 theorem layered_time_uniform (n : ℕ → ℝ) (τ : ℝ) (k : ℕ) :
     ∑ l ∈ range k, (n (l + 1) - n l) * τ = (n k - n 0) * τ := by
   rw [← sum_mul, sum_range_sub]

@@ -36,7 +36,8 @@ A multilevel society is a chain of coarsening partitions of a finite set of indi
 
 | Claim | Declaration | Status |
 |---|---|---|
-| A multilevel society is a monotone chain of partitions from singletons to the whole population; mean unit size, mean ratio between adjacent levels, and product of ratios `= N` | `Unification.Anthro.Nested.MultilevelSociety`, `meanLayerSize`, `scalingRatio`, `scalingRatio_eq_branching_factor`, `prod_scalingRatio_eq_card` (upstream `nine-fourths`) | BRIDGE |
+| A multilevel society is a monotone chain of partitions from singletons to the whole population; mean unit size; mean ratio between adjacent levels | `Unification.Anthro.Nested.MultilevelSociety`, `meanLayerSize`, `scalingRatio` (upstream `nine-fourths`) | DEFINITION |
+| The scaling ratio is the branching factor, and the product of ratios is `N` | `scalingRatio_eq_branching_factor`, `prod_scalingRatio_eq_card` (upstream `nine-fourths`) | BRIDGE |
 | For `l ≤ m ≤ k`, level `l` refines level `m` | `level_le_of_le` | PROVED |
 | The number of units never increases going up | `unitCount_antitone` | PROVED |
 | An individual's lower-level unit lies inside its higher-level unit | `part_subset_of_le` | PROVED |
@@ -77,10 +78,10 @@ model; that is a lead, not a finding.
 | Predicted depth `log N / log r`; predicted layer size `c · r^l` | `predictedDepth`, `predictedSize` | DEFINITION |
 | At the same `N`, the depth gap is `log N · (1/log 3 − 1/log 4)` (unfolding of the definition) | `predictedDepth_three_sub_four` | ILLUSTRATION |
 | For every `N > 1`, ratio 4 predicts strictly fewer levels than ratio 3 | `predictedDepth_four_lt_three` | PROVED |
-| The ratio of predicted depths is `log 4 / log 3 ≈ 1.26`, independent of `N` | `predictedDepth_ratio_three_four` | PROVED |
+| The ratio of predicted depths is `log 4 / log 3`, independent of `N` | `predictedDepth_ratio_three_four` | PROVED |
 | The depth gap grows strictly with `N` | `predictedDepth_gap_strictMono` | PROVED |
 | With the same innermost unit size, layer `l` is `(4/3)^l` times larger under ratio 4 (unfolding of the definition) | `predictedSize_ratio_four_three` | ILLUSTRATION |
-| `predictedDepth r N` is the depth of every constant-ratio-`r` society of size `N` | `depth_eq_predictedDepth` | PROVED |
+| For `r > 1`, `predictedDepth r N` is the depth of every constant-ratio-`r` society of size `N` | `depth_eq_predictedDepth` | PROVED |
 | On one population with `N > 1`, a chain with all mean ratios `≤ 3` has strictly more levels than a chain with all mean ratios `≥ 4` | `depth_ratio_le_three_gt_depth_ratio_ge_four` | PROVED |
 | Two-level society (individuals, then everyone); its only ratio is `N` | `twoLevel` (DEFINITION), `scalingRatio_twoLevel` | PROVED |
 | The constant-ratio hypotheses are satisfiable: exact ratio 3 on three individuals, exact ratio 4 on four, depth one | `exact_ratio_witnesses` | ILLUSTRATION |
@@ -105,14 +106,16 @@ doi `10.1126/science.1134829` (argument and estimates; not reproduced).
 
 | Claim | Declaration | Status |
 |---|---|---|
-| Exact two-level Price identity; linear public-goods form `w̄Δz̄ = b·Var_G(Z) − c·Var(z)`; law of total variance (Price 1972, Ann. Hum. Genet. **35**(4), 485–490) | `Unification.Anthro.Price.multilevel_price_expanded`, `linear_public_goods_price`, `law_of_total_variance` (upstream) | BRIDGE |
+| Exact two-level Price identity (Price 1972, Ann. Hum. Genet. **35**(4), 485–490) | `Unification.Anthro.Price.multilevel_price_expanded` (upstream) | BRIDGE |
+| Linear public-goods fitness model: `w̄Δz̄ = b·Var_G(Z) − c·Var(z)` | `Unification.Anthro.Price.linear_public_goods_price` (upstream) | BRIDGE |
+| Law of total variance (the usual within/between variance split) | `Unification.Anthro.Price.law_of_total_variance` (upstream) | BRIDGE |
 | The population average of each individual's group mean is the population mean | `wMean_groupMean_comp` | PROVED |
 | The competition term averages to zero (zero-sum) | `competition_zero_sum` | PROVED |
 | Mean fitness is `w₀ − c·z̄`, independent of `β` | `competition_mean_fitness` | PROVED |
-| Within each group, `W_g·ΔZ_g = −c·Var_g(z)` | `within_group_change_eq` | PROVED |
-| With `c ≥ 0`, `W_g·ΔZ_g ≤ 0` in every group; `< 0` when `c > 0` and the group varies | `within_group_decline`, `within_group_strict_decline` | PROVED |
+| Within each group of nonzero weight, `W_g·ΔZ_g = −c·Var_g(z)` | `within_group_change_eq` | PROVED |
+| With `c ≥ 0`, `W_g·ΔZ_g ≤ 0` in every group of nonzero weight; `< 0` when also `c > 0` and the group varies | `within_group_decline`, `within_group_strict_decline` | PROVED |
 | With `c > 0`, internal variation and positive group-mean fitness `W_g`, the offspring mean trait in the group, `E_g[w·z]/W_g`, is strictly below `Z_g` | `within_group_mean_declines` | PROVED |
-| `w̄·Δz̄ = β·Var_G(Z) − c·Var(z)` (upstream `linear_public_goods_price` with intercept `w₀ − β·z̄`; new here only through the zero-sum rows above) | `competition_price` | PROVED |
+| With `w̄ ≠ 0`, `w̄·Δz̄ = β·Var_G(Z) − c·Var(z)` (upstream `linear_public_goods_price` with intercept `w₀ − β·z̄`; new here only through the zero-sum rows above) | `competition_price` | PROVED |
 | With `w̄ > 0`, the trait rises overall iff `c·Var(z) < β·Var_G(Z)` | `cooperation_rises_iff` | PROVED |
 | Equivalently, iff `c·E_G[Var_g(z)] < (β − c)·Var_G(Z)`: between-group variance times net competition strength exceeds the expected within-group cost | `cooperation_rises_iff_between_exceeds_within` | PROVED |
 | With `c > 0` and internal variation, a rise needs `β > c` and `Var_G(Z) > 0` | `rise_requires_competition_and_between_variance` | PROVED |
@@ -123,7 +126,7 @@ Our own stylised map, **in the style of** structural-demographic theory (J. A. G
 *Revolution and Rebellion in the Early Modern World*, University of California Press, reissued
 by Routledge 2016, doi `10.4324/9781315408620`; P. Turchin and S. A. Nefedov 2009,
 *Secular Cycles*, Princeton University Press, doi `10.1515/9781400830688`; P. Turchin,
-*Historical Dynamics*, Princeton University Press, 2018 edition doi
+*Historical Dynamics*, Princeton University Press (2003); 2018 edition doi
 `10.23943/princeton/9780691180779.001.0001`). No equation is attributed to those books.
 `pop` counts commoners, `elite` counts elite individuals, `fisc` is the state's fiscal reserve,
 a ledger kept by the individuals who run the state.
@@ -134,20 +137,20 @@ a ledger kept by the individuals who run the state.
 | Claim | Declaration | Status |
 |---|---|---|
 | Parameters, state, one step, orbit, `E*` | `StructuralDemographic.Params`, `State`, `step`, `orbit`, `eliteStar` | DEFINITION |
-| Fixed points are exactly the empty state, or `pop = K`, `elite = E*` with `τδ = σμ` (for `r, K, δ ≠ 0`) | `StructuralDemographic.step_eq_self_iff` | PROVED |
-| A fixed point with positive population exists iff `τδ = σμ`; otherwise the fiscal ledger drifts | `StructuralDemographic.interior_fixed_point_iff` | PROVED |
+| Fixed points are exactly the states with `pop = elite = 0` and any `fisc`, or `pop = K`, `elite = E*`, any `fisc`, with `τδ = σμ` (for `r, K, δ ≠ 0`) | `StructuralDemographic.step_eq_self_iff` | PROVED |
+| A fixed point with positive population exists iff `τδ = σμ` | `StructuralDemographic.interior_fixed_point_iff` | PROVED |
 | For `0 ≤ r ≤ 1`, one step from `[0, K]` stays in `[P, K]`; the population is monotone and bounded by `K` | `StructuralDemographic.pop_le_step_of_le`, `pop_orbit_mono` | PROVED |
 | For `0 < r ≤ 1`, `0 < pop₀ ≤ K`, the population converges to `K` | `StructuralDemographic.pop_orbit_tendsto` | PROVED |
 | Started at capacity, the population stays at `K` and elites follow `E* + (1 − δ)^t (E₀ − E*)` | `StructuralDemographic.pop_orbit_const`, `elite_orbit_closed_form` | PROVED |
-| At capacity, with `0 < δ < 1` and `E₀ ≤ E*`: the elite share ever exceeds `θ` iff `θ < μ/δ`, and once above it stays above | `StructuralDemographic.elite_overproduction_iff` | PROVED |
+| At capacity, with `0 < δ < 1` and `E₀ ≤ E*`: the elite-to-commoner ratio `elite/pop` ever exceeds `θ` iff `θ < μ/δ`, and once above it stays above | `StructuralDemographic.elite_overproduction_iff` | PROVED |
 | At capacity, with `0 < δ < 1`, `σ ≥ 0`, `E₀ ≤ E*`, `fisc₀ ≥ 0`: the reserve ever goes negative iff `τδ < σμ` | `StructuralDemographic.fiscal_crisis_iff` | PROVED |
 | At capacity (`0 < δ < 1`), every periodic orbit is a fixed point | `StructuralDemographic.periodic_at_capacity_is_fixed` | PROVED |
 | For `0 < r ≤ 1`, `0 < δ < 1`, `0 < pop₀ ≤ K`, every periodic orbit is a fixed point | `StructuralDemographic.periodic_below_capacity_is_fixed` | PROVED |
 | `a(t+1) = c·a(t) + b(t)`, `0 ≤ c < 1`, `b → β` implies `a → β/(1 − c)` | `StructuralDemographic.tendsto_affine_recursion` | PROVED |
 | From any `0 < pop₀ ≤ K` (`0 < r ≤ 1`, `0 < δ < 1`), elites converge to `E*` | `StructuralDemographic.elite_orbit_tendsto` | PROVED |
 | From any `0 < pop₀ ≤ K`, `τδ < σμ` forces a fiscal crisis whatever the initial reserve and elite numbers | `StructuralDemographic.fiscal_crisis_of_imbalance` | PROVED |
-| From any `0 < pop₀ ≤ K`, `θ < μ/δ` puts the elite share above `θ` from some time on | `StructuralDemographic.elite_overproduction_eventually` | PROVED |
-| Below capacity the elite share can exceed `μ/δ` (at `t = 0`, `elite₀ = E*`, `0 < pop₀ < K`), so the overproduction iff does not extend off capacity | `StructuralDemographic.share_above_ratio_below_capacity` | PROVED |
+| From any `0 < pop₀ ≤ K`, `θ < μ/δ` puts the elite-to-commoner ratio `elite/pop` above `θ` from some time on | `StructuralDemographic.elite_overproduction_eventually` | PROVED |
+| Below capacity the ratio `elite/pop` can exceed `μ/δ` (at `t = 0`, `elite₀ = E*`, `0 < pop₀ < K`), so the overproduction iff does not extend off capacity | `StructuralDemographic.share_above_ratio_below_capacity` | PROVED |
 | With `τδ ≥ σμ` the reserve can still fall below zero when elites are many and commoners few (`r = K = μ = 1`, `δ = 1/2`, `τ = 4`, `σ = 1`, start `(1/10, 2, 0)`) | `StructuralDemographic.deficit_despite_balance_example` | ILLUSTRATION |
 | Secular cycles: crisis feeds back to cut population and elites, and the sequence repeats | — | THESIS. The model has no feedback from the ledger to `pop` or `elite`. For `0 < r ≤ 1` and `0 < δ < 1`, `periodic_below_capacity_is_fixed` shows these equations alone give no cycle, so in that regime a cycle needs an added feedback, which is not formalised here. Growth rates `r > 1`, where the discrete logistic step can oscillate by itself, are not covered. |
 
@@ -167,12 +170,12 @@ strategies for human interaction*, Scientific Reports **3**, 1950, doi `10.1038/
 | Sustainable group: some time allocation keeps everyone within budget and every relationship at `≥ τ` | `Sustainable` | DEFINITION |
 | A group of `n` is sustainable iff `(n − 1)·τ ≤ T` | `sustainable_iff` | PROVED |
 | Threshold size `⌊T/τ⌋ + 1`; sustainable iff `n ≤ ⌊T/τ⌋ + 1` | `maxGroupSize` (DEFINITION), `sustainable_iff_card_le` | PROVED |
-| For `m ≥ 1`, a population of `N` can be assigned to `m` sustainable groups iff `N ≤ m·(⌊T/τ⌋ + 1)`; hence at least `⌈N/(⌊T/τ⌋ + 1)⌉` daughter groups are needed | `fission_iff` | PROVED |
+| For `m ≥ 1`, a population of `N` can be assigned to `m` sustainable groups iff `N ≤ m·(⌊T/τ⌋ + 1)` | `fission_iff` | PROVED |
 | A group of size at most twice the threshold can split into two sustainable groups | `binary_fission_of_just_over` | PROVED |
 | Two disjoint groups can fuse into a sustainable group iff their sizes sum to at most the threshold | `fusion_iff` | PROVED |
-| With uniform cost `τ` per relationship, nested layers of sizes `n₀ ≤ … ≤ n_k` need `(n_k − n₀)·τ`: nesting alone does not relax the budget | `layered_time_uniform` | ILLUSTRATION (telescoping) |
-| If every layer's relationships cost at least `τ₀`, the layered time is at least `(n_k − n₀)·τ₀`, so the society is no larger than the uniform threshold | `layered_time_ge` | ILLUSTRATION (telescoping) |
-| If they cost at most `τ₀`, the layered time is at most `(n_k − n₀)·τ₀` | `layered_time_le` | ILLUSTRATION (telescoping) |
+| For any real sequence `n` and constant `τ`, `∑_{l<k} (n_{l+1} − n_l)·τ = (n_k − n₀)·τ` (telescoping; no society, budget or `Sustainable` in the statement) | `layered_time_uniform` | ILLUSTRATION (telescoping) |
+| For non-decreasing `n` and per-layer costs `τ_l ≥ τ₀`, `∑_{l<k} (n_{l+1} − n_l)·τ_l ≥ (n_k − n₀)·τ₀` | `layered_time_ge` | ILLUSTRATION (telescoping) |
+| For non-decreasing `n` and per-layer costs `τ_l ≤ τ₀`, `∑_{l<k} (n_{l+1} − n_l)·τ_l ≤ (n_k − n₀)·τ₀` | `layered_time_le` | ILLUSTRATION (telescoping) |
 | Real human groups split at this threshold | — | THESIS (the formula holds under the stated assumptions; their empirical adequacy is not claimed) |
 
 ---

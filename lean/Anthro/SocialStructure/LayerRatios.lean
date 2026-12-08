@@ -44,17 +44,18 @@ asserted here.
    carry both an exact constant ratio `3` chain and an exact constant ratio `4` chain, at
    any depths, because `3 ^ a = 4 ^ b` forces `a = b = 0`.
 4. **Quantitative gap between the two predictions** (`predictedDepth`,
-   `predictedDepth_three_sub_four`, `predictedDepth_four_lt_three`,
-   `predictedDepth_ratio_three_four`, `predictedDepth_gap_strictMono`,
-   `predictedSize_ratio_four_three`): at the same `N > 1`, ratio 3 predicts
-   `log 4 / log 3 ≈ 1.26` times as many levels as ratio 4; the gap in levels is
-   `log N · (1 / log 3 − 1 / log 4)`, strictly increasing in `N`; with the same innermost
-   unit size, layer `l` is `(4/3) ^ l` times larger under ratio 4.
+   `predictedDepth_four_lt_three`, `predictedDepth_ratio_three_four`,
+   `predictedDepth_gap_strictMono`): at the same `N > 1`, ratio 3 predicts
+   `log 4 / log 3` times as many levels as ratio 4, and the gap in levels is strictly
+   increasing in `N`. ILLUSTRATION (unfoldings of the definitions, `unfold`/`ring`):
+   `predictedDepth_three_sub_four` (the gap is `log N · (1 / log 3 − 1 / log 4)`) and
+   `predictedSize_ratio_four_three` (with the same innermost unit size, layer `l` is
+   `(4/3) ^ l` times larger under ratio 4).
 5. **Society-level comparison and satisfiability** (`depth_ratio_le_three_gt_depth_ratio_ge_four`,
    `depth_eq_predictedDepth`, `twoLevel`, `scalingRatio_twoLevel`, `exact_ratio_witnesses`):
    on one population of `N > 1`, any chain with all ratios `≤ 3` is strictly deeper than any
-   chain with all ratios `≥ 4`; the predicted depth is the depth of every constant-ratio
-   society; exact constant ratios 3 and 4 are each realised (depth one, on 3 and 4
+   chain with all ratios `≥ 4`; for `r > 1` the predicted depth is the depth of every
+   constant-ratio-`r` society; exact constant ratios 3 and 4 are each realised (depth one, on 3 and 4
    individuals), so the hypotheses above are not vacuous.
 6. **Whole-level depth** (`minDepth`, `minDepth_four_le_three`,
    `minDepth_example_150`): the least whole number of levels whose ratio ceiling `r`
@@ -216,7 +217,8 @@ theorem depth_ratio_le_three_gt_depth_ratio_ge_four {s : Finset ι} (hs : s.None
     predictedDepth_four_lt_three hN'
   exact_mod_cast lt_of_le_of_lt hb (lt_of_lt_of_le hlt ha)
 
-/-- `predictedDepth r N` is the depth of every constant-ratio-`r` society of size `N`. -/
+/-- For `r > 1`, `predictedDepth r N` is the depth of every constant-ratio-`r` society of
+size `N`. -/
 theorem depth_eq_predictedDepth {s : Finset ι} (hs : s.Nonempty) {k : ℕ}
     (M : MultilevelSociety s k) {r : ℝ} (hr1 : 1 < r) (hr : ∀ l < k, scalingRatio M l = r) :
     (k : ℝ) = predictedDepth r (s.card : ℝ) :=
