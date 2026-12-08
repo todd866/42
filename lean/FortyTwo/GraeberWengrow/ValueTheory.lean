@@ -10,40 +10,37 @@ import Mathlib.Data.Fintype.Pigeonhole
 /-!
 # Value as the Importance of Actions: Two Readouts of One Whole
 
-Formalises the structural core of David Graeber, *Toward an Anthropological Theory of Value:
-The False Coin of Our Own Dreams* (Palgrave, 2001), as pure mathematics of readouts on a
-social whole.
+Our formalisation of the structural contrast between action-valuation and object-valuation in
+David Graeber, *Toward an Anthropological Theory of Value: The False Coin of Our Own Dreams*
+(Palgrave, 2001).
 
 ## Verified Conceptual Sources (Graeber 2001)
+
+The book develops this argument qualitatively in prose; the readout factorisation theorems
+below are our set-theoretic formalisation of the contrast:
 
 * **Action-valuation vs. object-valuation** (Ch. 3, *"Value as the Importance of Actions"*,
   p. 49): *"What if one did try to create a theory of value starting from the assumption that
   what is ultimately being evaluated are not things, but actions? What might a broader social
   theory that starts from this assumption look like?"*
 * **Realisation in social totalities** (Ch. 3, pp. 49–89): actions acquire significance
-  (value) only as parts of a larger real or imagined social totality (audience, arena, or
-  cosmological order); treating value as an intrinsic property of static objects projects
-  away the underlying action history and totality context.
+  (value) within a larger real or imagined social totality; evaluating static objects alone
+  projects away the underlying action history and totality context.
 
-## Main Proved Results
+## Declarations and Epistemic Roles
 
-1. **Action-Valuation and Object-Valuation as Two Readouts of One Whole (`ValueWhole`)**:
-   both `actionReadout` (situated importance of an action within a social totality) and
-   `objectReadout` (projection onto static tokens/commodities) read out from the same
-   underlying whole of situated human actions.
-2. **Exact Factorisation Characterisation (`action_value_factors_through_objects_iff`)**:
-   an object-price function `price : Obj → Val` reconstructs totality-level action value
-   *if and only if* action value is constant across every fiber of `objectReadout`
-   (i.e. blind to relational provenance and social totality).
-3. **Blind-Spot / Fetishism Obstruction (`object_readout_cannot_determine_action_value`,
-   `finite_object_readout_cannot_determine_action_whole`)**:
-   whenever two distinct situated actions produce the same static object while carrying
-   different significance in a social totality (or whenever `|Obj| < |ActionWhole|` for an
-   injective action-valuation), no function of static objects alone can recover action value.
-4. **Totality Relativity (`same_physical_act_differs_across_totalities`)**:
-   one physical action paired with identical material output takes strictly different values
-   when realised inside two distinct social totalities, whereas an object-only readout
-   necessarily equates them.
+* `ValueWhole`, `ValueWhole.ObjectEquivalent`, `ValueWhole.FiberConstantOnObjects`
+  (`DEFINITION`): action-and-totality whole paired with `objectReadout` and `actionVal`.
+* `ValueWhole.action_value_factors_through_objects_iff` (`PROVED`): exact factorisation
+  characterisation — an object-pricing map `price : Obj → Val` reconstructs `actionVal` if and
+  only if `actionVal` is constant on every fiber of `objectReadout`.
+* `ValueWhole.object_readout_cannot_determine_action_value` (`PROVED`): whenever two situated
+  actions share an object while differing in `actionVal`, no object-pricing map exists.
+* `ValueWhole.finite_object_readout_cannot_determine_action_whole` (`PROVED`): finite
+  pigeonhole obstruction — when `|Obj| < |Action × Totality × Context|` and `actionVal` is
+  injective, no object-pricing map exists.
+* `RealisationArena`, `twoArenaValueWhole`, `same_physical_act_differs_across_totalities`
+  (`ILLUSTRATION`): explicit 2-state witness instantiating the fiber-collision obstruction.
 -/
 
 namespace FortyTwo.GraeberWengrow.ValueTheory
@@ -54,15 +51,15 @@ open FortyTwo.Primitives
 
 /-! ## Section 1: Action Wholes and Dual Readouts -/
 
-/-- A social whole of situated actions, pairing:
+/-- **DEFINITION:** A social whole of situated actions pairing:
 * `Action`: physical/creative acts,
 * `Totality`: real or imagined social totalities (audiences / arenas of realisation),
+* `Context`: relational provenance / context,
 * `Obj`: static material objects or tokens produced or circulated,
 * `Val`: value / importance space.
 
-A point in `SituatedAction` is an action performed inside a totality with relational context
-`Context`. Both `objectReadout` (thing-valuation cut) and `actionVal` (importance of actions
-realised in a social totality) are readouts of the same underlying whole. -/
+Both `objectReadout` (static-object cut) and `actionVal` (totality-level evaluation of the
+situated action) read out from the same product `Action × Totality × Context`. -/
 structure ValueWhole where
   Action : Type
   Totality : Type
@@ -81,16 +78,15 @@ object/token. -/
 def ObjectEquivalent (W : ValueWhole) (w₁ w₂ : W.Action × W.Totality × W.Context) : Prop :=
   W.objectReadout w₁ = W.objectReadout w₂
 
-/-- Action value is **context-and-totality-invariant** on object fibers when any two
-situated actions producing the same object receive the same value. -/
+/-- Action value is **fiber-constant on objects** when any two situated actions producing the
+same object receive the same value. -/
 def FiberConstantOnObjects (W : ValueWhole) : Prop :=
   ∀ w₁ w₂, W.objectReadout w₁ = W.objectReadout w₂ → W.actionVal w₁ = W.actionVal w₂
 
-/-- **Exact characterisation of when object-valuation suffices:**
-there exists a thing-pricing map `price : W.Obj → W.Val` satisfying
-`∀ w, price (W.objectReadout w) = W.actionVal w` **if and only if** `W.actionVal` is
-constant on every fiber of `W.objectReadout` (depends on neither relational provenance nor
-social totality beyond the static object). -/
+/-- **PROVED (Exact factorisation through objects):**
+there exists a map `price : W.Obj → W.Val` satisfying
+`∀ w, price (W.objectReadout w) = W.actionVal w` **if and only if** `W.actionVal` is constant
+on every fiber of `W.objectReadout`. -/
 theorem action_value_factors_through_objects_iff (W : ValueWhole) [Nonempty W.Val] :
     (∃ price : W.Obj → W.Val, ∀ w, price (W.objectReadout w) = W.actionVal w) ↔
       W.FiberConstantOnObjects := by
@@ -107,10 +103,9 @@ theorem action_value_factors_through_objects_iff (W : ValueWhole) [Nonempty W.Va
     simp only [price, dif_pos hex]
     exact hconst (Classical.choose hex) w (Classical.choose_spec hex)
 
-/-- **Object-valuation obstruction (fetishism as a lossy projection):**
-whenever two distinct situated actions produce the exact same static object yet carry
-different importance in a social totality, no object-pricing function can recover
-totality-level action value. -/
+/-- **PROVED (Fiber-collision obstruction):**
+whenever two situated actions share the same static object yet differ in `actionVal`, no
+function `price : W.Obj → W.Val` can recover `actionVal` from `objectReadout`. -/
 theorem object_readout_cannot_determine_action_value (W : ValueWhole)
     (hwit : ∃ w₁ w₂, W.objectReadout w₁ = W.objectReadout w₂ ∧ W.actionVal w₁ ≠ W.actionVal w₂) :
     ¬ ∃ price : W.Obj → W.Val, ∀ w, price (W.objectReadout w) = W.actionVal w := by
@@ -119,10 +114,10 @@ theorem object_readout_cannot_determine_action_value (W : ValueWhole)
   apply hne
   rw [← hprice w₁, ← hprice w₂, hobj]
 
-/-- **Cardinality obstruction (connecting directly to `FortyTwo.Primitives`):**
-on any finite action whole whose cardinality strictly exceeds the number of distinguishable
-static objects (`|Obj| < |Action × Totality × Context|`), no injective action-valuation
-(`UndefinedGood`) can factor through static objects alone. -/
+/-- **PROVED (Finite cardinality obstruction):**
+on any finite action whole with `|Obj| < |Action × Totality × Context|` and injective
+`actionVal`, no function `price : W.Obj → W.Val` can recover `actionVal` from
+`objectReadout`. -/
 theorem finite_object_readout_cannot_determine_action_whole (W : ValueWhole)
     [Fintype (W.Action × W.Totality × W.Context)] [Fintype W.Obj]
     (hinj : Function.Injective W.actionVal)
@@ -133,17 +128,15 @@ theorem finite_object_readout_cannot_determine_action_whole (W : ValueWhole)
 
 end ValueWhole
 
-/-! ## Section 2: Constructive Witness — Same Physical Act, Distinct Social Totalities -/
+/-! ## Section 2: Constructive Witness (Illustration) -/
 
-/-- Two contrasting relational contexts / social totalities for the exact same physical
-act (producing the same token object, e.g., an heirloom or food share). -/
+/-- Two contrasting relational arenas for a minimal 2-state illustration. -/
 inductive RealisationArena : Type
   | giftCommunalTotality
   | coercedTributeTotality
   deriving DecidableEq, Repr
 
-/-- Explicit two-readout witness where one physical act `()` yields one material token `()`,
-yet carries opposite social importance across two distinct social totalities. -/
+/-- **ILLUSTRATION:** Minimal 2-state `ValueWhole` with `Obj = Unit` and two distinct arenas. -/
 def twoArenaValueWhole : ValueWhole where
   Action := Unit
   Totality := RealisationArena
@@ -153,10 +146,9 @@ def twoArenaValueWhole : ValueWhole where
   objectReadout := fun _ => ()
   actionVal := fun ⟨_, t, _⟩ => t
 
-/-- **Same physical act, same material object, strictly different value across totalities:**
-even when the physical act and material token are identical, embedding the act in two
-distinct social totalities yields strictly distinct action-values, proving that no static
-object readout can capture totality-realised action value. -/
+/-- **ILLUSTRATION:** Concrete 2-state witness instantiating
+`object_readout_cannot_determine_action_value` (same physical act and object token, distinct
+values across the two arenas). -/
 theorem same_physical_act_differs_across_totalities :
     twoArenaValueWhole.objectReadout ((), .giftCommunalTotality, ()) =
       twoArenaValueWhole.objectReadout ((), .coercedTributeTotality, ()) ∧
@@ -168,20 +160,6 @@ theorem same_physical_act_differs_across_totalities :
   exact twoArenaValueWhole.object_readout_cannot_determine_action_value
     ⟨((), .giftCommunalTotality, ()), ((), .coercedTributeTotality, ()), rfl,
       by simp [twoArenaValueWhole]⟩
-
-/-- **Strict refinement ordering of the two readouts:**
-whenever `objectReadout` factors through `actionVal` (every action-value determines the
-produced object) while distinct action-values share an object, the equivalence kernel of
-`actionVal` is a strict refinement of the equivalence kernel of `objectReadout`. -/
-theorem action_readout_strictly_refines_object_readout {Whole Obj Val : Type*}
-    (objRead : Whole → Obj) (actRead : Whole → Val)
-    (href : ∀ w₁ w₂, actRead w₁ = actRead w₂ → objRead w₁ = objRead w₂)
-    (hstrict : ∃ w₁ w₂, objRead w₁ = objRead w₂ ∧ actRead w₁ ≠ actRead w₂) :
-    (∀ w₁ w₂, actRead w₁ = actRead w₂ → objRead w₁ = objRead w₂) ∧
-      ¬ (∀ w₁ w₂, objRead w₁ = objRead w₂ → actRead w₁ = actRead w₂) := by
-  refine ⟨href, fun hrev => ?_⟩
-  obtain ⟨w₁, w₂, hobj, hne⟩ := hstrict
-  exact hne (hrev w₁ w₂ hobj)
 
 /-! ## Epistemic Status Tag -/
 

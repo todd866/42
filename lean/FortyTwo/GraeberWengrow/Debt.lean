@@ -12,13 +12,16 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 /-!
-# Debt: Three Moral Principles as Record Logics, Quantification, and Coercive Enforcement
+# Debt: Record Logics, Scalar Quantification, and Coercive Enforcement
 
-Formalises the structural core of David Graeber, *Debt: The First 5,000 Years* (Melville House,
-2011), as pure mathematics of social record structures. Ethnographic and historical cases in
-*Debt* are cited points in this mathematical space, never empirical tests of the theorems.
+Our formalisation of structural patterns discussed in David Graeber, *Debt: The First 5,000
+Years* (Melville House, 2011). Ethnographic and historical cases in *Debt* are cited points of
+reference, never empirical tests of the mathematics.
 
 ## Verified Conceptual Sources (Graeber 2011)
+
+The book states these ideas qualitatively in prose; the mathematical structures below are our
+formal models of them, not theorems stated in the book:
 
 * **Three moral principles** (Ch. 5, pp. 94–95): *"there are three main moral principles on
   which economic relations can be founded, all of which occur in any human society, and which
@@ -33,32 +36,37 @@ Formalises the structural core of David Graeber, *Debt: The First 5,000 Years* (
   means to specify numerically how much is owed, backed by violence or the threat of violence
   turning human relations into mathematics.
 
-## Main Proved Results
+## Declarations and Epistemic Roles
 
-1. **Baseline Communism (`BaselineCommunismCode`)**:
-   `communism_record_invariant`, `communism_all_histories_record_eq` — keeps a trivial `Unit`
-   record; no imbalance between agents can be represented or tallied.
-2. **Exchange (`ExchangeLedger`)**:
-   `exchange_closure_exists`, `exchange_total_closure_exists`, `exchange_symmetric_zero`,
-   `exchange_memoryless_at_closure` — skew-symmetric additive accounts where every balance
-   admits an exact counter-transfer cancelling to `0`, restoring walk-away equivalence with
-   non-interaction.
-3. **Hierarchy (`HierarchyLedger`)**:
-   `hierarchy_precedent_monotone`, `hierarchy_custom_ratchet`,
-   `hierarchy_never_cancels_to_zero`, `hierarchy_status_invariant` — monotone precedent
-   accumulation over asymmetric status ranks; repeated transfers harden into custom and never
-   cancel back to zero or equality.
-4. **Incompatibility of Exchange and Hierarchy Record Logics**:
-   `exchange_and_hierarchy_record_logics_incompatible` — no single algebraic operation can
-   simultaneously satisfy Exchange's universal cancellation and Hierarchy's monotone nonzero
-   precedent ratchet.
-5. **Quantified Debt and Negative-Sum Coercive Enforcement (`OpenObligation`, `CoerciveDebtGame`)**:
-   `quantification_merges_distinct_obligations`, `debt_enforcement_is_negative_sum`,
-   `credible_negative_sum_threat_compels_repayment`,
-   `without_coercion_quantification_unenforceable`,
-   `compounding_never_clears_positive_debt` — quantification projects many-dimensional
-   obligations non-injectively onto a scalar; enforceable debt rests on a credible negative-sum
-   threat; and positive compounding can never clear debt without an external reset override.
+* **Record-logic definitions & illustrations**:
+  * `communismStep`, `communismFold` (`DEFINITION`): modelling "no accounts" as `Unit` makes
+    record invariance immediate by definition, so we record it as a definition rather than a
+    theorem.
+  * `ExchangeLedger`, `ExchangeLedger.exchange_closure_exists`,
+    `ExchangeLedger.exchange_total_closure_exists`,
+    `ExchangeLedger.exchange_memoryless_at_closure` (`DEFINITION` / `ILLUSTRATION`): skew-symmetric
+    `ℤ`-valued accounts illustrating exact cancellation.
+  * `HierarchyLedger`, `HierarchyLedger.addPrecedent`, `HierarchyLedger.IsCustomary`,
+    `HierarchyLedger.hierarchy_precedent_monotone` (`DEFINITION` / `ILLUSTRATION`): monotone
+    precedent counter illustrating non-cancelling custom accumulation.
+* **Proved theorems**:
+  * `exchange_and_hierarchy_record_logics_incompatible` (`PROVED`): no record algebra
+    `(R, op, zero)` with a nonnegative weight can simultaneously satisfy universal
+    right-cancellation and weight-monotonicity whenever a nonzero-weight element exists.
+  * `quantification_merges_distinct_obligations` (`PROVED`): in our linear-functional model
+    `quantifyDebt` over `d ≥ 2` obligation dimensions, every scalar pricing vector merges two
+    distinct obligations.
+  * `compounding_never_clears_positive_debt` (`PROVED`): in our multiplicative compounding
+    model `compoundStep` with `r ≥ 0`, no finite iteration clears a strictly positive principal.
+* **Named-premise coercive-debt model**:
+  * `CoerciveDebtGame` (`NAMED PREMISE` / `DEFINITION`): two-stage sequential payoff model
+    (debtor chooses `repay` vs `default`; on `default`, creditor chooses `enforce` vs
+    `walkAway`).
+  * `CoerciveDebtGame.debt_enforcement_is_negative_sum`,
+    `CoerciveDebtGame.coercive_debt_spe_repayment`,
+    `CoerciveDebtGame.without_coercion_debtor_prefers_default` (`CONDITIONAL` on
+    `CoerciveDebtGame`): subgame-perfect equilibrium characterisation of repayment vs default
+    and negative-sum enforcement.
 -/
 
 namespace FortyTwo.GraeberWengrow.Debt
@@ -78,42 +86,22 @@ structure TransferEvent (α : Type*) where
   amount : ℕ
   deriving DecidableEq, Repr
 
-/-! ### 1A. Baseline Communism (No Accounting) -/
+/-! ### 1A. Baseline Communism (Definition: No Accounting) -/
 
-/-- Baseline communism record code: no ledger is maintained (`Record = Unit`). -/
+/-- **DEFINITION:** Baseline communism record code keeps no ledger (`Record = Unit`).
+Because the record type is `Unit`, record invariance across arbitrary transfer histories is
+immediate by definition rather than a derived theorem. -/
 def communismStep {α : Type*} (_state : Unit) (_ev : TransferEvent α) : Unit :=
   ()
 
-/-- Folding any history of transfers under baseline communism. -/
+/-- **DEFINITION:** Folding any history of transfers under baseline communism into `Unit`. -/
 def communismFold {α : Type*} (hist : List (TransferEvent α)) : Unit :=
   hist.foldl communismStep ()
 
-/-- Every transfer leaves the baseline-communism record unchanged. -/
-theorem communism_record_invariant {α : Type*} (s : Unit) (ev : TransferEvent α) :
-    communismStep s ev = s := by
-  cases s
-  rfl
-
-/-- Any two transfer histories (including empty vs heavily asymmetric giving) produce the
-exact same baseline-communism record: imbalance is structurally unrepresentable. -/
-theorem communism_all_histories_record_eq {α : Type*}
-    (h₁ h₂ : List (TransferEvent α)) :
-    communismFold h₁ = communismFold h₂ := by
-  cases communismFold h₁
-  cases communismFold h₂
-  rfl
-
-/-- No readout factoring through the baseline-communism record can distinguish any two
-histories `h₁` and `h₂`. -/
-theorem communism_cannot_represent_imbalance {α Val : Type*}
-    (readout : Unit → Val) (h₁ h₂ : List (TransferEvent α)) :
-    readout (communismFold h₁) = readout (communismFold h₂) := by
-  rw [communism_all_histories_record_eq h₁ h₂]
-
 /-! ### 1B. Exchange (Balanced Accounts That Cancel to Closure) -/
 
-/-- An exchange ledger over agents `α`: skew-symmetric net balances in `ℤ` where `bal a b`
-is the net amount `a` is owed by `b` (and `bal b a = - bal a b`). -/
+/-- **DEFINITION:** An exchange ledger over agents `α`: skew-symmetric net balances in `ℤ`
+where `bal a b` is the net amount `a` is owed by `b` (and `bal b a = - bal a b`). -/
 structure ExchangeLedger (α : Type*) where
   bal : α → α → ℤ
   skew : ∀ a b, bal a b = -bal b a
@@ -184,15 +172,9 @@ def transfer [DecidableEq α] (L : ExchangeLedger α) (a b : α) (amt : ℤ) : E
       have h2 : ¬ (x = b ∧ x = a) := fun h => hab (h.2.symm.trans h.1)
       simp [hab, h1, h2, L.diag_zero x]
 
-/-- Symmetry of settled exchange: `a` is square with `b` iff `b` is square with `a`. -/
-theorem exchange_symmetric_zero (L : ExchangeLedger α) (a b : α) :
-    L.bal a b = 0 ↔ L.bal b a = 0 := by
-  rw [L.skew a b]
-  omega
-
-/-- **Pairwise exchange cancellation (walk-away closure):**
-for any two distinct agents `a ≠ b` and any open balance `L.bal a b`, there exists an exact
-counter-transfer `δ` that cancels the balance between `a` and `b` to `0` on both sides. -/
+/-- **ILLUSTRATION (pairwise cancellation in `ExchangeLedger`):**
+for any two distinct agents `a ≠ b` and any open balance `L.bal a b`, the counter-transfer
+`δ = -L.bal a b` cancels the balance between `a` and `b` to `0` on both sides. -/
 theorem exchange_closure_exists [DecidableEq α] (L : ExchangeLedger α) {a b : α} (hab : a ≠ b) :
     ∃ δ : ℤ, (L.transfer a b δ).bal a b = 0 ∧ (L.transfer a b δ).bal b a = 0 := by
   refine ⟨-L.bal a b, ?_, ?_⟩
@@ -202,16 +184,17 @@ theorem exchange_closure_exists [DecidableEq α] (L : ExchangeLedger α) {a b : 
     rw [L.skew b a]
     ring
 
-/-- **Global exchange cancellation:** every exchange ledger admits an exact counter-ledger
-cancelling every pair simultaneously back to `ExchangeLedger.zero`. -/
+/-- **ILLUSTRATION (global cancellation in `ExchangeLedger`):**
+every exchange ledger has an additive inverse `L.neg` cancelling every pair back to `zero`,
+instantiating the universal-cancellation axiom in
+`exchange_and_hierarchy_record_logics_incompatible`. -/
 theorem exchange_total_closure_exists (L : ExchangeLedger α) :
     ∃ C : ExchangeLedger α, ∀ a b, (L.add C).bal a b = (ExchangeLedger.zero : ExchangeLedger α).bal a b := by
   refine ⟨L.neg, fun a b => ?_⟩
   simp [add, neg, zero]
 
-/-- **Walk-away equivalence (memorylessness at closure):** once a transfer `amt` is met by
-its exact counter-transfer `-amt`, the resulting ledger agrees entry-for-entry with the
-pre-interaction ledger (and with `zero` when starting from `zero`). -/
+/-- **ILLUSTRATION (memorylessness at closure in `ExchangeLedger`):**
+a transfer `amt` followed by `-amt` restores every ledger entry to its pre-interaction value. -/
 theorem exchange_memoryless_at_closure [DecidableEq α] (L : ExchangeLedger α)
     (a b : α) (amt : ℤ) (x y : α) :
     ((L.transfer a b amt).transfer a b (-amt)).bal x y = L.bal x y := by
@@ -230,12 +213,12 @@ theorem exchange_memoryless_at_closure [DecidableEq α] (L : ExchangeLedger α)
 
 end ExchangeLedger
 
-/-! ### 1C. Hierarchy (Precedent Records That Fix Status and Never Cancel) -/
+/-! ### 1C. Hierarchy (Definition: Precedent Records That Do Not Cancel) -/
 
-/-- A hierarchy record structure over agents `α`:
-* a status ranking `rank : α → ℕ` (inducing an asymmetric superior/inferior relation), and
-* a cumulative precedent counter `precedents a b : ℕ` recording how many times a transfer or
-  act from `a` to `b` has established custom. -/
+/-- **DEFINITION:** Our formal model of a hierarchy record structure over agents `α`:
+* a status ranking `rank : α → ℕ`, and
+* a cumulative precedent counter `precedents a b : ℕ` recording how many times an act from
+  `a` to `b` has been entered as precedent. -/
 structure HierarchyLedger (α : Type*) where
   rank : α → ℕ
   precedents : α → α → ℕ
@@ -244,82 +227,40 @@ namespace HierarchyLedger
 
 variable {α : Type*}
 
-/-- In hierarchy, a transfer or gift from `a` to `b` adds a precedent to the web of custom
-while leaving the underlying status ranking unchanged. -/
+/-- **DEFINITION:** Recording a hierarchical act from `a` to `b` increments `precedents a b`
+by `1` while keeping `rank` fixed. Because `rank` is copied unchanged and `precedents` only
+increments by `1`, status invariance and non-cancellation are built into this definition
+rather than derived from independent dynamics. -/
 def addPrecedent [DecidableEq α] (H : HierarchyLedger α) (a b : α) : HierarchyLedger α where
   rank := H.rank
   precedents := fun x y => if x = a ∧ y = b then H.precedents x y + 1 else H.precedents x y
 
-/-- Applying a finite sequence of hierarchical acts `(giver, receiver)`. -/
-def applyActs [DecidableEq α] (H : HierarchyLedger α) (acts : List (α × α)) : HierarchyLedger α :=
-  acts.foldl (fun acc p => acc.addPrecedent p.1 p.2) H
-
-/-- An obligation from `a` to `b` has hardened into custom once repeated at least `k` times
-(Graeber 2011, p. 110: *"repeated three or four times, may become a precedent and added to
-the web of custom"*). -/
+/-- **DEFINITION:** An obligation from `a` to `b` has reached custom threshold `k`
+(formal restatement of Graeber 2011, p. 110 on repeated acts becoming custom). -/
 def IsCustomary (H : HierarchyLedger α) (k : ℕ) (a b : α) : Prop :=
   k ≤ H.precedents a b
 
-/-- Every hierarchical act is monotone in precedent counts: precedents accumulate and never
-cancel. -/
+/-- **ILLUSTRATION:** `addPrecedent` satisfies the weight-monotonicity axiom used in
+`exchange_and_hierarchy_record_logics_incompatible`. -/
 theorem hierarchy_precedent_monotone [DecidableEq α] (H : HierarchyLedger α)
     (a b x y : α) :
     H.precedents x y ≤ (H.addPrecedent a b).precedents x y := by
   dsimp [addPrecedent]
   split_ifs <;> omega
 
-/-- Precedent monotonicity extends across any finite sequence of hierarchical acts. -/
-theorem hierarchy_applyActs_monotone [DecidableEq α] (H : HierarchyLedger α)
-    (acts : List (α × α)) (x y : α) :
-    H.precedents x y ≤ (H.applyActs acts).precedents x y := by
-  induction acts generalizing H with
-  | nil => exact le_rfl
-  | cons p ps ih =>
-    exact le_trans (hierarchy_precedent_monotone H p.1 p.2 x y)
-      (ih (H.addPrecedent p.1 p.2))
-
-/-- **Custom ratchet:** once a duty from `a` to `b` has become customary (`IsCustomary H k a b`),
-no finite sequence of subsequent hierarchical transfers can erase that custom. -/
-theorem hierarchy_custom_ratchet [DecidableEq α] (H : HierarchyLedger α)
-    {k : ℕ} {a b : α} (hcust : H.IsCustomary k a b) (acts : List (α × α)) :
-    (H.applyActs acts).IsCustomary k a b :=
-  le_trans hcust (hierarchy_applyActs_monotone H acts a b)
-
-/-- **Hierarchy records never cancel to zero:** once a positive precedent exists (`0 < H.precedents a b`),
-no finite sequence of hierarchical transfers can cancel it back to `0`. -/
-theorem hierarchy_never_cancels_to_zero [DecidableEq α] (H : HierarchyLedger α)
-    {a b : α} (hpos : 0 < H.precedents a b) :
-    ¬ ∃ acts : List (α × α), (H.applyActs acts).precedents a b = 0 := by
-  rintro ⟨acts, hzero⟩
-  have hle := hierarchy_applyActs_monotone H acts a b
-  omega
-
-/-- **Status invariance under hierarchical transfers:** no sequence of hierarchical gifts or
-tribute changes the strict rank asymmetry `H.rank inf < H.rank sup`. -/
-theorem hierarchy_status_invariant [DecidableEq α] (H : HierarchyLedger α)
-    (acts : List (α × α)) (x : α) :
-    (H.applyActs acts).rank x = H.rank x := by
-  induction acts generalizing H with
-  | nil => rfl
-  | cons p ps ih =>
-    simpa [applyActs, addPrecedent] using ih (H.addPrecedent p.1 p.2)
-
-/-- **Asymmetry of gifts in hierarchy:** a repeated gift from `inf` to `sup` strictly
-increases the precedent binding `inf` to `sup` rather than reversing or clearing it. -/
-theorem hierarchy_gift_reinforces_precedent [DecidableEq α] (H : HierarchyLedger α)
-    (inf sup : α) :
-    H.precedents inf sup < (H.addPrecedent inf sup).precedents inf sup := by
-  simp [addPrecedent]
-
 end HierarchyLedger
 
-/-! ### 1D. Structural Incompatibility of Exchange and Hierarchy Record Logics -/
+/-! ### 1D. Structural Incompatibility of Cancellation and Monotone Weight -/
 
-/-- **Structural separation of Exchange and Hierarchy:**
-No record algebra `(R, op, zero)` can simultaneously satisfy:
-1. Exchange's universal cancellation (`∀ r, ∃ δ, op r δ = zero`), and
-2. Hierarchy's monotone precedent weight (`weight zero = 0` and `∀ r δ, weight r ≤ weight (op r δ)`)
-whenever a nontrivial nonzero precedent record exists (`∃ r, 0 < weight r`). -/
+/-- **PROVED (Algebraic incompatibility of cancellation and monotone weight):**
+No record algebra `(R, op, zero)` equipped with a nonnegative weight `weight : R → ℕ` can
+simultaneously satisfy:
+1. universal right-cancellation (`∀ r, ∃ δ, op r δ = zero`) with `weight zero = 0`, and
+2. weight monotonicity (`∀ r δ, weight r ≤ weight (op r δ)`)
+whenever a nontrivial positive-weight record exists (`∃ r, 0 < weight r`).
+
+This is our formalisation of the structural incompatibility between exchange cancellation
+and monotone precedent accumulation (Graeber 2011, Ch. 5, pp. 106–112). -/
 theorem exchange_and_hierarchy_record_logics_incompatible {R : Type*}
     (op : R → R → R) (zero : R) (weight : R → ℕ)
     (hzero : weight zero = 0)
@@ -332,20 +273,22 @@ theorem exchange_and_hierarchy_record_logics_incompatible {R : Type*}
   rw [hδ, hzero] at hle
   omega
 
-/-! ## Section 2: Debt as Quantified Obligation Backed by Negative-Sum Violence -/
+/-! ## Section 2: Scalar Quantification and Coercive Debt Enforcement -/
 
-/-- An open-ended `d`-dimensional moral or social obligation between two parties
-(incorporating context, care, timing, kin ties, and mutuality). -/
+/-- **DEFINITION:** Our vector-space model of a `d`-dimensional open-ended obligation between
+two parties. -/
 abbrev OpenObligation (d : ℕ) := Fin d → ℝ
 
-/-- Converting an open-ended obligation into a single quantified numerical debt via a
-scalar valuation vector `price : Fin d → ℝ`. -/
+/-- **DEFINITION:** Linear scalar quantification of an open-ended obligation by a pricing
+functional `price : Fin d → ℝ`. -/
 def quantifyDebt {d : ℕ} (price : Fin d → ℝ) (x : OpenObligation d) : ℝ :=
   ∑ k : Fin d, price k * x k
 
-/-- **Quantification is a lossy cut (many-to-one projection):**
+/-- **PROVED (Lossiness of linear scalar quantification):**
 for any dimension `d ≥ 2` and any pricing functional `price : Fin d → ℝ`, there exist two
-distinct open-ended obligations `x ≠ y` carrying the exact same numerical debt. -/
+distinct obligations `x ≠ y : OpenObligation d` assigned the exact same numerical debt.
+This is our formalisation of the lossiness of converting multidimensional social obligations
+into a single number (cf. Graeber 2011, Ch. 1, pp. 13–14). -/
 theorem quantification_merges_distinct_obligations {d : ℕ} (hd : 2 ≤ d)
     (price : Fin d → ℝ) :
     ∃ x y : OpenObligation d, x ≠ y ∧ quantifyDebt price x = quantifyDebt price y := by
@@ -396,15 +339,17 @@ theorem quantification_merges_distinct_obligations {d : ℕ} (hd : 2 ≤ d)
       rw [hx, hy]
       ring
 
-/-- A two-party coercive debt-enforcement game formalising Graeber's analysis of violence
-backing quantified claims:
-* `claim > 0`: numerical debt demanded by the creditor.
-* `recovery ≥ 0`: value seized by the creditor if force is executed.
-* `enforceCost ≥ 0`: resource cost of coercion borne by the enforcer.
-* `violenceHarm ≥ 0`: destruction/harm suffered by the debtor beyond the seized recovery
-  (seizure disruption, physical coercion, loss of liberty).
-* `reputationBonus ≥ 0`: institutional or sovereign credibility gain from carrying out
-  the threat so future claims remain enforceable. -/
+/-- **NAMED PREMISE (`CoerciveDebtGame`):** Our two-stage sequential game modelling Graeber's
+qualitative discussion of violence-backed debt enforcement (Ch. 1, pp. 13–14, 21):
+* Stage 1: Debtor chooses `repay` or `default`.
+* Stage 2 (if `default`): Creditor chooses `enforce` or `walkAway` (yielding `(0, 0)`).
+
+Parameters:
+* `claim`: numerical debt demanded by the creditor,
+* `recovery`: value seized by the creditor if force is executed,
+* `enforceCost`: resource cost of coercion borne by the enforcer,
+* `violenceHarm`: destruction/harm suffered by the debtor beyond seized recovery,
+* `reputationBonus`: institutional credibility gain from carrying out the threat. -/
 structure CoerciveDebtGame where
   claim : ℝ
   recovery : ℝ
@@ -414,83 +359,129 @@ structure CoerciveDebtGame where
 
 namespace CoerciveDebtGame
 
-/-- Debtor's payoff upon repaying the quantified claim. -/
-def debtorRepayPayoff (g : CoerciveDebtGame) : ℝ := -g.claim
+/-- Debtor's Stage-1 action. -/
+inductive DebtorMove : Type
+  | repay
+  | default
+  deriving DecidableEq, Repr
 
-/-- Creditor's payoff when the debtor repays peacefully. -/
-def creditorRepayPayoff (g : CoerciveDebtGame) : ℝ := g.claim
+/-- Creditor's Stage-2 response after `default`. -/
+inductive CreditorResponse : Type
+  | enforce
+  | walkAway
+  deriving DecidableEq, Repr
 
-/-- Debtor's payoff when refusing repayment and suffering coercive enforcement. -/
-def debtorEnforcedPayoff (g : CoerciveDebtGame) : ℝ := -(g.recovery + g.violenceHarm)
+/-- Debtor's payoff given `(debtorMove, creditorResponse)`. -/
+def debtorPayoff (g : CoerciveDebtGame) : DebtorMove → CreditorResponse → ℝ
+  | .repay, _ => -g.claim
+  | .default, .enforce => -(g.recovery + g.violenceHarm)
+  | .default, .walkAway => 0
 
-/-- Creditor's payoff upon executing coercive enforcement (excluding reputational externalities). -/
-def creditorEnforceDirectPayoff (g : CoerciveDebtGame) : ℝ := g.recovery - g.enforceCost
+/-- Creditor's direct material payoff (excluding reputational externalities). -/
+def creditorDirectPayoff (g : CoerciveDebtGame) : DebtorMove → CreditorResponse → ℝ
+  | .repay, _ => g.claim
+  | .default, .enforce => g.recovery - g.enforceCost
+  | .default, .walkAway => 0
 
-/-- Creditor's full strategic payoff upon executing enforcement (including credibility value). -/
-def creditorEnforceFullPayoff (g : CoerciveDebtGame) : ℝ :=
-  g.recovery - g.enforceCost + g.reputationBonus
+/-- Creditor's full strategic payoff (including reputational credibility value). -/
+def creditorFullPayoff (g : CoerciveDebtGame) : DebtorMove → CreditorResponse → ℝ
+  | .repay, _ => g.claim
+  | .default, .enforce => g.recovery - g.enforceCost + g.reputationBonus
+  | .default, .walkAway => 0
 
-/-- Direct net social surplus change from peaceful repayment (`0`, pure transfer). -/
-def repayNetSocial (g : CoerciveDebtGame) : ℝ :=
-  g.debtorRepayPayoff + g.creditorRepayPayoff
+/-- Direct net social surplus change for a strategy profile (sum of debtor and direct creditor
+payoffs; pure transfer `claim` or `recovery` cancels out). -/
+def netSocialSurplus (g : CoerciveDebtGame) (d : DebtorMove) (c : CreditorResponse) : ℝ :=
+  g.debtorPayoff d c + g.creditorDirectPayoff d c
 
-/-- Direct net social surplus change when coercive enforcement is executed. -/
-def enforceNetSocial (g : CoerciveDebtGame) : ℝ :=
-  g.debtorEnforcedPayoff + g.creditorEnforceDirectPayoff
+/-- Subgame-perfect equilibrium condition for `(d, c)`:
+1. In the Stage-2 subgame after `default`, `c` weakly dominates the alternative response for
+   the creditor (`creditorFullPayoff .default c`).
+2. Given `c`, `d` strictly or weakly maximises `debtorPayoff` at Stage 1. -/
+def IsSPE (g : CoerciveDebtGame) (d : DebtorMove) (c : CreditorResponse) : Prop :=
+  (∀ c' : CreditorResponse, g.creditorFullPayoff .default c' ≤ g.creditorFullPayoff .default c) ∧
+    (∀ d' : DebtorMove, g.debtorPayoff d' c ≤ g.debtorPayoff d c)
 
-/-- Legitimacy / enforceability as a credible threat: the enforcer prefers executing
-enforcement over walking away with `0` if the debtor defaults. -/
-def ThreatCredible (g : CoerciveDebtGame) : Prop :=
-  0 < g.creditorEnforceFullPayoff
-
-/-- **Executing debt violence is strictly negative-sum:**
-whenever enforcement costs or violence harm are positive (both nonnegative, sum positive),
-carrying out the threat destroys net social value (`enforceNetSocial < 0 = repayNetSocial`). -/
+/-- **CONDITIONAL (Executing debt enforcement is strictly negative-sum):**
+under `CoerciveDebtGame`, the seized transfer `recovery` cancels out of `netSocialSurplus`,
+so whenever `0 < enforceCost + violenceHarm`, executing coercion strictly destroys social
+surplus relative to peaceful repayment (`netSocialSurplus .repay c = 0`). -/
 theorem debt_enforcement_is_negative_sum (g : CoerciveDebtGame)
-    (hpos : 0 < g.enforceCost + g.violenceHarm) :
-    g.enforceNetSocial < 0 ∧ g.enforceNetSocial < g.repayNetSocial := by
-  unfold enforceNetSocial repayNetSocial debtorEnforcedPayoff creditorEnforceDirectPayoff
-    debtorRepayPayoff creditorRepayPayoff
+    (hpos : 0 < g.enforceCost + g.violenceHarm) (c : CreditorResponse) :
+    g.netSocialSurplus .default .enforce < 0 ∧
+      g.netSocialSurplus .default .enforce < g.netSocialSurplus .repay c := by
+  unfold netSocialSurplus debtorPayoff creditorDirectPayoff
   constructor <;> linarith
 
-/-- **Credible negative-sum threat compels repayment off the equilibrium path:**
-when the threat is credible and `claim < recovery + violenceHarm`, repayment strictly
-dominates default for the debtor, and peaceful repayment yields strictly higher joint
-surplus than executing coercion — yet coercion's off-path credibility is what enforces
-the quantified claim. -/
-theorem credible_negative_sum_threat_compels_repayment (g : CoerciveDebtGame)
-    (hcred : g.ThreatCredible)
+/-- **CONDITIONAL (Unique SPE with repayment under a credible negative-sum threat):**
+under `CoerciveDebtGame`, when `0 < recovery - enforceCost + reputationBonus` (creditor strictly
+prefers enforcing on default), `claim < recovery + violenceHarm` (debtor strictly prefers repaying
+to being enforced upon), and `0 < enforceCost + violenceHarm` (enforcement is negative-sum),
+the unique subgame-perfect equilibrium is `(.repay, .enforce)` — peaceful repayment supported by
+an off-path threat whose execution would strictly destroy net social surplus. -/
+theorem coercive_debt_spe_repayment (g : CoerciveDebtGame)
+    (hcred : 0 < g.recovery - g.enforceCost + g.reputationBonus)
     (hcompel : g.claim < g.recovery + g.violenceHarm)
     (hneg : 0 < g.enforceCost + g.violenceHarm) :
-    g.ThreatCredible ∧
-      g.debtorEnforcedPayoff < g.debtorRepayPayoff ∧
-      g.enforceNetSocial < g.repayNetSocial := by
-  refine ⟨hcred, ?_, (debt_enforcement_is_negative_sum g hneg).2⟩
-  unfold debtorEnforcedPayoff debtorRepayPayoff
-  linarith
+    (∀ d c, g.IsSPE d c ↔ d = .repay ∧ c = .enforce) ∧
+      g.netSocialSurplus .default .enforce < g.netSocialSurplus .repay .enforce := by
+  refine ⟨fun d c => ?_, (debt_enforcement_is_negative_sum g hneg .enforce).2⟩
+  constructor
+  · rintro ⟨hc, hd⟩
+    have hc_en : c = .enforce := by
+      cases c with
+      | enforce => rfl
+      | walkAway =>
+        have h := hc .enforce
+        simp [creditorFullPayoff] at h
+        linarith
+    subst hc_en
+    have hd_rep : d = .repay := by
+      cases d with
+      | repay => rfl
+      | default =>
+        have h := hd .repay
+        simp [debtorPayoff] at h
+        linarith
+    exact ⟨hd_rep, rfl⟩
+  · rintro ⟨rfl, rfl⟩
+    refine ⟨fun c' => ?_, fun d' => ?_⟩
+    · cases c' with
+      | enforce => exact le_rfl
+      | walkAway =>
+        simp only [creditorFullPayoff]
+        linarith
+    · cases d' with
+      | repay => exact le_rfl
+      | default =>
+        simp only [debtorPayoff]
+        linarith
 
-/-- **Quantification without coercion is unenforceable against an opportunistic stranger:**
-if both coercive recovery and violence harm are zero (`recovery = 0`, `violenceHarm = 0`)
-and `claim > 0`, default strictly dominates repayment for the debtor. -/
-theorem without_coercion_quantification_unenforceable (g : CoerciveDebtGame)
-    (hclaim : 0 < g.claim) (hrec : g.recovery = 0) (hharm : g.violenceHarm = 0) :
-    g.debtorRepayPayoff < g.debtorEnforcedPayoff := by
-  unfold debtorRepayPayoff debtorEnforcedPayoff
-  rw [hrec, hharm]
-  linarith
+/-- **CONDITIONAL (Without coercive recovery or harm, default is the unique SPE for a positive
+claim):**
+if `0 < claim` and enforcement imposes neither seizure nor harm (`recovery = 0`,
+`violenceHarm = 0`), then for any Stage-2 creditor response `c`, `default` strictly dominates
+`repay` for the debtor (note: this theorem concerns the payoff game `CoerciveDebtGame` and does
+not invoke `quantifyDebt`). -/
+theorem without_coercion_debtor_prefers_default (g : CoerciveDebtGame)
+    (hclaim : 0 < g.claim) (hrec : g.recovery = 0) (hharm : g.violenceHarm = 0)
+    (c : CreditorResponse) :
+    g.debtorPayoff .repay c < g.debtorPayoff .default c := by
+  cases c <;> simp [debtorPayoff, hrec, hharm] <;> linarith
 
 end CoerciveDebtGame
 
 /-! ## Section 3: Compounding Versus Clean-Slate Cancellation -/
 
-/-- Compounding step for a quantified debt `d` at nonnegative interest rate `r ≥ 0`. -/
+/-- **DEFINITION:** Multiplicative compounding step for a debt `d` at interest rate `r`. -/
 def compoundStep (r d : ℝ) : ℝ := (1 + r) * d
 
-/-- **Compounding never clears a positive debt:**
+/-- **PROVED (Positive compounding never clears a positive debt):**
 for any positive principal `d > 0`, nonnegative interest rate `r ≥ 0`, and any finite number
-of compounding periods `n`, the compounded debt remains strictly positive (`≥ d > 0`).
-Hence clean-slate cancellation (`FortyTwo.DebtOverride.PeriodicDebtOverride`, resetting
-debt to `0`) cannot be generated internally by compounding; it is an external re-partition. -/
+of compounding periods `n`, the compounded balance remains at least `d` and strictly positive.
+(Our formalisation of positive-interest accumulation, paired with external reset in
+`FortyTwo.DebtOverride.PeriodicDebtOverride`; Graeber Ch. 8 discusses historical *andurarum*
+clean-slate cancellations qualitatively.) -/
 theorem compounding_never_clears_positive_debt {r d : ℝ} (hr : 0 ≤ r) (hd : 0 < d) (n : ℕ) :
     d ≤ (compoundStep r)^[n] d ∧ 0 < (compoundStep r)^[n] d := by
   induction n with
