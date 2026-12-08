@@ -29,8 +29,8 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 | `Signalling` | 3 | 104 | 72 | 192 | Resolution-indexed signalling & thermodynamic honesty |
 | `Anthro` | 23 | 1,120 | 465 | 2,308 | Badges, Political Economy (14 modules + Tiers), Religious Law (3 modules), Honour Swarm (4 modules incl. Certified Compression) |
 | `Ethics` | 6 | 242 | 138 | 413 | Modal/deontic SSE, Åqvist E & Carmo–Jones DDL, I/O logic, Gewirth PGC (BSD AFP port), Gödel–Scott ontological proof, `42` bridge |
-| `FortyTwo` | 47 | 2,610 | 643 | 5,895 | Disclosure Alignment, Guardrails, DebtOverride, Corpus (421 records), 22 Literature works + CrossWork, Cross-Tradition Unification, 4 Medicolegal Law modules, 8 Cross-Domain Bridge & Functor modules (6 domains), 5 Structural Catalogue modules |
-| **Total (`42` v0.4.0)** | **79** | **4,076** | **1,318** | **8,808** | **86 `.lean` files (incl. 5 aggregators + 2 audit scripts); standard axioms only, 0 unexpected** |
+| `FortyTwo` | 56 | 2,961 | 736 | 6,756 | Disclosure Alignment, Guardrails, DebtOverride, Corpus (421 records), 22 Literature works + CrossWork, Cross-Tradition Unification, 4 Medicolegal Law modules, 8 Cross-Domain Bridge & Functor modules (6 domains), 5 Structural Catalogue modules, 9 Graeber–Wengrow modules |
+| **Total (`42` v0.4.0)** | **88** | **4,427** | **1,411** | **9,669** | **96 `.lean` files (incl. aggregators + 2 audit scripts); standard axioms only, 0 unexpected** |
 
 ---
 
