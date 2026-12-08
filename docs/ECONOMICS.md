@@ -136,3 +136,35 @@ Sources: K. J. Arrow (1951), "An extension of the basic theorems of classical we
 Mas-Colell, M. D. Whinston and J. R. Green (1995), *Microeconomic Theory*, Oxford University Press.
 Prior art: Isabelle/HOL, Archive of Formal Proofs `First_Welfare_Theorem` (Parsert and Kaliszyk,
 2017) [verify]; no Lean formalisation found in searches on 9 Dec 2026.
+
+## 5. Social choice: Arrow's impossibility theorem (`FortyTwo.Economics.Arrow`)
+
+Setting. Finitely many voters `ι` (individuals) and finitely many alternatives `α`, at least three.
+Each voter has a strict linear order (`Linear`); a social welfare function maps every profile of
+strict linear orders to a social weak order (`Weak`: complete, transitive, ties allowed). Restricting
+individual orders to strict ones makes the theorem stronger than the version on weak individual
+orders (a function on weak profiles restricts to strict profiles and keeps both axioms); allowing
+social ties makes it more general than the strict-output version.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Linear`, `Weak`, `Weak.P` | Strict linear order; weak order; strict part of a weak order. | DEFINITION | |
+| `WeakPareto`, `IIA`, `IsDictator` | Unanimous strict preference is socially strict; the social ranking of `a` against `b` depends only on the voters' rankings of `a` against `b`; `d`'s strict preferences are always socially strict. | DEFINITION | Arrow (1950, 1951) |
+| `lex`, `score3`, `score2bot`, `liftProfile`, `sweep`, `step3Profile` | Construction of strict orders and profiles used in the proof. | DEFINITION | |
+| `extremal` | If every voter puts `b` first or last, society puts `b` strictly first or strictly last. | PROVED | Geanakoplos (2005), step 1 |
+| `exists_pivot` | For every alternative `b` there is a voter who dictates over all pairs not involving `b` and who is pivotal for `b` (two profiles differing only in that voter's order, `b` socially last in one, socially first in the other). | PROVED | Geanakoplos (2005), steps 2–3 |
+| `arrow` | With at least three alternatives, every social welfare function satisfying weak Pareto and IIA has a dictator. | PROVED | Arrow (1950, 1951) |
+| `arrow_impossibility` | With at least three alternatives, no social welfare function satisfies weak Pareto, IIA and non-dictatorship. | PROVED | Arrow (1950, 1951) |
+| `Linear.toWeak`, `Linear.toWeak_P` | A strict order viewed as a weak order, and its strict part. | DEFINITION / PROVED (helper) | |
+| `dictatorship_satisfies` | Every dictatorship satisfies weak Pareto and IIA (the hypotheses of `arrow` are consistent). | PROVED | |
+
+Sources: K. J. Arrow (1950), "A difficulty in the concept of social welfare", *Journal of Political
+Economy* 58(4), 328–346; K. J. Arrow (1951), *Social Choice and Individual Values*, Wiley; J.
+Geanakoplos (2005), "Three brief proofs of Arrow's impossibility theorem", *Economic Theory* 26(1),
+211–215.
+
+Prior art (BRIDGE note): Arrow's theorem was formalised in Lean 3 by Davidson and Souther (2021),
+`asouther4/lean-social-choice`, listed in Mathlib's `docs/1000.yaml`; in Isabelle/HOL by Nipkow ("Social
+choice theory in HOL", *J. Automated Reasoning*, 2009; Archive of Formal Proofs), following
+Geanakoplos; and in Mizar by Wiedijk. No Lean 4 formalisation was found in searches on 9 Dec 2026.
+This module is an independent Lean 4 re-proof, so the theorem is PROVED here rather than imported.
