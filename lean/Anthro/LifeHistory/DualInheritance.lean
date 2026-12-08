@@ -23,7 +23,7 @@ It is special in that the cultural channel must then transmit that residual.
 
 ## Main results
 
-* `price_two_channel` (BRIDGE, exact): `w̄ Δz̄ = Cov(w, g) + Cov(w, c) + E[w(g' - g)] +
+* `price_two_channel` (PROVED, exact; a corollary of Price 1970): `w̄ Δz̄ = Cov(w, g) + Cov(w, c) + E[w(g' - g)] +
   E[w(c' - c)]`: selection and transmission, each split into a genetic and a cultural part.
 * `phenotype_change_genic_identity` (PROVED, exact): with any least-squares fit of fitness on
   own and partner genetic value, `w̄ Δz̄ = Var(g)(r b - c) + E[w(g' - g)] + R_c`, where
@@ -87,7 +87,7 @@ theorem traitChange_add (s : Finset ι) (q w g c g' c' : ι → ℝ) :
   rw [this, wMean_add, add_div]
   ring
 
-/-- BRIDGE (Price 1970 applied to two channels). Exact two-channel Price equation:
+/-- PROVED (corollary of Price 1970). Exact two-channel Price equation:
 `w̄ Δz̄ = Cov(w, g) + Cov(w, c) + E[w(g' - g)] + E[w(c' - c)]`. -/
 theorem price_two_channel {s : Finset ι} {q : ι → ℝ} (hq : ∑ i ∈ s, q i = 1)
     {w : ι → ℝ} (hw : wMean s q w ≠ 0) (g c g' c' : ι → ℝ) :
@@ -197,12 +197,13 @@ theorem wCov_culture_decomp {s : Finset ι} {q : ι → ℝ} (hq : ∑ i ∈ s, 
       wCov s q (residual w g y a β₁ β₂) c := by
   rw [wCov_residual hq]; ring
 
-/-- CONDITIONAL (Queller's phenotypic rule applied to the whole phenotype). For a
-least-squares fit of fitness on own and partner genetic value: if the residual is
-uncorrelated with the cultural value (NAMED PREMISE, equivalent by
-`queller_premise_phenotype_iff` to Queller's premise for `z`), own genetic value covaries
-positively with the phenotype, `w̄ > 0` and there is no transmission bias in the phenotype,
-then mean phenotype rises iff `r_z b > c_H` with `r_z = Cov(y, z)/Cov(g, z)`. -/
+/-- CONDITIONAL. For a least-squares fit of fitness on own and partner genetic value
+(genetic predictors, not phenotypic ones): if the residual is uncorrelated with the cultural
+value (NAMED PREMISE, equivalent by `queller_premise_phenotype_iff` to
+`Cov(residual, z) = 0`), own genetic value covaries positively with the phenotype, `w̄ > 0`
+and `E[w(z' - z)] = 0` (genetic plus cultural transmission), then mean phenotype rises iff
+`r_z b > c_H` with `r_z = Cov(y, z)/Cov(g, z)`. This is not Queller's phenotypic rule, which
+regresses on phenotypes and concludes about mean genetic value. -/
 theorem phenotype_hamilton_of_cultural_premise {s : Finset ι} {q : ι → ℝ}
     (hq : ∑ i ∈ s, q i = 1) (hq0 : ∀ i ∈ s, 0 ≤ q i)
     {w g c y g' c' : ι → ℝ} {a β₁ β₂ : ℝ} (hLS : IsLeastSquares s q w g y a β₁ β₂)
@@ -271,8 +272,9 @@ theorem exists_rule_against_genes {s : Finset ι} {q : ι → ℝ} (hq : ∑ i �
     simp only [K]
     linarith
 
-/-- PROVED. Prestige copying of an existing individual `j` (pure oblique transmission,
-`v = 0`, `o = 1`, `δ = 0`, `M = c j`) reverses the phenotype iff
+/-- PROVED. Pure oblique copying of the cultural value of index `j` (`v = 0`, `o = 1`,
+`δ = 0`, `M = c j`; `j` need not be in `s`; despite the name this is not a model of prestige
+bias) reverses the phenotype iff
 `c j < c̄ - Cov(w, g)/w̄`: the model's cultural value lies further below the mean than the
 genetic response. -/
 theorem prestige_reversal_iff {s : Finset ι} {q : ι → ℝ} (hq : ∑ i ∈ s, q i = 1)
@@ -401,9 +403,9 @@ theorem stationary_eq_model {v p P : ℝ} (hp : 0 < p) :
   rw [h, div_eq_iff hp.ne']
   ring
 
-/-- CONDITIONAL (constant `S`). Without prestige (`p = 0`) and with perfect fidelity, the
-mean cultural value
-does not settle: it moves by `v S + δ` every generation. -/
+/-- CONDITIONAL (constant `S`). Without prestige (`p = 0`), with perfect fidelity and
+`v + κ = 1`, the mean cultural value after `t` generations is `x₀ + t (v S + δ)`: every start
+is fixed if `v S + δ = 0`, and there is no fixed point otherwise. -/
 theorem no_prestige_drift {v κ δ S P : ℝ} (hsum : v + κ = 1) (x₀ : ℝ) (t : ℕ) :
     (meanStep 1 v κ 0 P δ S)^[t] x₀ = x₀ + t * (v * S + δ) := by
   induction t with
