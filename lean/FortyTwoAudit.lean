@@ -20,6 +20,14 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let exportedModules : Array Name := #[
+    `Signalling.Games,
+    `Signalling.Games.CrawfordSobel,
+    `Signalling.Games.ESS,
+    `Signalling.Games.GrimTrigger,
+    `Signalling.Games.Lewis,
+    `Signalling.Games.ReplicatorStability,
+    `Signalling.Games.Rubinstein,
+    `Signalling.Games.SelfForecast,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
