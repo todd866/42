@@ -9,6 +9,7 @@ import Anthro.SocialStructure.GroupCompetition
 import Anthro.SocialStructure.StructuralDemographic
 import Anthro.SocialStructure.FissionFusion
 import Anthro.SocialStructure.CulturalGroupSelection
+import Anthro.SocialStructure.SecularCycles
 
 /-!
 # Social structure of human societies
