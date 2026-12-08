@@ -39,9 +39,12 @@ when the predictors are not collinear (so least-squares fits exist).
 * `hamilton_rb_sub_c_independent_of_fit`: `r b - c` is the same for every least-squares
   fit, so the rule does not depend on which fit is chosen when the fit is not unique.
 * `hamilton_phenotypic` (CONDITIONAL): Queller's phenotypic version, with predictors own and
-  partner phenotype `x, y` and `r = Cov(y, g) / Cov(x, g)`. Requires the NAMED PREMISES
-  `Cov(residual, g) = 0` and `Cov(x, g) > 0`, which least squares on phenotypes does not
-  supply.
+  partner phenotype `x, y` and `r = Cov(y, g) / Cov(x, g)`. It holds for any coefficient
+  triple whose residual is uncorrelated with `g` (Queller's case is the least-squares
+  instance; least squares on phenotypes alone does not make the residual uncorrelated with
+  `g`). Requires the NAMED PREMISES `Cov(residual, g) = 0` and `Cov(x, g) > 0`.
+* `isLeastSquares_cramer` (PROVED): least-squares fits exist whenever the predictors are not
+  collinear, so the hypothesis of `hamilton_genotypic` is satisfiable.
 
 What the rule is and is not: these are exact accounting identities for one generation of a
 given population. They hold for any fitness function, because `b` and `c` are whatever the
@@ -237,6 +240,15 @@ theorem normalEquations_cramer {s : Finset ι} {q : ι → ℝ} (hq : ∑ i ∈ 
     rw [hcy, hmean] at this
     linarith
 
+/-- PROVED. Least-squares fits exist when the predictors are not collinear (non-negative
+weights): the Cramer coefficients minimise the weighted squared-residual sum. -/
+theorem isLeastSquares_cramer {s : Finset ι} {q : ι → ℝ}
+    (hq : ∑ i ∈ s, q i = 1) (hq0 : ∀ i ∈ s, 0 ≤ q i) (w x y : ι → ℝ)
+    (hD : wVar s q x * wVar s q y - wCov s q x y ^ 2 ≠ 0) :
+    ∃ a β₁ β₂ : ℝ, IsLeastSquares s q w x y a β₁ β₂ :=
+  ⟨_, _, _, (isLeastSquares_iff_normalEquations hq0 w x y _ _ _).mpr
+    (normalEquations_cramer hq w x y hD)⟩
+
 /-- DEFINITION. Regression relatedness of the partner predictor `y` to own genetic value
 `g`: `r = Cov(y, g) / Var(g)` (Queller 1992 genotypic case; Hamilton 1972, Michod &
 Hamilton 1980 [verify]). -/
@@ -299,8 +311,10 @@ theorem hamilton_rb_sub_c_independent_of_fit {s : Finset ι} {q : ι → ℝ}
   field_simp
   linarith
 
-/-- CONDITIONAL (Queller 1992 phenotypic form). `(a, β₁, β₂)` is a least-squares fit of
-fitness on own phenotype `x` and partner phenotype `y`; `g` is own genetic (breeding) value.
+/-- CONDITIONAL (Queller 1992 phenotypic form). `(a, β₁, β₂)` is any coefficient triple for
+fitness on own phenotype `x` and partner phenotype `y` whose residual is uncorrelated with
+`g`, own genetic (breeding) value; Queller's case is the least-squares fit, but least squares
+on phenotypes does not by itself give that uncorrelatedness, so no fit hypothesis is taken.
 NAMED PREMISES: the residual is uncorrelated with `g` (`hres`), and own phenotype covaries
 positively with own genetic value (`hxg`). With `c = -β₁`, `b = β₂`,
 `r = Cov(y, g)/Cov(x, g)`, mean positive fitness and no transmission bias, the mean genetic

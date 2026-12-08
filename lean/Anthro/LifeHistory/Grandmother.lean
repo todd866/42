@@ -96,6 +96,43 @@ theorem pure_help_raises_growth {m gain : Fin n → ℝ} {ρ : ℝ} (hρ : 0 < �
   apply sum_pos' (fun x _ => mul_nonneg (hg x) (exp_pos _).le)
   exact ⟨x₀, mem_univ _, mul_pos hx₀ (exp_pos _)⟩
 
+/-- CONDITIONAL (on the named premise in the module doc). Survival-extension trade-off with
+survivorship explicit. A woman's inclusive schedule at age index `x` is
+`l x * (b x + ρ * h x)`: she contributes only while alive (`l`), through own fecundity `b`
+and through kin births `h` attributable to her help, weighted by `ρ`. Help happens only from
+age `A` on (`h x = 0` before `A`) and own fecundity is zero from `A` on (for both `b`, `b'`).
+A variant extends survivorship from `A` on (`l'`, equal to `l` before `A`) at the price of a
+changed fecundity `b'` before `A`. The variant's growth rate is higher iff the fecundity
+forgone before `A`, discounted at the baseline rate, is less than the relatedness-weighted
+help gained from the extra post-reproductive survival:
+`∑ₓ l x (b x - b' x) e^{-r(x+1)} < ρ ∑ₓ (l' x - l x) h x e^{-r(x+1)}`. -/
+theorem survival_extension_tradeoff {l l' b b' h : Fin n → ℝ} {ρ : ℝ} {A : ℕ}
+    (hb : ∀ x : Fin n, A ≤ (x : ℕ) → b x = 0)
+    (hb' : ∀ x : Fin n, A ≤ (x : ℕ) → b' x = 0)
+    (hl : ∀ x : Fin n, (x : ℕ) < A → l x = l' x)
+    (hh : ∀ x : Fin n, (x : ℕ) < A → h x = 0)
+    (h' : Admissible (fun x => l' x * (b' x + ρ * h x)))
+    {r r' : ℝ} (hr : lotka (fun x => l x * (b x + ρ * h x)) r = 1)
+    (hr' : lotka (fun x => l' x * (b' x + ρ * h x)) r' = 1) :
+    r < r' ↔
+      ∑ x : Fin n, l x * (b x - b' x) * exp (-(r * ((x : ℝ) + 1))) <
+        ρ * ∑ x : Fin n, (l' x - l x) * h x * exp (-(r * ((x : ℝ) + 1))) := by
+  rw [eulerLotka_root_lt_iff h' hr hr']
+  have hpt : ∀ x : Fin n, l' x * (b' x + ρ * h x) - l x * (b x + ρ * h x) =
+      ρ * ((l' x - l x) * h x) - l x * (b x - b' x) := by
+    intro x
+    by_cases hx : (x : ℕ) < A
+    · rw [hl x hx, hh x hx]; ring
+    · have hAx : A ≤ (x : ℕ) := not_lt.mp hx
+      rw [hb x hAx, hb' x hAx]; ring
+  have : ∑ x : Fin n, (l' x * (b' x + ρ * h x) - l x * (b x + ρ * h x)) *
+        exp (-(r * ((x : ℝ) + 1)))
+      = ρ * ∑ x : Fin n, (l' x - l x) * h x * exp (-(r * ((x : ℝ) + 1))) -
+          ∑ x : Fin n, l x * (b x - b' x) * exp (-(r * ((x : ℝ) + 1))) := by
+    rw [mul_sum, ← sum_sub_distrib]
+    exact sum_congr rfl fun x _ => by rw [hpt x]; ring
+  rw [this, sub_pos]
+
 end
 
 end Anthro.LifeHistory.Grandmother

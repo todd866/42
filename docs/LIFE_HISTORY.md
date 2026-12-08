@@ -6,18 +6,18 @@ schedules and real numbers, in [`lean/Anthro/LifeHistory/`](../lean/Anthro/LifeH
 faithfully and proved, so that later modules can build on them. None of them carries the
 programme's own thesis; they are the classical layer it starts from.
 
-All declarations below depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`,
+All declarations in this library (sections 2–5) depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 `admit`, `native_decide` or custom axioms. Citations marked [verify] have not been checked
 against the source for volume, page or exact wording.
 
 Status legend: **PROVED** (the Lean statement is the claim), **PROVED-WEAKER** (what is
 missing is stated), **CONDITIONAL** (named premises listed), **DEFINITION**, **ILLUSTRATION**,
-**NAMED PREMISE**, **THESIS**, **BRIDGE** (a classical result, stated and proved here or
-upstream).
+**NAMED PREMISE**, **THESIS**, **BRIDGE** (a named classical result, stated faithfully and
+machine-checked, here or upstream). Each row carries exactly one label.
 
 ---
 
-## 1. The Price equation (upstream, not restated)
+## 1. The Price equation (upstream, not restated; no new Lean)
 
 The exact finite-population Price equation and its two-level form are already proved in the
 upstream dependency `nine-fourths` (`Unification.Anthro.Price`), over a finite population `s`
@@ -26,11 +26,12 @@ them.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `Unification.Anthro.Price.price_equation` | `w̄ · Δz̄ = Cov(w, z) + E[w (z' − z)]`, for `w̄ ≠ 0` | BRIDGE (PROVED upstream) | Price 1970, *Selection and covariance*, Nature 227, 520–521 |
-| `Unification.Anthro.Price.price_equation_div` | `Δz̄ = Cov(w, z)/w̄ + E[w (z' − z)]/w̄` | BRIDGE (PROVED upstream) | Price 1970 |
-| `Unification.Anthro.Price.law_of_total_covariance` | `Cov(w, z) = Cov_G(W, Z) + E_G[Cov_g(w, z)]` for a partition into groups | BRIDGE (PROVED upstream) | Price 1972, *Extension of covariance selection mathematics*, Ann. Hum. Genet. 35, 485–490 [verify] |
-| `Unification.Anthro.Price.multilevel_price_recursive`, `Unification.Anthro.Price.multilevel_price_expanded` | `w̄ Δz̄ = Cov_G(W, Z) + E_G[Cov_g(w, z)] + E[w (z' − z)]` (between-group + within-group + transmission) | BRIDGE (PROVED upstream) | Price 1972; Okasha 2006, *Evolution and the Levels of Selection* |
-| `Unification.Anthro.Price.hamilton_rule_from_price` | Group-structured Hamilton's rule under *linear* fitness `w = w₀ − c z + b Z_group`, with `r` the between-group variance fraction | BRIDGE (PROVED upstream; a special model, see §2 for the regression form) | Hamilton 1975 [verify]; Okasha 2006 |
+| `Unification.Anthro.Price.price_equation` | `w̄ · Δz̄ = Cov(w, z) + E[w (z' − z)]`, for `w̄ ≠ 0` | BRIDGE | Price 1970, *Selection and covariance*, Nature 227, 520–521 |
+| `Unification.Anthro.Price.price_equation_div` | `Δz̄ = Cov(w, z)/w̄ + E[w (z' − z)]/w̄` | BRIDGE | Price 1970 |
+| `Unification.Anthro.Price.law_of_total_covariance` | `Cov(w, z) = Cov_G(W, Z) + E_G[Cov_g(w, z)]` for a partition into groups (law of total covariance) | BRIDGE | Price 1972, *Extension of covariance selection mathematics*, Ann. Hum. Genet. 35, 485–490 [verify] |
+| `Unification.Anthro.Price.multilevel_price_recursive` | `w̄ Δz̄ = Cov_G(W, Z) + E_G[W_g ΔZ_g]`: between-group covariance plus the group-weighted mean of within-group weighted change (recursive form) | BRIDGE | Price 1972 [verify]; Okasha 2006, *Evolution and the Levels of Selection* |
+| `Unification.Anthro.Price.multilevel_price_expanded` | `w̄ Δz̄ = Cov_G(W, Z) + E_G[Cov_g(w, z)] + E[w (z' − z)]` (between-group + within-group + transmission) | BRIDGE | Price 1972 [verify]; Okasha 2006 |
+| `Unification.Anthro.Price.hamilton_rule_from_price` | Group-structured Hamilton's rule under *linear* fitness `w = w₀ − c z + b Z_group`, with `r` the between-group variance fraction | BRIDGE (special linear model; §2 gives the regression form) | Hamilton 1975 [verify]; Okasha 2006 |
 
 Groups enter only as cells of a partition of individuals; individuals are the agents.
 
@@ -55,14 +56,15 @@ regression returns for this population.
 |---|---|---|---|
 | `residual`, `sse`, `IsLeastSquares`, `NormalEquations` | Residual of `w ≈ a + β₁x + β₂y`; weighted squared-residual sum; minimiser over all triples; the three normal equations | DEFINITION | standard |
 | `isLeastSquares_iff_normalEquations` | For non-negative weights, a triple minimises the squared-residual sum iff it satisfies the normal equations | PROVED | standard (Gauss) |
-| `normalEquations_cramer` | If `Var x · Var y − Cov(x, y)² ≠ 0`, the Cramer coefficients satisfy the normal equations (so least-squares fits exist) | PROVED | standard |
-| `wCov_regression_decomp` | If the residual is uncorrelated with `g`, `Cov(w, g) = β₁ Cov(x, g) + β₂ Cov(y, g)` | PROVED | Queller 1992 |
+| `normalEquations_cramer` | If `Var x · Var y − Cov(x, y)² ≠ 0`, the Cramer coefficients satisfy the normal equations | PROVED | standard |
+| `isLeastSquares_cramer` | If `Var x · Var y − Cov(x, y)² ≠ 0`, a least-squares fit exists (so the least-squares hypothesis below is satisfiable) | PROVED | standard |
+| `wCov_regression_decomp` | If the residual is uncorrelated with `g`, `Cov(w, g) = β₁ Cov(x, g) + β₂ Cov(y, g)` | PROVED | Queller 1992 [verify] |
 | `wCov_residual_left_eq_zero` | For a least-squares fit, the residual is uncorrelated with the first predictor (derived, not assumed) | PROVED | standard |
 | `relatedness` | Regression relatedness `r = Cov(y, g)/Var(g)` | DEFINITION | Hamilton 1972 [verify]; Michod & Hamilton 1980, *Coefficients of relatedness in sociobiology*, Nature 288, 694–697 [verify] |
-| `hamilton_genotypic_identity` | For any least-squares fit, `w̄ Δḡ = Var(g) (r b − c) + E[w (g' − g)]` (needs `w̄ ≠ 0`, `Var g ≠ 0`) | PROVED (BRIDGE) | Queller 1992, *A general model for kin selection*, Evolution 46, 376–380 [verify]; Hamilton 1964; Price 1970 |
-| `hamilton_genotypic` | Under assumptions (i)–(v): mean genetic value rises iff `r b > c` | PROVED (BRIDGE) | Queller 1992 [verify]; Hamilton 1964, *The genetical evolution of social behaviour I–II*, J. Theor. Biol. 7, 1–52 |
+| `hamilton_genotypic_identity` | For any least-squares fit, `w̄ Δḡ = Var(g) (r b − c) + E[w (g' − g)]` (needs `w̄ ≠ 0`, `Var g ≠ 0`) | BRIDGE | Queller 1992, *A general model for kin selection*, Evolution 46, 376–380 [verify]; Hamilton 1964; Price 1970 |
+| `hamilton_genotypic` | Under assumptions (i)–(v): mean genetic value rises iff `r b > c` | BRIDGE | Queller 1992 [verify]; Hamilton 1964, *The genetical evolution of social behaviour I–II*, J. Theor. Biol. 7, 1–52 |
 | `hamilton_rb_sub_c_independent_of_fit` | `r b − c` is the same for every least-squares fit (so the rule does not depend on which fit is chosen when the design is collinear) | PROVED | — |
-| `hamilton_phenotypic` | Phenotypic predictors `x, y`, `r = Cov(y, g)/Cov(x, g)`: mean genetic value rises iff `r b > c` | CONDITIONAL | Queller 1992, *Quantitative genetics, inclusive fitness, and group selection*, Am. Nat. 139, 540–558 [verify] |
+| `hamilton_phenotypic` | Phenotypic predictors `x, y`, any coefficient triple whose residual is uncorrelated with `g` (Queller's least-squares fit is the intended instance), `r = Cov(y, g)/Cov(x, g)`: mean genetic value rises iff `r b > c` | CONDITIONAL | Queller 1992, *Quantitative genetics, inclusive fitness, and group selection*, Am. Nat. 139, 540–558 [verify] |
 
 NAMED PREMISES of `hamilton_phenotypic`: `Cov(residual, g) = 0` (`hres`), which least squares
 on phenotypes does not supply; and `Cov(x, g) > 0` (`hxg`). Also `w̄ > 0` and no transmission
@@ -95,7 +97,7 @@ resident, or equally well and then strictly worse against itself than the reside
 | `IsESS` | Maynard Smith's two-condition ESS on a strategy set | DEFINITION | Maynard Smith & Price 1973, Nature 246, 15–18; Maynard Smith 1982 |
 | `grandchildren_eq` | Grandchildren `= (T/N)(x/x* + (1 − x)/(1 − x*))`: costs and budget cancel; fitness depends only on investment shares | PROVED | Shaw & Mohler 1953 [verify] |
 | `neutral_against_equal_investment` | Against `x* = 1/2` every mutant has exactly the resident's fitness (so `1/2` is not a strict Nash equilibrium) | PROVED | — |
-| `fisher_ess_iff` | Among interior strategies, `x*` is an ESS iff `x* = 1/2`: equal investment in sons and daughters is the unique uninvadable strategy | PROVED (BRIDGE) | Fisher 1930, *The Genetical Theory of Natural Selection*, ch. 6 [verify]; Shaw & Mohler 1953 |
+| `fisher_ess_iff` | Among interior strategies, `x*` is an ESS iff `x* = 1/2`: equal investment in sons and daughters is the unique uninvadable strategy | BRIDGE | Fisher 1930, *The Genetical Theory of Natural Selection*, ch. 6 [verify]; Shaw & Mohler 1953 |
 | `sons_fraction_at_equal_investment` | At equal investment the fraction of sons is `cf/(cm + cf)` | PROVED | Fisher 1930 [verify] |
 | `equal_numbers_iff_equal_costs` | At equal investment, sons and daughters are equally numerous iff they cost the same | PROVED | — |
 
@@ -118,8 +120,8 @@ form, which is not formalised here.
 |---|---|---|---|
 | `lotka`, `netReproductiveRate`, `Admissible` | Left side of the equation; `R₀`; non-negative schedule with positive total | DEFINITION | — |
 | `lotka_strictAnti` | The left side is strictly decreasing in `r` | PROVED | — |
-| `eulerLotka_existsUnique` | An admissible schedule has exactly one real root `r` | PROVED (BRIDGE) | Euler 1760 [verify]; Sharpe & Lotka 1911, Phil. Mag. 21, 435–438 [verify]; Lotka 1907 [verify] |
-| `eulerLotka_root_pos_iff`, `eulerLotka_root_zero_iff`, `eulerLotka_root_neg_iff` | The root is positive / zero / negative iff `R₀ > 1` / `= 1` / `< 1` | PROVED (BRIDGE) | standard demography |
+| `eulerLotka_existsUnique` | An admissible schedule has exactly one real root `r` | BRIDGE | Euler 1760 [verify]; Sharpe & Lotka 1911, Phil. Mag. 21, 435–438 [verify]; Lotka 1907 [verify] |
+| `eulerLotka_root_pos_iff`, `eulerLotka_root_zero_iff`, `eulerLotka_root_neg_iff` | The root is positive / zero / negative iff `R₀ > 1` / `= 1` / `< 1` | BRIDGE | standard demography |
 | `eulerLotka_root_lt_iff` | For two schedules, the new root exceeds the old iff `∑ₓ (m' − m)ₓ e^{−r(x+1)} > 0` at the old root `r` | PROVED | — |
 | `eulerLotka_root_eq_of_eq_on_support` | Schedules `l·b` and `l'·b` with `l = l'` wherever `b ≠ 0` have the same root | PROVED | — |
 
@@ -134,10 +136,12 @@ Existence is by the intermediate value theorem on an explicit interval
 |---|---|---|---|
 | `postReproductive_survival_neutral` | If own fecundity is zero from age `A` on, any change of survivorship from `A` on leaves the Euler–Lotka growth rate unchanged: post-reproductive survival has no direct demographic value | PROVED | Williams 1957, Evolution 11, 398–411 [verify]; Hamilton 1966 [verify] |
 | `inclusiveSchedule` | Own births minus own births forgone, plus kin births attributable to help weighted by relatedness ratio `ρ` | DEFINITION | Rogers 1993, *Why menopause?*, Evol. Ecol. 7, 406–420 [verify] |
-| `grandmother_tradeoff` | The growth rate of the inclusive schedule exceeds the baseline iff `∑ₓ lossₓ e^{−r(x+1)} < ρ ∑ₓ gainₓ e^{−r(x+1)}`, discounting at the baseline rate `r` | CONDITIONAL | Hawkes et al. 1998, PNAS 95, 1336–1339 [verify]; Rogers 1993 [verify] |
-| `pure_help_raises_growth` | With no forgone births, any positive help (`ρ > 0`) strictly raises the growth rate | CONDITIONAL (same premise) | — |
+| `grandmother_tradeoff` | The growth rate of the inclusive schedule exceeds the baseline iff `∑ₓ lossₓ e^{−r(x+1)} < ρ ∑ₓ gainₓ e^{−r(x+1)}`, discounting at the baseline rate `r`. Here `loss` and `gain` are free schedules; survivorship does not appear | CONDITIONAL | Hawkes et al. 1998, PNAS 95, 1336–1339 [verify]; Rogers 1993 [verify] |
+| `pure_help_raises_growth` | With no forgone births, any positive help (`ρ > 0`) strictly raises the growth rate | CONDITIONAL | — |
+| `survival_extension_tradeoff` | Survivorship explicit: schedule `l x (b x + ρ h x)`, help `h` only from age `A`, own fecundity zero from `A`. Extending survivorship from `A` (`l'`, equal to `l` before `A`) at the price of fecundity `b'` before `A` raises the growth rate iff `∑ₓ l x (b x − b' x) e^{−r(x+1)} < ρ ∑ₓ (l' x − l x) h x e^{−r(x+1)}`: discounted fecundity forgone before `A` is less than the relatedness-weighted help bought by the extra post-reproductive survival | CONDITIONAL | Williams 1957 [verify]; Rogers 1993 [verify]; Hawkes et al. 1998 [verify] |
 
-NAMED PREMISE of `grandmother_tradeoff` and `pure_help_raises_growth`: the growth rate of the
+NAMED PREMISE of `grandmother_tradeoff`, `pure_help_raises_growth` and
+`survival_extension_tradeoff`: the growth rate of the
 relatedness-weighted schedule measures the selective value of the trait (the demographic
 kin-selection approximation of Hamilton 1966 and Charlesworth & Charnov 1981, J. Theor. Biol.
 88, 103–119 [verify]). It is not derived here. For grandchildren against own children the
@@ -145,8 +149,8 @@ conventional ratio is `ρ = 1/2`.
 
 THESIS (not proved): that grandmothering explains human post-reproductive lifespan. Whether
 the discounted gain exceeded the discounted loss in ancestral human populations is an
-empirical question; Rogers 1993 [verify] estimated that it did not under the parameters he
-used, and later work disputes the parameters. The theorem fixes the threshold, not its value.
+empirical question; Rogers 1993 [verify] is usually cited as finding the effect too small
+under his parameters, and those parameters remain disputed [verify]. The theorem fixes the threshold, not its value.
 
 ---
 
@@ -164,6 +168,10 @@ used, and later work disputes the parameters. The theorem fixes the threshold, n
 | Module | Theorems/lemmas | Definitions |
 |---|---:|---:|
 | `EulerLotka` | 13 | 3 |
-| `Hamilton` | 12 | 5 |
+| `Hamilton` | 13 | 5 |
 | `SexRatio` | 6 | 7 |
-| `Grandmother` | 3 | 1 |
+| `Grandmother` | 4 | 1 |
+
+Labels on the rows of this document (sections 2–5, this library only): BRIDGE 5, PROVED 14,
+CONDITIONAL 4, DEFINITION 6 (rows naming several declarations count once). Section 1 lists 6
+upstream BRIDGE rows with no new Lean. One THESIS is stated in prose (§5).
