@@ -177,14 +177,91 @@ strategies for human interaction*, Scientific Reports **3**, 1950, doi `10.1038/
 
 ---
 
+## 6. Cultural group selection (`CulturalGroupSelection.lean`)
+
+Namespace `Unification.Anthro.SocialStructure.CulturalGroups`. Our stylised model
+(DEFINITION): a binary cultural trait at frequency `p` in each group; conformist transmission
+`p ↦ p + D·p(1 − p)(2p − 1)` (the recursion used in R. Boyd and P. J. Richerson (1985),
+*Culture and the Evolutionary Process*, University of Chicago Press [verify the exact form and
+page]); then island-model migration `p ↦ (1 − m)p + m·p̄`. Background for the claim that
+conformity sustains the between-group differences on which group selection acts: J. Henrich
+(2004), *Cultural group selection, coevolutionary processes and large-scale cooperation*,
+Journal of Economic Behavior & Organization **53**(1), 3–35,
+doi `10.1016/s0167-2681(03)00094-5`. Groups are large (deterministic); drift in finite groups,
+which itself creates between-group variance, is not modelled. Individual-level two-channel
+(gene plus culture) inheritance is a separate branch; this is the group level only.
+
+| Claim | Declaration | Status |
+|---|---|---|
+| Conformist transmission, migration, the deviation map `f x = (1 − m)·x·(1 + D/2 − 2D x²)`, its orbit, `x*` | `conform`, `migrate`, `culturalStep`, `devOrbit`, `xStar` | DEFINITION |
+| Two equal-weight groups at `1/2 ± x` stay symmetric under conformity then migration, with deviation `f x` | `symmetric_pair_step` | PROVED |
+| Migration alone, any groups and weights: the population frequency is preserved and the between-group variance is multiplied by exactly `(1 − m)²` | `migrate_mean`, `migrate_between_variance` | PROVED |
+| After `t` generations of migration alone, `V_t = (1 − m)^{2t} V₀`, which tends to 0 for `0 < m ≤ 1` | `migrateIter` (DEFINITION), `migrate_variance_iterate`, `migrate_variance_tendsto_zero` | PROVED |
+| `f` is monotone on `[0, 1/2]` and maps it into itself (`0 ≤ D ≤ 1`, `0 ≤ m ≤ 1`); every orbit converges to a fixed point | `culturalStep_mono`, `culturalStep_mem`, `devOrbit_tendsto_fixed` | PROVED |
+| Fixed points: `x = 0` or `(1 − m)(1 + D/2) − 1 = 2D(1 − m)x²` | `culturalStep_fixed_iff` | PROVED |
+| **Stationary between-group variance** `x*² = ((1 − m)(1 + D/2) − 1)/(2D(1 − m)) ∈ (0, 1/4]` when `(1 − m)(1 + D/2) > 1` | `stationary_variance_fixed` | PROVED |
+| **Maintenance condition**: for `0 < D ≤ 1`, `0 ≤ m < 1`, `0 < x₀ ≤ 1/2`, the between-group variance stays above some `ε > 0` for ever iff `(1 − m)(1 + D/2) > 1`, equivalently `D(1 − m) > 2m` | `variance_maintained_iff`, `maintenance_iff_D_gt` | PROVED |
+| Otherwise it tends to zero | `variance_tendsto_zero_of_le` | PROVED |
+| Under the condition every start in `(0, 1/2]` converges to `x*`, and never falls below `min(x₀, x*)` | `deviation_tendsto_star`, `devOrbit_ge_min` | PROVED |
+| **Culture versus genes at the same migration rate** `0 < m < 1`: without conformity `V_t = (1 − m)^{2t} x₀² → 0`; with `0 < D ≤ 1`, `D(1 − m) > 2m`, `V_t ≥ min(x₀, x*)² > 0` for all `t` | `culture_beats_genes` | PROVED |
+| Two-group population with shares `(1/2 ± x)/2`; total variance `1/4`; between-group variance `x²` | `twoGroupShare`, `coopTrait` (DEFINITION), `twoGroup_total_variance`, `twoGroup_between_variance` | PROVED |
+| With zero-sum competition (`GroupCompetition`) and `c/2 < w₀`, the cooperative trait is favoured iff `c/4 < β x²` | `twoGroup_rises_iff` | PROVED |
+| **Main result**: at the culturally maintained composition `1/2 ± x*` (`0 < D`, `0 ≤ m < 1`, `(1 − m)(1 + D/2) > 1`), cooperation is favoured iff `c·D·(1 − m) < 2β·((1 − m)(1 + D/2) − 1)` | `stationary_cooperation_rises_iff` | PROVED |
+| If `(1 − m)(1 + D/2) ≤ 1` and `c > 0`, from some generation on selection acts against cooperation at every composition the transmission dynamics produce | `unmaintained_cooperation_eventually_declines` | PROVED |
+| Selection and transmission evaluated jointly (selection feeding back on composition) | — | Not modelled: the iff evaluates one selection step at the composition transmission produces. |
+| Real human groups meet `D(1 − m) > 2m` | — | THESIS. With `D ≤ 1` the condition needs `m < 1/3`. |
+
+## 7. Oscillations for fast growth (`SecularCycles.lean`)
+
+Same model as section 4, with `r > 2`. The population step has a period-2 orbit (the
+period-doubling of the logistic map: R. M. May (1976), *Simple mathematical models with very
+complicated dynamics*, Nature **261**(5560), 459–467, doi `10.1038/261459a0`; May's `λ = 1 + r`).
+
+| Claim | Declaration | Status |
+|---|---|---|
+| Commoner step; 2-cycle points `P± = K(r + 2 ± √(r² − 4))/(2r)`; elite number `E₊` at the `P₊` phase; period-2 state | `StructuralDemographic.popStep`, `popPlus`, `popMinus`, `eliteTwo`, `twoState` | DEFINITION |
+| For `r > 2`, `K > 0`: `0 < P₋ < P₊` and one step swaps them | `StructuralDemographic.popTwoCycle` | PROVED |
+| Over any two-step return with positive commoner numbers, the ledger returns only if `τδ = σμ` | `StructuralDemographic.two_periodic_forces_balance` | PROVED |
+| Two steps from the period-2 state return commoners and elites, and move the reserve by `Δ = (P₊ + P₋)(τ − σμ/δ)` | `StructuralDemographic.twoState_step_step` | PROVED |
+| **For `r > 2`, `K > 0`, `0 < δ < 1`: a non-fixed state with positive commoners that returns after two steps exists iff `τδ = σμ`** | `StructuralDemographic.two_cycle_iff` | PROVED |
+| Off the knife edge, commoners and elites oscillate with period 2 while the reserve drifts by `n·Δ` over `2n` steps | `StructuralDemographic.oscillation_fisc_drift` | PROVED |
+| If `τδ < σμ` the oscillating system still reaches fiscal crisis | `StructuralDemographic.oscillation_fiscal_crisis` | PROVED |
+| Stability of the 2-cycle | — | Not proved. |
+| Secular cycles (generational swings driven by state breakdown feeding back on population and elites) | — | THESIS. The oscillation proved here comes from fast commoner growth overshooting carrying capacity, with elites and ledger following; the breakdown feedback is not in the model. |
+
+## 8. Group competition of any shape (`NonlinearCompetition.lean`)
+
+Model (DEFINITION, `groupBenefitFitness`): `w i = w₀ − c·z i + A(grp i)`, with `A g` any
+group-level payoff received by every member of group `g`.
+
+| Claim | Declaration | Status |
+|---|---|---|
+| Weighted means and covariances depend only on values where the weight is non-zero | `wMean_congr_support`, `wCov_congr_support` | PROVED |
+| `w̄·Δz̄ = Cov_G(A, Z) − c·Var(z)` for any group payoff `A` | `group_benefit_price` | PROVED |
+| With `w̄ > 0`, the trait rises iff `c·Var(z) < Cov_G(A, Z)` (the linear case `A = β(Z − z̄)` is `cooperation_rises_iff`) | `group_benefit_rises_iff` | PROVED |
+| `2·Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g − a_h)(b_g − b_h)` | `wCov_double_sum` | PROVED |
+| Weighted Chebyshev: a monotone payoff `φ(Z_g)` (or monotone on a set containing all `Z_g`) has `Cov_G(φ∘Z, Z) ≥ 0` | `wCov_comp_monotone_nonneg`, `wCov_comp_monotoneOn_nonneg` | PROVED |
+| With `c > 0`, within-group variation and equal group means, the trait cannot rise, whatever `A` | `rise_requires_between_variance` | PROVED |
+| Contest share `R·Z_g^a / ∑_h Q_h Z_h^a` (Tullock form: G. Tullock (1980), *Efficient Rent Seeking*, reprinted in *Efficient Rent-Seeking* (2001), Springer, doi `10.1007/978-1-4757-5055-3_2`) | `contestShare` | DEFINITION |
+| The contest conserves the prize: weighted total `R` | `contestShare_total` | PROVED |
+| For `R ≥ 0`, `a ≥ 0`, non-negative group means, positive denominator: `Cov_G(share, Z) ≥ 0` | `contest_cov_nonneg` | PROVED |
+| Under the contest, the trait rises iff `c·Var(z) < Cov_G(share, Z)` | `contest_rises_iff` | PROVED |
+| A closed form of `Cov_G(share, Z)` in terms of `Var_G(Z)` for `a ≠ 1` | — | Not proved; only its sign. |
+
+---
+
 ## Targets attempted and what did not go through
 
 * All five targets have proved results. Two points fall short of a stronger form, and are
   recorded rather than overstated:
+  * The cultural group selection iff evaluates one selection step at the composition the
+    transmission dynamics produce; selection and transmission are not iterated jointly.
   * The structural-demographic iff theorems (overproduction, fiscal crisis) are proved at
     carrying capacity. From an arbitrary start below capacity only the sufficient directions
     hold, and the doc says why the converses fail.
-  * No cycle theorem is claimed. What is proved is the negative: for `0 < r ≤ 1` and
-    `0 < δ < 1`, without feedback the equations have no periodic orbit other than a fixed
-    point. `r > 1` is not covered.
+  * No secular-cycle theorem is claimed. For `0 < r ≤ 1` and `0 < δ < 1` the equations have
+    no periodic orbit other than a fixed point; for `r > 2` they have an explicit period-2
+    oscillation (section 7), which is a full-model 2-cycle only on the knife edge
+    `τδ = σμ`, and which comes from fast growth, not from breakdown feedback. `1 < r ≤ 2`
+    is not covered.
 * Multilevel selection is proved for linear zero-sum competition only.
