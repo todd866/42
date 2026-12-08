@@ -20,8 +20,10 @@ group means. Individuals bear the fitness; a group is a cell of `grp`.
 1. **Price decomposition for any group payoff** (`group_benefit_price`):
    `w̄ · Δz̄ = Cov_G(A, Z) - c · Var(z)` under faithful transmission.
 2. **Rises iff** (`group_benefit_rises_iff`): with `w̄ > 0`, the costly trait rises iff
-   `c · Var(z) < Cov_G(A, Z)`. The linear case `A g = β (Z_g - z̄)` gives back
-   `c · Var(z) < β · Var_G(Z)` (`GroupCompetition.cooperation_rises_iff`).
+   `c · Var(z) < Cov_G(A, Z)`. `A` need not be zero-sum, so this covers public-goods and
+   other non-zero-sum payoffs. The linear case `A g = β (Z_g - c₀)` has
+   `Cov_G(A, Z) = β · Var_G(Z)` (`linear_payoff_cov`), which gives back
+   `Unification.Anthro.SocialStructure.cooperation_rises_iff`.
 3. **Monotone payoffs** (`wCov_double_sum`, `wCov_comp_monotone_nonneg`): if `A g = φ (Z_g)` with
    `φ` monotone, `Cov_G(A, Z) ≥ 0` (a weighted Chebyshev sum inequality), so a monotone
    group payoff never works against the trait between groups.
@@ -30,10 +32,11 @@ group means. Individuals bear the fitness; a group is a cell of `grp`.
    cannot rise, whatever the shape of `A`.
 5. **Contest success function** (`contestShare`, `contestShare_total`,
    `contest_rises_iff`): with a fixed prize `R ≥ 0` split among groups in proportion to
-   `Z_g ^ a` (`a > 0`; a Tullock-form contest, G. Tullock (1980), *Efficient Rent Seeking*,
-   reprinted in *Efficient Rent-Seeking* (2001), Springer, doi
-   `10.1007/978-1-4757-5055-3_2`), the prize is conserved (zero-sum), and the trait rises iff
-   `c · Var(z) < Cov_G(share, Z)`, a covariance that is non-negative.
+   `Z_g ^ a` (`a > 0`; a Tullock-form contest, G. Tullock, *Efficient Rent Seeking*, in
+   *Efficient Rent-Seeking* (2001), Springer, doi `10.1007/978-1-4757-5055-3_2` [verify the
+   original 1980 publication]), the prize is conserved (constant-sum), and the trait rises
+   iff `c · Var(z) < Cov_G(share, Z)` (an instance of item 2), a covariance that is
+   non-negative.
 
 What is not proved: a closed form of `Cov_G(share, Z)` in terms of `Var_G(Z)` for `a ≠ 1`;
 only its sign is.
@@ -207,6 +210,14 @@ theorem wCov_comp_monotoneOn_nonneg (hQ : ∑ g ∈ G, Q g = 1) (hQ0 : ∀ g ∈
         (sub_nonpos.mpr (hφ (hZ g hg) (hZ h hh) hle)) (sub_nonpos.mpr hle)
     · exact mul_nonneg (sub_nonneg.mpr (hφ (hZ h hh) (hZ g hg) hle)) (sub_nonneg.mpr hle)
   linarith
+
+omit [DecidableEq γ] in
+/-- The linear payoff `β (Z_g - c₀)` has covariance `β · Var_G(Z)` with the group means. -/
+theorem linear_payoff_cov (hQ : ∑ g ∈ G, Q g = 1) (β c₀ : ℝ) (Z : γ → ℝ) :
+    wCov G Q (fun g => β * (Z g - c₀)) Z = β * wVar G Q Z := by
+  have h : (fun g => β * (Z g - c₀)) = fun g => β * Z g - β * c₀ := by funext g; ring
+  rw [h, wCov_sub_left hQ, wCov_const_left hQ, sub_zero, wCov_const_mul_left hQ]
+  rfl
 
 end Chebyshev
 

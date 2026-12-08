@@ -11,8 +11,10 @@ import Anthro.SocialStructure.StructuralDemographic
 `StructuralDemographic` shows that for `0 < r ≤ 1` every periodic orbit is a fixed point.
 This module takes `r > 2`, where the discrete logistic step for commoners has a period-2
 orbit (the period-doubling of the logistic map, R. M. May (1976), *Simple mathematical models
-with very complicated dynamics*, Nature **261**(5560), 459–467, doi `10.1038/261459a0`; in
-May's normalisation `x ↦ λx(1 - x)` this is `λ = 1 + r > 3`).
+with very complicated dynamics*, Nature **261**(5560), 459–467, doi `10.1038/261459a0`).
+Rescaled by `x = r P / ((1 + r) K)` the commoner step is the quadratic map
+`x ↦ (1 + r) x (1 - x)` (`popStep_conjugate`), and `r > 2` is the range where that map's
+coefficient exceeds 3.
 
 ## Main results
 
@@ -47,6 +49,14 @@ noncomputable section
 def popStep (r K P : ℝ) : ℝ := P + r * P * (1 - P / K)
 
 lemma step_pop (p : Params) (x : State) : (step p x).pop = popStep p.r p.K x.pop := rfl
+
+/-- Rescaling `x = r P / ((1 + r) K)` turns the commoner step into `x ↦ (1 + r) x (1 - x)`. -/
+theorem popStep_conjugate {r K : ℝ} (hr : 1 + r ≠ 0) (hK : K ≠ 0) (P : ℝ) :
+    r * popStep r K P / ((1 + r) * K) =
+      (1 + r) * (r * P / ((1 + r) * K)) * (1 - r * P / ((1 + r) * K)) := by
+  unfold popStep
+  field_simp
+  ring
 
 /-- The two points of the commoner 2-cycle, `K · (r + 2 ± √(r² - 4)) / (2r)`. DEFINITION. -/
 def popPlus (r K : ℝ) : ℝ := K * (r + 2 + Real.sqrt (r ^ 2 - 4)) / (2 * r)

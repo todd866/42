@@ -27,16 +27,21 @@ Economic Behavior & Organization **53**(1), 3–35, doi `10.1016/s0167-2681(03)0
 No theorem here is attributed to those sources.
 
 Groups are large (deterministic frequencies); drift in finite groups, which itself creates
-between-group variance of order `1/(N m)`, is not modelled. Groups are sets of individuals,
-never agents. Individual-level two-channel inheritance (genes plus culture) is formalised
-elsewhere; this module is the group level only.
+between-group variance, is not modelled. Groups are sets of individuals, never agents. This
+module is the group level only.
+
+**Scope.** Results 3–6 are proved for two equal-weight groups placed symmetrically about
+population frequency `1/2`. Only the migration-alone results (item 2) hold for any number of
+groups and any weights. Maintenance for more groups, unequal weights or `p̄ ≠ 1/2` is not
+proved here.
 
 ## Main results
 
 1. **The symmetric two-group reduction** (`symmetric_pair_step`): two equal-weight groups
    at frequencies `1/2 ± x` stay symmetric, with deviation `x ↦ f x`,
    `f x = (1 - m) · x · (1 + D/2 - 2D x²)` (`culturalStep`). Their between-group variance is
-   `x²` (`twoGroup_between_variance`).
+   `x²` (`twoGroup_between_variance`). The migrated pair still averages `1/2`
+   (`symmetric_pair_mean`).
 2. **Migration alone** (`migrate_mean`, `migrate_between_variance`,
    `migrate_variance_iterate`, `migrate_variance_tendsto_zero`): for any number of groups
    and any group weights, migration preserves the population frequency and multiplies the
@@ -56,11 +61,13 @@ elsewhere; this module is the group level only.
 6. **Plugged into group competition** (`twoGroup_rises_iff`,
    `stationary_cooperation_rises_iff`, `unmaintained_cooperation_eventually_declines`): if
    the cultural trait is a costly cooperative behaviour and groups compete as in
-   `GroupCompetition`, then at the culturally maintained composition the trait is favoured
-   by selection iff `c · D · (1 - m) < 2β · ((1 - m)(1 + D/2) - 1)`; when the maintenance
-   condition fails, selection eventually acts against it every generation. The selection
-   step is evaluated at the composition the transmission dynamics produce; the coupled
-   dynamics (selection feeding back on composition) are not modelled.
+   `GroupCompetition`, then in a selection phase with faithful reproduction, applied at the
+   transmission-stationary composition `1/2 ± x*`, the trait's mean rises iff
+   `c · D · (1 - m) < 2β · ((1 - m)(1 + D/2) - 1)`; when the maintenance condition fails,
+   the selection phase eventually lowers it at every composition transmission produces.
+   This is one selection step at a given composition. Selection breaks the symmetry
+   (the cooperative group grows), and the coupled iteration of transmission and selection
+   is not modelled, so "rises over many generations" is not proved.
 -/
 
 namespace Unification.Anthro.SocialStructure.CulturalGroups
@@ -106,6 +113,10 @@ theorem symmetric_pair_step (m D x : ℝ) :
         = 1 / 2 - culturalStep m D x := by
   unfold conform migrate culturalStep
   refine ⟨by ring, by ring, by ring⟩
+
+/-- The migrated pair still averages `1/2`, so the symmetric system is invariant. -/
+theorem symmetric_pair_mean (m D x : ℝ) :
+    ((1 / 2 + culturalStep m D x) + (1 / 2 - culturalStep m D x)) / 2 = 1 / 2 := by ring
 
 /-! ## 2. Migration alone, any number of groups -/
 
@@ -470,10 +481,12 @@ theorem twoGroup_rises_iff {x : ℝ} (hx : |x| ≤ 1 / 2) {w₀ β c : ℝ} (hw 
     hwpos, twoGroup_total_variance, twoGroup_between_variance]
   constructor <;> intro h <;> linarith
 
-/-- **Main result: cooperation at the culturally maintained composition.** With `0 < D ≤ 1`,
-`0 ≤ m < 1` and `(1 - m)(1 + D/2) > 1`, at the stationary composition `1/2 ± x*` the costly
-cooperative trait is favoured by zero-sum group competition iff
-`c · D · (1 - m) < 2β · ((1 - m)(1 + D/2) - 1)`. -/
+/-- **Main result: selection at the culturally maintained composition.** With `0 < D`,
+`0 ≤ m < 1` and `(1 - m)(1 + D/2) > 1`, a selection phase with faithful reproduction under
+zero-sum group competition, applied at the transmission-stationary composition `1/2 ± x*`,
+raises the mean of the costly cooperative trait iff
+`c · D · (1 - m) < 2β · ((1 - m)(1 + D/2) - 1)`. One step; the coupled dynamics are not
+modelled. -/
 theorem stationary_cooperation_rises_iff {m D : ℝ} (hD : 0 < D) (hm0 : 0 ≤ m) (hm1 : m < 1)
     (hcond : 1 < (1 - m) * (1 + D / 2)) {w₀ β c : ℝ} (hw : c / 2 < w₀) :
     0 < traitChange Finset.univ (twoGroupShare (xStar m D))
