@@ -386,7 +386,7 @@ theorem grim_comp_swapH : grim ∘ swapH = grim := funext grim_swapH
 
 /-! ### The theorem -/
 
-/-- PROVED. In the infinitely repeated prisoner's dilemma with `S < P < R < T` and
+/-- BRIDGE. In the infinitely repeated prisoner's dilemma with `S < P < R < T` and
 discount factor `0 ≤ δ < 1`, the profile in which both individuals play grim trigger is a
 subgame-perfect equilibrium iff `δ ≥ (T - R) / (T - P)`. -/
 theorem grim_isSPE_iff (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) {T R P S : ℝ}

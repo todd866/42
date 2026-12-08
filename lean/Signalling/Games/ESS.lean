@@ -102,7 +102,7 @@ private theorem exists_small_share {d₁ d₂ ε₀ : ℝ} (hd₁ : d₁ < 0) (h
   exact ⟨ε, h1, lt_of_lt_of_le h2 (min_le_left _ _), (lt_of_lt_of_le h2 (min_le_right _ _)).le,
     h3⟩
 
-/-- PROVED. Every uninvadable strategy is a symmetric Nash equilibrium. If some `y`
+/-- BRIDGE. Every uninvadable strategy is a symmetric Nash equilibrium. If some `y`
 did strictly better against `x*` than `x*` does, `y` would invade at every small share. -/
 theorem isUninvadable_isSymmetricNash {G : SymmetricGame A} {xStar : MixedStrategy A}
     (h : IsUninvadable G xStar) : G.IsSymmetricNash xStar := by
@@ -120,7 +120,7 @@ theorem isUninvadable_isSymmetricNash {G : SymmetricGame A} {xStar : MixedStrate
   rw [expectedPayoff_convexMix, expectedPayoff_convexMix] at hb
   nlinarith
 
-/-- PROVED. The two-condition definition and the population definition agree. -/
+/-- BRIDGE. The two-condition definition and the population definition agree. -/
 theorem isESS_iff_isUninvadable (G : SymmetricGame A) (xStar : MixedStrategy A) :
     IsESS G xStar ↔ IsUninvadable G xStar := by
   constructor
@@ -141,7 +141,7 @@ theorem isESS_iff_isUninvadable (G : SymmetricGame A) (xStar : MixedStrategy A) 
 
 /-! ### Nash without ESS -/
 
-/-- PROVED. A symmetric Nash strategy fails to be an ESS whenever some distinct
+/-- BRIDGE. A symmetric Nash strategy fails to be an ESS whenever some distinct
 alternative best reply does at least as well against itself as the resident does
 against it. -/
 theorem notESS_of_alternative_best_reply {G : SymmetricGame A} {xStar y : MixedStrategy A}
@@ -235,7 +235,7 @@ theorem hawkDove_gap (V C : ℝ) (p r q : MixedStrategy (Fin 2)) :
   simp only [hawkDove]
   ring
 
-/-- PROVED. With `0 < V < C`, playing Hawk with probability `V / C` is an ESS. -/
+/-- BRIDGE. With `0 < V < C`, playing Hawk with probability `V / C` is an ESS. -/
 theorem hawkDove_isESS {V C : ℝ} (hV : 0 < V) (hVC : V < C) :
     IsESS (hawkDove V C) (mixedHawk V C hV hVC) := by
   have hC : 0 < C := hV.trans hVC
@@ -256,7 +256,7 @@ theorem hawkDove_isESS {V C : ℝ} (hV : 0 < V) (hVC : V < C) :
     have : 0 < C / 2 * (V / C - x.prob 0) ^ 2 := by positivity
     linarith
 
-/-- PROVED. With `0 < V < C`, the symmetric Nash equilibria of Hawk–Dove are exactly
+/-- BRIDGE. With `0 < V < C`, the symmetric Nash equilibria of Hawk–Dove are exactly
 the strategy that plays Hawk with probability `V / C`. -/
 theorem hawkDove_isSymmetricNash_iff {V C : ℝ} (hV : 0 < V) (hVC : V < C)
     (x : MixedStrategy (Fin 2)) :
@@ -304,7 +304,7 @@ theorem hawkDove_isSymmetricNash_iff {V C : ℝ} (hV : 0 < V) (hVC : V < C)
   · rintro rfl
     exact (hawkDove_isESS hV hVC).nash
 
-/-- PROVED. With `0 < V < C`, Hawk–Dove has exactly one ESS: play Hawk with
+/-- BRIDGE. With `0 < V < C`, Hawk–Dove has exactly one ESS: play Hawk with
 probability `V / C`. -/
 theorem hawkDove_isESS_iff {V C : ℝ} (hV : 0 < V) (hVC : V < C) (x : MixedStrategy (Fin 2)) :
     IsESS (hawkDove V C) x ↔ x = mixedHawk V C hV hVC := by

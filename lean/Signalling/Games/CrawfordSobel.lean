@@ -107,7 +107,7 @@ theorem receiver_midpoint_optimal {l r : ℝ} (hlr : l < r) (y : ℝ) :
 
 /-! ### Necessity: boundary arbitrage and the recurrence -/
 
-/-- PROVED. In a partition equilibrium the type at an interior boundary `a (k+1)` is
+/-- BRIDGE. In a partition equilibrium the type at an interior boundary `a (k+1)` is
 indifferent, so `a (k+2) - a (k+1) = a (k+1) - a k + 4b`. -/
 theorem boundary_arbitrage {b : ℝ} {N : ℕ} {a : ℕ → ℝ} (h : IsPartitionEq b N a)
     {k : ℕ} (hk : k + 2 ≤ N) : a (k + 2) = 2 * a (k + 1) - a k + 4 * b := by
@@ -133,7 +133,7 @@ theorem boundary_arbitrage {b : ℝ} {N : ℕ} {a : ℕ → ℝ} (h : IsPartitio
   have : a (k + 1 + 1) = a (k + 2) := rfl
   linarith
 
-/-- PROVED. The boundaries of a partition equilibrium follow
+/-- BRIDGE. The boundaries of a partition equilibrium follow
 `a k = k a₁ + 2 k (k - 1) b` for `k ≤ N`. -/
 theorem boundary_closed_form {b : ℝ} {N : ℕ} {a : ℕ → ℝ} (h : IsPartitionEq b N a) :
     ∀ k, k ≤ N → a k = k * a 1 + 2 * k * (k - 1) * b := by
@@ -159,7 +159,7 @@ theorem boundary_closed_form {b : ℝ} {N : ℕ} {a : ℕ → ℝ} (h : IsPartit
   · obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
     exact (key j hk).2
 
-/-- PROVED. A partition equilibrium with `N ≥ 1` intervals forces `2 N (N - 1) b < 1`. -/
+/-- BRIDGE. A partition equilibrium with `N ≥ 1` intervals forces `2 N (N - 1) b < 1`. -/
 theorem partitionEq_condition {b : ℝ} {N : ℕ} (hN : 1 ≤ N) {a : ℕ → ℝ}
     (h : IsPartitionEq b N a) : 2 * N * (N - 1) * b < 1 := by
   have hcf := boundary_closed_form h N le_rfl
@@ -195,7 +195,7 @@ theorem bounds_arbitrage (b : ℝ) (N k : ℕ) :
     mid (bounds b N) k + mid (bounds b N) (k + 1) = 2 * (bounds b N (k + 1) + b) := by
   unfold mid bounds; push_cast; ring
 
-/-- PROVED. If `2 N (N - 1) b < 1` with `N ≥ 1` and `b > 0`, the candidate boundaries form a
+/-- BRIDGE. If `2 N (N - 1) b < 1` with `N ≥ 1` and `b > 0`, the candidate boundaries form a
 partition equilibrium with `N` intervals. -/
 theorem bounds_isPartitionEq {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N)
     (hcond : 2 * N * (N - 1) * b < 1) : IsPartitionEq b N (bounds b N) := by
@@ -233,7 +233,7 @@ theorem bounds_isPartitionEq {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N)
       have h4 : 0 ≤ m j + m i - 2 * t := by simp only [m, t] at *; linarith
       nlinarith
 
-/-- PROVED. With bias `b > 0` and `N ≥ 1`, a partition equilibrium with exactly `N`
+/-- BRIDGE. With bias `b > 0` and `N ≥ 1`, a partition equilibrium with exactly `N`
 intervals exists iff `2 N (N - 1) b < 1`. -/
 theorem partitionEq_exists_iff {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N) :
     (∃ a, IsPartitionEq b N a) ↔ 2 * N * (N - 1) * b < 1 :=
@@ -273,7 +273,7 @@ theorem feasible_iff_lt_root {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N) :
 /-- DEFINITION. The Crawford–Sobel bound `N(b) = ⌈-1/2 + (1/2)√(1 + 2/b)⌉`. -/
 def maxIntervals (b : ℝ) : ℕ := ⌈(√(1 + 2 / b) - 1) / 2⌉₊
 
-/-- PROVED. For `b > 0`, a partition equilibrium with `N ≥ 1` intervals exists iff
+/-- BRIDGE. For `b > 0`, a partition equilibrium with `N ≥ 1` intervals exists iff
 `N ≤ maxIntervals b`; and `maxIntervals b ≥ 1`. -/
 theorem partitionEq_exists_iff_le_max {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N) :
     (∃ a, IsPartitionEq b N a) ↔ N ≤ maxIntervals b := by
@@ -288,7 +288,7 @@ theorem one_le_maxIntervals {b : ℝ} (hb : 0 < b) : 1 ≤ maxIntervals b := by
     ⟨_, bounds_isPartitionEq hb (le_refl 1) (by norm_num)⟩
   exact this
 
-/-- PROVED. A larger bias never permits more intervals. -/
+/-- BRIDGE. A larger bias never permits more intervals. -/
 theorem maxIntervals_antitone {b b' : ℝ} (hb : 0 < b) (hbb' : b ≤ b') :
     maxIntervals b' ≤ maxIntervals b := by
   have hb' : 0 < b' := lt_of_lt_of_le hb hbb'

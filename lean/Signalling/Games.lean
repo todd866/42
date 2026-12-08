@@ -14,7 +14,9 @@ import Signalling.Games.SelfForecast
 /-!
 # Game theory of signalling and stability
 
-Classical results (evolutionary stability, Lewis signalling, Crawford–Sobel cheap talk, the
-repeated prisoner's dilemma, alternating-offers bargaining, replicator dynamics) stated and
-proved over the upstream `Games` library. See `docs/GAMES.md` for the claim table.
+Classical results (evolutionary stability, Lewis signalling for pure profiles with a
+full-support prior, Crawford–Sobel cheap talk, the repeated prisoner's dilemma, replicator
+dynamics with stability in the two-strategy case only) stated and proved over the upstream `Games` library, plus
+alternating-offers bargaining in its stationary characterisation only (Rubinstein's unique
+subgame-perfect equilibrium is not proved). See `docs/GAMES.md` for the claim table.
 -/

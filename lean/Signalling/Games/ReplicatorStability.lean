@@ -56,7 +56,7 @@ variable {A : Type*} [Fintype A]
 def IsRestPoint (G : SymmetricGame A) (x : MixedStrategy A) : Prop :=
   ∀ i, replicatorRHS G x i = 0
 
-/-- PROVED. Every symmetric Nash equilibrium is a rest point of the replicator dynamics. -/
+/-- BRIDGE. Every symmetric Nash equilibrium is a rest point of the replicator dynamics. -/
 theorem isSymmetricNash_restPoint [DecidableEq A] {G : SymmetricGame A} {x : MixedStrategy A}
     (h : G.IsSymmetricNash x) : IsRestPoint G x := by
   have hs := (G.isSymmetricNash_iff_support x).mp h
@@ -66,7 +66,7 @@ theorem isSymmetricNash_restPoint [DecidableEq A] {G : SymmetricGame A} {x : Mix
   · rw [hs.2 i hpos, sub_self, mul_zero]
   · rw [← hzero, zero_mul]
 
-/-- PROVED. Every pure strategy is a rest point. -/
+/-- BRIDGE. Every pure strategy is a rest point. -/
 theorem pure_restPoint [DecidableEq A] (G : SymmetricGame A) (a : A) :
     IsRestPoint G (MixedStrategy.pure a) := by
   intro i
@@ -95,7 +95,7 @@ theorem hawk_restPoint_not_nash {V C : ℝ} (hV : 0 < V) (hVC : V < C) :
   have : V / C < 1 := (div_lt_one (hV.trans hVC)).mpr hVC
   linarith
 
-/-- PROVED. An interior rest point is a symmetric Nash equilibrium. -/
+/-- BRIDGE. An interior rest point is a symmetric Nash equilibrium. -/
 theorem interior_restPoint_isSymmetricNash [DecidableEq A] {G : SymmetricGame A}
     {x : MixedStrategy A} (hint : x.IsInterior) (hr : IsRestPoint G x) :
     G.IsSymmetricNash x := by
@@ -124,7 +124,7 @@ theorem replicatorRHS_one_fin2 (G : SymmetricGame (Fin 2)) (x : MixedStrategy (F
   rw [expectedPayoff_fin2, Fin.sum_univ_two, hx0]
   ring
 
-/-- PROVED. If strategy `0` is a strict Nash equilibrium of a two-strategy symmetric game
+/-- BRIDGE. If strategy `0` is a strict Nash equilibrium of a two-strategy symmetric game
 (`A₁₀ < A₀₀`), it is asymptotically stable for interior replicator trajectories: for every
 `ε > 0` there is `η > 0` such that every trajectory with `x₁(0) < η` has `x₁(t) < ε` for all
 `t ≥ 0` and `x₁(t) → 0`. -/
@@ -312,8 +312,8 @@ theorem logistic_converges :
   simp only [one_div]
   exact this.inv_tendsto_atTop
 
-/-- PROVED. The replicator equation is autonomous: a time shift of a trajectory is a
-trajectory. -/
+/-- DEFINITION. The time shift of a trajectory, packaged as a trajectory (the replicator
+equation is autonomous). -/
 def shiftTrajectory {G : SymmetricGame A} (traj : ReplicatorTrajectory G) (τ : ℝ) :
     ReplicatorTrajectory G where
   x t := traj.x (t + τ)

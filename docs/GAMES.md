@@ -12,11 +12,12 @@ low-dimensional records of each other) is attached only where a theorem carries 
 is labelled THESIS.
 
 Labels: PROVED (the Lean statement is the claim) / PROVED-WEAKER (what is missing is stated) /
-CONDITIONAL (premises listed) / DEFINITION / ILLUSTRATION / NAMED PREMISE / THESIS.
+CONDITIONAL (premises listed) / DEFINITION / ILLUSTRATION / NAMED PREMISE / THESIS / BRIDGE (a
+classical published result, re-proved here and stated faithfully; source in the section header).
 
 Every module ends in `#print axioms` lines for its main declarations; each of those depends only
-on `propext`, `Classical.choice` and `Quot.sound`. The modules are not yet registered in
-`lean/FortyTwoAudit.lean`, whose exhaustive per-module audit is the lead's to extend.
+on `propext`, `Classical.choice` and `Quot.sound`. The aggregator and its seven modules
+(eight entries) are registered in the per-module audit list of `lean/FortyTwoAudit.lean`.
 
 ## 1. Evolutionary stability (`Signalling.Games.ESS`)
 
@@ -32,17 +33,17 @@ proposition number].
 | `IsESS.nash` (upstream field) | "Every ESS is Nash" in the two-condition form: a projection of the Nash field. The substantive form of the claim is `isUninvadable_isSymmetricNash` together with `isESS_iff_isUninvadable`. | DEFINITION |
 | `IsUninvadable` | Population definition: against every distinct mutant `y` there is a barrier `ε₀ > 0` such that for all shares `ε ∈ (0, ε₀)`, the resident earns strictly more than `y` in the population `(1-ε)x* + εy`. | DEFINITION |
 | `expectedPayoff_convexMix` | Payoff against a post-entry population is affine in the mutant share. | PROVED |
-| `isUninvadable_isSymmetricNash` | Every uninvadable strategy is a symmetric Nash equilibrium (derived from the barrier, not assumed). | PROVED |
-| `isESS_iff_isUninvadable` | The two-condition ESS and the population definition are equivalent. (The forward direction is upstream `ess_invasion_barrier`.) | PROVED |
-| `notESS_of_alternative_best_reply` | A symmetric Nash strategy is not an ESS if a distinct alternative best reply does at least as well against itself as the resident does against it. | PROVED |
+| `isUninvadable_isSymmetricNash` | Every uninvadable strategy is a symmetric Nash equilibrium (derived from the barrier, not assumed). | BRIDGE |
+| `isESS_iff_isUninvadable` | The two-condition ESS and the population definition are equivalent. (The forward direction is upstream `ess_invasion_barrier`.) | BRIDGE |
+| `notESS_of_alternative_best_reply` | A symmetric Nash strategy is not an ESS if a distinct alternative best reply does at least as well against itself as the resident does against it. | BRIDGE |
 | `weakGame` | The symmetric game with payoffs `[[0,0],[0,1]]`. | DEFINITION |
 | `nash_not_ess` | The converse (Nash ⇒ ESS) fails: in `weakGame` the first pure strategy is a symmetric Nash equilibrium and not an ESS. (Upstream `cyclicRPS_divergent_not_isESS` with `cyclicRPS_center_isSymmetricNash` gives a second, interior example.) | PROVED |
 | `hawkDove V C` | Hawk–Dove: two individuals contest a resource of value `V`; two Hawks split it and risk injury cost `C`. Payoffs `(V-C)/2, V; 0, V/2`. | DEFINITION |
 | `mixedHawk V C` | Play Hawk with probability `V/C`. | DEFINITION |
 | `hawkDove_gap` | `u(p,q) - u(r,q) = (p_H - r_H)(V - q_H C)/2`. | PROVED |
-| `hawkDove_isESS` | For `0 < V < C`, `mixedHawk V C` is an ESS. | PROVED |
-| `hawkDove_isSymmetricNash_iff` | For `0 < V < C`, the only symmetric Nash equilibrium is `mixedHawk V C`. | PROVED |
-| `hawkDove_isESS_iff` | For `0 < V < C`, Hawk–Dove has exactly one ESS, `mixedHawk V C`. | PROVED |
+| `hawkDove_isESS` | For `0 < V < C`, `mixedHawk V C` is an ESS. | BRIDGE |
+| `hawkDove_isSymmetricNash_iff` | For `0 < V < C`, the only symmetric Nash equilibrium is `mixedHawk V C`. | BRIDGE |
+| `hawkDove_isESS_iff` | For `0 < V < C`, Hawk–Dove has exactly one ESS, `mixedHawk V C`. | BRIDGE |
 
 ## 2. Lewis signalling games (`Signalling.Games.Lewis`)
 
@@ -60,7 +61,7 @@ coincide; that standard reduction is not formalised.
 |---|---|---|
 | `payoff`, `IsSignallingSystem`, `IsNash`, `IsStrictNash` | Common payoff `∑ p(s)[g(f s) = s]`; signalling system `g ∘ f = id`; Nash and strict Nash for pure profiles. | DEFINITION |
 | `payoff_signalling`, `payoff_lt_total` | A signalling system earns the full prior mass; a profile that misses a state earns strictly less. | PROVED |
-| `isStrictNash_iff_isSignallingSystem` | With a full-support prior, a pure profile is a strict Nash equilibrium iff it is a signalling system. | PROVED |
+| `isStrictNash_iff_isSignallingSystem` | With a full-support prior, a pure profile is a strict Nash equilibrium iff it is a signalling system. | BRIDGE |
 | `pooling_nash_not_strict` | For `n ≥ 2` with the uniform prior, "always send signal 0, always take act 0" is a Nash equilibrium that is not a signalling system (so not strict). | ILLUSTRATION |
 
 ## 3. Crawford–Sobel, uniform-quadratic case (`Signalling.Games.CrawfordSobel`)
@@ -76,15 +77,15 @@ State `θ ~ U[0,1]`; receiver loss `(y-θ)²`; sender loss `(y-θ-b)²`, bias `b
 |---|---|---|
 | `mid`, `IsPartitionEq b N a` | Boundaries `0 = a₀ < … < a_N = 1`; receiver answers interval `i` with its midpoint; every type in interval `i` weakly prefers the action of `i` to that of every other interval. | DEFINITION |
 | `integral_sq_loss`, `receiver_midpoint_optimal` | On `[l, r]`, `∫(y-θ)² = ∫(m-θ)² + (r-l)(y-m)²`: the midpoint is the receiver's unique best reply. | PROVED |
-| `boundary_arbitrage` | At an interior boundary the boundary type is indifferent, which forces `a_{k+2} - a_{k+1} = a_{k+1} - a_k + 4b`. | PROVED |
-| `boundary_closed_form` | `a_k = k a₁ + 2k(k-1)b` for `k ≤ N`. | PROVED |
-| `partitionEq_condition` | A partition equilibrium with `N ≥ 1` intervals forces `2N(N-1)b < 1`. | PROVED |
-| `bounds`, `bounds_isPartitionEq` | If `2N(N-1)b < 1`, explicit boundaries form a partition equilibrium with `N` intervals (sender optimality checked for every type, not only boundary types). | PROVED |
-| `partitionEq_exists_iff` | For `b > 0`, `N ≥ 1`: a partition equilibrium with `N` intervals exists iff `2N(N-1)b < 1`. | PROVED |
+| `boundary_arbitrage` | At an interior boundary the boundary type is indifferent, which forces `a_{k+2} - a_{k+1} = a_{k+1} - a_k + 4b`. | BRIDGE |
+| `boundary_closed_form` | `a_k = k a₁ + 2k(k-1)b` for `k ≤ N`. | BRIDGE |
+| `partitionEq_condition` | A partition equilibrium with `N ≥ 1` intervals forces `2N(N-1)b < 1`. | BRIDGE |
+| `bounds`, `bounds_isPartitionEq` | If `2N(N-1)b < 1`, explicit boundaries form a partition equilibrium with `N` intervals (sender optimality checked for every type, not only boundary types). | BRIDGE |
+| `partitionEq_exists_iff` | For `b > 0`, `N ≥ 1`: a partition equilibrium with `N` intervals exists iff `2N(N-1)b < 1`. | BRIDGE |
 | `feasible_iff_lt_root` | `2N(N-1)b < 1 ↔ N < (1 + √(1 + 2/b))/2`. | PROVED |
 | `maxIntervals b` | `⌈(√(1 + 2/b) - 1)/2⌉₊`, the source's `N(b)` [verify]. | DEFINITION |
-| `partitionEq_exists_iff_le_max` | The feasible `N ≥ 1` are exactly `N ≤ maxIntervals b`. | PROVED |
-| `one_le_maxIntervals`, `maxIntervals_antitone` | At least one interval is always feasible; a larger bias never permits more intervals. | PROVED |
+| `partitionEq_exists_iff_le_max` | The feasible `N ≥ 1` are exactly `N ≤ maxIntervals b`. | BRIDGE |
+| `one_le_maxIntervals`, `maxIntervals_antitone` | At least one interval is always feasible; a larger bias never permits more intervals. | BRIDGE |
 | (not formalised, not used) | Crawford–Sobel Theorem 1 [verify]: every equilibrium is partitional. The theorems above quantify over partition profiles, so they do not depend on it. | NAMED PREMISE |
 | (reading) | The message space the bias permits is a finite record of a richer state; its resolution is set by the conflict of interest, not by the size of the state space. | THESIS |
 
@@ -108,7 +109,7 @@ one-shot deviation principle.
 | `no_profitable_deviation₀` | If `T - R ≤ δ(T - P)` and `S ≤ P`, no strategy of individual 0 beats grim trigger against grim trigger after any history. | PROVED |
 | `alwaysDefect_value` | "Always defect" against grim from the empty history earns `T + δP/(1-δ)`. | PROVED |
 | `swapH`, `hist_swap`, `V₁_eq_V₀_swap` | Individual 1's deviation problem is individual 0's in the mirrored record. | PROVED |
-| `grim_isSPE_iff` | Grim trigger against grim trigger is a subgame-perfect equilibrium iff `(T - R)/(T - P) ≤ δ`. | PROVED |
+| `grim_isSPE_iff` | Grim trigger against grim trigger is a subgame-perfect equilibrium iff `(T - R)/(T - P) ≤ δ`. | BRIDGE |
 
 ## 5. Replicator dynamics (`Signalling.Games.ReplicatorStability`)
 
@@ -125,15 +126,15 @@ one game only: `strictNash_hypothesis_met` gives, for every `η > 0`, a trajecto
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `IsRestPoint` | The replicator field vanishes at `x`. | DEFINITION |
-| `isSymmetricNash_restPoint` | Every symmetric Nash equilibrium is a rest point. | PROVED |
-| `pure_restPoint` | Every pure strategy is a rest point. | PROVED |
+| `isSymmetricNash_restPoint` | Every symmetric Nash equilibrium is a rest point. | BRIDGE |
+| `pure_restPoint` | Every pure strategy is a rest point. | BRIDGE |
 | `hawk_restPoint_not_nash` | The converse fails: in Hawk–Dove with `0 < V < C`, pure Hawk is a rest point and not Nash. | PROVED |
-| `interior_restPoint_isSymmetricNash` | An interior rest point is a symmetric Nash equilibrium. | PROVED |
+| `interior_restPoint_isSymmetricNash` | An interior rest point is a symmetric Nash equilibrium. | BRIDGE |
 | `replicatorRHS_one_fin2` | Two strategies: `ẏ = y(1-y)(-(1-y)a + y d)` with `a = A₀₀ - A₁₀`, `d = A₁₁ - A₀₁`. | PROVED |
-| `strictNash_asymptoticallyStable` | Two strategies, strategy 0 a strict Nash equilibrium (`A₁₀ < A₀₀`): for every `ε > 0` there is `η > 0` such that every interior trajectory with `x₁(0) < η` keeps `x₁(t) < ε` for all `t ≥ 0`, and `x₁(t) → 0`. (Two-strategy case only.) | PROVED |
+| `strictNash_asymptoticallyStable` | Two strategies, strategy 0 a strict Nash equilibrium (`A₁₀ < A₀₀`): for every `ε > 0` there is `η > 0` such that every interior trajectory with `x₁(0) < η` keeps `x₁(t) < ε` for all `t ≥ 0`, and `x₁(t) → 0`. (Two-strategy case only.) | BRIDGE |
 | `constantAdvantage`, `logistic`, `logisticTrajectory` | The game in which strategy 0 earns 1 and strategy 1 earns 0, and its closed-form interior trajectory `x₁(t) = 1/(1 + eᵗ)`. | ILLUSTRATION |
 | `logistic_hasDerivAt` | `y(t) = 1/(1+eᵗ)` satisfies `ẏ = -y(1-y)`. | PROVED |
-| `shiftTrajectory` | A time shift of a replicator trajectory is a replicator trajectory. | PROVED |
+| `shiftTrajectory` | The time shift of a replicator trajectory, packaged as a replicator trajectory (a construction, not a proposition). | DEFINITION |
 | `strictNash_hypothesis_met` | `constantAdvantage` meets the strict-Nash hypothesis, and for every `η > 0` it has an interior trajectory with `x₁(0) < η`: the stability theorem is not vacuous for this game. | PROVED |
 | `logistic_converges` | That game meets the strict-Nash hypothesis, and along the logistic trajectory `x₁(t) → 0`. | ILLUSTRATION |
 
@@ -155,7 +156,7 @@ completes the Shaked–Sutton proof once its four inequalities are granted.
 | `Stationary`, `IsStationaryEq` | A stationary profile (proposals `xᵢ`, thresholds `rᵢ`) and its one-shot conditions with immediate agreement: `rᵢ = δᵢ xᵢ`, `x₁ = 1 - r₂`, `x₂ = 1 - r₁`. | DEFINITION |
 | `share₁`, `share₂` | `(1-δ₂)/(1-δ₁δ₂)` and `(1-δ₁)/(1-δ₁δ₂)`. | DEFINITION |
 | `isStationaryEq_iff` | The one-shot conditions hold iff the proposals are the Rubinstein shares and the thresholds their discounted values. Missing: uniqueness beyond stationary profiles, and the derivation of the conditions from the game tree. | PROVED-WEAKER |
-| `rubinstein_exists` | The Rubinstein shares satisfy the stationary conditions. | PROVED |
+| `rubinstein_exists` | The Rubinstein shares satisfy the stationary conditions. | BRIDGE |
 | `symmetric_share` | With common `δ < 1`, every profile satisfying the stationary conditions gives the first proposer `1/(1+δ) > 1/2`. Missing: the same for all SPE. | PROVED-WEAKER |
 | `agreement_beats_delay` | At the Rubinstein shares, `δ₁(1 - x₂) ≤ x₁` and `δ₂(1 - x₁) ≤ x₂`. (Reading this as a preference for agreement over delay needs the game tree.) | PROVED |
 | `shakedSutton_squeeze` | If `m₁ ≤ M₁`, `m₂ ≤ M₂` satisfy `m₁ ≥ 1 - δ₂M₂`, `M₁ ≤ 1 - δ₂m₂`, `m₂ ≥ 1 - δ₁M₁`, `M₂ ≤ 1 - δ₁m₁`, all four equal the Rubinstein shares. | CONDITIONAL |
@@ -176,10 +177,10 @@ it.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
-| `log_sum_le` | Log-sum inequality (BRIDGE), from convexity of `t log t`. | PROVED |
+| `log_sum_le` | Log-sum inequality, from convexity of `t log t`. | BRIDGE |
 | `compose` | Joint law of (future type, message) when the message is drawn from a kernel on the forecast. | DEFINITION |
 | `fstMarginal_compose`, `sndMarginal_compose` | Its marginals. | PROVED |
-| `cheapTalk_le_forecast` | Data processing (BRIDGE): for every joint law of (future type, forecast) and every randomised message kernel on the forecast, `I(A; M) ≤ I(A; ι)`. | PROVED |
+| `cheapTalk_le_forecast` | Data processing: for every joint law of (future type, forecast) and every randomised message kernel on the forecast, `I(A; M) ≤ I(A; ι)`. | BRIDGE |
 | `cheapTalk_le_selfForecast` | A sender whose forecast is a stochastic self-channel cannot transmit more about its future type through any cheap talk than the forecast contains. (Generalises upstream's deterministic `cheapTalk_le_selfKnowledge`.) | PROVED |
 | `opaque_forecast_cheapTalk_silent` | With a fully opaque forecast, every randomised cheap-talk message is independent of the future type. | PROVED |
 | `bondLaw T c` | Circumstance (calm/tempted) and bond decision are independent fair draws (the sender cannot condition on a circumstance it has not met); the action is upstream `chosen` with the bond `c` priced in. | DEFINITION |

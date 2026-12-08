@@ -100,7 +100,7 @@ theorem isStationaryEq_iff {δ₁ δ₂ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ <
     · rw [hx1, hr2, eq_sub_iff_add_eq, ← mul_div_assoc, ← add_div, div_eq_one_iff_eq hD.ne']; ring
     · rw [hx2, hr1, eq_sub_iff_add_eq, ← mul_div_assoc, ← add_div, div_eq_one_iff_eq hD.ne']; ring
 
-/-- PROVED. The Rubinstein shares satisfy the one-shot conditions (existence in the
+/-- BRIDGE. The Rubinstein shares satisfy the one-shot conditions (existence in the
 stationary class). -/
 theorem rubinstein_exists {δ₁ δ₂ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1) (h2 : 0 ≤ δ₂)
     (h2' : δ₂ < 1) :
