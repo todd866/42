@@ -21,6 +21,7 @@ run_cmd do
   let env ← getEnv
   let exportedModules : Array Name := #[
     `Anthro.LifeHistory,
+    `Anthro.LifeHistory.DualInheritance,
     `Anthro.LifeHistory.EulerLotka,
     `Anthro.LifeHistory.Grandmother,
     `Anthro.LifeHistory.Hamilton,
