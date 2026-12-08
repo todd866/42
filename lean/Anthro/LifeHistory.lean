@@ -10,6 +10,7 @@ import Anthro.LifeHistory.Grandmother
 import Anthro.LifeHistory.Hamilton
 import Anthro.LifeHistory.Leslie
 import Anthro.LifeHistory.SexRatio
+import Anthro.LifeHistory.SmithFretwell
 
 /-!
 # Life history and kin selection

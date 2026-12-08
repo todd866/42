@@ -28,6 +28,7 @@ run_cmd do
     `Anthro.LifeHistory.Hamilton,
     `Anthro.LifeHistory.Leslie,
     `Anthro.LifeHistory.SexRatio,
+    `Anthro.LifeHistory.SmithFretwell,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
