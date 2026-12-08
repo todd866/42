@@ -34,6 +34,8 @@ run_cmd do
     `Signalling.Games.CooperationRules,
     `Signalling.Games.NetworkReciprocity,
     `Signalling.Games.GroupSelection,
+    `Signalling.Games.PublicGoods,
+    `Signalling.Games.IndirectReciprocity,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
