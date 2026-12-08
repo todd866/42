@@ -39,6 +39,8 @@ run_cmd do
     `Anthro.Family.PolygynyThreshold,
     `Anthro.Family.TriversWillard,
     `Anthro.Foraging,
+    `Anthro.Foraging.FoodSharing,
+    `Anthro.Foraging.IdealFree,
     `Anthro.Foraging.MarginalValue,
     `Anthro.Foraging.PreyChoice,
     `Anthro.PoliticalEconomy.AuthorityGradient,
