@@ -11,72 +11,88 @@ import Mathlib.Logic.Relation
 import Mathlib.Tactic.Linarith
 
 /-!
-# The Dawn of Everything: Primordial Freedoms, Seasonal Switching, Absorbing Traps, and Schismogenesis
+# The Dawn of Everything: Primordial Freedoms, Seasonal Switching, Traps, and Schismogenesis
 
-Formalises the structural core of David Graeber and David Wengrow, *The Dawn of Everything:
-A New History of Humanity* (Farrar, Straus and Giroux, 2021) and *"How to change the course
-of human history (or at least the part that's already happened)"* (*Eurozine*, 2018), as pure
-mathematics of the space of possible social arrangements.
+Our formalisation of structural patterns discussed in David Graeber and David Wengrow,
+*The Dawn of Everything: A New History of Humanity* (Farrar, Straus and Giroux, 2021) and
+*"How to change the course of human history (or at least the part that's already happened)"*
+(*Eurozine*, 2018).
 
 ## Verified Conceptual Sources (Graeber & Wengrow 2018, 2021)
+
+The books state these ideas qualitatively in prose; the transition graphs, branch spaces,
+and additive trait-utility models below are our formalisations of them, not theorems stated
+in the books:
 
 * **Three primordial freedoms** (*Dawn*, p. 426): *"Over the course of this book we have had
   occasion to refer to the three primordial principles of freedom, those which for most of
   human history were simply assumed: the freedom to move, the freedom to disobey and the
   freedom to create or transform social relationships."*
 * **Seasonal variation** (*Eurozine*, 2018; *Dawn*, Chs. 3 & 5): societies alternating
-  consciously between distinct social arrangements (e.g., egalitarian dispersal and
-  hierarchical aggregation) across seasons, keeping institutions reversible.
+  consciously between distinct social arrangements across seasons, keeping institutions
+  reversible.
 * **Getting stuck** (*Dawn*, Ch. 12): losing the freedom to imagine and enact other forms of
-  social existence — formalised here as entry into an absorbing state or closed trap subset.
-* **Three elementary forms of domination** (*Dawn*, Ch. 10, pp. 365ff): control of violence
-  (sovereignty), control of knowledge (administration), and charismatic politics — whose
-  independent crystallisations yield first-order, second-order, and modern confluence states.
+  social existence.
+* **Three elementary forms of domination** (*Dawn*, Ch. 10, pp. 365ff): *"the three elementary
+  forms of domination – control of violence, control of knowledge, and charismatic power –
+  can each crystallize into its own institutional form (sovereignty, administration, and
+  heroic politics)"*; *"The modern state is thus a confluence of three political forms."*
 * **Schismogenesis** (Gregory Bateson 1935; *Dawn*, pp. 56–57, Ch. 5 pp. 164–209):
   *"Bateson coined the term 'schismogenesis' to describe people's tendency to define
-  themselves against one another"* — code formation by mutual differentiation across
-  interacting societies (e.g., Pacific Northwest Coast vs California).
+  themselves against one another."*
 
-## Main Proved Results
+## Declarations and Epistemic Roles
 
-1. **Three Primordial Freedoms as Branch-Space Properties (`SocialBranchSpace`)**:
-   `three_freedoms_mutually_independent` — constructive finite witness spaces proving that
-   exit (`HasExit`), refusal (`HasRefusal`), and reorganisation (`HasRepartition`) are
-   mutually independent structural properties.
-2. **Seasonal Switching vs. Absorbing Traps (`SeasonalSwitching`, `IsAbsorbing`, `IsTrap`)**:
-   `switching_excludes_absorbing`, `absorbing_cannot_reach_other`, `trap_closed_under_reachable`,
-   `freedom_loss_irreversible_without_external_repartition` — no state on a nontrivial seasonal
-   switching cycle is absorbing; once internal dynamics enter a freedom-less trap, no finite
-   sequence of internal steps can recover the lost freedom without an external re-partition.
-3. **Three Elementary Forms of Domination (`DominationProfile`)**:
-   `domination_profiles_card_eq_eight`, `confluence_is_unique_third_order` — the three forms
-   span an 8-vertex cube of independent combinations, with the modern state as the unique
-   three-axis confluence.
-4. **Schismogenesis (`codeDist`, `schismStep`)**:
-   `schismogenesis_strictly_increases_distance`, `schismogenesis_reaches_antithesis`,
-   `codes_form_from_collision_same_ecology` — mutual differentiation between two interacting
-   societies strictly increases code distance and generates maximally antithetical codes
-   even from identical initial codes and identical ecological baselines.
+* **Three primordial freedoms (`SocialBranchSpace`)**:
+  * `SocialBranchSpace`, `HasExit`, `HasRefusal`, `HasRepartition`, `HasAllThreeFreedoms`
+    (`DEFINITION`).
+  * `SocialBranchSpace.three_freedoms_mutually_independent` (`ILLUSTRATION`): consistency
+    witness showing all 8 boolean combinations are realisable in our uncoupled
+    `SocialBranchSpace` definition.
+* **Seasonal switching vs. absorbing traps**:
+  * `IsAbsorbing`, `IsTrap`, `SeasonalSwitching` (`DEFINITION`).
+  * `absorbing_cannot_reach_other`, `switching_excludes_absorbing`,
+    `trap_closed_under_reachable` (`PROVED`): graph-reachability theorems establishing that
+    absorbing states cannot leave themselves, no state on a nontrivial switching cycle is
+    absorbing, and one-step traps are closed under finite transition sequences.
+  * `seasonalStep`, `stuckHierarchyStep`, `seasonalStep_is_switching`,
+    `stuckHierarchyStep_hierarchical_absorbing`, `stuckHierarchyStep_blocks_return_to_egalitarian`,
+    `single_season_trace_hides_switching` (`ILLUSTRATION`): finite transition and two-regime
+    witnesses (note: `single_season_trace_hides_switching` compares two `InstitutionalRegime`
+    values on `menu` and `policy .aggregation`; "monumental archive" is the motivating
+    interpretation).
+* **Three elementary forms of domination (`DominationProfile`)**:
+  * `DominationProfile`, `DominationProfile.order`, `modernStateConfluence` (`DEFINITION`
+    only — counting three booleans is not presented as a proved theorem).
+* **Schismogenesis with explicit ecological baseline (`TraitCode`, `polityUtility`)**:
+  * `TraitCode`, `codeDist`, `schismStep`, `antithesis`, `schismPrefix`, `polityUtility`
+    (`DEFINITION`).
+  * `schismogenesis_strictly_increases_distance`, `codeDist_antithesis`,
+    `schismogenesis_reaches_antithesis` (`PROVED`): combinatorial Hamming-distance theorems
+    for trait-flipping schismogenesis.
+  * `same_ecology_schismogenesis_phase_transition` (`CONDITIONAL` on our additive
+    ecology-vs-schismogenesis utility model `polityUtility`): when two polities share the same
+    ecology `e : Ecology` with ecological baseline `ecoBaseline e` and society `A` adopts
+    `ecoBaseline e`, ecological pressure (`schismW < ecoW`) uniquely selects convergence to
+    `ecoBaseline e` (`codeDist = 0`), whereas stronger schismogenic differentiation
+    (`ecoW < schismW`) uniquely selects `antithesis (ecoBaseline e)` (`codeDist = n`) despite
+    identical ecology `e`.
 -/
 
 namespace FortyTwo.GraeberWengrow.DawnOfEverything
 
 noncomputable section
 
-open Finset
+open Finset BigOperators
 open FortyTwo.Primitives
 open FortyTwo.Bridge.Historiography
 
 /-! ## Section 1: Branch Spaces and the Three Primordial Freedoms -/
 
-/-- A social branch space specifying:
-* `Cell`: distinct local communities / camps an agent might inhabit.
-* `Action`: behavioural responses available to an agent when given a directive.
-* `Form`: distinct institutional arrangements / partitions of social life.
-* `canMove c₁ c₂`: whether an agent can relocate from cell `c₁` to cell `c₂`.
-* `obey`: the action demanded by an authority directive.
-* `safeAction a`: whether taking action `a` avoids absorbing/lethal sanction.
-* `canReorganise f₁ f₂`: whether the group can transition from social form `f₁` to `f₂`. -/
+/-- **DEFINITION:** A social branch space specifying three uncoupled arenas:
+* `Cell` and `canMove`: local communities and relocation transitions,
+* `Action`, `obey`, `safeAction`: responses to an authority directive,
+* `Form` and `canReorganise`: institutional arrangements and reorganisation transitions. -/
 structure SocialBranchSpace where
   Cell : Type
   Action : Type
@@ -88,22 +104,21 @@ structure SocialBranchSpace where
 
 namespace SocialBranchSpace
 
-/-- **Freedom 1 — Exit (freedom to move away):** from every community cell `c`, there exists
-a distinct reachable community cell `c' ≠ c`. -/
+/-- **DEFINITION (Exit):** from every community cell `c`, there exists a distinct reachable
+cell `c' ≠ c`. -/
 def HasExit (B : SocialBranchSpace) : Prop :=
   ∀ c : B.Cell, ∃ c' : B.Cell, c' ≠ c ∧ B.canMove c c'
 
-/-- **Freedom 2 — Refusal (freedom to disobey):** there exists an action distinct from the
-commanded action `obey` that remains safely accessible without absorbing sanction. -/
+/-- **DEFINITION (Refusal):** there exists a safe action distinct from `obey`. -/
 def HasRefusal (B : SocialBranchSpace) : Prop :=
   ∃ a : B.Action, a ≠ B.obey ∧ B.safeAction a
 
-/-- **Freedom 3 — Re-partition (freedom to create or transform social relationships):**
-from every social form `f`, there exists a distinct reachable social form `f' ≠ f`. -/
+/-- **DEFINITION (Re-partition):** from every social form `f`, there exists a distinct
+reachable social form `f' ≠ f`. -/
 def HasRepartition (B : SocialBranchSpace) : Prop :=
   ∀ f : B.Form, ∃ f' : B.Form, f' ≠ f ∧ B.canReorganise f f'
 
-/-- A fully free primordial branch space possessing all three freedoms simultaneously. -/
+/-- **DEFINITION:** Possession of all three primordial freedoms simultaneously. -/
 def HasAllThreeFreedoms (B : SocialBranchSpace) : Prop :=
   B.HasExit ∧ B.HasRefusal ∧ B.HasRepartition
 
@@ -140,11 +155,10 @@ theorem witnessSpace_hasRepartition_iff (e r p : Bool) :
     intro f
     exact ⟨!f, by cases f <;> decide, by cases f <;> decide⟩
 
-/-- **Logical independence of the three primordial freedoms:**
-for every combination `(e, r, p) : Bool × Bool × Bool`, there exists a finite social branch
-space realizing that exact combination of exit, refusal, and re-partition. In particular,
-none of the three freedoms logically entails either of the other two without further
-structural assumptions. -/
+/-- **ILLUSTRATION (Consistency of the three uncoupled freedom predicates):**
+in our uncoupled `SocialBranchSpace` structure, every combination `(e, r, p) : Bool × Bool × Bool`
+is realised by `witnessSpace e r p`. This verifies that the three definitions do not entail
+one another logically; it does not claim real societies decouple them empirically. -/
 theorem three_freedoms_mutually_independent (e r p : Bool) :
     ∃ B : SocialBranchSpace,
       (B.HasExit ↔ e = true) ∧
@@ -163,21 +177,21 @@ section SwitchingAndTraps
 
 variable {S : Type*}
 
-/-- An **absorbing state** ("getting stuck" in one social form): no internal transition
+/-- **DEFINITION:** An absorbing state under transition relation `step`: no single transition
 leaves `s`. -/
 def IsAbsorbing (step : S → S → Prop) (s : S) : Prop :=
   ∀ s', step s s' → s' = s
 
-/-- A **closed trap subset** in the space of arrangements: no internal transition exits `T`. -/
+/-- **DEFINITION:** A closed trap subset under `step`: no single transition exits `T`. -/
 def IsTrap (step : S → S → Prop) (T : Set S) : Prop :=
   ∀ s ∈ T, ∀ s', step s s' → s' ∈ T
 
-/-- A **nontrivial seasonal switching regime**: two distinct social forms `f₁ ≠ f₂` that
-remain mutually reachable under the society's internal transition relation `step`. -/
+/-- **DEFINITION:** A nontrivial seasonal switching pair: two distinct social forms `f₁ ≠ f₂`
+that are mutually reachable under `Relation.ReflTransGen step`. -/
 def SeasonalSwitching (step : S → S → Prop) (f₁ f₂ : S) : Prop :=
   f₁ ≠ f₂ ∧ Relation.ReflTransGen step f₁ f₂ ∧ Relation.ReflTransGen step f₂ f₁
 
-/-- An absorbing state can reach only itself in any finite number of internal steps. -/
+/-- **PROVED:** An absorbing state can reach only itself in any finite number of steps. -/
 theorem absorbing_cannot_reach_other {step : S → S → Prop} {s s' : S}
     (habs : IsAbsorbing step s) (hreach : Relation.ReflTransGen step s s') :
     s' = s := by
@@ -187,8 +201,8 @@ theorem absorbing_cannot_reach_other {step : S → S → Prop} {s s' : S}
     subst ih
     exact habs _ hstep
 
-/-- **Seasonal switching excludes absorbing states:**
-neither form on a nontrivial seasonal switching cycle can be absorbing. -/
+/-- **PROVED (Seasonal switching excludes absorbing states):**
+neither form in a nontrivial `SeasonalSwitching` pair can be absorbing. -/
 theorem switching_excludes_absorbing {step : S → S → Prop} {f₁ f₂ : S}
     (hsw : SeasonalSwitching step f₁ f₂) :
     ¬ IsAbsorbing step f₁ ∧ ¬ IsAbsorbing step f₂ := by
@@ -205,7 +219,11 @@ theorem absorbing_singleton_isTrap {step : S → S → Prop} {s : S}
   subst hxs
   exact habs y hstep
 
-/-- **Traps are closed under arbitrary finite sequences of internal transitions.** -/
+/-- **PROVED (Finite reachability stays inside a one-step trap):**
+if `T` is closed under single `step` transitions (`IsTrap step T`) and `s ∈ T`, then every
+state reachable from `s` in finitely many steps lies in `T`. In our transition-graph model of
+"getting stuck", taking `T = {s | ¬ HasFreedom s}` means recovery requires a transition
+outside `step`. -/
 theorem trap_closed_under_reachable {step : S → S → Prop} {T : Set S}
     (htrap : IsTrap step T) {s s' : S} (hs : s ∈ T)
     (hreach : Relation.ReflTransGen step s s') :
@@ -214,36 +232,13 @@ theorem trap_closed_under_reachable {step : S → S → Prop} {T : Set S}
   | refl => exact hs
   | tail _ hstep ih => exact htrap _ ih _ hstep
 
-/-- **Irreversibility of lost freedom without external re-partition:**
-Suppose `HasFreedom : S → Prop` marks arrangements possessing a given freedom, and the
-complement `{s | ¬ HasFreedom s}` is a closed trap under the internal dynamics `step`
-(i.e. once the freedom is lost, internal transitions preserve its absence). Then:
-1. From any state `s` lacking the freedom, no finite sequence of internal transitions can
-   ever reach a state possessing the freedom.
-2. Any transition operator `externalRepartition : S → S` that recovers `HasFreedom` at `s`
-   cannot be realised by any finite iteration of internal steps `step` — recovery requires
-   an external re-partition outside `step`. -/
-theorem freedom_loss_irreversible_without_external_repartition
-    {step : S → S → Prop} {HasFreedom : S → Prop}
-    (htrap : IsTrap step {s | ¬ HasFreedom s})
-    {s : S} (hlost : ¬ HasFreedom s) :
-    (∀ s', Relation.ReflTransGen step s s' → ¬ HasFreedom s') ∧
-      (∀ externalRepartition : S → S,
-        HasFreedom (externalRepartition s) →
-        ¬ Relation.ReflTransGen step s (externalRepartition s)) := by
-  have hno : ∀ s', Relation.ReflTransGen step s s' → ¬ HasFreedom s' :=
-    fun s' hreach => trap_closed_under_reachable htrap hlost hreach
-  exact ⟨hno, fun f hf hreach => hno (f s) hreach hf⟩
-
-/-- Concrete two-form seasonal switching step (`aggregation ↔ dispersal` via
-`FortyTwo.Bridge.Historiography.RuleSet`). -/
+/-- **ILLUSTRATION:** Concrete two-form switching relation on `RuleSet`. -/
 def seasonalStep : RuleSet → RuleSet → Prop
   | .egalitarian, .hierarchical => True
   | .hierarchical, .egalitarian => True
   | _, _ => False
 
-/-- Concrete "stuck" hierarchy step: egalitarianism can lock into hierarchy, but hierarchy
-is absorbing. -/
+/-- **ILLUSTRATION:** Concrete absorbing-hierarchy relation on `RuleSet`. -/
 def stuckHierarchyStep : RuleSet → RuleSet → Prop
   | .egalitarian, .hierarchical => True
   | .hierarchical, .hierarchical => True
@@ -266,9 +261,12 @@ theorem stuckHierarchyStep_blocks_return_to_egalitarian :
   have heq := absorbing_cannot_reach_other stuckHierarchyStep_hierarchical_absorbing h
   cases heq
 
-/-- **Archival underdetermination bridge (connecting to `FortyTwo.Bridge.Historiography`):**
-a single-season monumental archive (`aggregation` only) yields the exact same readout for
-a fixed absorbing hierarchy and a seasonally switching society. -/
+/-- **ILLUSTRATION (Two concrete `InstitutionalRegime` instances from
+`FortyTwo.Bridge.Historiography`):**
+`fixedHierarchicalRegime` and `switchingRegime` have distinct `menu` sets while sharing the
+same value at `policy .aggregation`. (Interpreting `policy .aggregation` as a single-season
+monumental archive is the motivating archaeological reading, not an object inside the Lean
+statement.) -/
 theorem single_season_trace_hides_switching :
     fixedHierarchicalRegime.menu ≠ switchingRegime.menu ∧
       fixedHierarchicalRegime.policy .aggregation = switchingRegime.policy .aggregation :=
@@ -276,72 +274,51 @@ theorem single_season_trace_hides_switching :
 
 end SwitchingAndTraps
 
-/-! ## Section 3: The Three Elementary Forms of Domination (Ch. 10) -/
+/-! ## Section 3: The Three Elementary Forms of Domination (Definition Only) -/
 
-/-- The three elementary forms of domination identified in *The Dawn of Everything* (Ch. 10,
-pp. 365ff):
-* `violence` — control of physical violence (crystallising as sovereignty),
-* `knowledge` — control of esoteric/administrative information (crystallising as bureaucracy),
-* `charisma` — competitive personal prestige/heroic politics. -/
+/-- **DEFINITION:** Our 3-bit profile representing Graeber & Wengrow's qualitative typology of
+three elementary forms of domination (*Dawn*, Ch. 10, pp. 365ff):
+* `violence` — control of physical violence (sovereignty),
+* `knowledge` — control of esoteric/administrative information (administration),
+* `charisma` — competitive personal prestige (heroic politics).
+
+The book describes the modern state qualitatively as a confluence of these three forms; we
+record `DominationProfile`, `order`, and `modernStateConfluence` solely as definitions (not as
+a proved uniqueness theorem about counting three booleans). -/
 structure DominationProfile where
   violence : Bool
   knowledge : Bool
   charisma : Bool
   deriving DecidableEq, Repr
 
-instance : Fintype DominationProfile where
-  elems := {
-    ⟨false, false, false⟩, ⟨true, false, false⟩, ⟨false, true, false⟩, ⟨false, false, true⟩,
-    ⟨true, true, false⟩, ⟨true, false, true⟩, ⟨false, true, true⟩, ⟨true, true, true⟩
-  }
-  complete := by
-    intro ⟨v, k, c⟩
-    cases v <;> cases k <;> cases c <;> simp
-
-/-- Order of a domination regime: how many of the three elementary principles are present
-(`0` = none, `1` = first-order, `2` = second-order early state, `3` = modern-state confluence). -/
+/-- **DEFINITION:** Number of elementary domination axes active in a `DominationProfile`. -/
 def DominationProfile.order (d : DominationProfile) : ℕ :=
   (if d.violence then 1 else 0) +
   (if d.knowledge then 1 else 0) +
   (if d.charisma then 1 else 0)
 
-/-- The modern-state confluence where all three principles coincide. -/
+/-- **DEFINITION:** The profile in which all three axes are active. -/
 def modernStateConfluence : DominationProfile := ⟨true, true, true⟩
 
-/-- All `8 = 2^3` combinations of the three elementary domination principles exist as
-distinct points in the space of political forms. -/
-theorem domination_profiles_card_eq_eight :
-    Fintype.card DominationProfile = 8 := by
-  decide
-
-/-- The three-principle confluence is the unique third-order domination profile; every
-first-order and second-order regime lacks at least one principle. -/
-theorem confluence_is_unique_third_order (d : DominationProfile) :
-    d.order = 3 ↔ d = modernStateConfluence := by
-  rcases d with ⟨v, k, c⟩
-  cases v <;> cases k <;> cases c <;> simp [DominationProfile.order, modernStateConfluence]
-
-/-! ## Section 4: Schismogenesis (Code Formation by Mutual Differentiation) -/
+/-! ## Section 4: Schismogenesis Under Explicit Ecological Pressure -/
 
 section Schismogenesis
 
-/-- A binary social code over `n` cultural/institutional traits (e.g., attitude toward
-slavery, potlatch display, personal restraint, hereditary rank). -/
+/-- **DEFINITION:** A binary social code over `n` cultural/institutional traits. -/
 abbrev TraitCode (n : ℕ) := Fin n → Bool
 
-/-- Hamming distance between two societies' trait codes: the number of traits on which
-the two codes differ. -/
+/-- **DEFINITION:** Hamming distance between two trait codes: number of traits on which `a`
+and `b` differ. -/
 def codeDist {n : ℕ} (a b : TraitCode n) : ℕ :=
   (Finset.univ.filter fun i : Fin n => a i ≠ b i).card
 
-/-- Single-trait schismogenic update: society `B` defines itself against society `A` on
-trait `k` by flipping `b k` when `a k = b k`. -/
+/-- **DEFINITION:** Single-trait schismogenic update: society `B` flips trait `k` when it
+currently matches `A` on trait `k`. -/
 def schismStep {n : ℕ} (a b : TraitCode n) (k : Fin n) : TraitCode n :=
   if a k = b k then Function.update b k (!b k) else b
 
-/-- **One schismogenic collision step strictly increases code distance by 1:**
-whenever two interacting societies initially agree on trait `k` (`a k = b k`), mutual
-differentiation on `k` raises `codeDist` by exactly `1`. -/
+/-- **PROVED:** Whenever two codes agree on trait `k` (`a k = b k`), `schismStep a b k`
+increases their Hamming distance `codeDist` by exactly `1`. -/
 theorem schismogenesis_strictly_increases_distance {n : ℕ} (a b : TraitCode n)
     (k : Fin n) (hagree : a k = b k) :
     codeDist a (schismStep a b k) = codeDist a b + 1 := by
@@ -360,11 +337,11 @@ theorem schismogenesis_strictly_increases_distance {n : ℕ} (a b : TraitCode n)
     · simp [hik]
   rw [hset, Finset.card_insert_of_notMem hnotmem]
 
-/-- Full schismogenic antithesis of code `a`: flipping every trait relative to `a`. -/
+/-- **DEFINITION:** Full traitwise antithesis of code `a`: flipping every bit. -/
 def antithesis {n : ℕ} (a : TraitCode n) : TraitCode n :=
   fun i => !a i
 
-/-- Antithetical codes achieve maximal Hamming distance `n`. -/
+/-- **PROVED:** Antithetical codes sit at maximal Hamming distance `n`. -/
 theorem codeDist_antithesis {n : ℕ} (a : TraitCode n) :
     codeDist a (antithesis a) = n := by
   unfold codeDist antithesis
@@ -372,6 +349,12 @@ theorem codeDist_antithesis {n : ℕ} (a : TraitCode n) :
     ext i
     simp
   rw [hfilter, Finset.card_univ, Fintype.card_fin]
+
+/-- **PROVED:** Identical codes have Hamming distance `0`. -/
+theorem codeDist_self {n : ℕ} (a : TraitCode n) :
+    codeDist a a = 0 := by
+  unfold codeDist
+  simp
 
 /-- Sequential schismogenesis over the first `m` traits (`m ≤ n`). -/
 def schismPrefix {n : ℕ} (a b : TraitCode n) : (m : ℕ) → m ≤ n → TraitCode n
@@ -415,10 +398,8 @@ private theorem schismPrefix_apply {n : ℕ} (a b : TraitCode n) (m : ℕ) (hm :
       · have hnotlt : ¬ (i.val < k + 1) := by omega
         simp [hlt, hnotlt]
 
-/-- **Schismogenesis from identical starting codes produces exact antithesis:**
-two societies starting with identical codes (`b = a`, `codeDist a b = 0`) that undergo
-schismogenic differentiation across all `n` traits end in maximally antithetical codes
-(`codeDist = n`). -/
+/-- **PROVED:** Iterating `schismStep` across all `n` traits from identical starting codes
+`(a, a)` reaches `antithesis a` at Hamming distance `n`. -/
 theorem schismogenesis_reaches_antithesis {n : ℕ} (a : TraitCode n) :
     schismPrefix a a n le_rfl = antithesis a ∧
       codeDist a (schismPrefix a a n le_rfl) = n := by
@@ -428,18 +409,108 @@ theorem schismogenesis_reaches_antithesis {n : ℕ} (a : TraitCode n) :
     simp [antithesis, i.isLt]
   exact ⟨heq, by rw [heq]; exact codeDist_antithesis a⟩
 
-/-- **Same ecology, opposite codes (formalising the Northwest Coast vs California point):**
-for any shared ecological endowment `E` and any `n ≥ 1`, there exist two polities inhabiting
-the exact same ecology `E` whose codes sit at maximal distance `n` solely via schismogenic
-mutual differentiation. -/
-theorem codes_form_from_collision_same_ecology {Ecology : Type*} (e : Ecology)
-    {n : ℕ} (hn : 0 < n) (a : TraitCode n) :
-    ∃ (e₁ e₂ : Ecology) (c₁ c₂ : TraitCode n),
-      e₁ = e₂ ∧ c₂ = schismPrefix c₁ c₁ n le_rfl ∧ 0 < codeDist c₁ c₂ ∧ codeDist c₁ c₂ = n := by
-  refine ⟨e, e, a, schismPrefix a a n le_rfl, rfl, rfl, ?_, ?_⟩
-  · rw [(schismogenesis_reaches_antithesis a).2]
-    exact hn
-  · exact (schismogenesis_reaches_antithesis a).2
+/-- **DEFINITION (`polityUtility`):** Our additive utility model coupling an explicit
+ecological baseline `ecoBaseline : Ecology → TraitCode n` with schismogenic differentiation
+from a neighbouring polity's code `neighbor : TraitCode n`:
+for each trait `i : Fin n`, society `B` earns `ecoW` for matching `ecoBaseline e i` and
+`schismW` for differing from `neighbor i`.
+
+This is our formal model (not a formula in *Dawn*) used to test when identical ecology
+yields convergence versus schismogenic divergence. -/
+def polityUtility {Ecology : Type*} {n : ℕ} (ecoBaseline : Ecology → TraitCode n)
+    (ecoW schismW : ℝ) (e : Ecology) (neighbor self : TraitCode n) : ℝ :=
+  ∑ i : Fin n,
+    ((if self i = ecoBaseline e i then ecoW else 0) +
+      (if self i ≠ neighbor i then schismW else 0))
+
+private theorem trait_term_eq_eco {ecoW schismW : ℝ} {x b : Bool} :
+    ((if b = x then ecoW else 0) + (if b ≠ x then schismW else 0)) =
+      if b = x then ecoW else schismW := by
+  by_cases h : b = x <;> simp [h]
+
+/-- **CONDITIONAL (Ecology-vs-schismogenesis phase transition under identical ecology):**
+Suppose two polities inhabit the exact same ecology `e : Ecology` with ecological baseline
+`a := ecoBaseline e`, and society `A` adopts `a`. Under `polityUtility ecoBaseline ecoW schismW e a`:
+1. **Ecological convergence regime (`schismW < ecoW`):** `b = a` (`codeDist a b = 0`) is the
+   unique maximiser over all `b : TraitCode n`.
+2. **Schismogenic divergence regime (`ecoW < schismW`):** `b = antithesis a`
+   (`codeDist a b = n`, strictly positive for `n ≥ 1`) is the unique maximiser over all
+   `b : TraitCode n`, despite both polities sharing the exact same ecology `e` and ecological
+   baseline `ecoBaseline e`. -/
+theorem same_ecology_schismogenesis_phase_transition {Ecology : Type*} {n : ℕ}
+    (ecoBaseline : Ecology → TraitCode n) (e : Ecology) (ecoW schismW : ℝ) :
+    let a := ecoBaseline e
+    (schismW < ecoW →
+      ∀ b : TraitCode n,
+        polityUtility ecoBaseline ecoW schismW e a b ≤
+          polityUtility ecoBaseline ecoW schismW e a a ∧
+        (polityUtility ecoBaseline ecoW schismW e a b =
+          polityUtility ecoBaseline ecoW schismW e a a ↔ b = a)) ∧
+    (ecoW < schismW →
+      ∀ b : TraitCode n,
+        polityUtility ecoBaseline ecoW schismW e a b ≤
+          polityUtility ecoBaseline ecoW schismW e a (antithesis a) ∧
+        (polityUtility ecoBaseline ecoW schismW e a b =
+          polityUtility ecoBaseline ecoW schismW e a (antithesis a) ↔ b = antithesis a)) := by
+  intro a
+  constructor
+  · intro hlt b
+    have hterm_le : ∀ i : Fin n,
+        ((if b i = a i then ecoW else 0) + (if b i ≠ a i then schismW else 0)) ≤
+          ((if a i = a i then ecoW else 0) + (if a i ≠ a i then schismW else 0)) := by
+      intro i
+      rw [trait_term_eq_eco, trait_term_eq_eco]
+      by_cases h : b i = a i
+      · simp [h]
+      · simp [h, hlt.le]
+    have hle : polityUtility ecoBaseline ecoW schismW e a b ≤
+        polityUtility ecoBaseline ecoW schismW e a a :=
+      Finset.sum_le_sum fun i _ => hterm_le i
+    refine ⟨hle, ⟨?_, fun h => h ▸ rfl⟩⟩
+    intro heq
+    funext i
+    by_contra hne
+    have hstrict :
+        ((if b i = a i then ecoW else 0) + (if b i ≠ a i then schismW else 0)) <
+          ((if a i = a i then ecoW else 0) + (if a i ≠ a i then schismW else 0)) := by
+      rw [trait_term_eq_eco, trait_term_eq_eco]
+      simp [hne, hlt]
+    have hsum_lt : polityUtility ecoBaseline ecoW schismW e a b <
+        polityUtility ecoBaseline ecoW schismW e a a :=
+      Finset.sum_lt_sum (fun j _ => hterm_le j) ⟨i, Finset.mem_univ i, hstrict⟩
+    linarith
+  · intro hlt b
+    have hanti_ne : ∀ i : Fin n, antithesis a i ≠ a i := by
+      intro i
+      simp [antithesis]
+    have hterm_le : ∀ i : Fin n,
+        ((if b i = a i then ecoW else 0) + (if b i ≠ a i then schismW else 0)) ≤
+          ((if antithesis a i = a i then ecoW else 0) +
+            (if antithesis a i ≠ a i then schismW else 0)) := by
+      intro i
+      rw [trait_term_eq_eco, trait_term_eq_eco]
+      by_cases h : b i = a i
+      · simp [h, hanti_ne i, hlt.le]
+      · simp [h, hanti_ne i]
+    have hle : polityUtility ecoBaseline ecoW schismW e a b ≤
+        polityUtility ecoBaseline ecoW schismW e a (antithesis a) :=
+      Finset.sum_le_sum fun i _ => hterm_le i
+    refine ⟨hle, ⟨?_, fun h => h ▸ rfl⟩⟩
+    intro heq
+    funext i
+    by_contra hne
+    have hbeq : b i = a i := by
+      cases hb : b i <;> cases ha : a i <;> simp_all [antithesis]
+    have hstrict :
+        ((if b i = a i then ecoW else 0) + (if b i ≠ a i then schismW else 0)) <
+          ((if antithesis a i = a i then ecoW else 0) +
+            (if antithesis a i ≠ a i then schismW else 0)) := by
+      rw [trait_term_eq_eco, trait_term_eq_eco]
+      simp [hbeq, hanti_ne i, hlt]
+    have hsum_lt : polityUtility ecoBaseline ecoW schismW e a b <
+        polityUtility ecoBaseline ecoW schismW e a (antithesis a) :=
+      Finset.sum_lt_sum (fun j _ => hterm_le j) ⟨i, Finset.mem_univ i, hstrict⟩
+    linarith
 
 end Schismogenesis
 
