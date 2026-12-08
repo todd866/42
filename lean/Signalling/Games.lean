@@ -9,6 +9,7 @@ import Signalling.Games.CrawfordSobel
 import Signalling.Games.GrimTrigger
 import Signalling.Games.ReplicatorStability
 import Signalling.Games.Rubinstein
+import Signalling.Games.SelfForecast
 
 /-!
 # Game theory of signalling and stability

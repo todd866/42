@@ -152,3 +152,29 @@ completes the Shaked–Sutton proof once its four inequalities are granted.
 | `agreement_beats_delay` | At the solution each proposer prefers the acceptable proposal to one that is rejected. | PROVED |
 | `shakedSutton_squeeze` | If `m₁ ≤ M₁`, `m₂ ≤ M₂` satisfy `m₁ ≥ 1 - δ₂M₂`, `M₁ ≤ 1 - δ₂m₂`, `m₂ ≥ 1 - δ₁M₁`, `M₂ ≤ 1 - δ₁m₁`, all four equal the Rubinstein shares. | CONDITIONAL |
 | (premise) | The four Shaked–Sutton inequalities for the sup and inf of SPE proposer payoffs. | NAMED PREMISE (not formalised) |
+
+## 7. Owner's strand: cheap talk is capped by the self-forecast (`Signalling.Games.SelfForecast`)
+
+Source for the classical inequalities: T. M. Cover & J. A. Thomas, *Elements of Information
+Theory*, 2nd ed., Wiley (2006), log-sum inequality and data-processing inequality [verify: theorem
+numbers]. Builds on upstream `Unification.Signalling.SelfOpaque` (deterministic case
+`cheapTalk_le_selfKnowledge`, opaque case `opaque_channel_cheapTalk`, temptation/cost model
+`chosen`).
+
+A high-dimensional sender has no fixed future type to reveal; it has a forecast of that type, a
+joint law of (future type, present forecast). Cheap talk reads only the forecast. A costly signal is
+a recorded, priced change to the sender's own future payoffs, so the future type is downstream of
+it.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `log_sum_le` | Log-sum inequality, from convexity of `t log t`. | PROVED (BRIDGE) |
+| `compose`, `fstMarginal_compose`, `sndMarginal_compose` | Joint law of (future type, message) when the message is drawn from a kernel on the forecast; its marginals. | DEFINITION / PROVED |
+| `cheapTalk_le_forecast` | For every joint law of (future type, forecast) and every randomised message kernel on the forecast, `I(A; M) ≤ I(A; ι)`. | PROVED (BRIDGE: data processing) |
+| `cheapTalk_le_selfForecast` | A sender whose forecast is a stochastic self-channel cannot transmit more about its future type through any cheap talk than the forecast contains. (Generalises upstream's deterministic `cheapTalk_le_selfKnowledge`.) | PROVED |
+| `opaque_forecast_cheapTalk_silent` | With a fully opaque forecast, every randomised cheap-talk message is independent of the future type. | PROVED |
+| `bondLaw T c` | Circumstance (calm/tempted) and bond decision are independent fair draws (the sender cannot condition on a circumstance it has not met); the action is upstream `chosen` with the bond `c` priced in. | DEFINITION |
+| `costly_signal_informative` | For `0 < T ≤ c`, the posted bond and the later action have strictly positive mutual information. | PROVED |
+| `cheap_signal_silent` | The same draw sent without pricing it in (`c = 0`) is independent of the action. | PROVED |
+| `commitment_beats_forecast_cap` | With an opaque forecast every cheap-talk message about the action is silent, while the priced bond is informative. | PROVED |
+| (reading) | Honest signalling between high-dimensional individuals works through commitments that change what the sender will do, not through reports of what it knows about itself. | THESIS |
