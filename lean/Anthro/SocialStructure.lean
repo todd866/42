@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.SocialStructure.NestedLayers
 import Anthro.SocialStructure.LayerRatios
+import Anthro.SocialStructure.StructuralDemographic
 
 /-!
 # Social structure of human societies
