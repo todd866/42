@@ -52,3 +52,66 @@ Lange, Rowat and Kerber), and Vickrey's theorem also in Theorema, Mizar and Hets
 (comparison study by Kerber, Lange and Rowat, 2013 [verify]); a Coq framework covers VCG
 incentive properties [verify]. No Lean formalisation was found in searches on 9 Dec 2026. This
 module is an independent re-proof.
+
+## 2. Matching (`FortyTwo.Economics.Matching`)
+
+Setting. The marriage problem of Gale and Shapley: two finite sides of equal size, proposers `M`
+and receivers `W`; each individual has a complete strict ranking of the other side
+(`Market.rankM`, `Market.rankW`, rank `0` most preferred). A matching is a bijection `M ≃ W`.
+The algorithm is an actual iterated function on a state `k : M → ℕ` (how many receivers have
+rejected each proposer): every proposer proposes to his best receiver not yet rejecting him,
+every receiver keeps her best proposal and rejects the rest (simultaneous rounds).
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Market` | Equal-size finite sides, complete strict rankings. | DEFINITION | |
+| `Market.Blocks`, `Market.Stable` | A pair blocks a matching if each strictly prefers the other to their assigned partner; stable = no blocking pair. | DEFINITION | Gale and Shapley (1962) |
+| `Market.propose`, `Market.Kept`, `Market.step`, `Market.reach`, `Market.daState` | One round of deferred acceptance; the state after `t` rounds; the output state after `|W|²` rounds. | DEFINITION | Gale and Shapley (1962) |
+| `Market.Bounded`, `Market.RejInv`, `Market.OptInv` | Invariants: nobody exhausts his list; every receiver who rejected `m` now holds someone she ranks above `m`; nobody who rejected `m` is his partner in any stable matching. | DEFINITION | |
+| `Market.reach_inv` | Every reached state satisfies the three invariants. | PROVED | |
+| `Market.da_terminates` | After `|W|²` rounds the algorithm is at a fixed point (no further rejections). | PROVED | Gale and Shapley (1962) |
+| `Market.daMatching` | At the fixed point the proposals form a perfect matching. | DEFINITION (bijectivity PROVED in `daPropose_bijective`) | |
+| `Market.daMatching_stable` | The deferred-acceptance matching is stable. | PROVED | Gale and Shapley (1962), Theorem 1 |
+| `Market.exists_stable_matching` | Every such market has a stable matching. | PROVED | Gale and Shapley (1962), Theorem 1 |
+| `Market.daMatching_proposer_optimal` | For every stable matching `ν` and every proposer `m`, `m` ranks his deferred-acceptance partner at least as high as `ν m`. | PROVED | Gale and Shapley (1962), Theorem 2 |
+| `Market.daMatching_receiver_pessimal` | For every stable matching `ν` and every receiver `w`, `w` ranks `ν`'s partner at least as high as her deferred-acceptance partner. | PROVED | McVitie and Wilson (1971) [verify attribution] |
+
+Not covered: unequal sides, unacceptable partners and the college-admissions (many-to-one)
+version; strategy-proofness for proposers (see section 6 for the attempt).
+
+Sources:
+* D. Gale and L. S. Shapley (1962), "College admissions and the stability of marriage", *American
+  Mathematical Monthly* 69(1), 9–15.
+* D. G. McVitie and L. B. Wilson (1971), "The stable marriage problem", *Communications of the ACM*
+  14(7), 486–490 [verify].
+
+Prior art: Nipkow, verified Gale–Shapley in Isabelle/HOL (*J. Automated Reasoning*, 2024); a Lean 4
+package `hwatheod/galeShapley` on the Lean reservoir proves stability and proposer optimality
+[verify: not opened]; a Lean 4 development of aggregate deferred acceptance accompanies Galichon
+et al. (arXiv 2304.12171) [verify]. This module is an independent re-proof.
+
+## 3. Market for lemons (`FortyTwo.Economics.Lemons`)
+
+Setting. `n + 1` quality types `q 0 < … < q n`, positive population weights `wt i`; each seller
+is an individual who knows her quality and sells at price `p` iff `q i ≤ p`; buyers value quality
+`x` at `β * x` (`β > 0`) and pay `β` times the mean quality on offer. An equilibrium price `p`:
+something is offered and `p = β * mean (pool p)`. The unravelling condition: for each type `j`
+above the lowest, `β * mean (types ≤ j) < q j`.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Market`, `Market.pool`, `Market.mean`, `Market.IsEquilibrium`, `Market.Unravels` | The market, the offered pool, weighted mean quality, equilibrium price, unravelling condition. | DEFINITION | Akerlof (1970), discrete version |
+| `Market.mean_mono` | Adding types of higher quality than all those present does not lower the mean. | PROVED | |
+| `Market.equilibrium_only_lowest` | Under the unravelling condition, at every equilibrium price only the lowest type is offered and the price is `β * q 0`. | PROVED | Akerlof (1970), discrete version |
+| `Market.equilibrium_lowest_exists` | With positive qualities and `β ≥ 1`, under the unravelling condition `β * q 0` is an equilibrium price. | PROVED | |
+| `Market.exists_equilibrium_above_lowest_of_not_unravels` | If the unravelling condition fails, some equilibrium price has a type above the lowest on offer. | PROVED | |
+| `Market.unravels_iff` | The unravelling condition holds iff every equilibrium trades only the lowest type. | PROVED | |
+
+How this differs from Akerlof (1970): his example has a continuum of qualities uniform on `[0, 2]`,
+sellers valuing quality at `x` and buyers at `3x/2`, and no trade at any positive price. With
+finitely many types the lowest type always trades, so "collapse" here means "only the lowest type
+trades". The necessary-and-sufficient form (`unravels_iff`) is proved here; it is not claimed to be
+in Akerlof's paper.
+
+Source: G. A. Akerlof (1970), "The market for 'lemons': quality uncertainty and the market mechanism",
+*Quarterly Journal of Economics* 84(3), 488–500. Prior art: none found in searches on 9 Dec 2026.

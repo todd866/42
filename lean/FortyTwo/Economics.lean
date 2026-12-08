@@ -4,6 +4,8 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import FortyTwo.Economics.Auctions
+import FortyTwo.Economics.Lemons
+import FortyTwo.Economics.Matching
 
 /-!
 # Economics
