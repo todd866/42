@@ -21,7 +21,7 @@ Upstream `Unification.Anthro.ErrorManagement.recognitionAccuracy` writes down th
 closed-form accuracy as a definition and proves the `n = N - 1` comparison and the
 continuous optimum. This module adds:
 
-* `pairAverage_eq_recognitionAccuracy` (PROVED): the closed form *is* the average of
+* `pairAverage_eq_recognitionAccuracy` (BRIDGE: Goldstein & Gigerenzer 2002): the closed form *is* the average of
   the per-pair success probabilities over all ordered pairs of distinct objects, for
   every recognised set `S` with `S.card = n`. The formula is derived, not assumed.
 * `accuracy_step` (PROVED): the exact increment
@@ -83,7 +83,7 @@ lemma sum_offDiag_eq {N : ℕ} (f : Fin N → Fin N → ℝ) :
   rw [hdiag] at hsum
   linarith
 
-/-- PROVED. The Goldstein–Gigerenzer accuracy formula, derived: for every recognised set
+/-- BRIDGE (Goldstein & Gigerenzer 2002). The accuracy formula, derived: for every recognised set
 `S` of size `n`, averaging the per-pair success probability over all ordered pairs of
 distinct objects gives `recognitionAccuracy N α β n`. -/
 theorem pairAverage_eq_recognitionAccuracy {N : ℕ} (α β : ℝ) (S : Finset (Fin N)) :

@@ -32,7 +32,7 @@ equal-variance Gaussian signal-detection model (D. M. Green, J. A. Swets (1966),
 
 * `gaussian_likelihood_ratio` (PROVED): the likelihood ratio is
   `exp ((μ₁ - μ₀) (x - (μ₀ + μ₁) / 2) / v)`.
-* `sdt_optimal_criterion` (PROVED): acting minimises expected cost iff
+* `sdt_optimal_criterion` (BRIDGE: Haselton & Buss 2000 on the Green & Swets axis): acting minimises expected cost iff
   `x ≥ (μ₀ + μ₁) / 2 + v · log ((cFP / cFN) · ((1 - π) / π)) / (μ₁ - μ₀)`.
 * `criterionShift` (DEFINITION): the optimal criterion minus the midpoint
   `(μ₀ + μ₁) / 2`. In the equal-variance model this offset is what the standard bias
@@ -77,7 +77,7 @@ means. -/
 def criterionShift (μ₀ μ₁ v cFP cFN pi : ℝ) : ℝ :=
   v * Real.log (lrCriterion cFP cFN pi) / (μ₁ - μ₀)
 
-/-- PROVED. The expected-cost-optimal rule in equal-variance Gaussian signal detection:
+/-- BRIDGE (Haselton & Buss 2000; Green & Swets 1966). The expected-cost-optimal rule in equal-variance Gaussian signal detection:
 acting is optimal iff the observation is at least the midpoint plus `criterionShift`. -/
 theorem sdt_optimal_criterion {cFP cFN pi μ₀ μ₁ : ℝ} {v : ℝ≥0}
     (hFP : 0 < cFP) (hFN : 0 < cFN) (hpi0 : 0 < pi) (hpi1 : pi < 1)

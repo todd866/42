@@ -18,15 +18,25 @@ A coarser record is `g ∘ r` for some `g : R → R'`.
 
 * `bayesRisk` (DEFINITION): the minimum weighted loss attainable from a record,
   `∑ ρ, min_a ∑_{ω : r ω = ρ} μ ω * L ω a`.
-* `bayesRisk_le_coarsen` (PROVED; BRIDGE to D. Blackwell (1953), *Equivalent comparisons
-  of experiments*, Ann. Math. Statist. **24**, 265–272, partition case [verify]): the
-  finer record never does worse: `bayesRisk r ≤ bayesRisk (g ∘ r)`. No sign condition on
-  `μ` or `L` is needed.
-* `coarsen_gap_eq` (PROVED): the gap is a sum over coarse cells of
-  `min_a ∑_{fine cells ρ ↦ ρ'} cost a ρ - ∑_{fine cells ρ ↦ ρ'} min_a cost a ρ`.
+* `bayesRisk_le_coarsen` (BRIDGE: D. Blackwell (1953), *Equivalent comparisons of
+  experiments*, Ann. Math. Statist. **24**, 265–272 [verify]; this is only the easy
+  direction, for a deterministic coarsening of a partition, not Blackwell's equivalence):
+  the finer record never does worse, `bayesRisk r ≤ bayesRisk (g ∘ r)`. No sign condition
+  on `μ` or `L` is needed.
+* `cellMin_coarsen` (PROVED): the coarse cell's minimum is
+  `min_a ∑_{ρ ↦ ρ'} cellCost a ρ`, the minimum over actions of the summed fine-cell costs.
+* `coarsen_gap_eq` (PROVED): the risk gap is the sum over coarse cells `ρ'` of
+  `mergeGap ρ' = cellMin (g ∘ r) ρ' - ∑_{ρ ↦ ρ'} cellMin r ρ`, which by `cellMin_coarsen`
+  is a minimum of sums minus a sum of minima.
 * `bayesRisk_lt_coarsen_iff` (PROVED): the gap is strictly positive iff some coarse cell
   contains no action that is optimal in every fine cell it merges. Otherwise the coarse
   and fine rules attain the same risk.
+
+"Resolution" here means the fineness of the record a decision is made from. It is not the
+character/trajectory distinction of `Signalling.ByResolution.Resolution`. For squared
+error and group-level verdicts the analogous monotonicity is
+`Unification.Anthro.Swarm.Readout.refinement_lowers_withinVar`; this module states it for
+an arbitrary finite loss and gives the exact strictness condition.
 
 THESIS (not a theorem here): fast and slow judgement are the same expected-loss
 minimiser run on records of different resolution. The theorems say what the formal
@@ -74,6 +84,15 @@ lemma cellCost_coarsen (μ : Ω → ℝ) (L : Ω → A → ℝ) (r : Ω → R) (
     simp only [mem_filter, mem_univ, true_and] at hx hy
     exact hxy (hx.symm.trans hy)
 
+/-- PROVED. The coarse cell's minimum is the minimum over actions of the summed costs of
+the fine cells it merges. -/
+theorem cellMin_coarsen (μ : Ω → ℝ) (L : Ω → A → ℝ) (r : Ω → R) (g : R → R') (ρ' : R') :
+    cellMin μ L (g ∘ r) ρ' =
+      univ.inf' univ_nonempty
+        (fun a => ∑ ρ ∈ univ.filter (fun ρ => g ρ = ρ'), cellCost μ L r a ρ) := by
+  unfold cellMin
+  simp_rw [cellCost_coarsen]
+
 lemma bayesRisk_fiberwise (μ : Ω → ℝ) (L : Ω → A → ℝ) (r : Ω → R) (g : R → R') :
     bayesRisk μ L r =
       ∑ ρ' : R', ∑ ρ ∈ univ.filter (fun ρ => g ρ = ρ'), cellMin μ L r ρ := by
@@ -100,8 +119,8 @@ lemma mergeGap_nonneg (μ : Ω → ℝ) (L : Ω → A → ℝ) (r : Ω → R) (g
   rw [cellCost_coarsen]
   exact sum_le_sum fun ρ _ => Finset.inf'_le _ (mem_univ a)
 
-/-- PROVED (BRIDGE: Blackwell 1953, partition case). A finer record never has higher
-Bayes risk than a coarsening of it. -/
+/-- BRIDGE (Blackwell 1953, easy direction for a deterministic coarsening). A finer record
+never has higher Bayes risk than a coarsening of it. -/
 theorem bayesRisk_le_coarsen (μ : Ω → ℝ) (L : Ω → A → ℝ) (r : Ω → R) (g : R → R') :
     bayesRisk μ L r ≤ bayesRisk μ L (g ∘ r) := by
   have h := coarsen_gap_eq μ L r g

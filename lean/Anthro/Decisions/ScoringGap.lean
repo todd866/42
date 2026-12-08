@@ -9,7 +9,8 @@ import Mathlib.Order.Filter.Extr
 /-!
 # The scoring gap: a payoff maximiser scored by a linear readout
 
-An agent's state is a vector `x` of a real inner-product space `V` (any dimension).
+An agent's state is a vector `x` of a real inner-product space `V` (any dimension;
+complete, i.e. a Hilbert space, for the readout theorems, which use Riesz representation).
 The agent's payoff is linear, `u x = ⟪c, x⟫`. An observer scores the agent through
 a continuous linear readout `P : V →L[ℝ] W` followed by a continuous linear score
 `σ : W →L[ℝ] ℝ`, so the score is `s x = σ (P x)`; by the Riesz representation it is
@@ -33,7 +34,8 @@ ball (a budget on the norm of the state).
 * `scoring_gap_exists_of_ker` (PROVED): for every readout with nontrivial kernel and
   every nonzero score through it, there is a payoff of the form
   `u x = σ (P x) + ⟪k, x⟫` with `P k = 0` (the score plus a term the readout cannot
-  see) for which the gap occurs; the payoff maximiser's score is exactly
+  see) for which the gap occurs; the two maximisers are exhibited, and the payoff
+  maximiser's score is exactly
   `‖a‖² / ‖a + k‖` against the score maximiser's `‖a‖`.
 * `no_gap_of_positive_multiple` (PROVED): conversely, if the payoff is a positive
   multiple of the score, every payoff maximiser is a score maximiser.
@@ -154,6 +156,18 @@ theorem gap_values {a c : V} (ha : a ≠ 0) (hc : c ≠ 0) :
   refine ⟨?_, inner_unit hc, inner_unit ha, ?_⟩ <;>
     rw [real_inner_smul_right, inv_mul_eq_div]
 
+/-- PROVED. Boundary: if the payoff is a positive multiple of the score (the readout misses
+nothing the payoff values), every payoff maximiser is a score maximiser: no gap. -/
+theorem no_gap_of_positive_multiple {a c : V} {t : ℝ} (ht : 0 < t)
+    (hca : c = t • a) {x : V}
+    (hxmax : IsMaxOn (fun z => ⟪c, z⟫) Feasible x) :
+    IsMaxOn (fun z => ⟪a, z⟫) Feasible x := by
+  rw [isMaxOn_iff] at hxmax ⊢
+  intro z hz
+  have := hxmax z hz
+  simp only [hca, real_inner_smul_left] at this ⊢
+  exact le_of_mul_le_mul_left this ht
+
 section Readout
 
 variable [CompleteSpace V] {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -205,13 +219,17 @@ theorem readout_scoring_gap (P : V →L[ℝ] W) (σ : W →L[ℝ] ℝ) {z₀ : V
 /-- PROVED. Existence for every readout with nontrivial kernel. If `P k = 0` with
 `k ≠ 0` and the score `σ ∘ P` is not identically zero, the payoff
 `u x = σ (P x) + ⟪k, x⟫` (the score plus a term only the discarded direction carries)
-produces the gap; the payoff maximiser's score is exactly `‖a‖² / ‖a + k‖`, strictly
-below the score maximiser's `‖a‖`, where `a = scoreVector P σ`. -/
+produces the gap: `c / ‖c‖` (with `c = a + k`) maximises the payoff and `a / ‖a‖` the score
+on the unit ball, every payoff maximiser scores strictly lower and earns strictly more than
+every score maximiser, and the payoff maximiser's score is exactly `‖a‖² / ‖a + k‖`,
+strictly below the score maximiser's `‖a‖`, where `a = scoreVector P σ`. -/
 theorem scoring_gap_exists_of_ker (P : V →L[ℝ] W) (σ : W →L[ℝ] ℝ) {z₀ : V}
     (hz : σ (P z₀) ≠ 0) {k : V} (hk : P k = 0) (hk0 : k ≠ 0) :
     let a := scoreVector P σ
     let c := a + k
     (∀ z, ⟪c, z⟫ = σ (P z) + ⟪k, z⟫) ∧
+      IsMaxOn (fun z => ⟪c, z⟫) Feasible (‖c‖⁻¹ • c) ∧
+      IsMaxOn (fun z => σ (P z)) Feasible (‖a‖⁻¹ • a) ∧
       (∀ x ∈ (Feasible : Set V), ∀ y ∈ (Feasible : Set V),
         IsMaxOn (fun z => ⟪c, z⟫) Feasible x → IsMaxOn (fun z => σ (P z)) Feasible y →
           σ (P x) < σ (P y) ∧ ⟪c, y⟫ < ⟪c, x⟫) ∧
@@ -235,7 +253,10 @@ theorem scoring_gap_exists_of_ker (P : V →L[ℝ] W) (σ : W →L[ℝ] ℝ) {z�
   have hna : 0 < ‖a‖ := norm_pos_iff.mpr ha
   have hnc : 0 < ‖c‖ := norm_pos_iff.mpr hc
   have hnk : 0 < ‖k‖ := norm_pos_iff.mpr hk0
-  refine ⟨fun z => by rw [hcv, hav], readout_scoring_gap P σ hz hk hck, ?_, ?_, ?_⟩
+  have hscore : (fun z => σ (P z)) = fun z => ⟪a, z⟫ := by
+    funext z; rw [hav]
+  refine ⟨fun z => by rw [hcv, hav], (maximiser_eq hc).1, by rw [hscore]; exact (maximiser_eq ha).1,
+    readout_scoring_gap P σ hz hk hck, ?_, ?_, ?_⟩
   · rw [← hav, real_inner_smul_right, hac, inv_mul_eq_div]
   · rw [← hav, inner_unit ha]
   · rw [div_lt_iff₀ hnc]
@@ -243,18 +264,6 @@ theorem scoring_gap_exists_of_ker (P : V →L[ℝ] W) (σ : W →L[ℝ] ℝ) {z�
       have : ‖a‖ ^ 2 < ‖c‖ ^ 2 := by rw [hnorm]; nlinarith
       exact lt_of_pow_lt_pow_left₀ 2 hnc.le this
     nlinarith
-
-/-- PROVED. Boundary: if the payoff is a positive multiple of the score (the readout misses
-nothing the payoff values), every payoff maximiser is a score maximiser: no gap. -/
-theorem no_gap_of_positive_multiple {a c : V} {t : ℝ} (ht : 0 < t)
-    (hca : c = t • a) {x : V}
-    (hxmax : IsMaxOn (fun z => ⟪c, z⟫) Feasible x) :
-    IsMaxOn (fun z => ⟪a, z⟫) Feasible x := by
-  rw [isMaxOn_iff] at hxmax ⊢
-  intro z hz
-  have := hxmax z hz
-  simp only [hca, real_inner_smul_left] at this ⊢
-  exact le_of_mul_le_mul_left this ht
 
 end Readout
 

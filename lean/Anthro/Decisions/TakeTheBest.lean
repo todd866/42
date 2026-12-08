@@ -23,7 +23,7 @@ object is a cue profile `a : Fin n → Bool`.
 
 ## Main results
 
-* `linear_eq_ttb_of_noncompensatory` (PROVED; BRIDGE to L. Martignon, U. Hoffrage (2002),
+* `linear_eq_ttb_of_noncompensatory` (BRIDGE: L. Martignon, U. Hoffrage (2002),
   *Fast, frugal, and fit: Simple heuristics for paired comparison*, Theory and Decision
   **52**, 29–71 [verify theorem numbering]): with non-compensatory weights the linear
   rule and take-the-best return the same ordering on every pair of profiles, ties
@@ -137,7 +137,7 @@ theorem Noncompensatory.pos {n : ℕ} {w : Fin n → ℝ} (h : Noncompensatory w
 
 /-! ### Agreement -/
 
-/-- PROVED (BRIDGE: Martignon & Hoffrage 2002). With non-compensatory weights the weighted
+/-- BRIDGE (Martignon & Hoffrage 2002). With non-compensatory weights the weighted
 linear rule and take-the-best give the same verdict on every pair of binary profiles. -/
 theorem linear_eq_ttb_of_noncompensatory {n : ℕ} {w : Fin n → ℝ} (h : Noncompensatory w)
     (a b : Fin n → Bool) : linearRule w a b = ttb n a b := by
