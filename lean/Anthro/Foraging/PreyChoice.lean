@@ -8,9 +8,11 @@ import Mathlib.Tactic
 /-!
 # The prey-choice (diet-breadth) model
 
-Charnov (1976, *Optimal foraging: attack strategy of a mantid*, American Naturalist 110,
-141–151 [verify]); Stephens & Krebs (1986, *Foraging Theory*, Princeton, ch. 2 [verify]).
-Applied to human foragers by Hawkes, Hill & O'Connell (1982 [verify]) among others.
+MacArthur & Pianka (1966, *On optimal use of a patchy environment*, American Naturalist 100,
+603–609 [verify]); Charnov (1976, American Naturalist 110, 141–151 [verify]; title omitted);
+Stephens & Krebs (1986, *Foraging Theory*, Princeton, ch. 2 [verify]). Applied to human
+foragers by Hawkes, Hill & O'Connell (1982, *Why hunters gather: optimal foraging and the Aché
+of eastern Paraguay*, American Ethnologist 9, 379–398 [verify]).
 
 ## Model (DEFINITION)
 
