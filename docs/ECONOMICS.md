@@ -13,6 +13,17 @@ it; the citation says where the result comes from, not that the source's own pro
 Individuals act throughout: bidders, reporters, proposers, voters, buyers and sellers are
 individual people.
 
+Summary (9 Dec 2026): 7 modules; 28 headline declarations PROVED (plus PROVED helper lemmas
+listed in the tables), the rest DEFINITION; no CONDITIONAL, NAMED PREMISE or THESIS entries.
+Every target in the brief was proved: deferred acceptance (termination, stability,
+proposer-optimality, receiver-pessimality, proposer strategy-proofness), second-price and
+VCG truthfulness, Arrow's theorem, May's theorem, lemons unravelling (as an iff), and the first
+welfare theorem. Not attempted: Gibbard–Satterthwaite; the group version of Dubins–Freedman;
+Groves's converse (Green–Laffont, Holmström); the second welfare theorem.
+
+No high-dimensional reading is attached to these results: they are classical theorems in finite
+settings, kept as bridges the rest of the library can cite.
+
 ## 1. Auctions (`FortyTwo.Economics.Auctions`)
 
 Setting. Finitely many bidders (`ι`, `Fintype`). Second-price: real bids; the winner is chosen by
