@@ -50,6 +50,13 @@ The state is not an agent here.
    capacity every periodic orbit is a fixed point. A secular cycle therefore needs a
    feedback from the fiscal ledger (or from elite numbers) back onto population and elites,
    which this model does not contain. That cycles arise from such a feedback is THESIS here.
+7. **From any start below capacity** (`tendsto_affine_recursion`, `elite_orbit_tendsto`,
+   `fiscal_crisis_of_imbalance`, `elite_overproduction_eventually`): with `0 < r ≤ 1`,
+   `0 < δ < 1` and `0 < pop₀ ≤ K`, elite numbers converge to `E*`; `τ · δ < σ · μ` forces a
+   fiscal crisis whatever the initial reserve and elite numbers; and `θ < μ/δ` forces the
+   elite share above `θ` from some time on. Only these sufficient directions hold in
+   general: below capacity the elite share can exceed `μ/δ` transiently, and revenue can
+   fall short of stipends transiently even when `τ · δ ≥ σ · μ`.
 -/
 
 namespace Unification.Anthro.SocialStructure.StructuralDemographic
@@ -363,6 +370,111 @@ theorem periodic_at_capacity_is_fixed (hK : 0 < p.K) (hδ0 : 0 < p.δ) (hδ1 : p
   · simp only [step, h0, hEper]; linarith
 
 end AtCapacity
+
+section General
+
+/-- A linear recursion `a (t+1) = c · a t + b t` with `0 ≤ c < 1` and forcing `b t → b`
+converges to `b / (1 - c)`. -/
+theorem tendsto_affine_recursion {a b : ℕ → ℝ} {c β : ℝ} (hc0 : 0 ≤ c) (hc1 : c < 1)
+    (hrec : ∀ t, a (t + 1) = c * a t + b t) (hb : Tendsto b atTop (𝓝 β)) :
+    Tendsto a atTop (𝓝 (β / (1 - c))) := by
+  set L := β / (1 - c) with hL
+  have h1c : 0 < 1 - c := by linarith
+  have hLfix : L = c * L + β := by rw [hL]; field_simp; ring
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  have hη : 0 < ε * (1 - c) / 2 := by positivity
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hb _ hη
+  have hstep : ∀ n, |a (N + n) - L| ≤ c ^ n * |a N - L| + ε / 2 := by
+    intro n
+    induction n with
+    | zero => simp; linarith
+    | succ n ih =>
+      have hb' : |b (N + n) - β| < ε * (1 - c) / 2 := by
+        have := hN (N + n) (Nat.le_add_right _ _); rwa [Real.dist_eq] at this
+      have heq : a (N + (n + 1)) - L = c * (a (N + n) - L) + (b (N + n) - β) := by
+        rw [← add_assoc, hrec]; linarith [hLfix]
+      rw [heq]
+      calc |c * (a (N + n) - L) + (b (N + n) - β)|
+          ≤ |c * (a (N + n) - L)| + |b (N + n) - β| := abs_add_le _ _
+        _ = c * |a (N + n) - L| + |b (N + n) - β| := by rw [abs_mul, abs_of_nonneg hc0]
+        _ ≤ c * (c ^ n * |a N - L| + ε / 2) + ε * (1 - c) / 2 := by
+            gcongr
+        _ = c ^ (n + 1) * |a N - L| + ε / 2 := by ring
+  have hpow : Tendsto (fun n : ℕ => c ^ n * |a N - L|) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hc0 hc1).mul_const |a N - L|
+  obtain ⟨M, hM⟩ := eventually_atTop.mp (hpow.eventually (gt_mem_nhds (half_pos hε)))
+  refine ⟨N + M, fun t ht => ?_⟩
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le (le_trans (Nat.le_add_right N M) ht)
+  rw [Real.dist_eq]
+  have := hM n (by omega)
+  linarith [hstep n]
+
+variable {p : Params} {x₀ : State}
+
+/-- From any `0 < pop₀ ≤ K` (with `0 < r ≤ 1`, `0 < δ < 1`), elite numbers converge to
+`E* = μK/δ`. -/
+theorem elite_orbit_tendsto (hK : 0 < p.K) (hr0 : 0 < p.r) (hr1 : p.r ≤ 1)
+    (hδ0 : 0 < p.δ) (hδ1 : p.δ < 1) (h0 : 0 < x₀.pop) (hK0 : x₀.pop ≤ p.K) :
+    Tendsto (fun n => (orbit p x₀ n).elite) atTop (𝓝 (eliteStar p)) := by
+  have hpop := pop_orbit_tendsto p hK hr0 hr1 x₀ h0 hK0
+  have h := tendsto_affine_recursion (a := fun n => (orbit p x₀ n).elite)
+    (b := fun n => p.μ * (orbit p x₀ n).pop) (c := 1 - p.δ) (by linarith) (by linarith)
+    (fun t => rfl) (hpop.const_mul p.μ)
+  have : p.μ * p.K / (1 - (1 - p.δ)) = eliteStar p := by unfold eliteStar; ring_nf
+  rwa [this] at h
+
+/-- **Fiscal crisis from any start below capacity (sufficient condition).** With
+`0 < r ≤ 1`, `0 < δ < 1` and `0 < pop₀ ≤ K`, if `τ · δ < σ · μ` then the fiscal reserve
+becomes negative at some time, whatever the initial reserve and elite numbers. -/
+theorem fiscal_crisis_of_imbalance (hK : 0 < p.K) (hr0 : 0 < p.r) (hr1 : p.r ≤ 1)
+    (hδ0 : 0 < p.δ) (hδ1 : p.δ < 1) (h0 : 0 < x₀.pop) (hK0 : x₀.pop ≤ p.K)
+    (himb : p.τ * p.δ < p.σ * p.μ) : ∃ t, (orbit p x₀ t).fisc < 0 := by
+  set D := p.σ * eliteStar p - p.τ * p.K with hD
+  have hDpos : 0 < D := by
+    have : p.τ * p.K < p.σ * eliteStar p := by
+      unfold eliteStar
+      rw [mul_div_assoc', lt_div_iff₀ hδ0]
+      nlinarith
+    linarith
+  have hdef : Tendsto (fun n => p.σ * (orbit p x₀ n).elite - p.τ * (orbit p x₀ n).pop)
+      atTop (𝓝 D) :=
+    ((elite_orbit_tendsto hK hr0 hr1 hδ0 hδ1 h0 hK0).const_mul p.σ).sub
+      ((pop_orbit_tendsto p hK hr0 hr1 x₀ h0 hK0).const_mul p.τ)
+  obtain ⟨t₀, ht₀⟩ := eventually_atTop.mp (hdef.eventually (lt_mem_nhds (half_lt_self hDpos)))
+  have hdrop : ∀ n, (orbit p x₀ (t₀ + n)).fisc ≤ (orbit p x₀ t₀).fisc - n * (D / 2) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have := ht₀ (t₀ + n) (Nat.le_add_right _ _)
+      rw [← add_assoc, orbit_succ]
+      simp only [step]
+      push_cast
+      linarith
+  obtain ⟨n, hn⟩ := exists_nat_gt ((orbit p x₀ t₀).fisc / (D / 2))
+  refine ⟨t₀ + n, lt_of_le_of_lt (hdrop n) ?_⟩
+  rw [div_lt_iff₀ (half_pos hDpos)] at hn
+  linarith
+
+/-- **Elite overproduction from any start below capacity (sufficient condition).** With
+`0 < r ≤ 1`, `0 < δ < 1` and `0 < pop₀ ≤ K`, if `θ < μ/δ` then from some time on the elite
+share of the population stays above `θ`. The converse fails away from capacity: while the
+population is still small the share can exceed `μ/δ` (for example `elite₀ = E*` with
+`pop₀ < K`), so the iff is stated only at capacity (`elite_overproduction_iff`). -/
+theorem elite_overproduction_eventually (hK : 0 < p.K) (hr0 : 0 < p.r) (hr1 : p.r ≤ 1)
+    (hδ0 : 0 < p.δ) (hδ1 : p.δ < 1) (h0 : 0 < x₀.pop) (hK0 : x₀.pop ≤ p.K) {θ : ℝ}
+    (hθ : θ < p.μ / p.δ) :
+    ∃ t₀, ∀ t ≥ t₀, θ < (orbit p x₀ t).elite / (orbit p x₀ t).pop := by
+  have hstarK : eliteStar p / p.K = p.μ / p.δ := by unfold eliteStar; field_simp
+  have hlim : Tendsto (fun n => (orbit p x₀ n).elite / (orbit p x₀ n).pop) atTop
+      (𝓝 (p.μ / p.δ)) := by
+    rw [← hstarK]
+    exact (elite_orbit_tendsto hK hr0 hr1 hδ0 hδ1 h0 hK0).div
+      (pop_orbit_tendsto p hK hr0 hr1 x₀ h0 hK0) hK.ne'
+  exact eventually_atTop.mp (hlim.eventually (lt_mem_nhds hθ))
+
+end General
 
 end
 
