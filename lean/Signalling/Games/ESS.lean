@@ -139,12 +139,6 @@ theorem isESS_iff_isUninvadable (G : SymmetricGame A) (xStar : MixedStrategy A) 
     push Not at hge
     nlinarith
 
-/-- PROVED. Every ESS (two-condition form) is a symmetric Nash equilibrium, obtained by
-passing through the population definition rather than by projecting the field. -/
-theorem isESS_isSymmetricNash {G : SymmetricGame A} {xStar : MixedStrategy A}
-    (h : IsESS G xStar) : G.IsSymmetricNash xStar :=
-  isUninvadable_isSymmetricNash ((isESS_iff_isUninvadable G xStar).mp h)
-
 /-! ### Nash without ESS -/
 
 /-- PROVED. A symmetric Nash strategy fails to be an ESS whenever some distinct
@@ -168,7 +162,7 @@ theorem weakGame_payoff_pure (i j : Fin 2) :
   unfold SymmetricGame.expectedPayoff bilinearPayoff MixedStrategy.pure ProbDist.pointMass
   simp
 
-/-- PROVED. The converse of `isESS_isSymmetricNash` fails: in `weakGame` the pure
+/-- PROVED. The converse of `isUninvadable_isSymmetricNash` fails: in `weakGame` the pure
 strategy `0` is a symmetric Nash equilibrium and is not an ESS; the pure mutant `1`
 earns the same against `0` and strictly more against itself. -/
 theorem nash_not_ess :
@@ -316,7 +310,7 @@ theorem hawkDove_isESS_iff {V C : ℝ} (hV : 0 < V) (hVC : V < C) (x : MixedStra
     IsESS (hawkDove V C) x ↔ x = mixedHawk V C hV hVC := by
   constructor
   · intro h
-    exact (hawkDove_isSymmetricNash_iff hV hVC x).mp (isESS_isSymmetricNash h)
+    exact (hawkDove_isSymmetricNash_iff hV hVC x).mp h.nash
   · rintro rfl
     exact hawkDove_isESS hV hVC
 
@@ -327,7 +321,6 @@ end Unification.Signalling.GameTheory.ESS
 #print axioms Unification.Signalling.GameTheory.ESS.expectedPayoff_convexMix
 #print axioms Unification.Signalling.GameTheory.ESS.isUninvadable_isSymmetricNash
 #print axioms Unification.Signalling.GameTheory.ESS.isESS_iff_isUninvadable
-#print axioms Unification.Signalling.GameTheory.ESS.isESS_isSymmetricNash
 #print axioms Unification.Signalling.GameTheory.ESS.notESS_of_alternative_best_reply
 #print axioms Unification.Signalling.GameTheory.ESS.nash_not_ess
 #print axioms Unification.Signalling.GameTheory.ESS.hawkDove_gap

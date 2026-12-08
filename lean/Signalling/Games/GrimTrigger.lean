@@ -18,7 +18,8 @@ future by `δ ∈ [0, 1)`. Stage payoffs to the row individual: `R` for mutual c
 defection, with `S < P < R < T`.
 
 A history is the finite list of past action pairs (newest first). A strategy is any map
-from histories to actions, so strategies may depend on the whole past. Grim trigger
+from histories to actions, so strategies may depend on the whole past. Strategies and
+deviations are pure (deterministic); behaviour strategies are not formalised. Grim trigger
 cooperates after a history in which both have always cooperated and defects otherwise.
 After any history `h` a profile generates a unique continuation path; the continuation
 payoff is the discounted sum along it.
@@ -32,8 +33,9 @@ game: the subgames are indexed by histories.
 
 The proof does not use the one-shot deviation principle. Against grim trigger after a
 clean history, any strategy's path cooperates up to its first defection `k`, earns `T` at
-`k`, and earns at most `P` afterwards (`deviation_bound`); after a dirty history the
-opponent defects forever and no strategy beats `P` per period. The converse uses the
+`k`, and earns at most `P` afterwards (`first_defection_bound`,
+`no_profitable_deviation₀`); after a dirty history the opponent defects forever and no
+strategy beats `P` per period. The converse uses the
 explicit deviation "always defect".
 
 ## References

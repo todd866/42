@@ -312,6 +312,36 @@ theorem logistic_converges :
   simp only [one_div]
   exact this.inv_tendsto_atTop
 
+/-- PROVED. The replicator equation is autonomous: a time shift of a trajectory is a
+trajectory. -/
+def shiftTrajectory {G : SymmetricGame A} (traj : ReplicatorTrajectory G) (τ : ℝ) :
+    ReplicatorTrajectory G where
+  x t := traj.x (t + τ)
+  interior t i := traj.interior (t + τ) i
+  ode t i := (traj.ode (t + τ) i).comp_add_const t τ
+
+/-- PROVED (non-vacuity of `strictNash_asymptoticallyStable` for one game). For every
+`η > 0` the game `constantAdvantage`, which meets the strict-Nash hypothesis, has an interior
+replicator trajectory starting with weight below `η` on strategy `1`. Existence of
+trajectories for a general game is not proved. -/
+theorem strictNash_hypothesis_met :
+    constantAdvantage.payoff 1 0 < constantAdvantage.payoff 0 0 ∧
+      ∀ η > 0, ∃ traj : ReplicatorTrajectory constantAdvantage, (traj.x 0).prob 1 < η := by
+  refine ⟨by simp [constantAdvantage], fun η hη => ⟨shiftTrajectory logisticTrajectory (1 / η), ?_⟩⟩
+  have hval : ((shiftTrajectory logisticTrajectory (1 / η)).x 0).prob 1 = logistic (1 / η) := by
+    simp [shiftTrajectory, logisticTrajectory, MixedStrategy.bernoulli]
+  rw [hval]
+  unfold logistic
+  have hexp : 1 / η + 1 ≤ Real.exp (1 / η) := by
+    have := Real.add_one_le_exp (1 / η)
+    linarith
+  have hpos : 0 < 1 + Real.exp (1 / η) := by positivity
+  rw [div_lt_iff₀ hpos]
+  have : 1 < η * (1 / η + 1) := by
+    rw [mul_add, mul_one_div_cancel hη.ne']
+    linarith
+  nlinarith
+
 end
 
 end Unification.Signalling.GameTheory.ReplicatorStability
@@ -325,3 +355,5 @@ end Unification.Signalling.GameTheory.ReplicatorStability
 #print axioms Unification.Signalling.GameTheory.ReplicatorStability.logistic_hasDerivAt
 #print axioms Unification.Signalling.GameTheory.ReplicatorStability.logisticTrajectory
 #print axioms Unification.Signalling.GameTheory.ReplicatorStability.logistic_converges
+#print axioms Unification.Signalling.GameTheory.ReplicatorStability.shiftTrajectory
+#print axioms Unification.Signalling.GameTheory.ReplicatorStability.strictNash_hypothesis_met

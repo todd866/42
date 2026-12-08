@@ -12,7 +12,7 @@ set_option linter.unusedSectionVars false
 /-!
 # Cheap talk is capped by the self-forecast; a priced commitment is not
 
-Owner's strand. A high-dimensional sender does not have a fixed future type to reveal.
+Author's thesis, with the part a theorem carries. A high-dimensional sender does not have a fixed future type to reveal.
 What it has now is a forecast of that type: a joint law `J` of (future type `A`, present
 forecast `ι`). Cheap talk is a message `M` drawn from a kernel `μ : ι → ProbDist M` that
 reads only the forecast. A costly signal is different: it is a recorded, priced change
@@ -256,13 +256,19 @@ theorem cheap_signal_silent {T : ℚ} (hT : 0 < T) : mutualInfo (bondLaw T 0) = 
       norm_num
   rw [hprod, mutualInfo_prod]
 
-/-- PROVED. The contrast in one statement: the sender's forecast is opaque, so every
-cheap-talk message about its action is silent; the priced bond is informative. -/
+/-- PROVED. The contrast in one statement, about one action. Let `pA` be the law of the
+sender's action in the bond model. A sender whose forecast of that action is opaque has
+`I(A; ι) = 0`, and every randomised cheap-talk message read off the forecast carries zero
+information about the action; the priced bond carries strictly positive information about
+the same action. -/
 theorem commitment_beats_forecast_cap {T c : ℚ} (hT : 0 < T) (hc : T ≤ c) (i₀ : ι)
-    (μ : ι → ProbDist M) (p : ProbDist (Fin 2)) :
-    mutualInfo (compose (channelJoint p (opaquePointChannel i₀)) μ) = 0 ∧
+    (μ : ι → ProbDist M) :
+    mutualInfo (channelJoint (fstMarginal (bondLaw T c)) (opaquePointChannel i₀)) = 0 ∧
+      mutualInfo (compose (channelJoint (fstMarginal (bondLaw T c))
+        (opaquePointChannel i₀)) μ) = 0 ∧
       0 < mutualInfo (bondLaw T c) :=
-  ⟨opaque_forecast_cheapTalk_silent p _ (opaquePointChannel_opaque i₀) μ,
+  ⟨opaque_channel_mutualInfo _ _ (opaquePointChannel_opaque i₀),
+    opaque_forecast_cheapTalk_silent _ _ (opaquePointChannel_opaque i₀) μ,
     costly_signal_informative hT hc⟩
 
 end

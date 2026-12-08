@@ -7,15 +7,16 @@ Lean library: `lean/Signalling/Games/`, aggregator `lean/Signalling/Games.lean`,
 `Unification.Signalling.SelfOpaque`.
 
 Classical results are BRIDGE results: they are stated faithfully and proved in Lean where the
-label says PROVED. The owner's reading (high-dimensional individuals who see only
+label says PROVED. The author's reading (high-dimensional individuals who see only
 low-dimensional records of each other) is attached only where a theorem carries it; elsewhere it
 is labelled THESIS.
 
 Labels: PROVED (the Lean statement is the claim) / PROVED-WEAKER (what is missing is stated) /
 CONDITIONAL (premises listed) / DEFINITION / ILLUSTRATION / NAMED PREMISE / THESIS.
 
-Every module ends in `#print axioms` lines; all listed theorems depend only on `propext`,
-`Classical.choice` and `Quot.sound`.
+Every module ends in `#print axioms` lines for its main declarations; each of those depends only
+on `propext`, `Classical.choice` and `Quot.sound`. The modules are not yet registered in
+`lean/FortyTwoAudit.lean`, whose exhaustive per-module audit is the lead's to extend.
 
 ## 1. Evolutionary stability (`Signalling.Games.ESS`)
 
@@ -28,15 +29,14 @@ proposition number].
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `Games.Replicator.IsESS` (upstream) | ESS in two-condition form: symmetric Nash, plus `u(x,x) < u(x*,x)` for every distinct alternative best reply `x`. | DEFINITION |
-| `IsESS.nash` (upstream field) | Projecting the Nash field of `IsESS`. This is not the theorem "every ESS is Nash"; see below. | DEFINITION |
+| `IsESS.nash` (upstream field) | "Every ESS is Nash" in the two-condition form: a projection of the Nash field. The substantive form of the claim is `isUninvadable_isSymmetricNash` together with `isESS_iff_isUninvadable`. | DEFINITION |
 | `IsUninvadable` | Population definition: against every distinct mutant `y` there is a barrier `ε₀ > 0` such that for all shares `ε ∈ (0, ε₀)`, the resident earns strictly more than `y` in the population `(1-ε)x* + εy`. | DEFINITION |
 | `expectedPayoff_convexMix` | Payoff against a post-entry population is affine in the mutant share. | PROVED |
 | `isUninvadable_isSymmetricNash` | Every uninvadable strategy is a symmetric Nash equilibrium (derived from the barrier, not assumed). | PROVED |
 | `isESS_iff_isUninvadable` | The two-condition ESS and the population definition are equivalent. (The forward direction is upstream `ess_invasion_barrier`.) | PROVED |
-| `isESS_isSymmetricNash` | Every ESS is a symmetric Nash equilibrium, proved through `IsUninvadable`. | PROVED |
 | `notESS_of_alternative_best_reply` | A symmetric Nash strategy is not an ESS if a distinct alternative best reply does at least as well against itself as the resident does against it. | PROVED |
 | `weakGame` | The symmetric game with payoffs `[[0,0],[0,1]]`. | DEFINITION |
-| `nash_not_ess` | The converse fails: in `weakGame` the first pure strategy is a symmetric Nash equilibrium and not an ESS. (Upstream `cyclicRPS_divergent_not_isESS` with `cyclicRPS_center_isSymmetricNash` gives a second, interior example.) | PROVED |
+| `nash_not_ess` | The converse (Nash ⇒ ESS) fails: in `weakGame` the first pure strategy is a symmetric Nash equilibrium and not an ESS. (Upstream `cyclicRPS_divergent_not_isESS` with `cyclicRPS_center_isSymmetricNash` gives a second, interior example.) | PROVED |
 | `hawkDove V C` | Hawk–Dove: two individuals contest a resource of value `V`; two Hawks split it and risk injury cost `C`. Payoffs `(V-C)/2, V; 0, V/2`. | DEFINITION |
 | `mixedHawk V C` | Play Hawk with probability `V/C`. | DEFINITION |
 | `hawkDove_gap` | `u(p,q) - u(r,q) = (p_H - r_H)(V - q_H C)/2`. | PROVED |
@@ -66,8 +66,8 @@ coincide; that standard reduction is not formalised.
 ## 3. Crawford–Sobel, uniform-quadratic case (`Signalling.Games.CrawfordSobel`)
 
 Source: V. P. Crawford & J. Sobel, *Strategic information transmission*, Econometrica 50 (1982),
-1431–1451, the uniform-quadratic example and the formula `N(b) = ⌈-1/2 + (1/2)(1 + 2/b)^{1/2}⌉`
-[verify: section number]. The condition was derived in Lean from boundary indifference, not
+1431–1451, the uniform-quadratic example [verify: section number] and the formula
+`N(b) = ⌈-1/2 + (1/2)(1 + 2/b)^{1/2}⌉` [verify: exact form in the source]. The condition was derived in Lean from boundary indifference, not
 recalled: `2N(N-1)b < 1`.
 
 State `θ ~ U[0,1]`; receiver loss `(y-θ)²`; sender loss `(y-θ-b)²`, bias `b > 0`.
@@ -82,10 +82,10 @@ State `θ ~ U[0,1]`; receiver loss `(y-θ)²`; sender loss `(y-θ-b)²`, bias `b
 | `bounds`, `bounds_isPartitionEq` | If `2N(N-1)b < 1`, explicit boundaries form a partition equilibrium with `N` intervals (sender optimality checked for every type, not only boundary types). | PROVED |
 | `partitionEq_exists_iff` | For `b > 0`, `N ≥ 1`: a partition equilibrium with `N` intervals exists iff `2N(N-1)b < 1`. | PROVED |
 | `feasible_iff_lt_root` | `2N(N-1)b < 1 ↔ N < (1 + √(1 + 2/b))/2`. | PROVED |
-| `maxIntervals b` | `⌈(√(1 + 2/b) - 1)/2⌉₊`, the source's `N(b)`. | DEFINITION |
+| `maxIntervals b` | `⌈(√(1 + 2/b) - 1)/2⌉₊`, the source's `N(b)` [verify]. | DEFINITION |
 | `partitionEq_exists_iff_le_max` | The feasible `N ≥ 1` are exactly `N ≤ maxIntervals b`. | PROVED |
 | `one_le_maxIntervals`, `maxIntervals_antitone` | At least one interval is always feasible; a larger bias never permits more intervals. | PROVED |
-| (not formalised) | Crawford–Sobel Theorem 1: every equilibrium is partitional. The theorems above quantify over partition profiles. | NAMED PREMISE (not used) |
+| (not formalised, not used) | Crawford–Sobel Theorem 1 [verify]: every equilibrium is partitional. The theorems above quantify over partition profiles, so they do not depend on it. | NAMED PREMISE |
 | (reading) | The message space the bias permits is a finite record of a richer state; its resolution is set by the conflict of interest, not by the size of the state space. | THESIS |
 
 ## 4. Repeated prisoner's dilemma (`Signalling.Games.GrimTrigger`)
@@ -95,8 +95,9 @@ Studies 38 (1971), 1–12 [verify]; R. Axelrod, *The Evolution of Cooperation*, 
 [verify].
 
 Strategies are arbitrary maps from finite histories to actions; subgames are indexed by
-histories. Payoffs `S < P < R < T`, discount `0 ≤ δ < 1`. The proof does not assume the one-shot
-deviation principle.
+histories. Strategies and deviations are pure (deterministic); behaviour strategies are not
+formalised. Payoffs `S < P < R < T`, discount `0 ≤ δ < 1`. The proof does not assume the
+one-shot deviation principle.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
@@ -116,8 +117,10 @@ Math. Biosci. 40 (1978), 145–156; J. Hofbauer & K. Sigmund, *Evolutionary Game
 Dynamics*, Cambridge University Press (1998) [verify: the folk theorem chapter].
 
 Upstream `ReplicatorTrajectory` is an interior solution of the replicator equation given as data;
-upstream does not prove that solutions exist from every interior point. The stability theorem
-quantifies over the trajectories that exist, and `logisticTrajectory` shows the class is not empty.
+upstream does not prove that solutions exist from every interior point, and neither does this
+file. The stability theorem quantifies over the trajectories that exist. Non-vacuity is shown for
+one game only: `strictNash_hypothesis_met` gives, for every `η > 0`, a trajectory of
+`constantAdvantage` starting within `η` of the strict equilibrium.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
@@ -127,10 +130,15 @@ quantifies over the trajectories that exist, and `logisticTrajectory` shows the 
 | `hawk_restPoint_not_nash` | The converse fails: in Hawk–Dove with `0 < V < C`, pure Hawk is a rest point and not Nash. | PROVED |
 | `interior_restPoint_isSymmetricNash` | An interior rest point is a symmetric Nash equilibrium. | PROVED |
 | `replicatorRHS_one_fin2` | Two strategies: `ẏ = y(1-y)(-(1-y)a + y d)` with `a = A₀₀ - A₁₀`, `d = A₁₁ - A₀₁`. | PROVED |
-| `strictNash_asymptoticallyStable` | Two strategies, strategy 0 a strict Nash equilibrium (`A₁₀ < A₀₀`): for every `ε > 0` there is `η > 0` such that every interior trajectory with `x₁(0) < η` keeps `x₁(t) < ε` for all `t ≥ 0`, and `x₁(t) → 0`. | PROVED (for the 2-strategy case; general `n` not formalised) |
-| `constantAdvantage`, `logistic`, `logistic_hasDerivAt`, `logisticTrajectory` | A closed-form interior trajectory, `x₁(t) = 1/(1 + eᵗ)`, of the game in which strategy 0 earns 1 and strategy 1 earns 0. | ILLUSTRATION (existence witness) |
+| `strictNash_asymptoticallyStable` | Two strategies, strategy 0 a strict Nash equilibrium (`A₁₀ < A₀₀`): for every `ε > 0` there is `η > 0` such that every interior trajectory with `x₁(0) < η` keeps `x₁(t) < ε` for all `t ≥ 0`, and `x₁(t) → 0`. (Two-strategy case only.) | PROVED |
+| `constantAdvantage`, `logistic`, `logisticTrajectory` | The game in which strategy 0 earns 1 and strategy 1 earns 0, and its closed-form interior trajectory `x₁(t) = 1/(1 + eᵗ)`. | ILLUSTRATION |
+| `logistic_hasDerivAt` | `y(t) = 1/(1+eᵗ)` satisfies `ẏ = -y(1-y)`. | PROVED |
+| `shiftTrajectory` | A time shift of a replicator trajectory is a replicator trajectory. | PROVED |
+| `strictNash_hypothesis_met` | `constantAdvantage` meets the strict-Nash hypothesis, and for every `η > 0` it has an interior trajectory with `x₁(0) < η`: the stability theorem is not vacuous for this game. | PROVED |
 | `logistic_converges` | That game meets the strict-Nash hypothesis, and along the logistic trajectory `x₁(t) → 0`. | ILLUSTRATION |
-| (not formalised) | Strict Nash ⇒ asymptotically stable for `n` strategies; existence of replicator solutions. | not claimed |
+
+Not formalised: strict Nash ⇒ asymptotically stable for `n` strategies; existence of replicator
+solutions for a general game.
 
 ## 6. Rubinstein alternating-offers bargaining (`Signalling.Games.Rubinstein`)
 
@@ -146,14 +154,14 @@ completes the Shaked–Sutton proof once its four inequalities are granted.
 |---|---|---|
 | `Stationary`, `IsStationaryEq` | A stationary profile (proposals `xᵢ`, thresholds `rᵢ`) and its one-shot conditions with immediate agreement: `rᵢ = δᵢ xᵢ`, `x₁ = 1 - r₂`, `x₂ = 1 - r₁`. | DEFINITION |
 | `share₁`, `share₂` | `(1-δ₂)/(1-δ₁δ₂)` and `(1-δ₁)/(1-δ₁δ₂)`. | DEFINITION |
-| `isStationaryEq_iff` | The one-shot conditions hold iff the proposals are the Rubinstein shares and the thresholds their discounted values. | PROVED-WEAKER (uniqueness within stationary profiles only; derivation of the conditions from the game tree not formalised) |
-| `rubinstein_exists` | The Rubinstein shares satisfy the conditions. | PROVED (in the stationary class) |
-| `symmetric_share` | With common `δ < 1`, the first proposer's share is `1/(1+δ) > 1/2`. | PROVED (in the stationary class) |
-| `agreement_beats_delay` | At the solution each proposer prefers the acceptable proposal to one that is rejected. | PROVED |
+| `isStationaryEq_iff` | The one-shot conditions hold iff the proposals are the Rubinstein shares and the thresholds their discounted values. Missing: uniqueness beyond stationary profiles, and the derivation of the conditions from the game tree. | PROVED-WEAKER |
+| `rubinstein_exists` | The Rubinstein shares satisfy the stationary conditions. | PROVED |
+| `symmetric_share` | With common `δ < 1`, every profile satisfying the stationary conditions gives the first proposer `1/(1+δ) > 1/2`. Missing: the same for all SPE. | PROVED-WEAKER |
+| `agreement_beats_delay` | At the Rubinstein shares, `δ₁(1 - x₂) ≤ x₁` and `δ₂(1 - x₁) ≤ x₂`. (Reading this as a preference for agreement over delay needs the game tree.) | PROVED |
 | `shakedSutton_squeeze` | If `m₁ ≤ M₁`, `m₂ ≤ M₂` satisfy `m₁ ≥ 1 - δ₂M₂`, `M₁ ≤ 1 - δ₂m₂`, `m₂ ≥ 1 - δ₁M₁`, `M₂ ≤ 1 - δ₁m₁`, all four equal the Rubinstein shares. | CONDITIONAL |
-| (premise) | The four Shaked–Sutton inequalities for the sup and inf of SPE proposer payoffs. | NAMED PREMISE (not formalised) |
+| (premise, not formalised) | The four Shaked–Sutton inequalities for the sup and inf of SPE proposer payoffs. | NAMED PREMISE |
 
-## 7. Owner's strand: cheap talk is capped by the self-forecast (`Signalling.Games.SelfForecast`)
+## 7. Author's thesis, the part a theorem carries: cheap talk is capped by the self-forecast (`Signalling.Games.SelfForecast`)
 
 Source for the classical inequalities: T. M. Cover & J. A. Thomas, *Elements of Information
 Theory*, 2nd ed., Wiley (2006), log-sum inequality and data-processing inequality [verify: theorem
@@ -168,13 +176,14 @@ it.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
-| `log_sum_le` | Log-sum inequality, from convexity of `t log t`. | PROVED (BRIDGE) |
-| `compose`, `fstMarginal_compose`, `sndMarginal_compose` | Joint law of (future type, message) when the message is drawn from a kernel on the forecast; its marginals. | DEFINITION / PROVED |
-| `cheapTalk_le_forecast` | For every joint law of (future type, forecast) and every randomised message kernel on the forecast, `I(A; M) ≤ I(A; ι)`. | PROVED (BRIDGE: data processing) |
+| `log_sum_le` | Log-sum inequality (BRIDGE), from convexity of `t log t`. | PROVED |
+| `compose` | Joint law of (future type, message) when the message is drawn from a kernel on the forecast. | DEFINITION |
+| `fstMarginal_compose`, `sndMarginal_compose` | Its marginals. | PROVED |
+| `cheapTalk_le_forecast` | Data processing (BRIDGE): for every joint law of (future type, forecast) and every randomised message kernel on the forecast, `I(A; M) ≤ I(A; ι)`. | PROVED |
 | `cheapTalk_le_selfForecast` | A sender whose forecast is a stochastic self-channel cannot transmit more about its future type through any cheap talk than the forecast contains. (Generalises upstream's deterministic `cheapTalk_le_selfKnowledge`.) | PROVED |
 | `opaque_forecast_cheapTalk_silent` | With a fully opaque forecast, every randomised cheap-talk message is independent of the future type. | PROVED |
 | `bondLaw T c` | Circumstance (calm/tempted) and bond decision are independent fair draws (the sender cannot condition on a circumstance it has not met); the action is upstream `chosen` with the bond `c` priced in. | DEFINITION |
 | `costly_signal_informative` | For `0 < T ≤ c`, the posted bond and the later action have strictly positive mutual information. | PROVED |
 | `cheap_signal_silent` | The same draw sent without pricing it in (`c = 0`) is independent of the action. | PROVED |
-| `commitment_beats_forecast_cap` | With an opaque forecast every cheap-talk message about the action is silent, while the priced bond is informative. | PROVED |
+| `commitment_beats_forecast_cap` | For one action (the action law of `bondLaw T c`): an opaque forecast has `I(A; ι) = 0`, every randomised cheap-talk message read off it has `I(A; M) = 0`, and the priced bond has `I(A; bond) > 0`. | PROVED |
 | (reading) | Honest signalling between high-dimensional individuals works through commitments that change what the sender will do, not through reports of what it knows about itself. | THESIS |

@@ -36,10 +36,10 @@ uniquely minimises the receiver's loss integrated over the interval
   closed form `N(b) = ⌈-1/2 + (1/2)(1 + 2/b)^{1/2}⌉` of the source.
 
 Scope. The theorem quantifies over partition profiles. Crawford and Sobel also prove
-that every equilibrium of the game is partitional (their Theorem 1); that step is not
+that every equilibrium of the game is partitional (their Theorem 1 [verify]); that step is not
 formalised here.
 
-Owner's reading (THESIS, not proved here): the sender's private state is a coordinate of
+Author's reading (THESIS, not proved here): the sender's private state is a coordinate of
 a richer whole, and the message space the bias permits is a finite record of it. The
 number of distinguishable records falls as `b` grows: the record resolution is set by
 the conflict of interest, not by the size of the state space.

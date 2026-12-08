@@ -107,12 +107,15 @@ theorem rubinstein_exists {δ₁ δ₂ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 
     IsStationaryEq δ₁ δ₂ ⟨share₁ δ₁ δ₂, share₂ δ₁ δ₂, δ₁ * share₁ δ₁ δ₂, δ₂ * share₂ δ₁ δ₂⟩ :=
   (isStationaryEq_iff h1 h1' h2 h2' _).mpr ⟨rfl, rfl, rfl, rfl⟩
 
-/-- PROVED. With a common discount factor `δ`, the first proposer's share is `1/(1 + δ)`,
-and it exceeds `1/2` when `δ < 1`. -/
-theorem symmetric_share {δ : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) :
-    share₁ δ δ = 1 / (1 + δ) ∧ 1 / 2 < share₁ δ δ := by
+/-- PROVED-WEAKER (stationary class only). With a common discount factor `δ`, in every
+profile satisfying the stationary conditions the first proposer's share is `1/(1 + δ)`, which
+exceeds `1/2` when `δ < 1`. -/
+theorem symmetric_share {δ : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) (s : Stationary)
+    (hs : IsStationaryEq δ δ s) : s.x₁ = 1 / (1 + δ) ∧ 1 / 2 < s.x₁ := by
   have hpos : 0 < 1 - δ * δ := one_sub_mul_pos h0 h1 h0 h1
-  have heq : share₁ δ δ = 1 / (1 + δ) := by
+  have hx := ((isStationaryEq_iff h0 h1 h0 h1 s).mp hs).1
+  have heq : s.x₁ = 1 / (1 + δ) := by
+    rw [hx]
     unfold share₁
     rw [div_eq_div_iff hpos.ne' (by linarith)]
     ring
@@ -120,9 +123,10 @@ theorem symmetric_share {δ : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) :
   rw [heq, lt_div_iff₀ (by linarith)]
   linarith
 
-/-- PROVED. At the Rubinstein solution each proposer's acceptable proposal is worth at least
-what it would get by making a proposal the responder rejects (then, one period later, it
-accepts the other's proposal). -/
+/-- PROVED (as an inequality). At the Rubinstein shares, `δ₁ (1 - x₂) ≤ x₁` and
+`δ₂ (1 - x₁) ≤ x₂`: a proposer's share is at least the discounted share it would receive as
+responder one period later. Reading this as "the proposer prefers agreement to delay" needs
+the game tree, which is not formalised. -/
 theorem agreement_beats_delay {δ₁ δ₂ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1) (h2 : 0 ≤ δ₂)
     (h2' : δ₂ < 1) :
     δ₁ * (1 - share₂ δ₁ δ₂) ≤ share₁ δ₁ δ₂ ∧ δ₂ * (1 - share₁ δ₁ δ₂) ≤ share₂ δ₁ δ₂ := by
