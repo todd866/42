@@ -108,3 +108,26 @@ deviation principle.
 | `alwaysDefect_value` | "Always defect" against grim from the empty history earns `T + δP/(1-δ)`. | PROVED |
 | `swapH`, `hist_swap`, `V₁_eq_V₀_swap` | Individual 1's deviation problem is individual 0's in the mirrored record. | PROVED |
 | `grim_isSPE_iff` | Grim trigger against grim trigger is a subgame-perfect equilibrium iff `(T - R)/(T - P) ≤ δ`. | PROVED |
+
+## 5. Replicator dynamics (`Signalling.Games.ReplicatorStability`)
+
+Sources: P. D. Taylor & L. B. Jonker, *Evolutionary stable strategies and game dynamics*,
+Math. Biosci. 40 (1978), 145–156; J. Hofbauer & K. Sigmund, *Evolutionary Games and Population
+Dynamics*, Cambridge University Press (1998) [verify: the folk theorem chapter].
+
+Upstream `ReplicatorTrajectory` is an interior solution of the replicator equation given as data;
+upstream does not prove that solutions exist from every interior point. The stability theorem
+quantifies over the trajectories that exist, and `logisticTrajectory` shows the class is not empty.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `IsRestPoint` | The replicator field vanishes at `x`. | DEFINITION |
+| `isSymmetricNash_restPoint` | Every symmetric Nash equilibrium is a rest point. | PROVED |
+| `pure_restPoint` | Every pure strategy is a rest point. | PROVED |
+| `hawk_restPoint_not_nash` | The converse fails: in Hawk–Dove with `0 < V < C`, pure Hawk is a rest point and not Nash. | PROVED |
+| `interior_restPoint_isSymmetricNash` | An interior rest point is a symmetric Nash equilibrium. | PROVED |
+| `replicatorRHS_one_fin2` | Two strategies: `ẏ = y(1-y)(-(1-y)a + y d)` with `a = A₀₀ - A₁₀`, `d = A₁₁ - A₀₁`. | PROVED |
+| `strictNash_asymptoticallyStable` | Two strategies, strategy 0 a strict Nash equilibrium (`A₁₀ < A₀₀`): for every `ε > 0` there is `η > 0` such that every interior trajectory with `x₁(0) < η` keeps `x₁(t) < ε` for all `t ≥ 0`, and `x₁(t) → 0`. | PROVED (for the 2-strategy case; general `n` not formalised) |
+| `constantAdvantage`, `logistic`, `logistic_hasDerivAt`, `logisticTrajectory` | A closed-form interior trajectory, `x₁(t) = 1/(1 + eᵗ)`, of the game in which strategy 0 earns 1 and strategy 1 earns 0. | ILLUSTRATION (existence witness) |
+| `logistic_converges` | That game meets the strict-Nash hypothesis, and along the logistic trajectory `x₁(t) → 0`. | ILLUSTRATION |
+| (not formalised) | Strict Nash ⇒ asymptotically stable for `n` strategies; existence of replicator solutions. | not claimed |
