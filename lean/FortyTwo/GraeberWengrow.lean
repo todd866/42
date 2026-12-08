@@ -16,8 +16,8 @@ import FortyTwo.GraeberWengrow.Synthesis
 /-!
 # Graeber and Wengrow in Lean 4
 
-Aggregator module for the mathematical anthropology formalisation of David Graeber and
-David Wengrow's corpus inside `42`:
+Aggregator module for our Lean 4 formalisations of structural models motivated by the works
+of David Graeber, David Wengrow, and Marshall Sahlins inside `42`:
 
 * `FortyTwo.GraeberWengrow.Debt` — *Debt: The First 5,000 Years* (Graeber 2011)
 * `FortyTwo.GraeberWengrow.DawnOfEverything` — *The Dawn of Everything* (Graeber & Wengrow 2021)
@@ -27,8 +27,8 @@ David Wengrow's corpus inside `42`:
 * `FortyTwo.GraeberWengrow.BullshitJobs` — *Bullshit Jobs: A Theory* (Graeber 2018)
 * `FortyTwo.GraeberWengrow.OnKings` — *On Kings* (Graeber & Sahlins 2017)
 * `FortyTwo.GraeberWengrow.AnarchistAnthropology` — *Fragments of an Anarchist Anthropology* (Graeber 2004)
-* `FortyTwo.GraeberWengrow.WengrowMonsters` — *What Makes Civilization?* (Wengrow 2010)
-  and *The Origins of Monsters* (Wengrow 2014)
-* `FortyTwo.GraeberWengrow.Synthesis` — Cross-work dependencies, mutual independence results,
-  and `WholeWithReadouts` bridge
+* `FortyTwo.GraeberWengrow.WengrowMonsters` — *The Origins of Monsters* (Wengrow 2014), with
+  background reference to *What Makes Civilization?* (Wengrow 2010)
+* `FortyTwo.GraeberWengrow.Synthesis` — Single cut-obstruction schema with four instantiations,
+  finite model illustrations, and `WholeWithReadouts` instantiation
 -/
