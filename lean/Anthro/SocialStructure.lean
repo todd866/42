@@ -7,6 +7,7 @@ import Anthro.SocialStructure.NestedLayers
 import Anthro.SocialStructure.LayerRatios
 import Anthro.SocialStructure.GroupCompetition
 import Anthro.SocialStructure.StructuralDemographic
+import Anthro.SocialStructure.FissionFusion
 
 /-!
 # Social structure of human societies
