@@ -26,6 +26,7 @@ run_cmd do
     `Anthro.SocialStructure.GroupCompetition,
     `Anthro.SocialStructure.LayerRatios,
     `Anthro.SocialStructure.NestedLayers,
+    `Anthro.SocialStructure.NonlinearCompetition,
     `Anthro.SocialStructure.SecularCycles,
     `Anthro.SocialStructure.StructuralDemographic,
     `Signalling.ByResolution,
