@@ -10,6 +10,8 @@ import Signalling.Games.GrimTrigger
 import Signalling.Games.ReplicatorStability
 import Signalling.Games.Rubinstein
 import Signalling.Games.SelfForecast
+import Signalling.Games.ZeroSumCycles
+import Signalling.Games.Exploitable
 
 /-!
 # Game theory of signalling and stability

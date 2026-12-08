@@ -28,6 +28,8 @@ run_cmd do
     `Signalling.Games.ReplicatorStability,
     `Signalling.Games.Rubinstein,
     `Signalling.Games.SelfForecast,
+    `Signalling.Games.ZeroSumCycles,
+    `Signalling.Games.Exploitable,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,

@@ -187,3 +187,39 @@ it.
 | `cheap_signal_silent` | The same draw sent without pricing it in (`c = 0`) is independent of the action. | PROVED |
 | `commitment_beats_forecast_cap` | For one action (the action law of `bondLaw T c`): an opaque forecast has `I(A; ι) = 0`, every randomised cheap-talk message read off it has `I(A; M) = 0`, and the priced bond has `I(A; bond) > 0`. | PROVED |
 | (reading) | Honest signalling between high-dimensional individuals works through commitments that change what the sender will do, not through reports of what it knows about itself. | THESIS |
+
+## 8. Zero-sum cycles: a conserved quantity and no convergence (`Signalling.Games.ZeroSumCycles`)
+
+Source: J. Hofbauer & K. Sigmund, *Evolutionary Games and Population Dynamics*, Cambridge
+University Press (1998) [verify: section]. Upstream already proves, for zero-sum rock–paper–scissors,
+that `D(x* ‖ x(t))` and the product `x₀x₁x₂` are conserved (`zeroSumRPS_klDiv_conserved`,
+`zeroSumRPS_product_conserved`). This section proves the general statement and the
+non-convergence corollary. Existence of global interior solutions is not formalised; the theorems
+hold for every solution that exists.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `IsZeroSum` | A symmetric game whose payoff matrix is antisymmetric. | DEFINITION |
+| `expectedPayoff_antisymm`, `expectedPayoff_self_zero` | `u(p,q) = -u(q,p)`; hence `u(x,x) = 0`. | PROVED |
+| `payoff_against_interior_nash` | Every strategy earns `0` against an interior symmetric Nash equilibrium of a zero-sum game. | PROVED |
+| `klDiv_conserved` | Zero-sum symmetric game, interior symmetric Nash `x*`: `D(x* ‖ x(t))` is constant along every interior replicator trajectory. | PROVED |
+| `klDiv_stays_positive` | If `x(0) ≠ x*`, `D(x* ‖ x(t)) > 0` for all `t`. | PROVED |
+| `no_convergence` | If `x(0) ≠ x*`, the trajectory does not converge to `x*` (coordinatewise, `t → ∞`). | PROVED |
+| `zeroSumRPS_isZeroSum`, `rpsCenter_isSymmetricNash` | Zero-sum RPS is zero-sum; the uniform mixture is its symmetric Nash equilibrium. | PROVED |
+| `rps_no_convergence` | In zero-sum RPS every interior trajectory not starting at the centre keeps a constant positive distance `D` from it and does not converge to it. | PROVED |
+| (reading) | When every gain is another individual's loss, play orbits the equilibrium rather than settling on it. | THESIS |
+
+## 9. Predictable means exploitable (`Signalling.Games.Exploitable`)
+
+Source: J. von Neumann, *Zur Theorie der Gesellschaftsspiele*, Math. Ann. 100 (1928), 295–320
+(minimax, upstream `ZeroSumGame.minimax`). The exploitation lemma is a standard consequence; no
+source is claimed for its exact form.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `exploitable` | Finite zero-sum game with equilibrium `(p*, q*)` and value `v`; if every equilibrium has player-1 strategy `p*`, then every `p ≠ p*` has a pure column `j` that is a best reply to `p` (among all mixed replies) and gives `pᵀMeⱼ < v`. | PROVED |
+| `pure_exploitable` | If moreover `p*` is completely mixed and player 1 has at least two actions, the same holds for every pure strategy. | PROVED |
+| `rpsZS`, `rps_col` | Zero-sum RPS as a two-player game; its column payoffs. | DEFINITION |
+| `rps_value` | The uniform strategy guarantees `0` and the uniform column holds every row to `0`. | PROVED |
+| `rps_exploitable` | In zero-sum RPS every row strategy other than uniform, in particular every pure one, has a pure reply pushing it strictly below `0`. | PROVED |
+| (reading) | A high-dimensional individual whose next action the opponent cannot read off its record is, for that opponent, effectively mixed without randomising; any predictable rule other than the equilibrium mixture is exploitable. The theorem carries the second clause only. | THESIS |
