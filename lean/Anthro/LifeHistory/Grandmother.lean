@@ -47,7 +47,7 @@ noncomputable section
 variable {n : ℕ}
 
 /-- PROVED. Direct neutrality of post-reproductive survival. Let own maternity be
-survivorship times fecundity, `l x * b x`. If own fecundity is zero from age index `A` on,
+survivorship times fecundity, `l x * b x`. If own fecundity is zero from age index `A` on (calendar age `A+1`),
 any change of survivorship from `A` on leaves the Euler–Lotka root unchanged. -/
 theorem postReproductive_survival_neutral {l l' b : Fin n → ℝ} {A : ℕ}
     (hb : ∀ x : Fin n, A ≤ (x : ℕ) → b x = 0)

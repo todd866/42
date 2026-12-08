@@ -31,7 +31,7 @@ them.
 | `Unification.Anthro.Price.law_of_total_covariance` | `Cov(w, z) = Cov_G(W, Z) + E_G[Cov_g(w, z)]` for a partition into groups (law of total covariance) | BRIDGE | Price 1972, *Extension of covariance selection mathematics*, Ann. Hum. Genet. 35, 485–490 [verify] |
 | `Unification.Anthro.Price.multilevel_price_recursive` | `w̄ Δz̄ = Cov_G(W, Z) + E_G[W_g ΔZ_g]`: between-group covariance plus the group-weighted mean of within-group weighted change (recursive form) | BRIDGE | Price 1972 [verify]; Okasha 2006, *Evolution and the Levels of Selection* |
 | `Unification.Anthro.Price.multilevel_price_expanded` | `w̄ Δz̄ = Cov_G(W, Z) + E_G[Cov_g(w, z)] + E[w (z' − z)]` (between-group + within-group + transmission) | BRIDGE | Price 1972 [verify]; Okasha 2006 |
-| `Unification.Anthro.Price.hamilton_rule_from_price` | Group-structured Hamilton's rule under *linear* fitness `w = w₀ − c z + b Z_group`, with `r` the between-group variance fraction | BRIDGE (special linear model; §2 gives the regression form) | Hamilton 1975 [verify]; Okasha 2006 |
+| `Unification.Anthro.Price.hamilton_rule_from_price` | Group-structured Hamilton's rule under *linear* fitness `w = w₀ − c z + b Z_group`: `Δz̄ > 0 ↔ c < r b` with `r = Var_G(Z)/Var(z)`, assuming no transmission change (`z' = z`), `w̄ > 0` and `Var(z) > 0` | BRIDGE (special linear model; §2 gives the regression form) | Hamilton 1975 [verify]; Okasha 2006 |
 
 Groups enter only as cells of a partition of individuals; individuals are the agents.
 
@@ -85,7 +85,7 @@ part both sides accept.
 Model (DEFINITION, our formalisation of the standard model): each parent has budget `B > 0`;
 a son costs `cm > 0`, a daughter `cf > 0`; strategy `x ∈ (0, 1)` is the share of budget
 spent on sons. Residents playing `x*` (with `N` parents) give `M` males, `F` females and
-`T(x*) > 0` births next generation. Each birth has one mother and one father, so a male has
+`T(x) > 0` births next generation for every strategy `x` (the Lean hypothesis is for all real `x`; only `0 < x < 1` is used). Each birth has one mother and one father, so a male has
 `T/M` and a female `T/F` offspring on average. A rare mutant's fitness is its expected
 grandchildren, with `M`, `F`, `T` fixed by the resident (rare-mutant approximation).
 Stability is Maynard Smith's ESS: every other strategy does strictly worse against the
@@ -134,14 +134,14 @@ Existence is by the intermediate value theorem on an explicit interval
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `postReproductive_survival_neutral` | If own fecundity is zero from age `A` on, any change of survivorship from `A` on leaves the Euler–Lotka growth rate unchanged: post-reproductive survival has no direct demographic value | PROVED | Williams 1957, Evolution 11, 398–411 [verify]; Hamilton 1966 [verify] |
+| `postReproductive_survival_neutral` | If own fecundity is zero from age index `A` on (calendar age `A+1`; index `x` is age `x+1`), any change of survivorship from index `A` on leaves the Euler–Lotka growth rate unchanged: post-reproductive survival has no direct demographic value | PROVED | Williams 1957, Evolution 11, 398–411 [verify]; Hamilton 1966 [verify] |
 | `inclusiveSchedule` | Own births minus own births forgone, plus kin births attributable to help weighted by relatedness ratio `ρ` | DEFINITION | Rogers 1993, *Why menopause?*, Evol. Ecol. 7, 406–420 [verify] |
-| `grandmother_tradeoff` | The growth rate of the inclusive schedule exceeds the baseline iff `∑ₓ lossₓ e^{−r(x+1)} < ρ ∑ₓ gainₓ e^{−r(x+1)}`, discounting at the baseline rate `r`. Here `loss` and `gain` are free schedules; survivorship does not appear | CONDITIONAL | Hawkes et al. 1998, PNAS 95, 1336–1339 [verify]; Rogers 1993 [verify] |
-| `pure_help_raises_growth` | With no forgone births, any positive help (`ρ > 0`) strictly raises the growth rate | CONDITIONAL | — |
-| `survival_extension_tradeoff` | Survivorship explicit: schedule `l x (b x + ρ h x)`, help `h` only from age `A`, own fecundity zero from `A`. Extending survivorship from `A` (`l'`, equal to `l` before `A`) at the price of fecundity `b'` before `A` raises the growth rate iff `∑ₓ l x (b x − b' x) e^{−r(x+1)} < ρ ∑ₓ (l' x − l x) h x e^{−r(x+1)}`: discounted fecundity forgone before `A` is less than the relatedness-weighted help bought by the extra post-reproductive survival | CONDITIONAL | Williams 1957 [verify]; Rogers 1993 [verify]; Hawkes et al. 1998 [verify] |
+| `grandmother_tradeoff` | The growth rate of the inclusive schedule exceeds the baseline iff `∑ₓ lossₓ e^{−r(x+1)} < ρ ∑ₓ gainₓ e^{−r(x+1)}`, discounting at the baseline rate `r`. Here `loss` and `gain` are free schedules; survivorship does not appear | PROVED (as a statement about Euler–Lotka roots; reading it as selective value uses the named premise below) | Hawkes et al. 1998, PNAS 95, 1336–1339 [verify]; Rogers 1993 [verify] |
+| `pure_help_raises_growth` | With no forgone births, `ρ > 0`, gains non-negative and positive at some age, the growth rate strictly rises | PROVED (Euler–Lotka statement; selective reading uses the named premise below) | — |
+| `survival_extension_tradeoff` | Survivorship explicit: schedule `l x (b x + ρ h x)`, help `h` only from age index `A`, own fecundity zero from index `A` (calendar age `A+1`). Extending survivorship from `A` (`l'`, equal to `l` before `A`) at the price of fecundity `b'` before `A` raises the growth rate iff `∑ₓ l x (b x − b' x) e^{−r(x+1)} < ρ ∑ₓ (l' x − l x) h x e^{−r(x+1)}`: discounted fecundity forgone before `A` is less than the relatedness-weighted help bought by the extra post-reproductive survival | PROVED (Euler–Lotka statement; selective reading uses the named premise below) | Williams 1957 [verify]; Rogers 1993 [verify]; Hawkes et al. 1998 [verify] |
 
-NAMED PREMISE of `grandmother_tradeoff`, `pure_help_raises_growth` and
-`survival_extension_tradeoff`: the growth rate of the
+NAMED PREMISE for the *interpretation* of `grandmother_tradeoff`, `pure_help_raises_growth` and
+`survival_extension_tradeoff` (it is not a hypothesis of the Lean statements, which are proved facts about Euler–Lotka roots): the growth rate of the
 relatedness-weighted schedule measures the selective value of the trait (the demographic
 kin-selection approximation of Hamilton 1966 and Charlesworth & Charnov 1981, J. Theor. Biol.
 88, 103–119 [verify]). It is not derived here. For grandchildren against own children the
@@ -172,6 +172,6 @@ under his parameters, and those parameters remain disputed [verify]. The theorem
 | `SexRatio` | 6 | 7 |
 | `Grandmother` | 4 | 1 |
 
-Labels on the rows of this document (sections 2–5, this library only): BRIDGE 5, PROVED 14,
-CONDITIONAL 4, DEFINITION 6 (rows naming several declarations count once). Section 1 lists 6
+Labels on the rows of this document (sections 2–5, this library only): BRIDGE 5, PROVED 17,
+CONDITIONAL 1, DEFINITION 6 (rows naming several declarations count once). Section 1 lists 6
 upstream BRIDGE rows with no new Lean. One THESIS is stated in prose (§5).
