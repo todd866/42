@@ -21,6 +21,7 @@ run_cmd do
   let env ← getEnv
   let exportedModules : Array Name := #[
     `Anthro.SocialStructure,
+    `Anthro.SocialStructure.CulturalGroupSelection,
     `Anthro.SocialStructure.FissionFusion,
     `Anthro.SocialStructure.GroupCompetition,
     `Anthro.SocialStructure.LayerRatios,
