@@ -77,7 +77,7 @@ every receiver keeps her best proposal and rejects the rest (simultaneous rounds
 | `Market.daMatching_receiver_pessimal` | For every stable matching `ν` and every receiver `w`, `w` ranks `ν`'s partner at least as high as her deferred-acceptance partner. | PROVED | McVitie and Wilson (1971) [verify attribution] |
 
 Not covered: unequal sides, unacceptable partners and the college-admissions (many-to-one)
-version; strategy-proofness for proposers (see section 6 for the attempt).
+version. Strategy-proofness for proposers is in section 6.
 
 Sources:
 * D. Gale and L. S. Shapley (1962), "College admissions and the stability of marriage", *American
@@ -168,3 +168,25 @@ Prior art (BRIDGE note): Arrow's theorem was formalised in Lean 3 by Davidson an
 choice theory in HOL", *J. Automated Reasoning*, 2009; Archive of Formal Proofs), following
 Geanakoplos; and in Mizar by Wiedijk. No Lean 4 formalisation was found in searches on 9 Dec 2026.
 This module is an independent Lean 4 re-proof, so the theorem is PROVED here rather than imported.
+
+## 6. Incentives in deferred acceptance (`FortyTwo.Economics.MatchingIncentives`)
+
+Same markets and algorithm as section 2.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Market.reach_mono`, `Market.reach_eq_daState`, `Market.reach_le_daState`, `Market.held_mono` | Rejection counts never fall; from round `|W|²` on the state is the output state; a receiver who receives a proposal keeps receiving one from someone she ranks at least as high. | PROVED (helpers) | |
+| `Market.Improves` | Proposer `m` strictly prefers his partner in `μ` to his deferred-acceptance partner. | DEFINITION | |
+| `Market.blocking_lemma` | If some proposer strictly prefers a perfect matching `μ` to deferred acceptance, then `μ` is blocked by a pair `(h, w)` with `h` not strictly preferring `μ`, and `w`'s partner in `μ` strictly preferring `μ`. | PROVED | Gale and Sotomayor (1985) [verify: attribution to Hwang] |
+| `Market.withReport` | The market in which proposer `m` reports ranking `r` and everyone else reports truthfully. | DEFINITION | |
+| `Market.strategyproof_proposers` | For every proposer and every ranking he might report instead, his true ranking puts his truthful deferred-acceptance partner at least as high as the partner he obtains by misreporting (others reporting the rankings in the market). | PROVED | Dubins and Freedman (1981); Roth (1982) |
+
+Not covered: coalitional manipulation by groups of proposers (Dubins and Freedman also prove a group
+version); manipulation by receivers (Roth 1982 shows no stable mechanism is strategy-proof for all
+individuals; not formalised here).
+
+Sources: L. E. Dubins and D. A. Freedman (1981), "Machiavelli and the Gale–Shapley algorithm", *American
+Mathematical Monthly* 88(7), 485–494; A. E. Roth (1982), "The economics of matching: stability and
+incentives", *Mathematics of Operations Research* 7(4), 617–628; D. Gale and M. Sotomayor (1985), "Some
+remarks on the stable matching problem", *Discrete Applied Mathematics* 11(3), 223–232. Prior art: none
+found for proposer strategy-proofness in Lean in searches on 9 Dec 2026 [verify].
