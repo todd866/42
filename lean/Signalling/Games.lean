@@ -8,6 +8,7 @@ import Signalling.Games.Lewis
 import Signalling.Games.CrawfordSobel
 import Signalling.Games.GrimTrigger
 import Signalling.Games.ReplicatorStability
+import Signalling.Games.Rubinstein
 
 /-!
 # Game theory of signalling and stability

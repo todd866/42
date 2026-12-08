@@ -131,3 +131,24 @@ quantifies over the trajectories that exist, and `logisticTrajectory` shows the 
 | `constantAdvantage`, `logistic`, `logistic_hasDerivAt`, `logisticTrajectory` | A closed-form interior trajectory, `x₁(t) = 1/(1 + eᵗ)`, of the game in which strategy 0 earns 1 and strategy 1 earns 0. | ILLUSTRATION (existence witness) |
 | `logistic_converges` | That game meets the strict-Nash hypothesis, and along the logistic trajectory `x₁(t) → 0`. | ILLUSTRATION |
 | (not formalised) | Strict Nash ⇒ asymptotically stable for `n` strategies; existence of replicator solutions. | not claimed |
+
+## 6. Rubinstein alternating-offers bargaining (`Signalling.Games.Rubinstein`)
+
+Sources: A. Rubinstein, *Perfect equilibrium in a bargaining model*, Econometrica 50 (1982),
+97–109; A. Shaked & J. Sutton, *Involuntary unemployment as a perfect equilibrium in a bargaining
+model*, Econometrica 52 (1984), 1351–1364 [verify: the sup/inf argument].
+
+Rubinstein's theorem (the SPE is unique, with first-proposer share `(1-δ₂)/(1-δ₁δ₂)`) is **not**
+proved here. What is proved is the stationary characterisation, and the algebraic squeeze that
+completes the Shaked–Sutton proof once its four inequalities are granted.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Stationary`, `IsStationaryEq` | A stationary profile (proposals `xᵢ`, thresholds `rᵢ`) and its one-shot conditions with immediate agreement: `rᵢ = δᵢ xᵢ`, `x₁ = 1 - r₂`, `x₂ = 1 - r₁`. | DEFINITION |
+| `share₁`, `share₂` | `(1-δ₂)/(1-δ₁δ₂)` and `(1-δ₁)/(1-δ₁δ₂)`. | DEFINITION |
+| `isStationaryEq_iff` | The one-shot conditions hold iff the proposals are the Rubinstein shares and the thresholds their discounted values. | PROVED-WEAKER (uniqueness within stationary profiles only; derivation of the conditions from the game tree not formalised) |
+| `rubinstein_exists` | The Rubinstein shares satisfy the conditions. | PROVED (in the stationary class) |
+| `symmetric_share` | With common `δ < 1`, the first proposer's share is `1/(1+δ) > 1/2`. | PROVED (in the stationary class) |
+| `agreement_beats_delay` | At the solution each proposer prefers the acceptable proposal to one that is rejected. | PROVED |
+| `shakedSutton_squeeze` | If `m₁ ≤ M₁`, `m₂ ≤ M₂` satisfy `m₁ ≥ 1 - δ₂M₂`, `M₁ ≤ 1 - δ₂m₂`, `m₂ ≥ 1 - δ₁M₁`, `M₂ ≤ 1 - δ₁m₁`, all four equal the Rubinstein shares. | CONDITIONAL |
+| (premise) | The four Shaked–Sutton inequalities for the sup and inf of SPE proposer payoffs. | NAMED PREMISE (not formalised) |
