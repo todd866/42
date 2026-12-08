@@ -6,46 +6,62 @@ Released under MIT license as described in the file LICENSE.
 import FortyTwo.Primitives
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Card
+import Mathlib.Logic.Equiv.Basic
 
 /-!
-# On Kings: Stranger-Kings, Divine Versus Sacred Kingship, and the Extender Pattern
+# On Kings: Stranger-King Faction Neutrality, Extender Codes, and Sacred Containment
 
-Formalises the structural core of David Graeber and Marshall Sahlins, *On Kings*
+Our formalisation of structural patterns in David Graeber and Marshall Sahlins, *On Kings*
 (HAU Books / University of Chicago Press, 2017), especially the co-authored Introduction
-(*"Theses on Kingship"*, pp. 1–22), as pure mathematics of boundary/extender operators
-sitting outside the internal code they enforce.
+(*"Theses on Kingship"*, pp. 1–22).
 
 ## Verified Conceptual Sources (Graeber & Sahlins 2017)
+
+The book states these ideas qualitatively in prose; the affiliation-indexed adjudication rule
+`affiliatedArbiter` and finite-set containment model `KingshipRegime` below are our formal
+models of them, not theorems stated in the book:
 
 * **Stranger-kingdoms** (*Theses on Kingship*, p. 5): *"Stranger-kingdoms are the dominant
   form of premodern state the world around, perhaps the original form. The kings who rule
   them are foreign by ancestry and identity. The dynasty typically originates with a heroic
   prince from a greater outside realm: near or distant, legendary or contemporary, celestial
   or terrestrial."*
-* **Derivative divine power** (pp. 2–3): royal power is derivative of and dependent on an
-  outside / cosmic source rather than emerging smoothly from internal kinship.
-* **Divine vs. sacred kingship** (pp. 7–9): *divine kingship* marks the sovereign capacity
-  for transgression and arbitrariness outside ordinary human morality; *sacred kingship*
-  marks the community's counter-move of setting the king apart through taboos and ritual
-  restrictions that confine that dangerous outside power.
+* **Derivative divine power** (pp. 2–3): royal power is derivative of an outside / cosmic
+  source rather than emerging smoothly from internal kinship.
+* **Divine vs. sacred kingship** (pp. 7–9): conceptual contrast between *divine kingship*
+  (sovereign transgression outside ordinary human norms) and *sacred kingship* (ritual
+  containment / being *"set apart"* through taboos).
 
-## Main Proved Results
+## Declarations and Epistemic Roles
 
-1. **The Extender Pattern (`CodeSystem`, `sovereign_extender_outside_code`)**:
-   any sovereign operator capable of suspending or transgressing a nonempty internal rule
-   code cannot itself be bound by that code without contradiction — the sovereign sits
-   structurally outside the object-level code it enforces.
-2. **Stranger-King Neutrality (`internal_member_biased_on_own_faction`,
-   `stranger_king_admits_universal_faction_neutrality`)**:
-   when a society is partitioned into `≥ 2` competing kin factions and any kin member owes
-   solidarity to their own faction, no internal member can be strictly faction-neutral across
-   all inter-faction disputes, whereas an external stranger (`Option Member := none`)
-   admits strict symmetry across every pair of internal factions.
-3. **Divine vs. Sacred Kingship Polarity (`KingshipRegime`,
-   `divine_and_taboo_contained_incompatible`, `sacred_taboo_reduces_sovereign_branching`)**:
-   uncontained transgressive divine kingship and complete normative containment are logically
-   incompatible; imposing ritual taboos strictly compresses the king's discretionary
-   branching (`Allowed'.card < Allowed.card`) and lowers maximal arbitrary harm.
+* **Extender code (`CodeSystem`, `sovereign_extender_outside_code`)**:
+  `CodeSystem` (`DEFINITION`) and `sovereign_extender_outside_code` (`ILLUSTRATION` — direct
+  contrapositive of `CodeSystem.bound_obeys` formalising that an agent permitted a forbidden
+  action cannot be bound by the code).
+* **Stranger-king faction neutrality vs. internal kin partiality**:
+  * `Verdict`, `Verdict.flip`, `SwapConsistent`, `FactionNeutral`, `KinPartial`,
+    `meritVerdict`, `affiliatedArbiter` (`DEFINITION`).
+  * `kin_partial_cannot_be_faction_neutral` (`PROVED`): with `≥ 2` factions, no arbiter
+    satisfying genuine kin partiality (favouring `ownFaction` in *both* dispute orientations)
+    can be faction-neutral (invariant under faction permutations `Equiv.Perm Faction`).
+  * `affiliatedArbiter_swapConsistent` (`PROVED`): every `affiliatedArbiter aff` — including
+    kin-partial internal arbiters `aff = some own` — satisfies `SwapConsistent`, proving
+    explicitly that argument-order swap-consistency is *not* faction-neutrality.
+  * `affiliatedArbiter_internal_kinPartial` (`PROVED`): every internal arbiter (`some own`)
+    is genuinely `KinPartial own`.
+  * `affiliatedArbiter_stranger_merit_and_nonconstant` (`PROVED`): the stranger arbiter
+    (`aff = none`) reduces to merit adjudication and is non-constant (surjective onto all
+    three `Verdict` outcomes).
+  * `affiliatedArbiter_factionNeutral_iff_stranger` (`PROVED`): over `≥ 2` factions,
+    `affiliatedArbiter aff` is `FactionNeutral` **if and only if** `aff = none` (the arbiter
+    stands outside all internal factions).
+* **Divine vs. sacred containment (`KingshipRegime`)**:
+  * `KingshipRegime`, `IsDivine`, `IsTabooContained`, `applyTaboo`, `containToSacred`
+    (`DEFINITION`).
+  * `KingshipRegime.containToSacred_is_sacred_and_strictly_bounds_divine` (`ILLUSTRATION`):
+    finite-set illustration showing that intersecting `kingAllowed` with `normAllowed`
+    produces a taboo-contained action set of strictly smaller cardinality whenever `IsDivine`
+    holds (no claim about harm is made or proved).
 -/
 
 namespace FortyTwo.GraeberWengrow.OnKings
@@ -55,11 +71,11 @@ noncomputable section
 open Finset
 open FortyTwo.Primitives
 
-/-! ## Section 1: The Extender Pattern — A Sovereign Outside the Code It Enforces -/
+/-! ## Section 1: The Extender Pattern — Code-Bound Subjects Versus Transgressive Exemption -/
 
-/-- An internal normative code over agents `Agent` and actions `Action`:
-* `BoundByCode a`: agent `a` is an ordinary internal subject bound by the code.
-* `Permitted a act`: agent `a` is permitted to perform `act`.
+/-- **DEFINITION:** An internal normative code over agents `Agent` and actions `Action`:
+* `BoundByCode a`: agent `a` is an ordinary internal subject bound by the code,
+* `Permitted a act`: agent `a` is permitted to perform `act`,
 * `CodeForbids act`: the internal code forbids `act` for every bound subject. -/
 structure CodeSystem (Agent Action : Type*) where
   BoundByCode : Agent → Prop
@@ -71,15 +87,13 @@ namespace CodeSystem
 
 variable {Agent Action : Type*}
 
-/-- An agent `k` exercises **sovereign exemption** (the extender / divine-kingship power
-of transgression) when `k` is permitted to perform every action, including those forbidden
-by the internal code (or at least one forbidden action). -/
+/-- **DEFINITION:** Agent `k` exercises transgressive exemption when `k` is permitted at least
+one action forbidden by the internal code. -/
 def HasTransgressiveExemption (C : CodeSystem Agent Action) (k : Agent) : Prop :=
   ∃ act : Action, C.CodeForbids act ∧ C.Permitted k act
 
-/-- **The Extender Theorem (`sovereign_extender_outside_code`):**
-any sovereign agent `k` exercising transgressive exemption over the internal code `C`
-necessarily stands **outside** the code (`¬ C.BoundByCode k`). -/
+/-- **ILLUSTRATION (Contrapositive of `CodeSystem.bound_obeys`):**
+any agent `k` exercising transgressive exemption cannot satisfy `C.BoundByCode k`. -/
 theorem sovereign_extender_outside_code (C : CodeSystem Agent Action) {k : Agent}
     (hex : C.HasTransgressiveExemption k) :
     ¬ C.BoundByCode k := by
@@ -87,81 +101,176 @@ theorem sovereign_extender_outside_code (C : CodeSystem Agent Action) {k : Agent
   rcases hex with ⟨act, hforb, hperm⟩
   exact C.bound_obeys k act hbound hforb hperm
 
-/-- **Universal sovereign override forces outside status:**
-if the internal code is nontrivial (`∃ act, C.CodeForbids act`) and a sovereign extender `k`
-is permitted every action (`∀ act, C.Permitted k act`), then `k` is strictly outside the code. -/
-theorem universal_sovereign_outside_nontrivial_code (C : CodeSystem Agent Action) {k : Agent}
-    (hnontriv : ∃ act, C.CodeForbids act) (hfree : ∀ act, C.Permitted k act) :
-    ¬ C.BoundByCode k := by
-  rcases hnontriv with ⟨act, hforb⟩
-  exact C.sovereign_extender_outside_code ⟨act, hforb, hfree act⟩
-
 end CodeSystem
 
-/-! ## Section 2: Stranger-King Neutrality Versus Internal Faction Partiality -/
+/-! ## Section 2: Stranger-King Faction Neutrality Versus Internal Kin Partiality -/
 
-/-- Adjudication outcome for a dispute between faction `f₁` and faction `f₂`. -/
+/-- Adjudication outcome for a dispute between a first disputant `(f₁, m₁)` and a second
+disputant `(f₂, m₂)`. -/
 inductive Verdict : Type
   | favorFirst
   | favorSecond
   | balanced
   deriving DecidableEq, Repr
 
-/-- An adjudication rule `arb` is **strictly symmetric (faction-neutral)** across all
-distinct pairs of factions if swapping the disputants reverses `favorFirst`/`favorSecond`
-(equivalently, yields `balanced` on every symmetric dispute or satisfies neutrality without
-builtin kin partiality). -/
-def IsSymmetricArbiter {Faction : Type*} (arb : Faction → Faction → Verdict) : Prop :=
-  ∀ f₁ f₂, f₁ ≠ f₂ →
-    (arb f₁ f₂ = .favorFirst → arb f₂ f₁ = .favorSecond) ∧
-    (arb f₁ f₂ = .favorSecond → arb f₂ f₁ = .favorFirst) ∧
-    (arb f₁ f₂ = .balanced → arb f₂ f₁ = .balanced)
+/-- Flipping a verdict when the two disputants are swapped. -/
+def Verdict.flip : Verdict → Verdict
+  | .favorFirst => .favorSecond
+  | .favorSecond => .favorFirst
+  | .balanced => .balanced
 
-/-- A kin-bound internal member belonging to `ownFaction` favors their own faction in any
-dispute involving `ownFaction` against a distinct faction `other`. -/
+/-- **DEFINITION (Swap-consistency — NOT faction-neutrality):**
+an adjudication rule `arb : Faction → Faction → ℕ → ℕ → Verdict` (taking disputant factions
+`f₁, f₂` and case merits `m₁, m₂`) is **swap-consistent** when reversing the order of the two
+disputants flips `.favorFirst ↔ .favorSecond` and preserves `.balanced`. As shown by
+`affiliatedArbiter_swapConsistent`, even a kin-partial internal arbiter is swap-consistent. -/
+def SwapConsistent {Faction : Type*} (arb : Faction → Faction → ℕ → ℕ → Verdict) : Prop :=
+  ∀ f₁ f₂ m₁ m₂, arb f₂ f₁ m₂ m₁ = (arb f₁ f₂ m₁ m₂).flip
+
+/-- **DEFINITION (Faction-neutrality / anonymity):**
+an adjudication rule `arb` is **faction-neutral** when relabelling factions by any bijection
+`π : Equiv.Perm Faction` leaves every verdict unchanged. -/
+def FactionNeutral {Faction : Type*} (arb : Faction → Faction → ℕ → ℕ → Verdict) : Prop :=
+  ∀ (π : Equiv.Perm Faction) (f₁ f₂ : Faction) (m₁ m₂ : ℕ),
+    arb (π f₁) (π f₂) m₁ m₂ = arb f₁ f₂ m₁ m₂
+
+/-- **DEFINITION (Genuine kin partiality):**
+an internal arbiter belonging to `ownFaction` favours `ownFaction` in *both* argument
+orientations against any distinct faction `other ≠ ownFaction`: returning `.favorFirst` when
+`ownFaction` is the first disputant and `.favorSecond` when `ownFaction` is the second
+disputant. -/
 def KinPartial {Faction : Type*} (ownFaction : Faction)
-    (arb : Faction → Faction → Verdict) : Prop :=
-  ∀ other, other ≠ ownFaction → arb ownFaction other = .favorFirst ∧ arb other ownFaction = .favorFirst
+    (arb : Faction → Faction → ℕ → ℕ → Verdict) : Prop :=
+  ∀ other, other ≠ ownFaction → ∀ m₁ m₂,
+    arb ownFaction other m₁ m₂ = .favorFirst ∧ arb other ownFaction m₁ m₂ = .favorSecond
 
-/-- **No kin-partial internal member can be a symmetric arbiter across `≥ 2` factions:**
-whenever there exists a second faction `other ≠ ownFaction`, kin solidarity makes symmetric
-neutrality impossible. -/
-theorem internal_kin_arbiter_cannot_be_symmetric {Faction : Type*}
+/-- **PROVED (No kin-partial arbiter can be faction-neutral across `≥ 2` factions):**
+whenever there exists a second faction `other ≠ ownFaction`, genuine kin partiality
+(`KinPartial ownFaction arb`) is incompatible with permutation-invariant faction neutrality
+(`FactionNeutral arb`). -/
+theorem kin_partial_cannot_be_faction_neutral {Faction : Type*}
     (ownFaction other : Faction) (hne : other ≠ ownFaction)
-    (arb : Faction → Faction → Verdict)
+    (arb : Faction → Faction → ℕ → ℕ → Verdict)
     (hkin : KinPartial ownFaction arb) :
-    ¬ IsSymmetricArbiter arb := by
-  intro hsym
-  have h1 := (hkin other hne).1
-  have h2 := (hkin other hne).2
-  have hrev := (hsym ownFaction other hne.symm).1 h1
-  rw [h2] at hrev
-  cases hrev
+    ¬ FactionNeutral arb := by
+  intro hneut
+  classical
+  have h1 : arb ownFaction other 0 0 = .favorFirst := (hkin other hne 0 0).1
+  have h2 : arb other ownFaction 0 0 = .favorSecond := (hkin other hne 0 0).2
+  have hswap := hneut (Equiv.swap ownFaction other) ownFaction other 0 0
+  simp only [Equiv.swap_apply_left, Equiv.swap_apply_right] at hswap
+  rw [h1, h2] at hswap
+  cases hswap
 
-/-- Representing internal members plus an external stranger-king via `Option Member`:
-`some m` is an internal member bound to `faction m`; `none` is the stranger from outside. -/
-def strangerNeutralArbiter {Faction : Type*} (_f₁ _f₂ : Faction) : Verdict :=
-  .balanced
+/-- **DEFINITION:** Merit-based adjudication comparing numerical case merits `m₁, m₂`. -/
+def meritVerdict (m₁ m₂ : ℕ) : Verdict :=
+  if m₂ < m₁ then .favorFirst
+  else if m₁ < m₂ then .favorSecond
+  else .balanced
 
-/-- **Stranger-king neutrality theorem:**
-adjoining an external stranger (`none : Option Member`, outside every internal faction)
-admits a strictly symmetric, faction-neutral adjudication rule across all internal factions,
-simultaneously satisfying the extender condition (`none ∉ Set.range Option.some`). -/
-theorem stranger_king_admits_universal_faction_neutrality (Member Faction : Type*) :
-    (∀ m : Member, (none : Option Member) ≠ some m) ∧
-      IsSymmetricArbiter (strangerNeutralArbiter (Faction := Faction)) := by
+/-- **DEFINITION:** Unified affiliation-indexed adjudication rule parameterized by
+`aff : Option Faction` (`some f` for an internal member belonging to faction `f`; `none` for
+an external stranger belonging to no internal faction):
+* in an inter-faction dispute (`f₁ ≠ f₂`) involving the arbiter's own kin faction, kin
+  solidarity favours the arbiter's own faction in whichever slot it appears;
+* otherwise (in particular, in every dispute when `aff = none`), the arbiter adjudicates
+  strictly by `meritVerdict m₁ m₂`. -/
+def affiliatedArbiter {Faction : Type*} [DecidableEq Faction]
+    (aff : Option Faction) (f₁ f₂ : Faction) (m₁ m₂ : ℕ) : Verdict :=
+  if f₁ ≠ f₂ ∧ aff = some f₁ then .favorFirst
+  else if f₁ ≠ f₂ ∧ aff = some f₂ then .favorSecond
+  else meritVerdict m₁ m₂
+
+private theorem meritVerdict_swap (m₁ m₂ : ℕ) :
+    meritVerdict m₂ m₁ = (meritVerdict m₁ m₂).flip := by
+  unfold meritVerdict Verdict.flip
+  by_cases h1 : m₂ < m₁
+  · have h2 : ¬ m₁ < m₂ := by omega
+    simp [h1, h2]
+  · by_cases h2 : m₁ < m₂
+    · simp [h1, h2]
+    · simp [h1, h2]
+
+/-- **PROVED (Swap-consistency holds for every affiliation, internal or stranger):**
+in particular, kin-partial internal arbiters `affiliatedArbiter (some own)` are
+swap-consistent, demonstrating that swap-consistency does not imply faction-neutrality. -/
+theorem affiliatedArbiter_swapConsistent {Faction : Type*} [DecidableEq Faction]
+    (aff : Option Faction) :
+    SwapConsistent (affiliatedArbiter aff) := by
+  intro f₁ f₂ m₁ m₂
+  unfold affiliatedArbiter
+  by_cases hne : f₁ = f₂
+  · subst hne
+    simp only [ne_eq, not_true_eq_false, false_and, ↓reduceIte]
+    exact meritVerdict_swap m₁ m₂
+  · have hne' : f₂ ≠ f₁ := Ne.symm hne
+    by_cases h1 : aff = some f₁
+    · simp [hne, hne', h1, Verdict.flip]
+    · by_cases h2 : aff = some f₂
+      · simp [hne, hne', h2, Verdict.flip]
+      · simp only [hne, hne', h1, h2, and_false, ↓reduceIte]
+        exact meritVerdict_swap m₁ m₂
+
+/-- **PROVED:** Every internal arbiter (`aff = some own`) satisfies genuine `KinPartial own`
+(favouring `own` in both argument positions). -/
+theorem affiliatedArbiter_internal_kinPartial {Faction : Type*} [DecidableEq Faction]
+    (own : Faction) :
+    KinPartial own (affiliatedArbiter (some own)) := by
+  intro other hne m₁ m₂
+  have hne' : own ≠ other := Ne.symm hne
   constructor
-  · intro _ h
-    cases h
-  · intro _ _ _
-    simp [strangerNeutralArbiter]
+  · simp [affiliatedArbiter, hne']
+  · simp [affiliatedArbiter, hne, hne']
 
-/-! ## Section 3: Divine Kingship Versus Sacred Kingship Polarity (pp. 7–9) -/
+/-- **PROVED (Non-constant merit adjudication by the stranger arbiter):**
+when `aff = none`, the kin-solidarity branches never fire, so `affiliatedArbiter none`
+reduces identically to `meritVerdict` and attains all three verdicts (`.favorFirst`,
+`.favorSecond`, `.balanced`) as case merits vary. -/
+theorem affiliatedArbiter_stranger_merit_and_nonconstant {Faction : Type*} [DecidableEq Faction] :
+    (∀ f₁ f₂ m₁ m₂, affiliatedArbiter (Faction := Faction) none f₁ f₂ m₁ m₂ = meritVerdict m₁ m₂) ∧
+      (∀ f₁ f₂ : Faction, ∀ v : Verdict, ∃ m₁ m₂ : ℕ,
+        affiliatedArbiter (Faction := Faction) none f₁ f₂ m₁ m₂ = v) := by
+  have hmerit : ∀ f₁ f₂ m₁ m₂,
+      affiliatedArbiter (Faction := Faction) none f₁ f₂ m₁ m₂ = meritVerdict m₁ m₂ := by
+    intro f₁ f₂ m₁ m₂
+    simp [affiliatedArbiter]
+  refine ⟨hmerit, fun f₁ f₂ v => ?_⟩
+  cases v with
+  | favorFirst => exact ⟨1, 0, by rw [hmerit]; decide⟩
+  | favorSecond => exact ⟨0, 1, by rw [hmerit]; decide⟩
+  | balanced => exact ⟨0, 0, by rw [hmerit]; decide⟩
 
-/-- A kingship regime over a finite action space `Action`:
+/-- **PROVED (Exact stranger-king neutrality characterisation):**
+over any society with at least two distinct factions (`∃ f₁ f₂, f₁ ≠ f₂`), the unified
+affiliation-indexed arbiter `affiliatedArbiter aff` is `FactionNeutral` **if and only if**
+`aff = none` (the arbiter is an external stranger belonging to no internal faction). -/
+theorem affiliatedArbiter_factionNeutral_iff_stranger {Faction : Type*} [DecidableEq Faction]
+    (hge2 : ∃ f₁ f₂ : Faction, f₁ ≠ f₂) (aff : Option Faction) :
+    FactionNeutral (affiliatedArbiter aff) ↔ aff = none := by
+  constructor
+  · intro hneut
+    cases aff with
+    | none => rfl
+    | some own =>
+      rcases hge2 with ⟨f₁, f₂, hf⟩
+      have hex : ∃ other : Faction, other ≠ own := by
+        by_cases h1 : f₁ = own
+        · exact ⟨f₂, fun h2 => hf (h1.trans h2.symm)⟩
+        · exact ⟨f₁, h1⟩
+      rcases hex with ⟨other, hne⟩
+      exact False.elim
+        (kin_partial_cannot_be_faction_neutral own other hne _
+          (affiliatedArbiter_internal_kinPartial own) hneut)
+  · rintro rfl
+    intro π f₁ f₂ m₁ m₂
+    simp [affiliatedArbiter]
+
+/-! ## Section 3: Divine Kingship Versus Sacred Containment (Definitions & Finite-Set Illustration) -/
+
+/-- **DEFINITION:** Our finite-set model of Graeber & Sahlins's qualitative contrast between
+divine transgression and sacred taboo containment (pp. 7–9):
 * `normAllowed`: actions allowed to ordinary subjects under the internal moral code,
-* `kingAllowed`: actions effectively permitted to the king (bounded by ritual taboos),
-* `harm`: worst-case arbitrary harm inflicted on subjects by action `a` (`≥ 0`). -/
+* `kingAllowed`: actions permitted to the king. -/
 structure KingshipRegime (Action : Type*) [DecidableEq Action] where
   normAllowed : Finset Action
   kingAllowed : Finset Action
@@ -170,47 +279,31 @@ namespace KingshipRegime
 
 variable {Action : Type*} [DecidableEq Action]
 
-/-- **Divine kingship (transgressive power):** the king retains at least one permitted
-action strictly outside the ordinary internal code `normAllowed`. -/
+/-- **DEFINITION (Divine kingship):** the king retains at least one permitted action outside
+`normAllowed`. -/
 def IsDivine (K : KingshipRegime Action) : Prop :=
   ∃ a ∈ K.kingAllowed, a ∉ K.normAllowed
 
-/-- **Normatively contained sacred kingship:** ritual taboos restrict every permitted royal
-action inside `normAllowed` (no transgressive actions survive). -/
+/-- **DEFINITION (Taboo-contained sacred kingship):** every permitted royal action lies
+inside `normAllowed`. -/
 def IsTabooContained (K : KingshipRegime Action) : Prop :=
   K.kingAllowed ⊆ K.normAllowed
 
-/-- **Structural incompatibility of uncontained divine kingship and complete taboo containment:**
-a kingship regime cannot simultaneously be `IsDivine` and `IsTabooContained`. -/
-theorem divine_and_taboo_contained_incompatible (K : KingshipRegime Action) :
-    ¬ (K.IsDivine ∧ K.IsTabooContained) := by
-  rintro ⟨⟨a, haK, haN⟩, hsub⟩
-  exact haN (hsub haK)
-
-/-- Applying a sacred taboo removes a forbidden/dangerous action `t` from `kingAllowed`
-("setting the king apart"). -/
+/-- **DEFINITION:** Applying a single taboo removes action `t` from `kingAllowed`. -/
 def applyTaboo (K : KingshipRegime Action) (t : Action) : KingshipRegime Action where
   normAllowed := K.normAllowed
   kingAllowed := K.kingAllowed.erase t
 
-/-- **Sacred containment compresses the sovereign's discretionary branching:**
-imposing a taboo on any currently available royal action `t ∈ K.kingAllowed` strictly
-reduces the cardinality of the king's action set (`kingAllowed.card`), moving the regime
-away from unbridled divine arbitrariness toward ritual containment. -/
-theorem sacred_taboo_reduces_sovereign_branching (K : KingshipRegime Action) {t : Action}
-    (ht : t ∈ K.kingAllowed) :
-    (K.applyTaboo t).kingAllowed.card < K.kingAllowed.card ∧
-      t ∉ (K.applyTaboo t).kingAllowed := by
-  unfold applyTaboo
-  exact ⟨Finset.card_erase_lt_of_mem ht, Finset.notMem_erase t K.kingAllowed⟩
-
-/-- **Complete containment via stripping all transgressive actions:**
-intersecting `kingAllowed` with `normAllowed` yields a strictly `IsTabooContained` sacred
-kingship whose branching is strictly smaller than that of any `IsDivine` starting regime. -/
+/-- **DEFINITION:** Restricting `kingAllowed` to `kingAllowed ∩ normAllowed`. -/
 def containToSacred (K : KingshipRegime Action) : KingshipRegime Action where
   normAllowed := K.normAllowed
   kingAllowed := K.kingAllowed ∩ K.normAllowed
 
+/-- **ILLUSTRATION (Finite-set cardinality drop under taboo containment):**
+whenever `K.IsDivine`, restricting `kingAllowed` to `kingAllowed ∩ normAllowed` produces a
+taboo-contained regime with strictly fewer permitted actions (`kingAllowed.card` drops).
+(This is a finite-set cardinality illustration of royal action-set restriction; no harm
+metric is modelled or proved here.) -/
 theorem containToSacred_is_sacred_and_strictly_bounds_divine (K : KingshipRegime Action)
     (hdiv : K.IsDivine) :
     (K.containToSacred).IsTabooContained ∧
