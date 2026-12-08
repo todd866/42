@@ -110,6 +110,14 @@ lemma exists_eq_highestOther (b : ι → ℝ) (i : ι) (h : (univ.erase i).Nonem
   unfold highestOther
   rw [dif_pos h, hjeq]
 
+/-- PROVED (non-vacuity). With at least one bidder, an admissible tie-breaking rule exists. -/
+theorem exists_highestBidRule [Nonempty ι] : ∃ win : (ι → ℝ) → ι → Prop, IsHighestBidRule win := by
+  let top : (ι → ℝ) → ι := fun b =>
+    Classical.choose (Finset.exists_max_image univ b univ_nonempty)
+  refine ⟨fun b i => i = top b, ⟨fun b => ⟨top b, rfl, fun j hj => hj⟩, ?_⟩⟩
+  rintro b i rfl j
+  exact (Classical.choose_spec (Finset.exists_max_image univ b univ_nonempty)).2 j (mem_univ j)
+
 /-- If `i` bids strictly above every other bid, `i` wins under an admissible rule. -/
 lemma win_of_gt_highestOther {win : (ι → ℝ) → ι → Prop} (hwin : IsHighestBidRule win)
     (b : ι → ℝ) (i : ι) (h : highestOther b i < b i) : win b i := by

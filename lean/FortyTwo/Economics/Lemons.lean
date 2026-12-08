@@ -26,13 +26,16 @@ value: `β * mean (pool (q j)) < q j`.
 
 * `equilibrium_only_lowest`: under the unravelling condition, at every equilibrium price
   only the lowest type is offered, and the price is `β * q 0`.
-* `equilibrium_lowest_exists`: if quality is positive and `β ≥ 1`, under the unravelling
-  condition `β * q 0` is an equilibrium price (so the market does not shut down
-  completely; it collapses to the lowest type).
+* `equilibrium_lowest_exists`: if the lowest type is willing to sell at `β * q 0`, under
+  the unravelling condition `β * q 0` is an equilibrium price (so the market does not shut
+  down completely; it collapses to the lowest type).
 * `exists_equilibrium_above_lowest_of_not_unravels`: if the unravelling condition fails,
   there is an equilibrium price at which a type above the lowest is offered.
 * `unravels_iff`: hence the unravelling condition is necessary and sufficient for every
   equilibrium to trade only the lowest type.
+* `unravels_of_beta_eq_one`, `face_value_unravelling`: when buyers pay exactly the expected
+  quality on offer (`β = 1`) the condition always holds, so with no further hypothesis `q 0`
+  is an equilibrium price and every equilibrium trades only the lowest type at price `q 0`.
 
 ## Relation to Akerlof (1970)
 
@@ -176,11 +179,11 @@ theorem equilibrium_only_lowest (hU : L.Unravels) {p : ℝ} (hp : L.IsEquilibriu
   congr 1
   simp [mean, (L.wt_pos 0).ne']
 
-/-- PROVED. With positive qualities and `β ≥ 1`, under the unravelling condition the price
-`β * q 0` is a competitive equilibrium (the lowest type trades). -/
-theorem equilibrium_lowest_exists (hU : L.Unravels) (hq : 0 < L.q 0) (hβ : 1 ≤ L.β) :
+/-- PROVED. If the lowest type is willing to sell at `β * q 0` (e.g. positive qualities and
+`β ≥ 1`), under the unravelling condition the price `β * q 0` is a competitive equilibrium
+(the lowest type trades). -/
+theorem equilibrium_lowest_exists (hU : L.Unravels) (h0 : L.q 0 ≤ L.β * L.q 0) :
     L.IsEquilibrium (L.β * L.q 0) := by
-  have h0 : L.q 0 ≤ L.β * L.q 0 := by nlinarith
   have hpool : L.pool (L.β * L.q 0) = {0} := by
     ext i
     rw [mem_pool, Finset.mem_singleton]
@@ -240,6 +243,38 @@ theorem unravels_iff :
     by_contra hU
     obtain ⟨p, hp, i, hi0, hip⟩ := exists_equilibrium_above_lowest_of_not_unravels hU
     exact hi0 (h p hp i hip)
+
+/-- The mean of a set lies strictly below an upper bound that some member falls short of. -/
+lemma mean_lt {S : Finset (Fin (n + 1))} {c : ℝ} (h : ∀ i ∈ S, L.q i ≤ c)
+    {k : Fin (n + 1)} (hk : k ∈ S) (hkc : L.q k < c) : L.mean S < c := by
+  have hS : S.Nonempty := ⟨k, hk⟩
+  unfold mean
+  rw [div_lt_iff₀ (wsum_pos hS), Finset.mul_sum]
+  exact Finset.sum_lt_sum (fun i hi => by have := L.wt_pos i; nlinarith [h i hi])
+    ⟨k, hk, by have := L.wt_pos k; nlinarith⟩
+
+/-- PROVED. When buyers pay exactly the expected quality on offer (`β = 1`, Akerlof's
+face-value case), the unravelling condition holds: the pool of types up to `j > 0` contains
+the lowest type, whose quality is strictly below `q j`. -/
+theorem unravels_of_beta_eq_one (hβ : L.β = 1) : L.Unravels := by
+  intro j hj
+  rw [hβ, one_mul]
+  apply mean_lt (fun i hi => mem_pool.1 hi) (k := 0) (mem_pool.2
+    (L.q_strictMono.monotone (Fin.zero_le j)))
+  exact L.q_strictMono (lt_of_le_of_ne (Fin.zero_le j) (Ne.symm hj))
+
+/-- PROVED (unravelling at face value; Akerlof 1970, discrete version). When buyers pay the
+expected quality on offer (`β = 1`), `q 0` is a competitive equilibrium price, and at every
+competitive equilibrium price only the lowest type is offered and the price is `q 0`. -/
+theorem face_value_unravelling (hβ : L.β = 1) :
+    L.IsEquilibrium (L.q 0) ∧
+      ∀ p, L.IsEquilibrium p → (∀ i, L.q i ≤ p → i = 0) ∧ p = L.q 0 := by
+  have hU := unravels_of_beta_eq_one hβ
+  refine ⟨?_, fun p hp => ?_⟩
+  · have := equilibrium_lowest_exists hU (by rw [hβ, one_mul])
+    rwa [hβ, one_mul] at this
+  · have := equilibrium_only_lowest hU hp
+    rwa [hβ, one_mul] at this
 
 end Market
 
