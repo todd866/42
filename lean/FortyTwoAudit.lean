@@ -26,6 +26,7 @@ run_cmd do
     `Anthro.LifeHistory.ForceOfSelection,
     `Anthro.LifeHistory.Grandmother,
     `Anthro.LifeHistory.Hamilton,
+    `Anthro.LifeHistory.Leslie,
     `Anthro.LifeHistory.SexRatio,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,

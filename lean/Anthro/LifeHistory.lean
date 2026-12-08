@@ -8,6 +8,7 @@ import Anthro.LifeHistory.EulerLotka
 import Anthro.LifeHistory.ForceOfSelection
 import Anthro.LifeHistory.Grandmother
 import Anthro.LifeHistory.Hamilton
+import Anthro.LifeHistory.Leslie
 import Anthro.LifeHistory.SexRatio
 
 /-!
