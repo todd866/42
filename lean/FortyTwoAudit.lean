@@ -30,6 +30,7 @@ run_cmd do
     `Signalling.Games.SelfForecast,
     `Signalling.Games.ZeroSumCycles,
     `Signalling.Games.Exploitable,
+    `Signalling.Games.CostlySignals,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,

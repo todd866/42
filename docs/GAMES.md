@@ -223,3 +223,31 @@ source is claimed for its exact form.
 | `rps_value` | The uniform strategy guarantees `0` and the uniform column holds every row to `0`. | PROVED |
 | `rps_exploitable` | In zero-sum RPS every row strategy other than uniform, in particular every pure one, has a pure reply pushing it strictly below `0`. | PROVED |
 | (reading) | A high-dimensional individual whose next action the opponent cannot read off its record is, for that opponent, effectively mixed without randomising; any predictable rule other than the equilibrium mixture is exploitable. The theorem carries the second clause only. | THESIS |
+
+## 10. Costly signalling: Spence's interval and a Grafen-style condition (`Signalling.Games.CostlySignals`)
+
+Sources: M. Spence, *Job market signaling*, Q. J. Econ. 87 (1973), 355–374; J. G. Riley,
+*Informational equilibrium*, Econometrica 47 (1979), 331–359 [verify]; A. Grafen, *Biological
+signals as handicaps*, J. Theor. Biol. 144 (1990), 517–546. Upstream
+`Unification.Signalling.Classical.SpenceGrafen` is a two-message version; this module uses a
+continuum of signal levels.
+
+Spence model: types `y_L < y_H`, education `e ≥ 0` at linear cost `c_t e` (`c_t > 0`), wages
+`w(e) ∈ [y_L, y_H]`, on-path wages equal to productivity, no profitable deviation to any `e ≥ 0`.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `IsSeparatingEq` | Separating equilibrium of the two-type Spence model, as above. | DEFINITION |
+| `separating_low_zero` | In every separating equilibrium the low type chooses `e_L = 0`. | PROVED |
+| `spence_separating_iff` | A separating equilibrium with high education `e_H` exists iff `(y_H − y_L)/c_L ≤ e_H ≤ (y_H − y_L)/c_H`. | PROVED |
+| `spence_exists_iff` | Some separating equilibrium exists iff `c_H ≤ c_L`. | PROVED |
+| `riley_least_cost` | When `c_H ≤ c_L`, `e_H = (y_H − y_L)/c_L` is a separating equilibrium, every separating equilibrium has at least this much education, and it gives the high type its highest separating payoff. The refinement that selects it (Cho–Kreps Intuitive Criterion) is not formalised. | PROVED |
+| `IsHonestEq` | Qualities `0 … k`, benefits `w` strictly increasing, signal cost `c_q · s`; fully revealing signals `s_q ≥ 0`, receiver response in `[w_0, w_k]` equal to `w_q` at `s_q`, no profitable deviation to any `s ≥ 0`. | DEFINITION |
+| `antitone_of_honest` | If an honest equilibrium exists, marginal cost is weakly decreasing in quality. | PROVED |
+| `S`, `S_bounds` | The cumulative least-cost signal and the two inequalities that make every incentive constraint hold. | PROVED |
+| `honest_exists_iff` | With `w` strictly increasing and `c > 0`, an honest equilibrium exists iff `c` is weakly decreasing in quality. | PROVED |
+
+What `honest_exists_iff` is not: Grafen's theorem with general cost and benefit functions and
+marginal rates of substitution. It is the linear-cost, benefit-of-revealed-quality case, with
+the weak inequality (equal marginal costs still admit honest signalling, with equal incentive
+constraints binding in both directions).
