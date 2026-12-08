@@ -75,11 +75,15 @@ model; that is a lead, not a finding.
 | Exact constant ratios `r₁`, `r₂` that are coprime naturals cannot both hold on a population of more than one individual, at any depths | `exact_coprime_ratios_force_singleton` | PROVED |
 | No population of more than one individual carries both an exact constant ratio 3 chain and an exact constant ratio 4 chain | `no_population_has_exact_ratio_three_and_four` | PROVED |
 | Predicted depth `log N / log r`; predicted layer size `c · r^l` | `predictedDepth`, `predictedSize` | DEFINITION |
-| At the same `N`, the depth gap is `log N · (1/log 3 − 1/log 4)` | `predictedDepth_three_sub_four` | PROVED |
+| At the same `N`, the depth gap is `log N · (1/log 3 − 1/log 4)` (unfolding of the definition) | `predictedDepth_three_sub_four` | ILLUSTRATION |
 | For every `N > 1`, ratio 4 predicts strictly fewer levels than ratio 3 | `predictedDepth_four_lt_three` | PROVED |
 | The ratio of predicted depths is `log 4 / log 3 ≈ 1.26`, independent of `N` | `predictedDepth_ratio_three_four` | PROVED |
 | The depth gap grows strictly with `N` | `predictedDepth_gap_strictMono` | PROVED |
-| With the same innermost unit size, layer `l` is `(4/3)^l` times larger under ratio 4 | `predictedSize_ratio_four_three` | PROVED |
+| With the same innermost unit size, layer `l` is `(4/3)^l` times larger under ratio 4 (unfolding of the definition) | `predictedSize_ratio_four_three` | ILLUSTRATION |
+| `predictedDepth r N` is the depth of every constant-ratio-`r` society of size `N` | `depth_eq_predictedDepth` | PROVED |
+| On one population with `N > 1`, a chain with all mean ratios `≤ 3` has strictly more levels than a chain with all mean ratios `≥ 4` | `depth_ratio_le_three_gt_depth_ratio_ge_four` | PROVED |
+| Two-level society (individuals, then everyone); its only ratio is `N` | `twoLevel` (DEFINITION), `scalingRatio_twoLevel` | PROVED |
+| The constant-ratio hypotheses are satisfiable: exact ratio 3 on three individuals, exact ratio 4 on four, depth one | `exact_ratio_witnesses` | ILLUSTRATION |
 | Least whole number of levels with `N ≤ r^k` | `minDepth` (`Nat.clog r N`), `minDepth_spec` | DEFINITION / PROVED (spec) |
 | Ratio 4 never needs more whole levels than ratio 3 | `minDepth_four_le_three` | PROVED |
 | At `N = 150`: ratio 3 needs 5 whole levels, ratio 4 needs 4 | `minDepth_example_150` | ILLUSTRATION |
@@ -93,7 +97,8 @@ is minimised at `e` (integer optimum 3), and that the optimum moves under other 
 
 Model (DEFINITION, `competitionFitness`): `w i = w₀ − c · z i + β · (Z_{grp i} − z̄)`, with `c`
 the individual cost of the cooperative trait and `β` the strength of linear zero-sum
-competition between groups. Transmission is faithful (`z' = z`). Contest functions of other
+competition between groups (the slope of an individual's fitness on its group's mean trait;
+group-mean fitness has slope `β − c`). Transmission is faithful (`z' = z`). Contest functions of other
 shapes are not covered. Background: S. Bowles (2006), *Group Competition, Reproductive
 Leveling, and the Evolution of Human Altruism*, Science **314**(5805), 1569–1572,
 doi `10.1126/science.1134829` (argument and estimates; not reproduced).
@@ -105,8 +110,9 @@ doi `10.1126/science.1134829` (argument and estimates; not reproduced).
 | The competition term averages to zero (zero-sum) | `competition_zero_sum` | PROVED |
 | Mean fitness is `w₀ − c·z̄`, independent of `β` | `competition_mean_fitness` | PROVED |
 | Within each group, `W_g·ΔZ_g = −c·Var_g(z)` | `within_group_change_eq` | PROVED |
-| With `c ≥ 0` the trait weakly declines within every group; strictly when `c > 0` and the group varies | `within_group_decline`, `within_group_strict_decline` | PROVED |
-| `w̄·Δz̄ = β·Var_G(Z) − c·Var(z)` | `competition_price` | PROVED |
+| With `c ≥ 0`, `W_g·ΔZ_g ≤ 0` in every group; `< 0` when `c > 0` and the group varies | `within_group_decline`, `within_group_strict_decline` | PROVED |
+| With `c > 0`, internal variation and positive group-mean fitness `W_g`, the offspring mean trait in the group, `E_g[w·z]/W_g`, is strictly below `Z_g` | `within_group_mean_declines` | PROVED |
+| `w̄·Δz̄ = β·Var_G(Z) − c·Var(z)` (upstream `linear_public_goods_price` with intercept `w₀ − β·z̄`; new here only through the zero-sum rows above) | `competition_price` | PROVED |
 | With `w̄ > 0`, the trait rises overall iff `c·Var(z) < β·Var_G(Z)` | `cooperation_rises_iff` | PROVED |
 | Equivalently, iff `c·E_G[Var_g(z)] < (β − c)·Var_G(Z)`: between-group variance times net competition strength exceeds the expected within-group cost | `cooperation_rises_iff_between_exceeds_within` | PROVED |
 | With `c > 0` and internal variation, a rise needs `β > c` and `Var_G(Z) > 0` | `rise_requires_competition_and_between_variance` | PROVED |
@@ -114,8 +120,9 @@ doi `10.1126/science.1134829` (argument and estimates; not reproduced).
 ## 4. Structural-demographic model (`StructuralDemographic.lean`)
 
 Our own stylised map, **in the style of** structural-demographic theory (J. A. Goldstone 1991,
-*Revolution and Rebellion in the Early Modern World* [verify edition]; P. Turchin and
-S. A. Nefedov 2009, *Secular Cycles*, Princeton University Press [verify]; P. Turchin,
+*Revolution and Rebellion in the Early Modern World*, University of California Press, reissued
+by Routledge 2016, doi `10.4324/9781315408620`; P. Turchin and S. A. Nefedov 2009,
+*Secular Cycles*, Princeton University Press, doi `10.1515/9781400830688`; P. Turchin,
 *Historical Dynamics*, Princeton University Press, 2018 edition doi
 `10.23943/princeton/9780691180779.001.0001`). No equation is attributed to those books.
 `pop` counts commoners, `elite` counts elite individuals, `fisc` is the state's fiscal reserve,
@@ -134,13 +141,15 @@ a ledger kept by the individuals who run the state.
 | Started at capacity, the population stays at `K` and elites follow `E* + (1 − δ)^t (E₀ − E*)` | `StructuralDemographic.pop_orbit_const`, `elite_orbit_closed_form` | PROVED |
 | At capacity, with `0 < δ < 1` and `E₀ ≤ E*`: the elite share ever exceeds `θ` iff `θ < μ/δ`, and once above it stays above | `StructuralDemographic.elite_overproduction_iff` | PROVED |
 | At capacity, with `0 < δ < 1`, `σ ≥ 0`, `E₀ ≤ E*`, `fisc₀ ≥ 0`: the reserve ever goes negative iff `τδ < σμ` | `StructuralDemographic.fiscal_crisis_iff` | PROVED |
-| At capacity, every periodic orbit is a fixed point: these three equations produce no cycle | `StructuralDemographic.periodic_at_capacity_is_fixed` | PROVED |
+| At capacity (`0 < δ < 1`), every periodic orbit is a fixed point | `StructuralDemographic.periodic_at_capacity_is_fixed` | PROVED |
+| For `0 < r ≤ 1`, `0 < δ < 1`, `0 < pop₀ ≤ K`, every periodic orbit is a fixed point | `StructuralDemographic.periodic_below_capacity_is_fixed` | PROVED |
 | `a(t+1) = c·a(t) + b(t)`, `0 ≤ c < 1`, `b → β` implies `a → β/(1 − c)` | `StructuralDemographic.tendsto_affine_recursion` | PROVED |
 | From any `0 < pop₀ ≤ K` (`0 < r ≤ 1`, `0 < δ < 1`), elites converge to `E*` | `StructuralDemographic.elite_orbit_tendsto` | PROVED |
 | From any `0 < pop₀ ≤ K`, `τδ < σμ` forces a fiscal crisis whatever the initial reserve and elite numbers | `StructuralDemographic.fiscal_crisis_of_imbalance` | PROVED |
 | From any `0 < pop₀ ≤ K`, `θ < μ/δ` puts the elite share above `θ` from some time on | `StructuralDemographic.elite_overproduction_eventually` | PROVED |
-| The iff forms hold from any start below capacity | — | Not claimed. Only the sufficient directions are proved in general. Below capacity the elite share can exceed `μ/δ` (at `t = 0` with `elite₀ = E*` and `pop₀ < K`), and revenue can fall short of stipends while elites are many and commoners few. |
-| Secular cycles: crisis feeds back to cut population and elites, and the sequence repeats | — | THESIS. The model has no feedback from the ledger to `pop` or `elite`, and `periodic_at_capacity_is_fixed` shows these equations alone give no cycle at capacity. A cycle needs an added feedback, which is not formalised here. |
+| Below capacity the elite share can exceed `μ/δ` (at `t = 0`, `elite₀ = E*`, `0 < pop₀ < K`), so the overproduction iff does not extend off capacity | `StructuralDemographic.share_above_ratio_below_capacity` | PROVED |
+| With `τδ ≥ σμ` the reserve can still fall below zero when elites are many and commoners few (`r = K = μ = 1`, `δ = 1/2`, `τ = 4`, `σ = 1`, start `(1/10, 2, 0)`) | `StructuralDemographic.deficit_despite_balance_example` | ILLUSTRATION |
+| Secular cycles: crisis feeds back to cut population and elites, and the sequence repeats | — | THESIS. The model has no feedback from the ledger to `pop` or `elite`. For `0 < r ≤ 1` and `0 < δ < 1`, `periodic_below_capacity_is_fixed` shows these equations alone give no cycle, so in that regime a cycle needs an added feedback, which is not formalised here. Growth rates `r > 1`, where the discrete logistic step can oscillate by itself, are not covered. |
 
 ## 5. Fission under a social-time budget (`FissionFusion.lean`)
 
@@ -149,9 +158,9 @@ each relationship needs at least `τ > 0` of each partner's time; a sustainable 
 which every member keeps a relationship with every other member. Background on the time
 constraint in human relationships: A. Sutcliffe, R. Dunbar, J. Binder, H. Arrow (2012),
 *Relationships and the social brain: integrating psychological and evolutionary perspectives*,
-British Journal of Psychology **103**(2), 149–168 [verify]; G. Miritello, R. Lara, M. Cebrian,
-E. Moro (2013), *Limited communication capacity unveils strategies for human interaction*,
-Scientific Reports **3**, 1950 [verify]. Neither states the formula below.
+British Journal of Psychology **103**(2), 149–168, doi `10.1111/j.2044-8295.2011.02061.x`;
+G. Miritello, R. Lara, M. Cebrian, E. Moro (2013), *Limited communication capacity unveils
+strategies for human interaction*, Scientific Reports **3**, 1950, doi `10.1038/srep01950`. Neither states the formula below.
 
 | Claim | Declaration | Status |
 |---|---|---|
@@ -161,8 +170,9 @@ Scientific Reports **3**, 1950 [verify]. Neither states the formula below.
 | For `m ≥ 1`, a population of `N` can be assigned to `m` sustainable groups iff `N ≤ m·(⌊T/τ⌋ + 1)`; hence at least `⌈N/(⌊T/τ⌋ + 1)⌉` daughter groups are needed | `fission_iff` | PROVED |
 | A group of size at most twice the threshold can split into two sustainable groups | `binary_fission_of_just_over` | PROVED |
 | Two disjoint groups can fuse into a sustainable group iff their sizes sum to at most the threshold | `fusion_iff` | PROVED |
-| With uniform cost `τ` per relationship, nested layers of sizes `n₀ ≤ … ≤ n_k` need `(n_k − n₀)·τ`: nesting alone does not relax the budget | `layered_time_uniform` | PROVED |
-| If outer relationships cost `τ_l ≤ τ₀`, the layered time is at most `(n_k − n₀)·τ₀` | `layered_time_le` | PROVED |
+| With uniform cost `τ` per relationship, nested layers of sizes `n₀ ≤ … ≤ n_k` need `(n_k − n₀)·τ`: nesting alone does not relax the budget | `layered_time_uniform` | ILLUSTRATION (telescoping) |
+| If every layer's relationships cost at least `τ₀`, the layered time is at least `(n_k − n₀)·τ₀`, so the society is no larger than the uniform threshold | `layered_time_ge` | ILLUSTRATION (telescoping) |
+| If they cost at most `τ₀`, the layered time is at most `(n_k − n₀)·τ₀` | `layered_time_le` | ILLUSTRATION (telescoping) |
 | Real human groups split at this threshold | — | THESIS (the formula holds under the stated assumptions; their empirical adequacy is not claimed) |
 
 ---
@@ -174,6 +184,7 @@ Scientific Reports **3**, 1950 [verify]. Neither states the formula below.
   * The structural-demographic iff theorems (overproduction, fiscal crisis) are proved at
     carrying capacity. From an arbitrary start below capacity only the sufficient directions
     hold, and the doc says why the converses fail.
-  * No cycle theorem is claimed. What is proved is the negative: without feedback the
-    equations have no periodic orbit at capacity other than a fixed point.
+  * No cycle theorem is claimed. What is proved is the negative: for `0 < r ≤ 1` and
+    `0 < δ < 1`, without feedback the equations have no periodic orbit other than a fixed
+    point. `r > 1` is not covered.
 * Multilevel selection is proved for linear zero-sum competition only.

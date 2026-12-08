@@ -14,8 +14,9 @@ Structural-demographic theory relates long swings in agrarian states to populati
 elite numbers and state finances:
 
 * J. A. Goldstone (1991), *Revolution and Rebellion in the Early Modern World*, University of
-  California Press [verify edition].
-* P. Turchin and S. A. Nefedov (2009), *Secular Cycles*, Princeton University Press [verify].
+  California Press (reissued by Routledge 2016, doi `10.4324/9781315408620`).
+* P. Turchin and S. A. Nefedov (2009), *Secular Cycles*, Princeton University Press,
+  doi `10.1515/9781400830688`.
 * P. Turchin (2003; 2018 edition doi `10.23943/princeton/9780691180779.001.0001`),
   *Historical Dynamics: Why States Rise and Fall*, Princeton University Press.
 
@@ -46,17 +47,21 @@ The state is not an agent here.
 5. **Fiscal crisis** (`fiscal_crisis_iff`): from a non-negative reserve and elites at or
    below `E*`, the reserve eventually goes negative if and only if `τ · δ < σ · μ`: the
    equilibrium elite stipend bill exceeds what the population at capacity yields in revenue.
-6. **No cycle from these equations alone** (`periodic_at_capacity_is_fixed`): at carrying
-   capacity every periodic orbit is a fixed point. A secular cycle therefore needs a
-   feedback from the fiscal ledger (or from elite numbers) back onto population and elites,
-   which this model does not contain. That cycles arise from such a feedback is THESIS here.
+6. **No cycle from these equations alone, for `0 < r ≤ 1`** (`periodic_at_capacity_is_fixed`,
+   `periodic_below_capacity_is_fixed`): with `0 < r ≤ 1`, `0 < δ < 1` and
+   `0 < pop₀ ≤ K`, every periodic orbit is a fixed point. In that regime a secular cycle
+   would need a feedback from the fiscal ledger (or from elite numbers) back onto population
+   and elites, which this model does not contain. Larger growth rates (`r > 1`, where the
+   discrete logistic step can itself oscillate) are not covered. That cycles arise from such
+   a feedback is THESIS here.
 7. **From any start below capacity** (`tendsto_affine_recursion`, `elite_orbit_tendsto`,
    `fiscal_crisis_of_imbalance`, `elite_overproduction_eventually`): with `0 < r ≤ 1`,
    `0 < δ < 1` and `0 < pop₀ ≤ K`, elite numbers converge to `E*`; `τ · δ < σ · μ` forces a
    fiscal crisis whatever the initial reserve and elite numbers; and `θ < μ/δ` forces the
    elite share above `θ` from some time on. Only these sufficient directions hold in
-   general: below capacity the elite share can exceed `μ/δ` transiently, and revenue can
-   fall short of stipends transiently even when `τ · δ ≥ σ · μ`.
+   general: below capacity the elite share can exceed `μ/δ`
+   (`share_above_ratio_below_capacity`), and the reserve can fall even when `τ · δ ≥ σ · μ`
+   (`deficit_despite_balance_example`, ILLUSTRATION).
 -/
 
 namespace Unification.Anthro.SocialStructure.StructuralDemographic
@@ -473,6 +478,45 @@ theorem elite_overproduction_eventually (hK : 0 < p.K) (hr0 : 0 < p.r) (hr1 : p.
     exact (elite_orbit_tendsto hK hr0 hr1 hδ0 hδ1 h0 hK0).div
       (pop_orbit_tendsto p hK hr0 hr1 x₀ h0 hK0) hK.ne'
   exact eventually_atTop.mp (hlim.eventually (lt_mem_nhds hθ))
+
+/-- **No cycle below capacity.** With `0 < r ≤ 1`, `0 < δ < 1` and `0 < pop₀ ≤ K`, every
+periodic orbit is a fixed point. -/
+theorem periodic_below_capacity_is_fixed (hK : 0 < p.K) (hr0 : 0 < p.r) (hr1 : p.r ≤ 1)
+    (hδ0 : 0 < p.δ) (hδ1 : p.δ < 1) (h0 : 0 < x₀.pop) (hK0 : x₀.pop ≤ p.K) {P : ℕ}
+    (hP : 0 < P) (hper : orbit p x₀ P = x₀) : step p x₀ = x₀ := by
+  obtain ⟨hmono, -⟩ := pop_orbit_mono p hK hr0.le hr1 x₀ h0.le hK0
+  have h1 : (orbit p x₀ 1).pop ≤ (orbit p x₀ P).pop := hmono hP
+  rw [hper] at h1
+  have h1' : x₀.pop ≤ (orbit p x₀ 1).pop := hmono (Nat.zero_le 1)
+  have hfix : (orbit p x₀ 1).pop = x₀.pop := le_antisymm h1 h1'
+  simp only [orbit_succ, orbit_zero, step] at hfix
+  have hz : p.r * x₀.pop * (1 - x₀.pop / p.K) = 0 := by linarith
+  have hpK : x₀.pop = p.K := by
+    rcases mul_eq_zero.mp hz with h | h
+    · exact absurd h (mul_pos hr0 h0).ne'
+    · have : x₀.pop / p.K = 1 := by linarith
+      rwa [div_eq_one_iff_eq hK.ne'] at this
+  exact periodic_at_capacity_is_fixed hK hδ0 hδ1 hpK hP hper
+
+/-- Below capacity the elite share can exceed `μ/δ`: at time zero, with `elite₀ = E*` and
+`0 < pop₀ < K`. This is why the overproduction iff is stated only at capacity. -/
+theorem share_above_ratio_below_capacity (hδ0 : 0 < p.δ) (hμ : 0 < p.μ)
+    (h0 : 0 < x₀.pop) (hlt : x₀.pop < p.K) (hE : x₀.elite = eliteStar p) :
+    p.μ / p.δ < x₀.elite / x₀.pop := by
+  rw [hE, eliteStar, lt_div_iff₀ h0]
+  have : p.μ / p.δ * x₀.pop < p.μ / p.δ * p.K := mul_lt_mul_of_pos_left hlt (by positivity)
+  have heq : p.μ / p.δ * p.K = p.μ * p.K / p.δ := by ring
+  linarith
+
+/-- ILLUSTRATION. With `r = K = μ = 1`, `δ = 1/2`, `τ = 4`, `σ = 1` (so `τ · δ = 2 ≥ 1 = σ · μ`)
+and a start with few commoners and many elites (`pop₀ = 1/10`, `elite₀ = 2`, `fisc₀ = 0`),
+the reserve is negative after one step. -/
+theorem deficit_despite_balance_example :
+    let p : Params := ⟨1, 1, 1, 1 / 2, 4, 1⟩
+    let x₀ : State := ⟨1 / 10, 2, 0⟩
+    p.σ * p.μ ≤ p.τ * p.δ ∧ (orbit p x₀ 1).fisc < 0 := by
+  simp only [orbit_succ, orbit_zero, step]
+  norm_num
 
 end General
 

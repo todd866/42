@@ -16,8 +16,9 @@ trait sits above or below the population mean trait,
 
 The competition term is zero-sum across the population: what one group gains another
 loses. This is the difference from a public-goods model, where the group benefit adds to
-mean fitness. `β` is the strength of between-group competition (the group-level slope of
-fitness on group-mean trait, net of the individual cost). Individuals are the bearers of
+mean fitness. `β` is the strength of between-group competition: the slope of an
+individual's fitness on its group's mean trait. Group-mean fitness then has slope `β - c` on
+group-mean trait, since the individual cost also enters. Individuals are the bearers of
 fitness; a group is a cell of the partition `grp`, not an agent. The linear zero-sum term is
 our model of competition; contest functions with other shapes are not covered.
 
@@ -38,9 +39,13 @@ estimates.
 2. **Within every group the trait declines** (`within_group_change_eq`,
    `within_group_decline`, `within_group_strict_decline`): with faithful transmission the
    within-group change `W_g · ΔZ_g` equals `-c · Var_g(z)`, so it is `≤ 0` for `c ≥ 0` and
-   `< 0` when `c > 0` and the group varies.
+   `< 0` when `c > 0` and the group varies. When the group's mean fitness `W_g` is positive,
+   the fitness-weighted mean trait of the group's offspring is strictly below the group's
+   mean trait (`within_group_mean_declines`).
 3. **Price decomposition under competition** (`competition_price`):
-   `w̄ · Δz̄ = β · Var_G(Z) - c · Var(z)`.
+   `w̄ · Δz̄ = β · Var_G(Z) - c · Var(z)`. This is upstream `linear_public_goods_price` with
+   the intercept shifted to `w₀ - β · z̄`; the new content of this module is the zero-sum
+   structure (item 1) and the within-group and necessity statements.
 4. **Rises overall iff** (`cooperation_rises_iff`,
    `cooperation_rises_iff_between_exceeds_within`): with `w̄ > 0`, the trait rises overall
    if and only if `c · Var(z) < β · Var_G(Z)`, equivalently
@@ -140,6 +145,21 @@ theorem within_group_strict_decline {s : Finset ι} {grp : ι → γ} {q : ι �
     withinGroupWeightedChange s q (competitionFitness s q grp z w₀ β c) z z grp g < 0 := by
   rw [within_group_change_eq z w₀ β c hQ]
   nlinarith
+
+/-- With `c > 0`, a group of positive weight whose members differ in the trait and whose mean
+fitness `W_g` is positive: the fitness-weighted mean trait of the group's offspring,
+`E_g[w · z] / W_g`, is strictly below the group's mean trait `Z_g`. -/
+theorem within_group_mean_declines {s : Finset ι} {grp : ι → γ} {q : ι → ℝ}
+    (z : ι → ℝ) (w₀ β : ℝ) {c : ℝ} (hc : 0 < c) {g : γ}
+    (hQ : groupWeight s q grp g ≠ 0) (hvar : 0 < withinGroupCov s q grp z z g)
+    (hW : 0 < groupMean s q grp (competitionFitness s q grp z w₀ β c) g) :
+    wMean (groupFiber s grp g) (condWeight s q grp g)
+        (fun i => competitionFitness s q grp z w₀ β c i * z i) /
+      groupMean s q grp (competitionFitness s q grp z w₀ β c) g < groupMean s q grp z g := by
+  have h := within_group_strict_decline z w₀ β hc hQ hvar
+  unfold withinGroupWeightedChange at h
+  rw [div_lt_iff₀ hW]
+  linarith
 
 /-- Price decomposition under between-group competition with faithful transmission:
 `w̄ · Δz̄ = β · Var_G(Z) - c · Var(z)`. -/

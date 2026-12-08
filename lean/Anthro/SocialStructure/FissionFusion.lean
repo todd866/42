@@ -3,7 +3,9 @@ Copyright (c) 2026 Ian Todd. All rights reserved.
 Released under MIT license as described in the file LICENSE.
 -/
 
-import Mathlib
+import Unification.Anthro.Price
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.Order.Floor.Semiring
 
 /-!
 # Fission under a social-time budget
@@ -18,9 +20,10 @@ The time constraint on human relationships is argued in, among others:
 
 * A. Sutcliffe, R. Dunbar, J. Binder, H. Arrow (2012), *Relationships and the social brain:
   integrating psychological and evolutionary perspectives*, British Journal of Psychology
-  **103**(2), 149–168 [verify].
+  **103**(2), 149–168, doi `10.1111/j.2044-8295.2011.02061.x`.
 * G. Miritello, R. Lara, M. Cebrian, E. Moro (2013), *Limited communication capacity
-  unveils strategies for human interaction*, Scientific Reports **3**, 1950 [verify].
+  unveils strategies for human interaction*, Scientific Reports **3**, 1950,
+  doi `10.1038/srep01950`.
 
 Neither source states the formula below; it is our derivation under the stated assumptions
 (every member keeps a relationship with every other member; each relationship needs at least
@@ -40,10 +43,13 @@ Neither source states the formula below; it is our derivation under the stated a
    groups.
 4. **Fusion** (`fusion_iff`): two disjoint groups can merge into one sustainable group if and
    only if their sizes sum to at most the threshold.
-5. **Nesting alone does not relax the budget** (`layered_time_uniform`): if relationships at
-   every layer cost the same `τ`, the time an individual needs over nested layers of sizes
-   `1 = n₀ ≤ n₁ ≤ … ≤ n_k = N` telescopes to `(N - 1) · τ`. Layering can support a larger
-   society only if outer relationships cost less time (`layered_time_le`).
+5. **Nesting alone does not relax the budget** (`layered_time_uniform`, `layered_time_ge`,
+   `layered_time_le`; ILLUSTRATION, elementary telescoping): if relationships at every layer
+   cost the same `τ`, the time an individual needs over nested layers of sizes
+   `1 = n₀ ≤ n₁ ≤ … ≤ n_k = N` telescopes to `(N - 1) · τ`. If every layer's relationships
+   cost at least `τ₀`, the time needed is at least `(N - 1) · τ₀`, so within budget `T` the
+   society is no larger than the uniform threshold; only cheaper outer relationships allow a
+   larger one, and then the time is at most `(N - 1) · τ₀` for the ceiling `τ₀`.
 -/
 
 namespace Unification.Anthro.SocialStructure
@@ -114,10 +120,10 @@ theorem fission_iff {T τ : ℝ} (hT : 0 ≤ T) (hτ : 0 < τ) (s : Finset ι) {
   · intro hcard
     let idx : ι → ℕ := fun i => if h : i ∈ s then (s.equivFin ⟨i, h⟩ : ℕ) else 0
     have hidx_lt : ∀ i ∈ s, idx i < s.card := by
-      intro i hi; simp only [idx, dif_pos hi]; exact (s.equivFin ⟨i, hi⟩).isLt
+      intro i hi; simp only [idx, dite_eq_left hi]; exact (s.equivFin ⟨i, hi⟩).isLt
     have hidx_inj : Set.InjOn idx s := by
       intro i hi i' hi' h
-      simp only [idx, dif_pos (mem_coe.mp hi), dif_pos (mem_coe.mp hi')] at h
+      simp only [idx, dite_eq_left (mem_coe.mp hi), dite_eq_left (mem_coe.mp hi')] at h
       have := s.equivFin.injective (Fin.ext h)
       exact congrArg Subtype.val this
     let f : ι → Fin m := fun i => ⟨min (idx i / n) (m - 1), by omega⟩
@@ -168,6 +174,14 @@ uniform-cost time `(n k - n 0) · τ₀`. -/
 theorem layered_time_le (n : ℕ → ℝ) (hmono : ∀ l, n l ≤ n (l + 1)) (τ : ℕ → ℝ) {τ₀ : ℝ}
     (hτ : ∀ l, τ l ≤ τ₀) (k : ℕ) :
     ∑ l ∈ range k, (n (l + 1) - n l) * τ l ≤ (n k - n 0) * τ₀ := by
+  rw [← layered_time_uniform n τ₀ k]
+  exact sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (hτ l) (sub_nonneg.mpr (hmono l))
+
+/-- **Layers no cheaper than `τ₀`.** If every layer's relationships cost at least `τ₀` and the
+layer sizes are non-decreasing, the time needed is at least `(n k - n 0) · τ₀`. -/
+theorem layered_time_ge (n : ℕ → ℝ) (hmono : ∀ l, n l ≤ n (l + 1)) (τ : ℕ → ℝ) {τ₀ : ℝ}
+    (hτ : ∀ l, τ₀ ≤ τ l) (k : ℕ) :
+    (n k - n 0) * τ₀ ≤ ∑ l ∈ range k, (n (l + 1) - n l) * τ l := by
   rw [← layered_time_uniform n τ₀ k]
   exact sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (hτ l) (sub_nonneg.mpr (hmono l))
 

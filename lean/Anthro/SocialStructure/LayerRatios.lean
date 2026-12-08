@@ -50,7 +50,13 @@ asserted here.
    `log 4 / log 3 ≈ 1.26` times as many levels as ratio 4; the gap in levels is
    `log N · (1 / log 3 − 1 / log 4)`, strictly increasing in `N`; with the same innermost
    unit size, layer `l` is `(4/3) ^ l` times larger under ratio 4.
-5. **Whole-level depth** (`minDepth`, `minDepth_four_le_three`,
+5. **Society-level comparison and satisfiability** (`depth_ratio_le_three_gt_depth_ratio_ge_four`,
+   `depth_eq_predictedDepth`, `twoLevel`, `scalingRatio_twoLevel`, `exact_ratio_witnesses`):
+   on one population of `N > 1`, any chain with all ratios `≤ 3` is strictly deeper than any
+   chain with all ratios `≥ 4`; the predicted depth is the depth of every constant-ratio
+   society; exact constant ratios 3 and 4 are each realised (depth one, on 3 and 4
+   individuals), so the hypotheses above are not vacuous.
+6. **Whole-level depth** (`minDepth`, `minDepth_four_le_three`,
    `minDepth_example_150`): the least whole number of levels whose ratio ceiling `r`
    accommodates `N` is `Nat.clog r N`; ratio 4 never needs more levels than ratio 3, and at
    `N = 150` they need 4 and 5 (ILLUSTRATION).
@@ -194,6 +200,59 @@ theorem predictedSize_ratio_four_three {c : ℝ} (hc : c ≠ 0) (l : ℕ) :
   rw [div_pow, mul_div_mul_left _ _ hc]
 
 end Predictions
+
+section SocietyLevel
+
+/-- **Society-level comparison.** On one population of more than one individual, a chain
+whose mean ratios are all at most 3 has strictly more levels than a chain whose mean ratios
+are all at least 4. -/
+theorem depth_ratio_le_three_gt_depth_ratio_ge_four {s : Finset ι} (hs : s.Nonempty)
+    (hN : 1 < s.card) {a b : ℕ} (M₃ : MultilevelSociety s a) (M₄ : MultilevelSociety s b)
+    (h₃ : ∀ l < a, scalingRatio M₃ l ≤ 3) (h₄ : ∀ l < b, 4 ≤ scalingRatio M₄ l) : b < a := by
+  have hN' : (1 : ℝ) < s.card := by exact_mod_cast hN
+  have ha := depth_ge_log_of_scalingRatio_le hs M₃ (by norm_num) h₃
+  have hb := depth_le_log_of_le_scalingRatio hs M₄ (by norm_num) h₄
+  have hlt : Real.log (s.card : ℝ) / Real.log 4 < Real.log (s.card : ℝ) / Real.log 3 :=
+    predictedDepth_four_lt_three hN'
+  exact_mod_cast lt_of_le_of_lt hb (lt_of_lt_of_le hlt ha)
+
+/-- `predictedDepth r N` is the depth of every constant-ratio-`r` society of size `N`. -/
+theorem depth_eq_predictedDepth {s : Finset ι} (hs : s.Nonempty) {k : ℕ}
+    (M : MultilevelSociety s k) {r : ℝ} (hr1 : 1 < r) (hr : ∀ l < k, scalingRatio M l = r) :
+    (k : ℝ) = predictedDepth r (s.card : ℝ) :=
+  depth_eq_log_div_log_of_const_ratio hs M hr1 hr
+
+/-- The two-level society on `s`: individuals, then the whole population. DEFINITION. -/
+def twoLevel (s : Finset ι) : MultilevelSociety s 1 where
+  level l := if l = 0 then ⊥ else ⊤
+  bot_eq := ite_eq_left rfl
+  top_eq := ite_eq_right one_ne_zero
+  mono l hl := by
+    obtain rfl : l = 0 := Nat.lt_one_iff.mp hl
+    simp
+
+/-- The two-level society's only ratio is the population size. -/
+theorem scalingRatio_twoLevel {s : Finset ι} (hs : s.Nonempty) :
+    scalingRatio (twoLevel s) 0 = s.card := by
+  unfold scalingRatio
+  rw [meanLayerSize_top (k := 1) hs, meanLayerSize_zero hs, div_one]
+
+/-- ILLUSTRATION (the constant-ratio hypotheses are satisfiable): three individuals carry an
+exact ratio-3 chain and four individuals an exact ratio-4 chain, each of depth one. -/
+theorem exact_ratio_witnesses :
+    (∀ l < 1, scalingRatio (twoLevel (Finset.univ : Finset (Fin 3))) l = 3) ∧
+      (∀ l < 1, scalingRatio (twoLevel (Finset.univ : Finset (Fin 4))) l = 4) := by
+  constructor
+  · intro l hl
+    obtain rfl : l = 0 := Nat.lt_one_iff.mp hl
+    rw [scalingRatio_twoLevel Finset.univ_nonempty]
+    simp
+  · intro l hl
+    obtain rfl : l = 0 := Nat.lt_one_iff.mp hl
+    rw [scalingRatio_twoLevel Finset.univ_nonempty]
+    simp
+
+end SocietyLevel
 
 section WholeLevels
 
