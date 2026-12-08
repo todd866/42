@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Anthro.LifeHistory.EulerLotka
+import Anthro.LifeHistory.Grandmother
 import Anthro.LifeHistory.Hamilton
 import Anthro.LifeHistory.SexRatio
 
