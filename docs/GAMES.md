@@ -1,0 +1,110 @@
+# Game theory of signalling and stability (`Signalling.Games.*`)
+
+Lean library: `lean/Signalling/Games/`, aggregator `lean/Signalling/Games.lean`, namespace
+`Unification.Signalling.GameTheory.*`. It builds on the upstream `Games` library from
+`nine-fourths` (`Games.Core`: mixed strategies, symmetric games, symmetric Nash; `Games.Replicator`:
+`IsESS`, `ReplicatorTrajectory`, `ess_invasion_barrier`) and on
+`Unification.Signalling.SelfOpaque`.
+
+Classical results are BRIDGE results: they are stated faithfully and proved in Lean where the
+label says PROVED. The owner's reading (high-dimensional individuals who see only
+low-dimensional records of each other) is attached only where a theorem carries it; elsewhere it
+is labelled THESIS.
+
+Labels: PROVED (the Lean statement is the claim) / PROVED-WEAKER (what is missing is stated) /
+CONDITIONAL (premises listed) / DEFINITION / ILLUSTRATION / NAMED PREMISE / THESIS.
+
+Every module ends in `#print axioms` lines; all listed theorems depend only on `propext`,
+`Classical.choice` and `Quot.sound`.
+
+## 1. Evolutionary stability (`Signalling.Games.ESS`)
+
+Sources: J. Maynard Smith & G. R. Price, *The logic of animal conflict*, Nature 246 (1973), 15–18
+[verify: exact form of the two ESS conditions there]; J. Maynard Smith, *Evolution and the Theory
+of Games*, Cambridge University Press (1982), Hawk–Dove [verify: chapter]; J. W. Weibull,
+*Evolutionary Game Theory*, MIT Press (1995), equivalence of the two definitions [verify:
+proposition number].
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Games.Replicator.IsESS` (upstream) | ESS in two-condition form: symmetric Nash, plus `u(x,x) < u(x*,x)` for every distinct alternative best reply `x`. | DEFINITION |
+| `IsESS.nash` (upstream field) | Projecting the Nash field of `IsESS`. This is not the theorem "every ESS is Nash"; see below. | DEFINITION |
+| `IsUninvadable` | Population definition: against every distinct mutant `y` there is a barrier `ε₀ > 0` such that for all shares `ε ∈ (0, ε₀)`, the resident earns strictly more than `y` in the population `(1-ε)x* + εy`. | DEFINITION |
+| `expectedPayoff_convexMix` | Payoff against a post-entry population is affine in the mutant share. | PROVED |
+| `isUninvadable_isSymmetricNash` | Every uninvadable strategy is a symmetric Nash equilibrium (derived from the barrier, not assumed). | PROVED |
+| `isESS_iff_isUninvadable` | The two-condition ESS and the population definition are equivalent. (The forward direction is upstream `ess_invasion_barrier`.) | PROVED |
+| `isESS_isSymmetricNash` | Every ESS is a symmetric Nash equilibrium, proved through `IsUninvadable`. | PROVED |
+| `notESS_of_alternative_best_reply` | A symmetric Nash strategy is not an ESS if a distinct alternative best reply does at least as well against itself as the resident does against it. | PROVED |
+| `weakGame` | The symmetric game with payoffs `[[0,0],[0,1]]`. | DEFINITION |
+| `nash_not_ess` | The converse fails: in `weakGame` the first pure strategy is a symmetric Nash equilibrium and not an ESS. (Upstream `cyclicRPS_divergent_not_isESS` with `cyclicRPS_center_isSymmetricNash` gives a second, interior example.) | PROVED |
+| `hawkDove V C` | Hawk–Dove: two individuals contest a resource of value `V`; two Hawks split it and risk injury cost `C`. Payoffs `(V-C)/2, V; 0, V/2`. | DEFINITION |
+| `mixedHawk V C` | Play Hawk with probability `V/C`. | DEFINITION |
+| `hawkDove_gap` | `u(p,q) - u(r,q) = (p_H - r_H)(V - q_H C)/2`. | PROVED |
+| `hawkDove_isESS` | For `0 < V < C`, `mixedHawk V C` is an ESS. | PROVED |
+| `hawkDove_isSymmetricNash_iff` | For `0 < V < C`, the only symmetric Nash equilibrium is `mixedHawk V C`. | PROVED |
+| `hawkDove_isESS_iff` | For `0 < V < C`, Hawk–Dove has exactly one ESS, `mixedHawk V C`. | PROVED |
+
+## 2. Lewis signalling games (`Signalling.Games.Lewis`)
+
+Sources: D. Lewis, *Convention: A Philosophical Study*, Harvard University Press (1969);
+B. Skyrms, *Signals: Evolution, Learning, and Information*, Oxford University Press (2010)
+[verify: the strict-Nash characterisation as stated there]; K. Wärneryd, *Cheap talk,
+coordination, and evolutionary stability*, Games and Economic Behavior 5 (1993), 532–546 [verify].
+
+`n` states (prior with full support), `n` signals, `n` acts; both individuals receive 1 when the
+act matches the state. Profiles are pure. A strict Nash equilibrium in mixed strategies is
+necessarily pure, and for pure profiles strictness against pure and against mixed deviations
+coincide; that standard reduction is not formalised.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `payoff`, `IsSignallingSystem`, `IsNash`, `IsStrictNash` | Common payoff `∑ p(s)[g(f s) = s]`; signalling system `g ∘ f = id`; Nash and strict Nash for pure profiles. | DEFINITION |
+| `payoff_signalling`, `payoff_lt_total` | A signalling system earns the full prior mass; a profile that misses a state earns strictly less. | PROVED |
+| `isStrictNash_iff_isSignallingSystem` | With a full-support prior, a pure profile is a strict Nash equilibrium iff it is a signalling system. | PROVED |
+| `pooling_nash_not_strict` | For `n ≥ 2` with the uniform prior, "always send signal 0, always take act 0" is a Nash equilibrium that is not a signalling system (so not strict). | ILLUSTRATION |
+
+## 3. Crawford–Sobel, uniform-quadratic case (`Signalling.Games.CrawfordSobel`)
+
+Source: V. P. Crawford & J. Sobel, *Strategic information transmission*, Econometrica 50 (1982),
+1431–1451, the uniform-quadratic example and the formula `N(b) = ⌈-1/2 + (1/2)(1 + 2/b)^{1/2}⌉`
+[verify: section number]. The condition was derived in Lean from boundary indifference, not
+recalled: `2N(N-1)b < 1`.
+
+State `θ ~ U[0,1]`; receiver loss `(y-θ)²`; sender loss `(y-θ-b)²`, bias `b > 0`.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `mid`, `IsPartitionEq b N a` | Boundaries `0 = a₀ < … < a_N = 1`; receiver answers interval `i` with its midpoint; every type in interval `i` weakly prefers the action of `i` to that of every other interval. | DEFINITION |
+| `integral_sq_loss`, `receiver_midpoint_optimal` | On `[l, r]`, `∫(y-θ)² = ∫(m-θ)² + (r-l)(y-m)²`: the midpoint is the receiver's unique best reply. | PROVED |
+| `boundary_arbitrage` | At an interior boundary the boundary type is indifferent, which forces `a_{k+2} - a_{k+1} = a_{k+1} - a_k + 4b`. | PROVED |
+| `boundary_closed_form` | `a_k = k a₁ + 2k(k-1)b` for `k ≤ N`. | PROVED |
+| `partitionEq_condition` | A partition equilibrium with `N ≥ 1` intervals forces `2N(N-1)b < 1`. | PROVED |
+| `bounds`, `bounds_isPartitionEq` | If `2N(N-1)b < 1`, explicit boundaries form a partition equilibrium with `N` intervals (sender optimality checked for every type, not only boundary types). | PROVED |
+| `partitionEq_exists_iff` | For `b > 0`, `N ≥ 1`: a partition equilibrium with `N` intervals exists iff `2N(N-1)b < 1`. | PROVED |
+| `feasible_iff_lt_root` | `2N(N-1)b < 1 ↔ N < (1 + √(1 + 2/b))/2`. | PROVED |
+| `maxIntervals b` | `⌈(√(1 + 2/b) - 1)/2⌉₊`, the source's `N(b)`. | DEFINITION |
+| `partitionEq_exists_iff_le_max` | The feasible `N ≥ 1` are exactly `N ≤ maxIntervals b`. | PROVED |
+| `one_le_maxIntervals`, `maxIntervals_antitone` | At least one interval is always feasible; a larger bias never permits more intervals. | PROVED |
+| (not formalised) | Crawford–Sobel Theorem 1: every equilibrium is partitional. The theorems above quantify over partition profiles. | NAMED PREMISE (not used) |
+| (reading) | The message space the bias permits is a finite record of a richer state; its resolution is set by the conflict of interest, not by the size of the state space. | THESIS |
+
+## 4. Repeated prisoner's dilemma (`Signalling.Games.GrimTrigger`)
+
+Sources: J. W. Friedman, *A non-cooperative equilibrium for supergames*, Review of Economic
+Studies 38 (1971), 1–12 [verify]; R. Axelrod, *The Evolution of Cooperation*, Basic Books (1984)
+[verify].
+
+Strategies are arbitrary maps from finite histories to actions; subgames are indexed by
+histories. Payoffs `S < P < R < T`, discount `0 ≤ δ < 1`. The proof does not assume the one-shot
+deviation principle.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `disc`, `Act`, `u`, `Hist`, `Strat`, `Clean`, `grim`, `hist`, `play`, `V₀`, `V₁`, `IsSPE` | Discounted sums; stage game; histories; strategies; grim trigger; continuation path and payoffs; subgame perfection (after every history, no individual gains by any strategy switch). | DEFINITION |
+| `disc_split`, `disc_mono`, `disc_const` | Discounted-sum algebra. | PROVED |
+| `first_defection_bound` | A path paying `R` before period `k`, `T` at `k` and at most `P` after is worth at most `R/(1-δ)` when `T - R ≤ δ(T - P)`. | PROVED |
+| `grim_value` | Grim against grim pays `R/(1-δ)` after a clean history and `P/(1-δ)` after a dirty one. | PROVED |
+| `no_profitable_deviation₀` | If `T - R ≤ δ(T - P)` and `S ≤ P`, no strategy of individual 0 beats grim trigger against grim trigger after any history. | PROVED |
+| `alwaysDefect_value` | "Always defect" against grim from the empty history earns `T + δP/(1-δ)`. | PROVED |
+| `swapH`, `hist_swap`, `V₁_eq_V₀_swap` | Individual 1's deviation problem is individual 0's in the mirrored record. | PROVED |
+| `grim_isSPE_iff` | Grim trigger against grim trigger is a subgame-perfect equilibrium iff `(T - R)/(T - P) ≤ δ`. | PROVED |

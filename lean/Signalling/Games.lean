@@ -1,0 +1,17 @@
+/-
+Copyright (c) 2026 Ian Todd. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+-/
+
+import Signalling.Games.ESS
+import Signalling.Games.Lewis
+import Signalling.Games.CrawfordSobel
+import Signalling.Games.GrimTrigger
+
+/-!
+# Game theory of signalling and stability
+
+Classical results (evolutionary stability, Lewis signalling, Crawford–Sobel cheap talk, the
+repeated prisoner's dilemma, alternating-offers bargaining, replicator dynamics) stated and
+proved over the upstream `Games` library. See `docs/GAMES.md` for the claim table.
+-/
