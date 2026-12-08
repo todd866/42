@@ -190,3 +190,19 @@ Mathematical Monthly* 88(7), 485–494; A. E. Roth (1982), "The economics of mat
 incentives", *Mathematics of Operations Research* 7(4), 617–628; D. Gale and M. Sotomayor (1985), "Some
 remarks on the stable matching problem", *Discrete Applied Mathematics* 11(3), 223–232. Prior art: none
 found for proposer strategy-proofness in Lean in searches on 9 Dec 2026 [verify].
+
+## 7. Social choice: May's theorem (`FortyTwo.Economics.May`)
+
+Setting. Finitely many voters, two alternatives; each vote and the social verdict is `+1`, `0` or `-1`
+(`SignType`). `F` is a total function on all profiles (May's decisiveness).
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Anonymous`, `Neutral`, `PositivelyResponsive`, `majority`, `count` | Invariance under permuting voters; reversing all votes reverses the verdict; a non-negative verdict becomes `+1` when votes move up; majority = sign of the vote total; number of voters casting a vote. | DEFINITION | May (1952) |
+| `exists_perm_of_count_eq` | Profiles with equal vote counts differ by a permutation of voters. | PROVED (helper) | |
+| `may_theorem` | A group decision function is anonymous, neutral and positively responsive iff it is majority rule. | PROVED | May (1952) |
+
+Source: K. O. May (1952), "A set of independent necessary and sufficient conditions for simple majority
+decision", *Econometrica* 20(4), 680–684. Prior art: listed in Mathlib's `docs/1000.yaml` without a
+formalisation; none found in searches on 9 Dec 2026. Independence of the three conditions (May's
+"independent") is not formalised.
