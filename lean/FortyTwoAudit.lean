@@ -23,6 +23,7 @@ run_cmd do
     `Anthro.LifeHistory,
     `Anthro.LifeHistory.DualInheritance,
     `Anthro.LifeHistory.EulerLotka,
+    `Anthro.LifeHistory.ForceOfSelection,
     `Anthro.LifeHistory.Grandmother,
     `Anthro.LifeHistory.Hamilton,
     `Anthro.LifeHistory.SexRatio,
