@@ -13,6 +13,9 @@ import Signalling.Games.SelfForecast
 import Signalling.Games.ZeroSumCycles
 import Signalling.Games.Exploitable
 import Signalling.Games.CostlySignals
+import Signalling.Games.CooperationRules
+import Signalling.Games.NetworkReciprocity
+import Signalling.Games.GroupSelection
 
 /-!
 # Game theory of signalling and stability
