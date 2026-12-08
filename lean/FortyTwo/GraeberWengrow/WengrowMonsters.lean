@@ -37,9 +37,10 @@ product-space repertoire `ModularSign k m` and the pigeonhole capacity theorems 
 ## Declarations and Epistemic Roles
 
 * **Modular part-grammar (`ModularSign`, `naturalForms`, `IsComposite`, `compositeForms`)**:
-  `DEFINITION` of a `k`-slot × `m`-template product repertoire (`Fin k → Fin m`).
+  `DEFINITION` of a `k`-slot × `m`-template product repertoire (`Fin k → Fin m`), with
+  `modular_space_card_eq_pow` (`ILLUSTRATION`: one-step `simp` unpacking `Fintype.card (Fin k → Fin m) = m ^ k`).
 * **Combinatorial capacity & forced composites** (`PROVED` for our `ModularSign k m` model):
-  * `naturalForm_injective`, `natural_forms_card_eq`, `modular_space_card_eq_pow`,
+  * `naturalForm_injective`, `natural_forms_card_eq`,
     `isComposite_iff_not_mem_naturalForms`, `compositeForms_eq_sdiff`,
     `composites_card_eq`, `composites_strictly_exceed_natural` — for `k ≥ 1`, natural
     whole-body forms number `m`, modular signs number `m ^ k`, and strictly composite forms
@@ -104,8 +105,8 @@ theorem natural_forms_card_eq {k m : ℕ} (hk : 1 ≤ k) :
   rw [Finset.card_image_of_injective _ (naturalForm_injective hk), Finset.card_univ,
     Fintype.card_fin]
 
-/-- **PROVED:** The full modular recombined sign space `ModularSign k m` has cardinality
-`m ^ k`. -/
+/-- **ILLUSTRATION (definitional unpacking):** The full modular recombined sign space
+`ModularSign k m` (`Fin k → Fin m`) has cardinality `m ^ k`. -/
 theorem modular_space_card_eq_pow (k m : ℕ) :
     Fintype.card (ModularSign k m) = m ^ k := by
   simp [ModularSign, Fintype.card_fin]

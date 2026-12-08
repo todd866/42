@@ -50,9 +50,10 @@ formal models of them, not theorems stated in the book:
     `HierarchyLedger.hierarchy_precedent_monotone` (`DEFINITION` / `ILLUSTRATION`): monotone
     precedent counter illustrating non-cancelling custom accumulation.
 * **Proved theorems**:
-  * `exchange_and_hierarchy_record_logics_incompatible` (`PROVED`): no record algebra
-    `(R, op, zero)` with a nonnegative weight can simultaneously satisfy universal
-    right-cancellation and weight-monotonicity whenever a nonzero-weight element exists.
+  * `right_reducibility_to_zero_incompatible_with_monotone_weight` (`PROVED`): no record algebra
+    `(R, op, zero)` with a nonnegative weight (`weight zero = 0`) can simultaneously satisfy
+    universal right-reducibility to zero (`∀ r, ∃ δ, op r δ = zero`) and weight-monotonicity
+    whenever a positive-weight element exists.
   * `quantification_merges_distinct_obligations` (`PROVED`): in our linear-functional model
     `quantifyDebt` over `d ≥ 2` obligation dimensions, every scalar pricing vector merges two
     distinct obligations.
@@ -65,8 +66,9 @@ formal models of them, not theorems stated in the book:
   * `CoerciveDebtGame.debt_enforcement_is_negative_sum`,
     `CoerciveDebtGame.coercive_debt_spe_repayment`,
     `CoerciveDebtGame.without_coercion_debtor_prefers_default` (`CONDITIONAL` on
-    `CoerciveDebtGame`): subgame-perfect equilibrium characterisation of repayment vs default
-    and negative-sum enforcement.
+    `CoerciveDebtGame`): negative-sum enforcement, unique SPE `(.repay, .enforce)` under
+    credible coercion, and strict debtor dominance of `default` over `repay` when
+    `recovery = 0`, `violenceHarm = 0`, and `0 < claim`.
 -/
 
 namespace FortyTwo.GraeberWengrow.Debt
@@ -184,10 +186,8 @@ theorem exchange_closure_exists [DecidableEq α] (L : ExchangeLedger α) {a b : 
     rw [L.skew b a]
     ring
 
-/-- **ILLUSTRATION (global cancellation in `ExchangeLedger`):**
-every exchange ledger has an additive inverse `L.neg` cancelling every pair back to `zero`,
-instantiating the universal-cancellation axiom in
-`exchange_and_hierarchy_record_logics_incompatible`. -/
+/-- **ILLUSTRATION (global closure in `ExchangeLedger`):**
+every exchange ledger has an additive inverse `L.neg` reducing every pair back to `zero`. -/
 theorem exchange_total_closure_exists (L : ExchangeLedger α) :
     ∃ C : ExchangeLedger α, ∀ a b, (L.add C).bal a b = (ExchangeLedger.zero : ExchangeLedger α).bal a b := by
   refine ⟨L.neg, fun a b => ?_⟩
@@ -240,8 +240,7 @@ def addPrecedent [DecidableEq α] (H : HierarchyLedger α) (a b : α) : Hierarch
 def IsCustomary (H : HierarchyLedger α) (k : ℕ) (a b : α) : Prop :=
   k ≤ H.precedents a b
 
-/-- **ILLUSTRATION:** `addPrecedent` satisfies the weight-monotonicity axiom used in
-`exchange_and_hierarchy_record_logics_incompatible`. -/
+/-- **ILLUSTRATION:** `addPrecedent` never decreases any entry `H.precedents x y`. -/
 theorem hierarchy_precedent_monotone [DecidableEq α] (H : HierarchyLedger α)
     (a b x y : α) :
     H.precedents x y ≤ (H.addPrecedent a b).precedents x y := by
@@ -250,25 +249,22 @@ theorem hierarchy_precedent_monotone [DecidableEq α] (H : HierarchyLedger α)
 
 end HierarchyLedger
 
-/-! ### 1D. Structural Incompatibility of Cancellation and Monotone Weight -/
+/-! ### 1D. Structural Incompatibility of Right-Reducibility to Zero and Monotone Weight -/
 
-/-- **PROVED (Algebraic incompatibility of cancellation and monotone weight):**
-No record algebra `(R, op, zero)` equipped with a nonnegative weight `weight : R → ℕ` can
-simultaneously satisfy:
-1. universal right-cancellation (`∀ r, ∃ δ, op r δ = zero`) with `weight zero = 0`, and
+/-- **PROVED (Incompatibility of right-reducibility to zero and monotone weight):**
+No record algebra `(R, op, zero)` equipped with a nonnegative weight `weight : R → ℕ` with
+`weight zero = 0` can simultaneously satisfy:
+1. universal right-reducibility to zero (`∀ r, ∃ δ, op r δ = zero`), and
 2. weight monotonicity (`∀ r δ, weight r ≤ weight (op r δ)`)
-whenever a nontrivial positive-weight record exists (`∃ r, 0 < weight r`).
-
-This is our formalisation of the structural incompatibility between exchange cancellation
-and monotone precedent accumulation (Graeber 2011, Ch. 5, pp. 106–112). -/
-theorem exchange_and_hierarchy_record_logics_incompatible {R : Type*}
+whenever a positive-weight record exists (`∃ r, 0 < weight r`). -/
+theorem right_reducibility_to_zero_incompatible_with_monotone_weight {R : Type*}
     (op : R → R → R) (zero : R) (weight : R → ℕ)
     (hzero : weight zero = 0)
-    (hcancel : ∀ r : R, ∃ δ : R, op r δ = zero)
+    (hred : ∀ r : R, ∃ δ : R, op r δ = zero)
     (hmono : ∀ r δ : R, weight r ≤ weight (op r δ)) :
     ¬ ∃ r : R, 0 < weight r := by
   rintro ⟨r, hr⟩
-  obtain ⟨δ, hδ⟩ := hcancel r
+  obtain ⟨δ, hδ⟩ := hred r
   have hle := hmono r δ
   rw [hδ, hzero] at hle
   omega
@@ -457,12 +453,12 @@ theorem coercive_debt_spe_repayment (g : CoerciveDebtGame)
         simp only [debtorPayoff]
         linarith
 
-/-- **CONDITIONAL (Without coercive recovery or harm, default is the unique SPE for a positive
-claim):**
+/-- **CONDITIONAL (Without coercive recovery or harm, `default` strictly dominates `repay` for
+a positive claim):**
 if `0 < claim` and enforcement imposes neither seizure nor harm (`recovery = 0`,
-`violenceHarm = 0`), then for any Stage-2 creditor response `c`, `default` strictly dominates
-`repay` for the debtor (note: this theorem concerns the payoff game `CoerciveDebtGame` and does
-not invoke `quantifyDebt`). -/
+`violenceHarm = 0`), then for every Stage-2 creditor response `c`, `default` yields a strictly
+higher debtor payoff than `repay` (note: this is a strict-dominance statement for the debtor in
+`CoerciveDebtGame`, not a unique-SPE claim, and does not invoke `quantifyDebt`). -/
 theorem without_coercion_debtor_prefers_default (g : CoerciveDebtGame)
     (hclaim : 0 < g.claim) (hrec : g.recovery = 0) (hharm : g.violenceHarm = 0)
     (c : CreditorResponse) :

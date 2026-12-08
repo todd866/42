@@ -66,17 +66,17 @@ in the books:
     only — counting three booleans is not presented as a proved theorem).
 * **Schismogenesis with explicit ecological baseline (`TraitCode`, `polityUtility`)**:
   * `TraitCode`, `codeDist`, `schismStep`, `antithesis`, `schismPrefix`, `polityUtility`
-    (`DEFINITION`).
+    (`DEFINITION`); `codeDist_self` (`ILLUSTRATION`: definitional unpacking `codeDist a a = 0`).
   * `schismogenesis_strictly_increases_distance`, `codeDist_antithesis`,
     `schismogenesis_reaches_antithesis` (`PROVED`): combinatorial Hamming-distance theorems
     for trait-flipping schismogenesis.
   * `same_ecology_schismogenesis_phase_transition` (`CONDITIONAL` on our additive
     ecology-vs-schismogenesis utility model `polityUtility`): when two polities share the same
-    ecology `e : Ecology` with ecological baseline `ecoBaseline e` and society `A` adopts
-    `ecoBaseline e`, ecological pressure (`schismW < ecoW`) uniquely selects convergence to
-    `ecoBaseline e` (`codeDist = 0`), whereas stronger schismogenic differentiation
-    (`ecoW < schismW`) uniquely selects `antithesis (ecoBaseline e)` (`codeDist = n`) despite
-    identical ecology `e`.
+    ecology `e : Ecology` with ecological baseline `a := ecoBaseline e` and society `A` adopts
+    `a`, ecological pressure (`schismW < ecoW`) yields `codeDist a a = 0` and uniquely selects
+    convergence to `a`, whereas stronger schismogenic differentiation (`ecoW < schismW`) yields
+    `codeDist a (antithesis a) = n` and uniquely selects `antithesis a` despite identical
+    ecology `e`.
 -/
 
 namespace FortyTwo.GraeberWengrow.DawnOfEverything
@@ -221,9 +221,7 @@ theorem absorbing_singleton_isTrap {step : S → S → Prop} {s : S}
 
 /-- **PROVED (Finite reachability stays inside a one-step trap):**
 if `T` is closed under single `step` transitions (`IsTrap step T`) and `s ∈ T`, then every
-state reachable from `s` in finitely many steps lies in `T`. In our transition-graph model of
-"getting stuck", taking `T = {s | ¬ HasFreedom s}` means recovery requires a transition
-outside `step`. -/
+state reachable from `s` in finitely many steps lies in `T`. -/
 theorem trap_closed_under_reachable {step : S → S → Prop} {T : Set S}
     (htrap : IsTrap step T) {s s' : S} (hs : s ∈ T)
     (hreach : Relation.ReflTransGen step s s') :
@@ -350,7 +348,7 @@ theorem codeDist_antithesis {n : ℕ} (a : TraitCode n) :
     simp
   rw [hfilter, Finset.card_univ, Fintype.card_fin]
 
-/-- **PROVED:** Identical codes have Hamming distance `0`. -/
+/-- **ILLUSTRATION (definitional unpacking):** Identical codes have Hamming distance `0`. -/
 theorem codeDist_self {n : ℕ} (a : TraitCode n) :
     codeDist a a = 0 := by
   unfold codeDist
@@ -431,22 +429,23 @@ private theorem trait_term_eq_eco {ecoW schismW : ℝ} {x b : Bool} :
 /-- **CONDITIONAL (Ecology-vs-schismogenesis phase transition under identical ecology):**
 Suppose two polities inhabit the exact same ecology `e : Ecology` with ecological baseline
 `a := ecoBaseline e`, and society `A` adopts `a`. Under `polityUtility ecoBaseline ecoW schismW e a`:
-1. **Ecological convergence regime (`schismW < ecoW`):** `b = a` (`codeDist a b = 0`) is the
+1. **Ecological convergence regime (`schismW < ecoW`):** `codeDist a a = 0` and `b = a` is the
    unique maximiser over all `b : TraitCode n`.
-2. **Schismogenic divergence regime (`ecoW < schismW`):** `b = antithesis a`
-   (`codeDist a b = n`, strictly positive for `n ≥ 1`) is the unique maximiser over all
-   `b : TraitCode n`, despite both polities sharing the exact same ecology `e` and ecological
-   baseline `ecoBaseline e`. -/
+2. **Schismogenic divergence regime (`ecoW < schismW`):** `codeDist a (antithesis a) = n` and
+   `b = antithesis a` is the unique maximiser over all `b : TraitCode n`, despite both polities
+   sharing the exact same ecology `e` and ecological baseline `ecoBaseline e`. -/
 theorem same_ecology_schismogenesis_phase_transition {Ecology : Type*} {n : ℕ}
     (ecoBaseline : Ecology → TraitCode n) (e : Ecology) (ecoW schismW : ℝ) :
     let a := ecoBaseline e
     (schismW < ecoW →
+      codeDist a a = 0 ∧
       ∀ b : TraitCode n,
         polityUtility ecoBaseline ecoW schismW e a b ≤
           polityUtility ecoBaseline ecoW schismW e a a ∧
         (polityUtility ecoBaseline ecoW schismW e a b =
           polityUtility ecoBaseline ecoW schismW e a a ↔ b = a)) ∧
     (ecoW < schismW →
+      codeDist a (antithesis a) = n ∧
       ∀ b : TraitCode n,
         polityUtility ecoBaseline ecoW schismW e a b ≤
           polityUtility ecoBaseline ecoW schismW e a (antithesis a) ∧
@@ -454,7 +453,8 @@ theorem same_ecology_schismogenesis_phase_transition {Ecology : Type*} {n : ℕ}
           polityUtility ecoBaseline ecoW schismW e a (antithesis a) ↔ b = antithesis a)) := by
   intro a
   constructor
-  · intro hlt b
+  · intro hlt
+    refine ⟨codeDist_self a, fun b => ?_⟩
     have hterm_le : ∀ i : Fin n,
         ((if b i = a i then ecoW else 0) + (if b i ≠ a i then schismW else 0)) ≤
           ((if a i = a i then ecoW else 0) + (if a i ≠ a i then schismW else 0)) := by
@@ -479,7 +479,8 @@ theorem same_ecology_schismogenesis_phase_transition {Ecology : Type*} {n : ℕ}
         polityUtility ecoBaseline ecoW schismW e a a :=
       Finset.sum_lt_sum (fun j _ => hterm_le j) ⟨i, Finset.mem_univ i, hstrict⟩
     linarith
-  · intro hlt b
+  · intro hlt
+    refine ⟨codeDist_antithesis a, fun b => ?_⟩
     have hanti_ne : ∀ i : Fin n, antithesis a i ≠ a i := by
       intro i
       simp [antithesis]
