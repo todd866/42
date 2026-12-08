@@ -29,8 +29,8 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 | `Signalling` | 3 | 104 | 72 | 192 | Resolution-indexed signalling & thermodynamic honesty |
 | `Anthro` | 23 | 1,120 | 465 | 2,308 | Badges, Political Economy (14 modules + Tiers), Religious Law (3 modules), Honour Swarm (4 modules incl. Certified Compression) |
 | `Ethics` | 6 | 242 | 138 | 413 | Modal/deontic SSE, Åqvist E & Carmo–Jones DDL, I/O logic, Gewirth PGC (BSD AFP port), Gödel–Scott ontological proof, `42` bridge |
-| `FortyTwo` | 47 | 2,610 | 643 | 5,895 | Disclosure Alignment, Guardrails, DebtOverride, Corpus (421 records), 22 Literature works + CrossWork, Cross-Tradition Unification, 4 Medicolegal Law modules, 8 Cross-Domain Bridge & Functor modules (6 domains), 5 Structural Catalogue modules |
-| **Total (`42` v0.4.0)** | **79** | **4,076** | **1,318** | **8,808** | **86 `.lean` files (incl. 5 aggregators + 2 audit scripts); standard axioms only, 0 unexpected** |
+| `FortyTwo` | 56 | 2,961 | 736 | 6,756 | Disclosure Alignment, Guardrails, DebtOverride, Corpus (421 records), 22 Literature works + CrossWork, Cross-Tradition Unification, 4 Medicolegal Law modules, 8 Cross-Domain Bridge & Functor modules (6 domains), 5 Structural Catalogue modules, 9 Graeber–Wengrow modules |
+| **Total (`42` v0.4.0)** | **88** | **4,427** | **1,411** | **9,669** | **96 `.lean` files (incl. aggregators + 2 audit scripts); standard axioms only, 0 unexpected** |
 
 ---
 
@@ -44,6 +44,7 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 - `STRUCTURE_CATALOGUE.md` — Structural motif catalogue and opaque-trial matching analysis.
 - `PRIOR_ART.md` — Comparison with Catala, LogiKEy, LegalRuleML, Akoma Ntoso, and Blawx.
 - `docs/LAW_ONTOLOGY.md`, `docs/LAW_ROADMAP.md` — Legal ontology and medicolegal formalisation roadmap.
+- `docs/GRAEBER_WENGROW.md`, `docs/GRAEBER_WENGROW_OVERVIEW.md` — Mathematical anthropology formalisation of David Graeber and David Wengrow's corpus (`FortyTwo.GraeberWengrow.*`), CLAIM → DECLARATION table, and plain-English two-page overview.
 - `data/` — Verified public-domain and openly licensed corpus and guardrail datasets (`guardrails.jsonl` — 24 records; `corpus.jsonl` — 421 records across 13 traditions/corpora and 43 verified sources; `licences.json`; `TANZIL_NOTICE.txt`).
 - `.github/workflows/verify.yml` — Continuous integration building `FortyTwo`, running `FortyTwoAudit.lean`, and running `cargo test --locked --release`.
 
@@ -103,6 +104,7 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 - **Law (`FortyTwo.Law.*`, 4 modules)**: `Medicolegal.Consent` (duty to warn), `Medicolegal.ConsentCode` (consent as a code-forming layer graded by mental state), `Medicolegal.Causation` (two-stage failure-to-warn causation), and `GuardrailBridge` (informed consent as Guardrail Class (ii) disclosure; see [`docs/LAW_ONTOLOGY.md`](docs/LAW_ONTOLOGY.md) and [`docs/LAW_ROADMAP.md`](docs/LAW_ROADMAP.md)).
 - **Cross-Domain Unification (`FortyTwo.Bridge.*`, 8 modules)**: `Schema` (`WholeWithReadouts` and the four-part theorem schema), `Quantum`, `Aviation`, `Ethics`, `Historiography`, `Immune`, `Ageing`, and `Functor` (`WholeMorphism` category and non-trivial transport functors across all six domains; see [`UNIFICATION.md`](UNIFICATION.md)).
 - **Structural Catalogue (`FortyTwo.Catalogue.*`, 5 modules)**: `Structures`, `Matcher`, `OpaqueTrials`, `LiteratureBatch2Trials` (30 certified readings + 6 cross-work discoveries), and `TraditionsBatch2Trials` (19 certified readings + 3 cross-tradition discoveries; see [`STRUCTURE_CATALOGUE.md`](STRUCTURE_CATALOGUE.md), [`LITERATURE.md`](LITERATURE.md), and [`TRADITIONS.md`](TRADITIONS.md)).
+- **Mathematical Anthropology — Graeber & Wengrow (`FortyTwo.GraeberWengrow.*`, 9 modules)**: `Debt` (*Debt*, 2011), `DawnOfEverything` (*The Dawn of Everything*, 2021 & *Eurozine*, 2018), `ValueTheory` (*Toward an Anthropological Theory of Value*, 2001), `UtopiaOfRules` (*The Utopia of Rules*, 2015), `BullshitJobs` (*Bullshit Jobs*, 2018), `OnKings` (*On Kings*, 2017), `AnarchistAnthropology` (*Fragments of an Anarchist Anthropology*, 2004), `WengrowMonsters` (*The Origins of Monsters*, 2014), and `Synthesis` (single cut-obstruction schema with four instantiations, finite model illustrations, and `WholeWithReadouts` bridge; see [`docs/GRAEBER_WENGROW.md`](docs/GRAEBER_WENGROW.md) and [`docs/GRAEBER_WENGROW_OVERVIEW.md`](docs/GRAEBER_WENGROW_OVERVIEW.md)).
 
 ---
 
