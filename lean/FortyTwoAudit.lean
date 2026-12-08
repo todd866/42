@@ -20,6 +20,8 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let exportedModules : Array Name := #[
+    `Anthro.Power,
+    `Anthro.Power.Lanchester,
     `Anthro.SocialStructure,
     `Anthro.SocialStructure.CulturalGroupSelection,
     `Anthro.SocialStructure.FissionFusion,
