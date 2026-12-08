@@ -218,9 +218,15 @@ source is claimed for its exact form.
 |---|---|---|
 | `exploitable` | Finite zero-sum game with equilibrium `(p*, q*)` and value `v`; if every equilibrium has player-1 strategy `p*`, then every `p ≠ p*` has a pure column `j` that is a best reply to `p` (among all mixed replies) and gives `pᵀMeⱼ < v`. | PROVED |
 | `pure_exploitable` | If moreover `p*` is completely mixed and player 1 has at least two actions, the same holds for every pure strategy. | PROVED |
-| `rpsZS`, `rps_col` | Zero-sum RPS as a two-player game; its column payoffs. | DEFINITION |
+| `u₁_eq`, `u₂_eq` | Player 1's payoff is `M`, player 2's is `−M`, in mixed strategies. | PROVED |
+| `ge_of_forall_pure` | A row strategy that earns at least `w` against every pure column earns at least `w` against every mixed column. | PROVED |
+| `rpsZS` | Zero-sum RPS as a two-player zero-sum game. | DEFINITION |
+| `rps_col` | Its column payoffs: `p₁ − p₂`, `p₂ − p₀`, `p₀ − p₁`. | PROVED |
 | `rps_value` | The uniform strategy guarantees `0` and the uniform column holds every row to `0`. | PROVED |
 | `rps_exploitable` | In zero-sum RPS every row strategy other than uniform, in particular every pure one, has a pure reply pushing it strictly below `0`. | PROVED |
+| `rps_nash_center` | (uniform, uniform) is a Nash equilibrium of zero-sum RPS. | PROVED |
+| `rps_nash_unique` | Every Nash equilibrium of zero-sum RPS has player-1 strategy uniform, so the uniqueness hypothesis of `exploitable` is met. | PROVED |
+| `rps_pure_exploitable` | `pure_exploitable` applied to RPS: every pure strategy has a pure best reply holding it strictly below the value. | PROVED |
 | (reading) | A high-dimensional individual whose next action the opponent cannot read off its record is, for that opponent, effectively mixed without randomising; any predictable rule other than the equilibrium mixture is exploitable. The theorem carries the second clause only. | THESIS |
 
 ## 10. Costly signalling: Spence's interval and a Grafen-style condition (`Signalling.Games.CostlySignals`)
@@ -243,7 +249,9 @@ Spence model: types `y_L < y_H`, education `e ≥ 0` at linear cost `c_t e` (`c_
 | `riley_least_cost` | When `c_H ≤ c_L`, `e_H = (y_H − y_L)/c_L` is a separating equilibrium, every separating equilibrium has at least this much education, and it gives the high type its highest separating payoff. The refinement that selects it (Cho–Kreps Intuitive Criterion) is not formalised. | PROVED |
 | `IsHonestEq` | Qualities `0 … k`, benefits `w` strictly increasing, signal cost `c_q · s`; fully revealing signals `s_q ≥ 0`, receiver response in `[w_0, w_k]` equal to `w_q` at `s_q`, no profitable deviation to any `s ≥ 0`. | DEFINITION |
 | `antitone_of_honest` | If an honest equilibrium exists, marginal cost is weakly decreasing in quality. | PROVED |
-| `S`, `S_bounds` | The cumulative least-cost signal and the two inequalities that make every incentive constraint hold. | PROVED |
+| `idx`, `S` | Clamped index into the qualities; cumulative least-cost signal `S m = Σ_{l<m} (w_{l+1} − w_l)/c_l`. | DEFINITION |
+| `idx_mono`, `idx_val` | Clamping is monotone and is the identity below `k`. | PROVED |
+| `S_bounds` | For `i ≤ j`: `w_j − w_i ≤ c_i (S_j − S_i)` and `c_j (S_j − S_i) ≤ w_j − w_i`. | PROVED |
 | `honest_exists_iff` | With `w` strictly increasing and `c > 0`, an honest equilibrium exists iff `c` is weakly decreasing in quality. | PROVED |
 
 What `honest_exists_iff` is not: Grafen's theorem with general cost and benefit functions and
