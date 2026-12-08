@@ -15,8 +15,7 @@ Labels: PROVED (the Lean statement is the claim) / PROVED-WEAKER (what is missin
 CONDITIONAL (premises listed) / DEFINITION / ILLUSTRATION / NAMED PREMISE / THESIS.
 
 Every module ends in `#print axioms` lines for its main declarations; each of those depends only
-on `propext`, `Classical.choice` and `Quot.sound`. The modules are not yet registered in
-`lean/FortyTwoAudit.lean`, whose exhaustive per-module audit is the lead's to extend.
+on `propext`, `Classical.choice` and `Quot.sound`. Every module is listed in `exportedModules` in `lean/FortyTwoAudit.lean`.
 
 ## 1. Evolutionary stability (`Signalling.Games.ESS`)
 
