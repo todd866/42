@@ -20,7 +20,7 @@ the normal type plays `a*`, `μ t` the opponents' belief in the commitment type,
 `q t = μ t + (1 − μ t) r t` their predicted probability of `a*`. Bayes' rule after seeing `a*` gives
 `μ (t+1) = μ t / q t` (`post`).
 
-* `post_pos`, `post_le_one`: beliefs stay in `(0, 1]`.
+* `post_mem`: beliefs stay in `(0, 1]`.
 * `prior_le_prod`: `μ₀ ≤ ∏_{t<T} q t`, since the belief can only grow by the factor `1/q t` and
   never exceeds `1`.
 * `count_bound` (the counting lemma): the number of periods before `T`, for every `T`, in which

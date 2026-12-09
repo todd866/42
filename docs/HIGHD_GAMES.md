@@ -380,11 +380,15 @@ is not.
 | `fightProb`, `postFight`, `postAcc`, `entryPay`, `beta`, `kwFight`, `K` | Fight probability; Bayes posteriors; entrant's payoff; the normal type's mixing; equilibrium fight probability; number of final entry rounds. | DEFINITION |
 | `entryPay_eq` | Entering pays `b − f`, `f` the fight probability. | PROVED |
 | `posterior_acc` | After an accommodation the belief in toughness is `0`; the rest is the chain store of section 16. | BRIDGE |
+| `postFight_ge`, `postFight_one` | After a fight the belief does not fall; if the normal type fights for certain it is unchanged. | PROVED |
 | `fightProb_beta`, `posterior_hits` | If the normal type fights with probability `β(p, q)`, a fight has probability `p/q` and the posterior after it is `q`. | BRIDGE |
 | `beta_lt_one_iff` | The normal type mixes iff `p < q`; with `q = b^(k−1)` it fights early entrants for certain. | PROVED |
-| `deterred_iff` | The entrant stays out iff the belief is at least `b^k`. | BRIDGE |
-| `entry_rounds` | Starting from prior `μ`, entry can occur only in the final `K(μ, b) = ⌈log μ / log b⌉ − 1` rounds, whatever the length of the chain. | BRIDGE |
-| `mimic_pays` | Arithmetic step of the normal type's mimicking incentive: fighting is worth `−1 + a + c > 0` when `a > 1`; the continuation values are premises. | CONDITIONAL |
+| `deterred_iff` | Given the incumbent's equilibrium rule, the entrant stays out iff the belief is at least `b^k`. | CONDITIONAL |
+| `entry_rounds` | Given that rule and starting from prior `μ`, entry can occur only in the final `K(μ, b) = ⌈log μ / log b⌉ − 1` rounds, whatever the length of the chain. | CONDITIONAL |
+| `fights_early` | With at least `K + 2` rounds left, an entrant would be fought for certain. | PROVED |
+| `fight_keeps_deterrence` | Fighting with reputation `p ≥ b^(k−1)` keeps the belief at `p` and deters the next entrant. | PROVED |
+| `accommodate_invites` | After accommodating, the belief is `0` and entry pays every later entrant `b > 0`. | PROVED |
+| `mimic_pays` | Given the continuation values those two results describe, fighting an early entrant pays when `a > 1`. | CONDITIONAL |
 
 ## 18. The Fudenberg–Levine reputation bound (`Signalling.Games.FudenbergLevine`)
 
@@ -404,15 +408,15 @@ any history on which `a*` is always played.
 
 ## 19. The cost of toughness (`Signalling.Games.ToughPartners`)
 
-A partner chooses between a tough individual (leaving the partner `uT`), a fair one (`uF > uT`)
-and its outside option `w`. No adverse-selection result about counterparties is in the `law`
-branch at `f050585`, so the selection result is stated here minimally.
+A partner chooses the best available option among a tough individual (leaving the partner `uT`),
+a fair one (`uF > uT`) and its outside option `w`. A choice model without capacities or matching
+frictions.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
-| `Choice`, `choose` | The partner's best available option, ties against dealing. | DEFINITION |
-| `avoid_tough_if_fair` | With a fair individual available, nobody deals with the tough one. | PROVED |
-| `tough_clients_desperate` | With only the tough one available, a partner deals with it iff `w < uT`. | PROVED |
-| `tough_clientele_subset`, `lost_partner` | The tough one's clients would all deal with a fair one; partners with `uT ≤ w < uF` deal only with the fair one. | PROVED |
-| `tough_mean_outside` | The mean outside option of the tough one's clients is below `uT`. | PROVED |
+| `Choice`, `value`, `Avail`, `IsBest` | Options; what each leaves the partner; availability; best available choice. | DEFINITION |
+| `avoid_tough_if_fair` | With a fair individual available, dealing with the tough one is never best. | PROVED |
+| `tough_best_iff`, `good_options_avoid` | With only the tough one available, dealing with it is best iff `w ≤ uT`; partners with `w > uT` never deal with it. | PROVED |
+| `tough_clientele_subset`, `lost_partner` | The tough one's partners would all deal with a fair one; partners with `uT < w ≤ uF` deal only with the fair one. | PROVED |
+| `tough_mean_outside` | The mean outside option of the tough one's partners is at most `uT`. | PROVED |
 | (reading) | A reputation for fighting is a locked-in strategy: opponents concede, and only partners without alternatives deal with you. | THESIS |
