@@ -34,12 +34,18 @@ does not exceed anyone's display. Measured displays are `min (d i) c` if it form
   when the coalition responds **no** rule that reads the measured displays can recover the
   influence order between two people: two such societies with opposite influence orders produce
   identical measurements.
-* `influence_order_identifiable_without_coalition`: for the same societies, if no coalition forms,
-  comparing measured displays recovers the order exactly. So it is the coalition, not the absence
-  of an influence order, that makes the measure flat.
+* `influence_order_identifiable_iff`: for the same societies, a rule recovering the order from
+  measured displays exists iff the coalition does not respond (without it, comparing displays
+  works). So it is the coalition, not the absence of an influence order, that makes the measure
+  flat. `flat_over_strict_order` gives a concrete flat-display society with a strict influence
+  order.
 
-This is the power-side companion of the life-history statement that a flat measure does not
-imply a flat order.
+The coalition's parameters (`Params`) are tied to the display profile only through `responds`.
+
+This is the power-side companion of the general statement that a flat measure does not imply a
+flat order (`Anthro.Codes.MeasuredFlatness`, announced for the `codes` branch and not present
+there when this file was written); this file adds the coalition-specific iff and the
+identifiability contrast.
 -/
 
 namespace Unification.Anthro.States.FlatPower
@@ -107,15 +113,33 @@ theorem influence_order_not_identifiable {responds : Prop} (hr : responds) (c : 
   rw [hsame] at h1
   exact hf₂ (h2.1 (h1.2 hf₁))
 
-/-- **Without the coalition, the same measurements reveal the order.** If no coalition forms, for
-every society whose displays track influence, comparing measured displays decides `f a < f b`
-correctly. -/
-theorem influence_order_identifiable_without_coalition {responds : Prop} (hr : ¬ responds)
-    (c : ℝ) {d f : ι → ℝ} (htr : Tracks d f) (a b : ι) :
-    shown responds c d a < shown responds c d b ↔ f a < f b := by
-  unfold shown
-  simp only [hr, ↓reduceIte]
-  exact htr a b
+/-- **Identifiability iff no coalition.** For two distinct people `a ≠ b`, a rule reading the
+measured displays that decides `f a < f b` correctly for every society whose displays are at least
+`c` and track influence exists iff the coalition does not respond. -/
+theorem influence_order_identifiable_iff {responds : Prop} (c : ℝ) {a b : ι} (hab : a ≠ b) :
+    (∃ R : (ι → ℝ) → Prop, ∀ d f : ι → ℝ, (∀ i, c ≤ d i) → Tracks d f →
+      (R (shown responds c d) ↔ f a < f b)) ↔ ¬ responds := by
+  constructor
+  · intro h hr
+    exact influence_order_not_identifiable hr c hab h
+  · intro hr
+    refine ⟨fun D => D a < D b, fun d f _ htr => ?_⟩
+    simp only [shown, hr, ↓reduceIte]
+    exact htr a b
+
+/-- **Witness: flat displays over a strict influence order.** When the coalition responds, any
+society with displays at least `c` shows flat displays, whatever its influence order; for example
+one in which `a` has strictly less influence than `b`. -/
+theorem flat_over_strict_order {responds : Prop} (hr : responds) (c : ℝ) {a b : ι}
+    (hab : a ≠ b) :
+    ∃ d f : ι → ℝ, Tracks d f ∧ f a < f b ∧ Flat (shown responds c d) := by
+  classical
+  let f : ι → ℝ := fun i => if i = b then 1 else 0
+  refine ⟨fun i => c + f i, f, fun i j => by constructor <;> intro h <;> linarith,
+    by simp [f, hab], fun i j => ?_⟩
+  have hi : c ≤ c + f i := by simp only [f]; split_ifs <;> linarith
+  have hj : c ≤ c + f j := by simp only [f]; split_ifs <;> linarith
+  simp only [shown, hr, ↓reduceIte, min_eq_right hi, min_eq_right hj]
 
 end Unification.Anthro.States.FlatPower
 

@@ -4,6 +4,9 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
 
 /-!
@@ -23,8 +26,12 @@ doi 10.1007/978-1-4757-5055-3_2 [verify original pagination]).
 * `total_expenditure`: total expenditure is exactly `(n-1)/n · V`.
 * `total_expenditure_strictMono`: it rises strictly with `n`; `total_expenditure_tendsto`: it
   tends to the whole prize.
-* `waste_per_position`: expenditure per position is `(n-1)/n · v`; when aspirants outgrow a fixed
-  number of positions, the effort spent per position rises.
+* `nash_unique`: it is the only symmetric equilibrium, so "exactly `(n-1)/n`" is unambiguous.
+* `waste_per_position`: expenditure per position is `(n-1)/n · v`, rising with `n` (the number of
+  positions `K` cancels).
+* `nash_rent`: each aspirant's equilibrium net rent is `V/n² = K·v/n²`; for fixed `K` it falls
+  as aspirants multiply, so the gap between aspirants and positions shows up in each aspirant's
+  rent, while total waste stays near the whole prize.
 -/
 
 namespace Unification.Anthro.States.EliteContest
@@ -64,6 +71,63 @@ theorem tullock_nash {V : ℝ} (hV : 0 < V) {n : ℕ} (hn : 2 ≤ n) {x : ℝ} (
   have : 0 ≤ (x + (n - 1 : ℝ) * nashEffort V n - (n - 1) * V / n) ^ 2 /
       (x + (n - 1 : ℝ) * nashEffort V n) := div_nonneg (sq_nonneg _) hy.le
   linarith
+
+/-- **Uniqueness.** With `n ≥ 2`, `V > 0`: if `e ≥ 0` each is a symmetric Nash equilibrium (no
+aspirant gains by any `x ≥ 0`), then `e = (n-1)V/n²`. -/
+theorem nash_unique {V : ℝ} (hV : 0 < V) {n : ℕ} (hn : 2 ≤ n) {e : ℝ} (he : 0 ≤ e)
+    (hnash : ∀ x, 0 ≤ x → payoff V x ((n - 1 : ℝ) * e) ≤ payoff V e ((n - 1 : ℝ) * e)) :
+    e = nashEffort V n := by
+  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  rcases eq_or_lt_of_le he with h0 | hpos
+  · -- nobody spends: one aspirant could take everything for `V/2`
+    subst h0
+    have h := hnash (V / 2) (by positivity)
+    unfold payoff at h
+    simp only [mul_zero, add_zero, zero_div, sub_zero] at h
+    rw [mul_div_assoc, div_self (by positivity : V / 2 ≠ 0)] at h
+    linarith
+  · set S := (n - 1 : ℝ) * e with hS
+    have hSpos : 0 < S := mul_pos (by linarith) hpos
+    have hne : e + S ≠ 0 := by linarith
+    have hf : HasDerivAt (fun x => payoff V x S) (V * S / (e + S) ^ 2 - 1) e := by
+      have h1 := ((hasDerivAt_id' e).const_mul V).div ((hasDerivAt_id' e).add_const S) hne
+      have h2 := h1.sub (hasDerivAt_id' e)
+      exact h2.congr_deriv (by field_simp; ring)
+    have hloc : IsLocalMax (fun x => payoff V x S) e := by
+      filter_upwards [Ioi_mem_nhds hpos] with x hx
+      exact hnash x (le_of_lt hx)
+    have hfoc := hloc.hasDerivAt_eq_zero hf
+    have hkey : V * S = (e + S) ^ 2 := by
+      have : V * S / (e + S) ^ 2 = 1 := by linarith
+      rw [div_eq_one_iff_eq (pow_ne_zero 2 hne)] at this
+      exact this
+    have hsum : e + S = n * e := by rw [hS]; ring
+    rw [hsum, hS] at hkey
+    unfold nashEffort
+    have hn0 : (n : ℝ) ≠ 0 := by positivity
+    rw [eq_div_iff (pow_ne_zero 2 hn0)]
+    have : e * (n ^ 2 * e) = e * ((n - 1) * V) := by linear_combination -hkey
+    have := mul_left_cancel₀ hpos.ne' this
+    linarith
+
+/-- **Each aspirant's equilibrium rent is `V/n²`.** -/
+theorem nash_rent (V : ℝ) {n : ℕ} (hn : 2 ≤ n) (hV : 0 < V) :
+    payoff V (nashEffort V n) ((n - 1 : ℝ) * nashEffort V n) = V / n ^ 2 := by
+  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hstar : 0 < nashEffort V n + (n - 1 : ℝ) * nashEffort V n := by
+    unfold nashEffort; have : (0 : ℝ) < n - 1 := by linarith
+    positivity
+  unfold payoff
+  unfold nashEffort at hstar ⊢
+  have := hstar.ne'
+  have : (n : ℝ) ≠ 0 := by positivity
+  have h1 : (n : ℝ) - 1 ≠ 0 := by linarith
+  have hden : (n - 1 : ℝ) * V / n ^ 2 + (n - 1) * ((n - 1) * V / n ^ 2) = (n - 1) * V / n := by
+    field_simp; ring
+  rw [hden]
+  have hV' : V ≠ 0 := hV.ne'
+  field_simp
+  ring
 
 /-- **Total expenditure is `(n-1)/n` of the prize.** -/
 theorem total_expenditure (V : ℝ) {n : ℕ} (hn : 1 ≤ n) :

@@ -28,25 +28,26 @@ producers, defeated households, elite aspirants, members of a coalition.
 M. Olson (1993), "Dictatorship, democracy, and development", *American Political Science Review*
 87(3):567–576, doi 10.2307/2938736. A ruler taxes producers at rate `t`; output falls as the tax
 rises. The horizon model is a stylised reading of Olson, not his equations: this period's output
-is already produced, future output responds to the rate, and the ruler weighs the future by `δ`.
+is already produced (normalised to the untaxed level), future output responds to the rate, and
+the ruler weighs the future by `δ`. Only for `δ > 1/2` is `t* < 1`.
 
 | Claim | Declaration | Status |
 |---|---|---|
 | Revenue `t·(1-t)^ε` per unit of potential output | `revenue` | DEFINITION |
-| A ruler who collects every period maximises revenue at `t* = 1/(1+ε) < 1` (`ε > 0`, `t ∈ [0,1]`) | `stationary_tax_max` | BRIDGE (revenue-maximising tax) |
+| A ruler who collects every period maximises revenue at `t* = 1/(1+ε) < 1` (`ε > 0`, `t ∈ [0,1]`) | `stationary_tax_max` | BRIDGE (standard revenue-maximising tax under constant-elasticity response [verify source]) |
 | Horizon objective with linear response, `(1-δ)t + δt(1-t)`; optimal tax `1` for `δ ≤ 1/2`, `1/(2δ)` otherwise | `horizonObjective`, `optimalTax` | DEFINITION |
-| The two branches of `optimalTax` | `optimalTax_of_le`, `optimalTax_of_gt` | PROVED |
+| The two branches of `optimalTax` (unfoldings) | `optimalTax_of_le`, `optimalTax_of_gt` | DEFINITION |
 | **Optimal tax with horizon** (`δ ≥ 0`): `optimalTax δ ∈ [0,1]` maximises the objective on `[0,1]`; it is `1` (take everything) for `δ ≤ 1/2`, and `1/(2δ) < 1`, the unique maximiser, for `δ > 1/2` | `horizon_tax` | PROVED |
-| **Comparative static**: for `1/2 ≤ δ₁ < δ₂`, `t*(δ₂) < t*(δ₁)` and future output `1 - t*` is strictly higher | `horizon_comparative_static` | PROVED |
+| **Comparative static**: for `1/2 ≤ δ₁ < δ₂`, `t*(δ₂) < t*(δ₁)`; with the linear response future output is `A·(1 - t*)`, so it is strictly higher (that conjunct restates the first) | `horizon_comparative_static` | PROVED |
 | The roving bandit (`δ = 0`) takes everything, uniquely | `roving_bandit` | PROVED |
-| Closed-form horizon tax for general `ε` | — | not attempted |
+| Closed-form horizon tax for general `ε` | — | THESIS (not attempted) |
 
 ## 2. Circumscription (`Circumscription.lean`)
 
 R. L. Carneiro (1970), "A theory of the origin of the state", *Science* 169(3947):733–738,
 doi 10.1126/science.169.3947.733. Stylised: population `P₀·g^t` on arable land `L`; a defeated
 household's cost of fleeing to free land is `κ·L/(L - P)` (inverse of the free-land share);
-submitting costs the burden `β`.
+submitting costs the burden `β`. Population is not capped at `L`; once `P ≥ L` exit is impossible.
 
 | Claim | Declaration | Status |
 |---|---|---|
@@ -71,14 +72,17 @@ receiving the share `x i / ∑ x`.
 | **Total expenditure is exactly `(n-1)/n · V`** | `total_expenditure` | BRIDGE |
 | It rises strictly with `n` | `total_expenditure_strictMono` | BRIDGE |
 | It tends to the whole prize as `n → ∞` | `total_expenditure_tendsto` | BRIDGE |
-| **Per position**: expenditure is `(n-1)/n · v`, rising strictly as aspirants outgrow a fixed number of positions | `waste_per_position` | PROVED |
-| Uniqueness of the symmetric equilibrium | — | not proved |
+| It is the only symmetric equilibrium (`e ≥ 0`), so total expenditure is exactly `(n-1)/n · V` | `nash_unique` | BRIDGE |
+| **Per position**: expenditure is `(n-1)/n · v`, rising strictly with `n` (the number of positions `K` cancels) | `waste_per_position` | PROVED |
+| **Each aspirant's equilibrium rent is `V/n² = K·v/n²`**: for fixed `K` it falls as aspirants outgrow positions | `nash_rent` | BRIDGE |
 | Elite overproduction drives historical instability | — | THESIS |
 
 ## 4. A flat measure of power is not a flat order (`FlatPower.lean`)
 
-Power-side companion to the life-history statement that a flat measure does not imply a flat
-order (on a separate branch; not duplicated here). Two coordinates of status per person:
+Power-side companion to the general statement that a flat measure does not imply a flat order,
+announced as `Anthro.Codes.MeasuredFlatness` in the `codes` branch's DEMOGRAPHY.md. That module
+was not present on `codes` (or `lifehistory`) when this was written; this file proves only the
+coalition-specific iff and the identifiability contrast, not the general statement. Two coordinates of status per person:
 dominance display `d` (measured) and influence `f` (not measured). Built on the reverse dominance
 model of `docs/POWER.md` section 2.
 
@@ -86,12 +90,13 @@ model of `docs/POWER.md` section 2.
 |---|---|---|
 | Measured displays `min (d i) c` if the coalition responds, `d i` if not; flatness | `shown`, `Flat` | DEFINITION |
 | The coalition caps the display coordinate only; influence is untouched (so its order is the same in both regimes, by construction) | built into `shown` | NAMED PREMISE |
-| The coalition responds iff a stable suppressing coalition exists | hypothesis `hcoord` | NAMED PREMISE |
+| The coalition responds iff a stable suppressing coalition exists; the coalition's `Params` are tied to the display profile only through `responds` | hypothesis `hcoord` | NAMED PREMISE |
 | **Displays are flat iff the coalition responds** (displays `≥ c`, not already all equal) | `displays_flat_iff_responds` | PROVED |
 | **Under `hcoord`, displays are flat iff `kmin ≤ n` and `c₀ ≤ g`** (the exact stable-coalition condition) | `displays_flat_iff_stable` | CONDITIONAL (premise `hcoord`) |
 | Displays track influence: `d i < d j ↔ f i < f j` | `Tracks` | DEFINITION |
 | **With the coalition, no rule reading measured displays recovers the influence order** of two distinct people across societies whose displays track influence | `influence_order_not_identifiable` | PROVED |
-| **Without the coalition, comparing measured displays recovers it exactly** for the same societies | `influence_order_identifiable_without_coalition` | PROVED |
+| **Identifiability iff no coalition**: such a rule exists iff the coalition does not respond | `influence_order_identifiable_iff` | PROVED |
+| Witness: with the coalition, a society with a strict influence order shows flat displays | `flat_over_strict_order` | ILLUSTRATION |
 | Forager bands that look egalitarian on measured contests retain influence hierarchies | — | THESIS (empirical; not addressed) |
 
 ## Targets attempted and what did not go through
@@ -99,7 +104,9 @@ model of `docs/POWER.md` section 2.
 * Olson: closed form for the horizon tax only with linear effort response; the general-`ε`
   closed form is for the full-horizon (stationary) ruler.
 * Circumscription: exact crossing time proved; the state-formation reading is THESIS.
-* Elite contest: symmetric equilibrium shown to be an equilibrium; uniqueness not proved.
+* Elite contest: the symmetric equilibrium is proved unique among symmetric profiles; asymmetric
+  equilibria are not ruled out. Waste per position depends on `n` only; the aspirant/position
+  ratio enters through each aspirant's rent `K·v/n²`.
 * Flat power: "influence order unaffected" is a premise of the model (the coalition caps one
   coordinate only), not a theorem; the theorems are the flatness iff and the identifiability
   contrast.

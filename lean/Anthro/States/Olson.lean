@@ -18,11 +18,13 @@ Producers' effort, and so output, falls as the tax rises.
 
 With output `A·(1 - t)^ε` (`ε > 0` the responsiveness of effort to the tax), revenue per period is
 `A·t·(1 - t)^ε`. A ruler who collects it every period maximises it at `t* = 1/(1 + ε) < 1`
-(BRIDGE: the revenue-maximising tax).
+(BRIDGE: the standard revenue-maximising tax under a constant-elasticity response [verify
+source]).
 
 ## A ruler with horizon `δ` (`horizon_tax`, `horizon_comparative_static`)
 
-This period's output is already produced (effort is sunk), so taxing it does not reduce it.
+This period's output is already produced (effort is sunk), so taxing it does not reduce it; it is
+normalised to the untaxed level `A`.
 Future output responds to the rate the ruler sets. A ruler who weighs the future by `δ ∈ [0, 1]`
 (the chance of still ruling, or patience) and sets one rate `t` gets, per unit of `A`, with the
 linear response `ε = 1`,
@@ -31,8 +33,9 @@ linear response `ε = 1`,
 
 * `δ ≤ 1/2`: `t* = 1`, the ruler takes everything (a **roving bandit**; `δ = 0` is the extreme).
 * `δ > 1/2`: `t* = 1/(2δ) < 1`, the unique maximiser.
-* So `t*(δ) = min(1, 1/(2δ))`, and for `1/2 ≤ δ₁ < δ₂ ≤ 1`, `t*(δ₂) < t*(δ₁)` and future output
-  `A·(1 - t*)` is strictly higher (`horizon_comparative_static`).
+* So `t*(δ) = min(1, 1/(2δ))` for `δ > 0`, and for `1/2 ≤ δ₁ < δ₂`, `t*(δ₂) < t*(δ₁)`. With the
+  linear response, future output is `A·(1 - t*)`, so it is strictly higher; this second conjunct
+  of `horizon_comparative_static` is the tax inequality restated.
 
 The horizon model is a stylised reading of Olson's argument, not his equations.
 -/

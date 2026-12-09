@@ -20,6 +20,8 @@ not Carneiro's own:
   vanishes: `exitCost t = κ·L/(L - P t)` while `P t < L` (`κ > 0`; at a free-land share `φ` the
   cost is `κ/φ`). When no land is free, exit is impossible.
 * Submitting costs the burden of subjugation `β > 0` (tribute, labour).
+* The model does not cap population at `L`; once `P t ≥ L` no land is free and exit is
+  impossible, which only reinforces submission.
 * A defeated household flees iff exit is possible and costs no more than submitting
   (`ExitProfitable`).
 
