@@ -20,23 +20,25 @@ Blurton Jones (1984, *A selfish origin for human food sharing: tolerated theft*,
 Sociobiology 5, 1–3 [verify]); Winterhalder (1996, *A marginal model of tolerated theft*,
 Ethology and Sociobiology 17, 37–53 [verify]).
 
-A holder has `X > 0` units of a divisible food. Keeping `x` units is worth `V x` to the holder,
-with diminishing marginal value (`V` concave). Each unit kept must be defended against a
-claimant; defending a unit costs the holder `c > 0` (the claimant's value of that unit,
-adjusted by the cost of contesting it). The holder's net payoff from keeping `x` is
-`V x - c x`.
+A holder has `X > 0` units of a divisible food and keeps `x`; a claimant would get the rest,
+`X - x`. The holder values its keep at `V x`, the claimant values its portion at `W y`, both
+with diminishing marginal value (concave). Defending a kept unit costs the holder `k > 0`
+times the claimant's value of that unit (the claimant presses harder for units it values
+more; `k` converts that pressure into the holder's cost). So the holder's net payoff from
+keeping `x` is `V x - k (W X - W (X - x))`.
 
-* `theft_optimal_of_marginal` (BRIDGE): if `V'(x*) = c`, keeping `x*` is optimal. Units
-  beyond `x*` are worth less to the holder than they cost to defend.
-* `theft_first_order` (BRIDGE): at an interior optimum keep `x* ∈ (0, X)`, `V'(x*) = c`.
-* `windfall_shared` (PROVED): the optimal keep `x*` does not depend on the size `X` of the
-  acquisition; the undefended share `X - x*` rises one-for-one with `X`.
-* `log_keep_exact` (PROVED): for `V = a log`, the holder keeps exactly `a / c` and leaves
-  `X - a / c` undefended.
-* `asymmetric_defend_iff` (PROVED): with logarithmic values `a log x` (holder) and
-  `b log y` (claimant), and contest-cost factor `k > 0`, the holder's marginal value exceeds
-  the claimant's cost-adjusted marginal value exactly while `x < a X / (a + k b)`; the share
-  not worth defending is `k b X / (a + k b)`.
+* `theft_optimal` (BRIDGE): if `V'(x*) = k W'(X - x*)` (the holder's marginal value equals
+  the claimant's cost-adjusted marginal value), keeping `x*` is optimal. Every unit beyond
+  `x*` is worth less to the holder than it costs to defend.
+* `theft_first_order` (BRIDGE): at an interior optimal keep, `V'(x*) = k W'(X - x*)`.
+* `log_split` (ILLUSTRATION): with `V = a log` and `W = b log`, the holder keeps exactly
+  `a X / (a + k b)`; the share not worth defending is `k b X / (a + k b)`
+  (`asymmetric_undefended_share`). `asymmetric_defend_iff`: for `0 < x < X`, the holder's
+  marginal value is at least the claimant's cost-adjusted one iff `x ≤ a X / (a + k b)`.
+* Special case of a claimant with constant marginal value `c` (`net`,
+  `theft_optimal_of_marginal`, `windfall_shared`, `log_keep_exact`): the keep solves
+  `V'(x*) = c` and does not depend on `X`, so the undefended share `X - x*` rises
+  one-for-one with `X`. That independence is an artefact of the constant claimant value.
 
 ## Risk pooling
 
@@ -61,63 +63,77 @@ noncomputable section
 
 /-! ## Tolerated theft -/
 
-/-- DEFINITION. Holder's net payoff from keeping `x`: value minus defence cost. -/
-def net (V : ℝ → ℝ) (c x : ℝ) : ℝ := V x - c * x
+/-- Tangent-line bound for a concave function differentiable at an interior-or-boundary point
+of its convex domain. -/
+lemma tangent_le {f : ℝ → ℝ} {s : Set ℝ} {x₀ d : ℝ} (hconc : ConcaveOn ℝ s f) (hx₀ : x₀ ∈ s)
+    (hd : HasDerivAt f d x₀) {x : ℝ} (hx : x ∈ s) : f x ≤ f x₀ + d * (x - x₀) := by
+  rcases lt_trichotomy x x₀ with hlt | heq | hgt
+  · have := hconc.le_slope_of_hasDerivAt hx hx₀ hlt hd
+    rw [slope_def_field, le_div_iff₀ (by linarith)] at this
+    linarith
+  · rw [heq]; linarith
+  · have := hconc.slope_le_of_hasDerivAt hx₀ hx hgt hd
+    rw [slope_def_field, div_le_iff₀ (by linarith)] at this
+    linarith
 
-/-- BRIDGE (Blurton Jones 1984; Winterhalder 1996). If `V` is concave on a convex set `s`
-of feasible keeps and `V'(x*) = c` at `x* ∈ s`, then keeping `x*` maximises net payoff over
-`s`. -/
-theorem theft_optimal_of_marginal {V : ℝ → ℝ} {s : Set ℝ} {c x₀ : ℝ}
-    (hconc : ConcaveOn ℝ s V) (hx₀ : x₀ ∈ s) (hd : HasDerivAt V c x₀) :
-    ∀ x ∈ s, net V c x ≤ net V c x₀ := by
+/-- DEFINITION. Holder's net payoff from keeping `x` of `X`: its value of the keep minus the
+cost of defending it, `k` times the claimant's value of the kept units. -/
+def holderNet (V W : ℝ → ℝ) (k X x : ℝ) : ℝ := V x - k * (W X - W (X - x))
+
+/-- BRIDGE (Blurton Jones 1984; Winterhalder 1996). `V` concave on the convex set `s` of
+feasible keeps, `W` concave on a set `t` containing every corresponding claimant portion,
+`k ≥ 0`. If at `x* ∈ s` the holder's marginal value equals the claimant's cost-adjusted
+marginal value, `V'(x*) = k W'(X - x*)`, then keeping `x*` is optimal over `s`. -/
+theorem theft_optimal {V W : ℝ → ℝ} {s t : Set ℝ} {k X x₀ v w : ℝ} (hk : 0 ≤ k)
+    (hV : ConcaveOn ℝ s V) (hW : ConcaveOn ℝ t W) (hst : ∀ x ∈ s, X - x ∈ t) (hx₀ : x₀ ∈ s)
+    (hdV : HasDerivAt V v x₀) (hdW : HasDerivAt W w (X - x₀)) (hmv : v = k * w) :
+    ∀ x ∈ s, holderNet V W k X x ≤ holderNet V W k X x₀ := by
   intro x hx
-  have htan : V x ≤ V x₀ + c * (x - x₀) := by
-    rcases lt_trichotomy x x₀ with hlt | heq | hgt
-    · have := hconc.le_slope_of_hasDerivAt hx hx₀ hlt hd
-      rw [slope_def_field, le_div_iff₀ (by linarith)] at this
-      linarith
-    · rw [heq]; linarith
-    · have := hconc.slope_le_of_hasDerivAt hx₀ hx hgt hd
-      rw [slope_def_field, div_le_iff₀ (by linarith)] at this
-      linarith
-  unfold net
-  linarith
+  have h1 := tangent_le hV hx₀ hdV hx
+  have h2 := tangent_le hW (hst x₀ hx₀) hdW (hst x hx)
+  have h3 : k * W (X - x) ≤ k * (W (X - x₀) + w * (X - x - (X - x₀))) :=
+    mul_le_mul_of_nonneg_left h2 hk
+  unfold holderNet
+  rw [hmv] at h1
+  nlinarith
 
-/-- BRIDGE. At a keep `x* ∈ (0, X)` that is optimal over `[0, X]`, the holder's marginal
-value equals the defence cost. -/
-theorem theft_first_order {V : ℝ → ℝ} {c X x₀ v : ℝ} (hx₀ : x₀ ∈ Ioo 0 X)
-    (hopt : ∀ x ∈ Icc 0 X, net V c x ≤ net V c x₀) (hd : HasDerivAt V v x₀) : v = c := by
-  have hd' : HasDerivAt (net V c) (v - c * 1) x₀ :=
-    hd.sub ((hasDerivAt_id x₀).const_mul c)
-  have hmax : IsLocalMax (net V c) x₀ :=
+/-- BRIDGE. At a keep `x* ∈ (0, X)` optimal over `[0, X]`, with `V` differentiable at `x*`
+and `W` at `X - x*`: `V'(x*) = k W'(X - x*)`. -/
+theorem theft_first_order {V W : ℝ → ℝ} {k X x₀ v w : ℝ} (hx₀ : x₀ ∈ Ioo 0 X)
+    (hopt : ∀ x ∈ Icc 0 X, holderNet V W k X x ≤ holderNet V W k X x₀)
+    (hdV : HasDerivAt V v x₀) (hdW : HasDerivAt W w (X - x₀)) : v = k * w := by
+  have hd' : HasDerivAt (holderNet V W k X) (v - k * (0 - -w)) x₀ :=
+    hdV.sub (((hasDerivAt_const x₀ (W X)).sub (hdW.comp_const_sub X x₀)).const_mul k)
+  have hmax : IsLocalMax (holderNet V W k X) x₀ :=
     Filter.eventually_of_mem (Ioo_mem_nhds hx₀.1 hx₀.2) fun x hx =>
       hopt x ⟨hx.1.le, hx.2.le⟩
   have := hmax.hasDerivAt_eq_zero hd'
   linarith
 
-/-- PROVED. The optimal keep does not depend on the size of the acquisition: if `V` is
-concave on `[0, ∞)` and `V'(x*) = c` with `0 ≤ x* ≤ X`, then `x*` is optimal over `[0, X]`,
-and the undefended share is `X - x*`. Larger windfalls are shared one-for-one. -/
-theorem windfall_shared {V : ℝ → ℝ} {c x₀ X : ℝ} (hconc : ConcaveOn ℝ (Ici 0) V)
-    (hx₀ : 0 ≤ x₀) (hX : x₀ ≤ X) (hd : HasDerivAt V c x₀) :
-    x₀ ∈ Icc 0 X ∧ ∀ x ∈ Icc 0 X, net V c x ≤ net V c x₀ := by
-  refine ⟨⟨hx₀, hX⟩, fun x hx => ?_⟩
-  exact theft_optimal_of_marginal hconc (mem_Ici.mpr hx₀) hd x (mem_Ici.mpr hx.1)
-
-/-- PROVED. Logarithmic value `V = a log x` (`a > 0`): the holder keeps exactly `a / c`,
-optimal over all positive keeps. -/
-theorem log_keep_exact {a c : ℝ} (ha : 0 < a) (hc : 0 < c) :
-    ∀ x ∈ Ioi (0 : ℝ), net (fun x => a * Real.log x) c x ≤
-      net (fun x => a * Real.log x) c (a / c) := by
-  have hconc : ConcaveOn ℝ (Ioi 0) (fun x => a * Real.log x) := by
-    have := strictConcaveOn_log_Ioi.concaveOn.smul ha.le
+/-- ILLUSTRATION. Logarithmic values `V = a log`, `W = b log` (`a, b, k > 0`, `X > 0`): the
+holder keeps exactly `x* = a X / (a + k b)`, optimal over all keeps in `(0, X)`. -/
+theorem log_split {a b k X : ℝ} (ha : 0 < a) (hb : 0 < b) (hk : 0 < k) (hX : 0 < X) :
+    a * X / (a + k * b) ∈ Ioo 0 X ∧
+    ∀ x ∈ Ioo 0 X, holderNet (fun x => a * Real.log x) (fun y => b * Real.log y) k X x ≤
+      holderNet (fun x => a * Real.log x) (fun y => b * Real.log y) k X (a * X / (a + k * b)) := by
+  have hs : 0 < a + k * b := by positivity
+  have hkb : 0 < k * b := mul_pos hk hb
+  have hmem : a * X / (a + k * b) ∈ Ioo 0 X := by
+    refine ⟨by positivity, ?_⟩
+    rw [div_lt_iff₀ hs]; nlinarith
+  refine ⟨hmem, ?_⟩
+  have hlog : ∀ c : ℝ, 0 < c → ConcaveOn ℝ (Ioi 0) (fun x => c * Real.log x) := fun c hc => by
+    have := strictConcaveOn_log_Ioi.concaveOn.smul hc.le
     simpa [smul_eq_mul] using this
-  have hpos : (0 : ℝ) < a / c := div_pos ha hc
-  have hd : HasDerivAt (fun x => a * Real.log x) c (a / c) := by
-    have := (Real.hasDerivAt_log hpos.ne').const_mul a
-    convert this using 1
-    field_simp
-  exact theft_optimal_of_marginal hconc hpos hd
+  set x₀ := a * X / (a + k * b) with hx₀
+  have hy : X - x₀ = k * b * X / (a + k * b) := by rw [hx₀]; field_simp; ring
+  have hypos : 0 < X - x₀ := by rw [hy]; positivity
+  have hdV := (Real.hasDerivAt_log hmem.1.ne').const_mul a
+  have hdW := (Real.hasDerivAt_log hypos.ne').const_mul b
+  refine theft_optimal hk.le ((hlog a ha).subset Ioo_subset_Ioi_self (convex_Ioo 0 X))
+    (hlog b hb) (fun x hx => mem_Ioi.mpr (by linarith [hx.2])) hmem hdV hdW ?_
+  rw [hy, hx₀]
+  field_simp
 
 /-- PROVED. Asymmetric logarithmic values: for `0 < x < X`, the holder's marginal value
 `a / x` is at least the claimant's cost-adjusted marginal value `k b / (X - x)` iff
@@ -130,12 +146,51 @@ theorem asymmetric_defend_iff {a b k X x : ℝ} (ha : 0 < a) (hb : 0 < b) (hk : 
   rw [div_le_div_iff₀ h1 hx, le_div_iff₀ h2]
   constructor <;> intro h <;> nlinarith
 
-/-- PROVED. The share not worth defending in the asymmetric logarithmic case. -/
+/-- PROVED. The share not worth defending in the logarithmic case: `k b X / (a + k b)`. -/
 theorem asymmetric_undefended_share {a b k X : ℝ} (ha : 0 < a) (hb : 0 < b) (hk : 0 < k) :
     X - a * X / (a + k * b) = k * b * X / (a + k * b) := by
   have h2 : 0 < a + k * b := by positivity
   field_simp
   ring
+
+/-! ### Special case: a claimant with constant marginal value -/
+
+/-- DEFINITION. Holder's net payoff when each defended unit costs a constant `c`. This is
+`holderNet V W c X` with `W` the identity, up to a constant. -/
+def net (V : ℝ → ℝ) (c x : ℝ) : ℝ := V x - c * x
+
+/-- PROVED. Constant claimant value: if `V` is concave on a convex set `s` of keeps and
+`V'(x*) = c` at `x* ∈ s`, keeping `x*` maximises net payoff over `s`. -/
+theorem theft_optimal_of_marginal {V : ℝ → ℝ} {s : Set ℝ} {c x₀ : ℝ}
+    (hconc : ConcaveOn ℝ s V) (hx₀ : x₀ ∈ s) (hd : HasDerivAt V c x₀) :
+    ∀ x ∈ s, net V c x ≤ net V c x₀ := by
+  intro x hx
+  have := tangent_le hconc hx₀ hd hx
+  unfold net
+  linarith
+
+/-- PROVED. Constant claimant value: with `V` concave on `[0, ∞)` and `V'(x*) = c`, the keep
+`x*` is optimal over `[0, X]` for every acquisition `X ≥ x*`. The keep does not depend on
+`X`; the undefended share `X - x*` rises one-for-one with it. -/
+theorem windfall_shared {V : ℝ → ℝ} {c x₀ X : ℝ} (hconc : ConcaveOn ℝ (Ici 0) V)
+    (hx₀ : 0 ≤ x₀) (hd : HasDerivAt V c x₀) :
+    ∀ x ∈ Icc 0 X, net V c x ≤ net V c x₀ := fun x hx =>
+  theft_optimal_of_marginal hconc (mem_Ici.mpr hx₀) hd x (mem_Ici.mpr hx.1)
+
+/-- ILLUSTRATION. Constant claimant value with `V = a log x` (`a > 0`): the holder keeps
+exactly `a / c`, optimal over all positive keeps. -/
+theorem log_keep_exact {a c : ℝ} (ha : 0 < a) (hc : 0 < c) :
+    ∀ x ∈ Ioi (0 : ℝ), net (fun x => a * Real.log x) c x ≤
+      net (fun x => a * Real.log x) c (a / c) := by
+  have hconc : ConcaveOn ℝ (Ioi 0) (fun x => a * Real.log x) := by
+    have := strictConcaveOn_log_Ioi.concaveOn.smul ha.le
+    simpa [smul_eq_mul] using this
+  have hpos : (0 : ℝ) < a / c := div_pos ha hc
+  have hd : HasDerivAt (fun x => a * Real.log x) c (a / c) := by
+    have := (Real.hasDerivAt_log hpos.ne').const_mul a
+    convert this using 1
+    field_simp
+  exact theft_optimal_of_marginal hconc hpos hd
 
 /-! ## Risk pooling -/
 

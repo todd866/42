@@ -27,6 +27,8 @@ A forager travels for time `τ > 0` between patches and stays `T ≥ 0` in each,
   then `T*` is optimal over all `T ≥ 0`.
 * `mvt_exists` (PROVED): if `g` is continuous on `[0, ∞)`, bounded above, and positive
   somewhere, an optimal stay exists. It is interior if `g 0 ≤ 0`.
+* `mvt_exists_marginal` (BRIDGE): under those hypotheses plus differentiability on
+  `(0, ∞)` and `g 0 ≤ 0`, some interior optimal stay satisfies the marginal value condition.
 * `mvt_travel_monotone` (PROVED): if `τ₁ < τ₂` and `T₁`, `T₂` are optimal stays with
   `g T₁, g T₂ > 0`, then `T₁ ≤ T₂`. No concavity is needed. `mvt_travel_strict`: if moreover
   `T₁ > 0` is interior with `g` differentiable there, then `T₁ < T₂`. Longer
@@ -125,6 +127,19 @@ theorem optimalStay_pos {g : ℝ → ℝ} {τ T₀ T₁ : ℝ} (hτ : 0 < τ) (h
     have h1 : 0 < g T₁ / (T₁ + τ) := div_pos hpos (by linarith)
     have h2 : g 0 / (0 + τ) ≤ 0 := div_nonpos_of_nonpos_of_nonneg hg0 (by linarith)
     linarith
+
+/-- BRIDGE (Charnov 1976). Existence of a stay equalising marginal gain and long-run rate:
+`g` continuous on `[0, ∞)`, bounded above, differentiable on `(0, ∞)` with derivative `g'`,
+`g 0 ≤ 0`, and `g T₁ > 0` for some `T₁ ≥ 0`. Then some `T* > 0` is an optimal stay and
+`g'(T*) = g T* / (T* + τ)`. -/
+theorem mvt_exists_marginal {g g' : ℝ → ℝ} {τ G T₁ : ℝ} (hτ : 0 < τ)
+    (hcont : ContinuousOn g (Ici 0)) (hbdd : ∀ T, 0 ≤ T → g T ≤ G)
+    (hdiff : ∀ T, 0 < T → HasDerivAt g (g' T) T) (hg0 : g 0 ≤ 0) (hT₁ : 0 ≤ T₁)
+    (hpos : 0 < g T₁) :
+    ∃ T₀, 0 < T₀ ∧ IsOptimalStay g τ T₀ ∧ g' T₀ = g T₀ / (T₀ + τ) := by
+  obtain ⟨T₀, hopt⟩ := mvt_exists hτ hcont hbdd hT₁ hpos
+  have h0 := optimalStay_pos hτ hopt hg0 hT₁ hpos
+  exact ⟨T₀, h0, hopt, mvt_first_order hτ hopt h0 (hdiff T₀ h0)⟩
 
 /-- PROVED. Longer travel never shortens the optimal stay: `τ₁ < τ₂`, optimal stays
 `T₁, T₂` with positive gains, imply `T₁ ≤ T₂`. -/

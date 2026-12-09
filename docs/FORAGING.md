@@ -31,11 +31,14 @@ encounters are sequential with known values.
 | `include_le_iff` | Weak form: adding `k` does not lower the rate iff `e k / h k ≥ R(S)` | PROVED | — |
 | `include_indep_encounter` | Whether `k` should be added does not depend on `λ k`: any two positive values give the same answer | PROVED | Stephens & Krebs 1986 [verify] |
 | `optimal_diet_ranked` | In a rate-maximising diet, every included type is at least as profitable as every excluded type | BRIDGE | Stephens & Krebs 1986 [verify] |
+| `optimal_diet_threshold` | At an optimal diet `S`: every included type has profitability at least `R(S)`, every excluded type at most `R(S)` | BRIDGE | Charnov 1976 [verify]; Stephens & Krebs 1986 [verify] |
+| `exists_optimal_diet` | With finitely many types an optimal diet exists (so the two results above are not vacuous) | PROVED | — |
 | `zero_one_rule` | At a rate-maximising `p ∈ [0,1]^ι`, each type has `p k = 0` or `p k = 1`, unless its profitability exactly equals the optimal rate | BRIDGE | Stephens & Krebs 1986 [verify] |
 
 The proof of the zero-one rule uses only that the rate is a linear-fractional function of each
 `p k`, so it is monotone in `p k` with the sign of `e k D − h k N`. The tie case cannot be
-removed: there the rate is constant in `p k`.
+removed: there the rate is constant in `p k`. Existence of a maximising partial-preference
+vector (a compactness argument) is not formalised; `exists_optimal_diet` covers whole diets.
 
 THESIS (not proved): when the encounter rate with high-ranked game falls (depletion, a
 drought, a larger camp), the rate of the diet of better types falls, so lower-ranked
@@ -58,6 +61,7 @@ maximises this over `T ≥ 0`.
 | `mvt_sufficient` | If `g` is concave on `[0, ∞)` and `g'(T*) = g T*/(T* + τ)`, then `T*` is optimal | BRIDGE | Charnov 1976 [verify] |
 | `mvt_exists` | `g` continuous on `[0, ∞)`, bounded above, positive somewhere: an optimal stay exists | PROVED | — |
 | `optimalStay_pos` | If also `g 0 ≤ 0`, every optimal stay is interior | PROVED | — |
+| `mvt_exists_marginal` | Adding differentiability on `(0, ∞)` and `g 0 ≤ 0`: some interior optimal stay exists and it satisfies `g'(T*) = g T*/(T* + τ)` | BRIDGE | Charnov 1976 [verify] |
 | `mvt_travel_monotone` | `τ₁ < τ₂` and optimal stays with positive gains: `T₁ ≤ T₂` | PROVED | Charnov 1976 [verify]; Stephens & Krebs 1986 [verify] |
 | `mvt_travel_strict` | If moreover `T₁ > 0` and `g` is differentiable at `T₁`: `T₁ < T₂` | PROVED | — |
 
@@ -75,22 +79,30 @@ load size rising with distance is a close relative, not formalised here.
 
 ### Tolerated theft
 
-Model (DEFINITION): a holder has `X > 0` units of a divisible food and keeps `x`, worth `V x`
-to it; `V` is concave (diminishing marginal value). Defending each kept unit against a
-claimant costs `c > 0`: the claimant's value of that unit adjusted by the cost of contesting
-it. The holder's net payoff is `V x − c x`. In the asymmetric version, holder and claimant
-value food as `a log x` and `b log y`, and `k > 0` scales the claimant's marginal value into
-the holder's defence cost.
+Model (DEFINITION): a holder has `X > 0` units of a divisible food, keeps `x` and a claimant
+would get `X − x`. The holder values its keep at `V x`, the claimant its portion at `W y`; both
+are concave (diminishing marginal value). Defending a kept unit costs the holder `k > 0` times
+the claimant's value of that unit: the claimant presses harder for units it values more, and
+`k` turns that pressure into the holder's cost. The holder's net payoff is
+`V x − k (W X − W (X − x))`.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `net` | `V x − c x` | DEFINITION | Blurton Jones 1984, *A selfish origin for human food sharing: tolerated theft*, Ethol. Sociobiol. 5, 1–3 [verify] |
-| `theft_optimal_of_marginal` | `V` concave on a convex set of keeps, `V'(x*) = c`: keeping `x*` is optimal. Units beyond `x*` are worth less than they cost to defend | BRIDGE | Blurton Jones 1984 [verify]; Winterhalder 1996, Ethol. Sociobiol. 17, 37–53 [verify] |
-| `theft_first_order` | At an interior optimal keep in `(0, X)`, `V'(x*) = c` | BRIDGE | Winterhalder 1996 [verify] |
-| `windfall_shared` | For any acquisition `X ≥ x*`, `x*` is optimal over `[0, X]`; the keep does not depend on `X`, so the undefended share `X − x*` rises one-for-one with it | PROVED | — |
-| `log_keep_exact` | `V = a log`: the holder keeps exactly `a / c` | PROVED | — |
-| `asymmetric_defend_iff` | For `0 < x < X`: the holder's marginal value `a/x` is at least the claimant's adjusted marginal value `k b/(X − x)` iff `x ≤ a X/(a + k b)` | PROVED | — |
+| `holderNet` | `V x − k (W X − W (X − x))` | DEFINITION | Blurton Jones 1984, *A selfish origin for human food sharing: tolerated theft*, Ethol. Sociobiol. 5, 1–3 [verify]; Winterhalder 1996, *A marginal model of tolerated theft*, Ethol. Sociobiol. 17, 37–53 [verify] |
+| `theft_optimal` | `V`, `W` concave, `k ≥ 0`. If at `x*` the holder's marginal value equals the claimant's cost-adjusted marginal value, `V'(x*) = k W'(X − x*)`, keeping `x*` is optimal: every further unit is worth less to the holder than it costs to defend | BRIDGE | Blurton Jones 1984 [verify]; Winterhalder 1996 [verify] |
+| `theft_first_order` | At an interior optimal keep in `(0, X)`, `V'(x*) = k W'(X − x*)` | BRIDGE | Winterhalder 1996 [verify] |
+| `log_split` | `V = a log`, `W = b log`: the holder keeps exactly `a X/(a + k b)`, optimal over `(0, X)` | ILLUSTRATION | — |
+| `asymmetric_defend_iff` | Same values, `0 < x < X`: the holder's marginal value `a/x` is at least the claimant's adjusted marginal value `k b/(X − x)` iff `x ≤ a X/(a + k b)` | PROVED | — |
 | `asymmetric_undefended_share` | The share not worth defending is `k b X/(a + k b)` | PROVED | — |
+| `net` | Special case of a claimant with constant marginal value `c`: `V x − c x` | DEFINITION | — |
+| `theft_optimal_of_marginal` | Constant claimant value: `V'(x*) = c` makes `x*` optimal | PROVED | — |
+| `windfall_shared` | Constant claimant value: `x*` is optimal over `[0, X]` for every `X ≥ x*`, so the undefended share `X − x*` rises one-for-one with `X` | PROVED | — |
+| `log_keep_exact` | Constant claimant value, `V = a log`: the holder keeps exactly `a / c` | ILLUSTRATION | — |
+
+The keep's independence of `X` in `windfall_shared` is an artefact of the constant claimant
+value. When the claimant's marginal value also diminishes, the keep grows with `X` (in the
+logarithmic case, in proportion to it). Not modelled: who becomes the claimant, several
+claimants at once, and the claimant's own cost of pressing.
 
 ### Risk pooling
 
@@ -112,8 +124,9 @@ joint distribution. Not modelled: free riding, reciprocity enforcement, and corr
 returns (which reduce the variance gain).
 
 THESIS (not proved): large game, which arrives in big, unpredictable packages, is the food
-most widely shared among hunter-gatherers. Both accounts predict this: a big package puts the
-holder far past `x*`, and its returns are the most variable. They differ on who gains: under
+most widely shared among hunter-gatherers. Both accounts predict this: a big package lowers the
+holder's marginal value far below that of claimants who have none, and its returns are the
+most variable. They differ on who gains: under
 tolerated theft the holder loses by sharing and shares only because defence costs more;
 under pooling every participant gains in expected utility.
 
@@ -148,11 +161,12 @@ territorial defence or social restriction.
 
 | Module | Theorems/lemmas | Definitions |
 |---|---:|---:|
-| `PreyChoice` | 8 | 4 |
-| `MarginalValue` | 6 | 2 |
-| `FoodSharing` | 12 | 2 |
+| `PreyChoice` | 10 | 4 |
+| `MarginalValue` | 7 | 2 |
+| `FoodSharing` | 15 | 3 |
 | `IdealFree` | 5 | 2 |
 
-Labels on the rows of this document: BRIDGE 12, PROVED 15, DEFINITION 5.
+Labels on the rows of this document: BRIDGE 14, PROVED 16, ILLUSTRATION 2, DEFINITION 6.
 Four THESIS statements are in prose. Helper lemmas not listed in the tables: `time_pos`,
-`rate_insert_le_of`, `sum_update` (`PreyChoice`), `sum_Q_pos` (`IdealFree`).
+`rate_insert_le_of`, `sum_update` (`PreyChoice`), `tangent_le` (`FoodSharing`), `sum_Q_pos`
+(`IdealFree`).

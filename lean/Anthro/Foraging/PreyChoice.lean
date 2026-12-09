@@ -31,10 +31,13 @@ probability `p i ∈ [0, 1]` when met) has long-run return rate (Holling's disc 
   encounter rate `λ k` (any positive value gives the same answer).
 * `optimal_diet_ranked` (BRIDGE): in an optimal diet, every included type is at least as
   profitable as every excluded type. So optimal diets are top sets in the profitability
-  ranking.
+  ranking. `optimal_diet_threshold` (BRIDGE): at an optimal diet `S`, included
+  types have profitability at least `R(S)` and excluded types at most `R(S)`.
+  `exists_optimal_diet` (PROVED): with finitely many types an optimal diet exists.
 * `zero_one_rule` (BRIDGE): at a rate-maximising partial-preference vector, each type is
   taken always (`p = 1`) or never (`p = 0`), except a type whose profitability exactly equals
-  the optimal rate.
+  the optimal rate. Existence of a maximising partial-preference vector is not formalised
+  here.
 -/
 
 namespace Anthro.Foraging.PreyChoice
@@ -156,6 +159,33 @@ theorem optimal_diet_ranked {lam e h : ι → ℝ} (hlam : ∀ i, 0 < lam i) (hh
   rw [hins] at h3
   linarith
 
+/-- BRIDGE (Charnov 1976; Stephens & Krebs 1986). Two-sided threshold at an optimal diet `S`:
+every included type has profitability at least `R(S)`, every excluded type at most `R(S)`. -/
+theorem optimal_diet_threshold {lam e h : ι → ℝ} (hlam : ∀ i, 0 < lam i) (hh : ∀ i, 0 < h i)
+    {S : Finset ι} (hopt : ∀ T : Finset ι, rate lam e h T ≤ rate lam e h S) :
+    (∀ j ∈ S, rate lam e h S ≤ e j / h j) ∧ (∀ i ∉ S, e i / h i ≤ rate lam e h S) := by
+  refine ⟨fun j hj => ?_, fun i hi => ?_⟩
+  · have hj' : j ∉ S.erase j := notMem_erase j S
+    have hins : insert j (S.erase j) = S := insert_erase hj
+    have h2 : rate lam e h (S.erase j) ≤ e j / h j :=
+      (include_le_iff hlam hh hj').mp (by rw [hins]; exact hopt _)
+    have h3 := rate_insert_le_of hlam hh hj' h2
+    rw [hins] at h3
+    exact h3
+  · by_contra hc
+    push Not at hc
+    have := (include_iff hlam hh hi).mpr hc
+    linarith [hopt (insert i S)]
+
+omit [DecidableEq ι] in
+/-- PROVED. With finitely many resource types an optimal diet exists, so the hypotheses of
+`optimal_diet_ranked` and `optimal_diet_threshold` are satisfiable. -/
+theorem exists_optimal_diet [Fintype ι] (lam e h : ι → ℝ) :
+    ∃ S : Finset ι, ∀ T : Finset ι, rate lam e h T ≤ rate lam e h S := by
+  obtain ⟨S, -, hS⟩ := (Finset.univ : Finset (Finset ι)).exists_max_image (rate lam e h)
+    ⟨∅, mem_univ _⟩
+  exact ⟨S, fun T => hS T (mem_univ T)⟩
+
 /-! ## Partial preferences and the zero-one rule -/
 
 variable [Fintype ι]
@@ -170,7 +200,7 @@ lemma sum_update (p c : ι → ℝ) (k : ι) (t : ℝ) :
       p i * c i + (if i = k then (t - p k) * c k else 0) := by
     intro i
     by_cases hik : i = k
-    · subst hik; rw [Function.update_self, if_pos rfl]; ring
+    · subst hik; simp; ring
     · simp [hik]
   simp_rw [this]
   rw [sum_add_distrib, sum_ite_eq' univ k]
