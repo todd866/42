@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.LifeHistory.EulerLotka
 import Mathlib.Data.Matrix.Mul
+import Unification.Spine.LeslieMatrix
 
 /-!
 # The Leslie matrix and the Euler–Lotka equation
@@ -67,122 +68,53 @@ lemma mulVec_row_succ (F P : ℕ → ℝ) (v : Fin n → ℝ) (i : Fin n) {k : �
   · intro h; exact absurd (mem_univ _) h
 
 /-- BRIDGE (Leslie 1945). A positive root of the discrete characteristic equation is an
-eigenvalue of the Leslie matrix with the stable age vector as eigenvector. -/
+eigenvalue of the Leslie matrix with the stable age vector as eigenvector.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.leslieMatrix_mulVec_eigenVec` in the upstream package `whole`. -/
 theorem leslie_mulVec_stable (F P : ℕ → ℝ) {lam : ℝ} (hlam : 0 < lam)
     (hEL : ∑ j : Fin n, surv P j * F j * lam⁻¹ ^ ((j : ℕ) + 1) = 1) :
-    leslie n F P *ᵥ stableVec P lam = lam • stableVec P lam := by
-  funext i
-  rw [Pi.smul_apply, smul_eq_mul]
-  by_cases hi : (i : ℕ) = 0
-  · rw [mulVec_row_zero F P _ i hi]
-    unfold stableVec
-    rw [hi, surv, range_zero, prod_empty, pow_zero, one_mul, mul_one]
-    have : ∑ j : Fin n, F j * (surv P j * lam⁻¹ ^ (j : ℕ)) =
-        lam * ∑ j : Fin n, surv P j * F j * lam⁻¹ ^ ((j : ℕ) + 1) := by
-      rw [mul_sum]
-      refine sum_congr rfl fun j _ => ?_
-      rw [pow_succ]
-      field_simp
-    rw [this, hEL, mul_one]
-  · obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hi
-    rw [mulVec_row_succ F P _ i hk]
-    unfold stableVec
-    simp only
-    rw [hk, surv, surv, prod_range_succ, pow_succ]
-    field_simp
+    leslie n F P *ᵥ stableVec P lam = lam • stableVec P lam :=
+  Unification.Spine.LeslieMatrix.leslieMatrix_mulVec_eigenVec F P hlam hEL
 
 /-- BRIDGE. With net maternity `m j = ℓ j F j` and Euler–Lotka root `r`, `e^r` is an
-eigenvalue of the Leslie matrix with the stable age vector for `e^r`. -/
+eigenvalue of the Leslie matrix with the stable age vector for `e^r`.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.leslieMatrix_eigen_of_charSum` in the upstream package `whole`. -/
 theorem leslie_eigen_of_lotka (F P : ℕ → ℝ) {r : ℝ}
     (hr : lotka (fun j : Fin n => surv P j * F j) r = 1) :
-    leslie n F P *ᵥ stableVec P (exp r) = exp r • stableVec P (exp r) := by
-  apply leslie_mulVec_stable F P (exp_pos r)
-  rw [← hr]
-  unfold lotka
-  refine sum_congr rfl fun j _ => ?_
-  rw [← exp_neg, ← exp_nat_mul]
-  congr 2
-  push_cast
-  ring
+    leslie n F P *ᵥ stableVec P (exp r) = exp r • stableVec P (exp r) :=
+  Unification.Spine.LeslieMatrix.leslieMatrix_eigen_of_charSum F P hr
 
 /-- PROVED. With all survival probabilities positive and `λ > 0`, the stable vector is
-strictly positive. -/
+strictly positive.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.eigenVec_pos` in the upstream package `whole`. -/
 theorem stableVec_pos {P : ℕ → ℝ} (hP : ∀ k, 0 < P k) {lam : ℝ} (hlam : 0 < lam)
     (i : Fin n) : 0 < stableVec P lam i :=
-  mul_pos (prod_pos fun k _ => hP k) (pow_pos (inv_pos.mpr hlam) _)
+  Unification.Spine.LeslieMatrix.eigenVec_pos (fun k _ => hP k) hlam i
 
-/-- PROVED. Every eigenvector for an eigenvalue `λ ≠ 0` is `v 0` times the stable vector. -/
+/-- PROVED. Every eigenvector for an eigenvalue `λ ≠ 0` is `v 0` times the stable vector.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.eigenvector_eq_smul_eigenVec` in the upstream package `whole`. -/
 theorem eigenvector_eq_stable (F P : ℕ → ℝ) {lam : ℝ} (hlam : lam ≠ 0) {v : Fin n → ℝ}
     (hv : leslie n F P *ᵥ v = lam • v) (hn : 0 < n) :
-    ∀ i : Fin n, v i = v ⟨0, hn⟩ * stableVec P lam i := by
-  have key : ∀ k : ℕ, ∀ hk : k < n, v ⟨k, hk⟩ = v ⟨0, hn⟩ * stableVec P lam ⟨k, hk⟩ := by
-    intro k
-    induction k with
-    | zero =>
-      intro hk
-      show v ⟨0, hk⟩ = v ⟨0, hn⟩ * (surv P 0 * lam⁻¹ ^ 0)
-      simp only [surv, range_zero, prod_empty, pow_zero, mul_one]
-    | succ k ih =>
-      intro hk
-      have hrow := congrFun hv ⟨k + 1, hk⟩
-      rw [mulVec_row_succ F P v _ rfl, Pi.smul_apply, smul_eq_mul] at hrow
-      have hv1 : v ⟨k + 1, hk⟩ = lam⁻¹ * (P k * v ⟨k, by omega⟩) := by
-        rw [hrow]; field_simp
-      rw [hv1, ih (by omega)]
-      unfold stableVec
-      simp only
-      rw [surv, surv, prod_range_succ, pow_succ]
-      ring
-  intro i
-  exact key i i.2
+    ∀ i : Fin n, v i = v ⟨0, hn⟩ * stableVec P lam i :=
+  Unification.Spine.LeslieMatrix.eigenvector_eq_smul_eigenVec F P hlam hv hn
 
 /-- PROVED. Converse: if `L v = λ v` with `λ > 0` and `v ≠ 0`, then `λ` solves the
-Euler–Lotka equation at `r = log λ` for `m j = ℓ j F j`. -/
+Euler–Lotka equation at `r = log λ` for `m j = ℓ j F j`.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_of_leslieMatrix_eigen` in the upstream package `whole`. -/
 theorem lotka_of_leslie_eigen (F P : ℕ → ℝ) {lam : ℝ} (hlam : 0 < lam) {v : Fin n → ℝ}
     (hv : leslie n F P *ᵥ v = lam • v) (hv0 : v ≠ 0) :
-    lotka (fun j : Fin n => surv P j * F j) (log lam) = 1 := by
-  have hn : 0 < n := by
-    rcases Nat.eq_zero_or_pos n with h | h
-    · subst h; exact absurd (funext fun i => i.elim0) hv0
-    · exact h
-  have hst := eigenvector_eq_stable F P hlam.ne' hv hn
-  have hz : v ⟨0, hn⟩ ≠ 0 := by
-    intro h; apply hv0; funext i; rw [hst i, h, zero_mul]; rfl
-  have hrow := congrFun hv ⟨0, hn⟩
-  rw [mulVec_row_zero F P v _ rfl, Pi.smul_apply, smul_eq_mul] at hrow
-  have hsum : ∑ j : Fin n, F j * v j = ∑ j : Fin n, F j * (v ⟨0, hn⟩ * stableVec P lam j) :=
-    sum_congr rfl fun j _ => by rw [hst j]
-  rw [hsum] at hrow
-  have e : ∑ j : Fin n, F j * (v ⟨0, hn⟩ * stableVec P lam j) =
-      v ⟨0, hn⟩ * lam * ∑ j : Fin n, surv P j * F j * exp (-(log lam * ((j : ℝ) + 1))) := by
-    rw [mul_sum]
-    refine sum_congr rfl fun j _ => ?_
-    unfold stableVec
-    have : exp (-(log lam * ((j : ℝ) + 1))) = lam⁻¹ ^ ((j : ℕ) + 1) := by
-      rw [show lam⁻¹ ^ ((j : ℕ) + 1) = exp (log (lam⁻¹ ^ ((j : ℕ) + 1))) from
-        (exp_log (pow_pos (inv_pos.mpr hlam) _)).symm, log_pow, log_inv]
-      push_cast
-      ring_nf
-    rw [this, pow_succ]
-    field_simp
-  rw [e] at hrow
-  show ∑ j : Fin n, surv P j * F j * exp (-(log lam * ((j : ℝ) + 1))) = 1
-  have h2 : v ⟨0, hn⟩ * lam ≠ 0 := mul_ne_zero hz hlam.ne'
-  have h3 : v ⟨0, hn⟩ * lam *
-      (∑ j : Fin n, surv P j * F j * exp (-(log lam * ((j : ℝ) + 1))) - 1) = 0 := by
-    linarith
-  exact sub_eq_zero.mp ((mul_eq_zero.mp h3).resolve_left h2)
+    lotka (fun j : Fin n => surv P j * F j) (log lam) = 1 :=
+  Unification.Spine.LeslieMatrix.charSum_of_leslieMatrix_eigen F P hlam hv hv0
 
 /-- PROVED. For an admissible schedule `m j = ℓ j F j`, the only positive real eigenvalue
-of the Leslie matrix (with a nonzero eigenvector) is `e^r`, `r` the Euler–Lotka root. -/
+of the Leslie matrix (with a nonzero eigenvector) is `e^r`, `r` the Euler–Lotka root.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.positive_eigenvalue_unique` in the upstream package `whole`. -/
 theorem positive_eigenvalue_unique (F P : ℕ → ℝ)
     (hm : Admissible (fun j : Fin n => surv P j * F j)) {r : ℝ}
     (hr : lotka (fun j : Fin n => surv P j * F j) r = 1) {lam : ℝ} (hlam : 0 < lam)
     {v : Fin n → ℝ} (hv : leslie n F P *ᵥ v = lam • v) (hv0 : v ≠ 0) :
-    lam = exp r := by
-  have h := lotka_of_leslie_eigen F P hlam hv hv0
-  have : log lam = r := (lotka_strictAnti hm).injective (h.trans hr.symm)
-  rw [← this, exp_log hlam]
+    lam = exp r :=
+  Unification.Spine.LeslieMatrix.positive_eigenvalue_unique F P ⟨hm.nonneg, hm.total_pos⟩ hr
+    hlam hv hv0
 
 end
 

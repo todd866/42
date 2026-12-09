@@ -3,6 +3,7 @@ Copyright (c) 2026 Ian Todd. All rights reserved.
 Released under MIT license as described in the file LICENSE.
 -/
 import Unification.Anthro.Price
+import Unification.Anthro.Regression
 import Anthro.LifeHistory.Hamilton
 import Signalling.Games.CooperationRules
 
@@ -46,17 +47,11 @@ open Finset Unification.Anthro.Price
 
 /-- PROVED. **The shape the regression and assortment rules share.** If a positive quantity `W` times a
 selection response `Δ` equals a positive scale `V` times `r · b - c`, then the response is
-positive exactly when `c < r · b`. -/
+positive exactly when `c < r · b`.
+Proof: the general lemma `Unification.Anthro.Price.hamilton_sign` in the upstream package `whole`. -/
 theorem hamilton_sign {W V Δ r b c : ℝ} (hW : 0 < W) (hV : 0 < V)
-    (h : W * Δ = V * (r * b - c)) : 0 < Δ ↔ c < r * b := by
-  constructor
-  · intro hΔ
-    have : 0 < V * (r * b - c) := h ▸ mul_pos hW hΔ
-    have := (pos_iff_pos_of_mul_pos this).mp hV
-    linarith
-  · intro hc
-    have : 0 < W * Δ := h ▸ mul_pos hV (by linarith)
-    exact (pos_iff_pos_of_mul_pos this).mp hW
+    (h : W * Δ = V * (r * b - c)) : 0 < Δ ↔ c < r * b :=
+  Unification.Anthro.Price.hamilton_sign hW hV h
 
 /-! ## Three instances -/
 
@@ -77,7 +72,7 @@ theorem regression_form_instance {s : Finset ι} {q : ι → ℝ}
   have h := Anthro.LifeHistory.Hamilton.hamilton_genotypic_identity (g' := g) hq hq0 hLS
     hw.ne' hvar.ne'
   rw [transmissionTerm_faithful, add_zero] at h
-  exact hamilton_sign hw hvar h
+  exact Unification.Anthro.Price.hamilton_sign hw hvar h
 
 /-- DEFINITION (the payoffs unfolded). **Assortment form as an instance.** In the assortment model of
 `CooperationRules`, the payoff gap between a cooperator and a defector is `r · b - c` at
@@ -96,7 +91,7 @@ theorem assortment_form_instance {b c r : ℝ} (hb : 0 < b) (x : ℝ) :
     (Unification.Signalling.GameTheory.CooperationRules.kinD b r x <
         Unification.Signalling.GameTheory.CooperationRules.kinC b c r x) ↔
       c / b < r := by
-  have h := hamilton_sign (W := 1) (V := 1)
+  have h := Unification.Anthro.Price.hamilton_sign (W := 1) (V := 1)
     (Δ := Unification.Signalling.GameTheory.CooperationRules.kinC b c r x -
       Unification.Signalling.GameTheory.CooperationRules.kinD b r x)
     (r := r) (b := b) (c := c) one_pos one_pos (by simp [assortment_gap])
@@ -125,24 +120,16 @@ variable {ι γ : Type*} [DecidableEq γ]
 
 /-- PROVED. In the linear group-benefit model `w = w₀ - c·z + b·Z_group` (exactly, on the
 population), the coefficients `(w₀, -c, b)` are a least-squares fit of `w` on own trait
-`z` and group mean trait `Z_group`: the residual is zero. -/
+`z` and group mean trait `Z_group`: the residual is zero.
+Proof: the general lemma `Unification.Anthro.Regression.isLeastSquares_of_exact` in the upstream package `whole`. -/
 theorem linear_group_model_isLeastSquares {s : Finset ι} {grp : ι → γ}
     {q : ι → ℝ} (hq0 : ∀ i ∈ s, 0 ≤ q i)
     (w0 b c : ℝ) (z w : ι → ℝ)
     (hw_def : ∀ i ∈ s, w i = w0 - c * z i + b * groupMean s q grp z (grp i)) :
     Anthro.LifeHistory.Hamilton.IsLeastSquares s q w z
-      (fun i => groupMean s q grp z (grp i)) w0 (-c) b := by
-  intro a' β₁' β₂'
-  have h0 : Anthro.LifeHistory.Hamilton.sse s q w z
-      (fun i => groupMean s q grp z (grp i)) w0 (-c) b = 0 := by
-    unfold Anthro.LifeHistory.Hamilton.sse Anthro.LifeHistory.Hamilton.residual wMean
-    refine Finset.sum_eq_zero fun i hi => ?_
-    simp only
-    rw [hw_def i hi]
-    ring
-  rw [h0]
-  unfold Anthro.LifeHistory.Hamilton.sse wMean
-  exact Finset.sum_nonneg fun i hi => mul_nonneg (hq0 i hi) (sq_nonneg _)
+      (fun i => groupMean s q grp z (grp i)) w0 (-c) b :=
+  Unification.Anthro.Regression.isLeastSquares_of_exact hq0 fun i hi => by
+    rw [hw_def i hi]; ring
 
 /-- PROVED. **The regression relatedness is the between-group variance share.** In the
 linear group-benefit model with `b ≠ 0`, `w̄ ≠ 0` and `Var(z) ≠ 0`, the regression

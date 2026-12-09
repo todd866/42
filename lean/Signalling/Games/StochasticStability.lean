@@ -8,6 +8,7 @@ import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Tactic.LinearCombination
+import Unification.Spine.MarkovChain
 
 set_option linter.unusedSectionVars false
 
@@ -81,29 +82,14 @@ def piB (ε : ℝ) : ℝ := qAB a b c d N ε / (qBA a b c d N ε + qAB a b c d N
 variable {a b c d N}
 
 /-- PROVED. If either transition has positive probability, `(πA, πB)` is the unique
-stationary distribution of the two-state chain. -/
+stationary distribution of the two-state chain.
+Proof: the general lemma `Unification.Spine.MarkovChain.twoState_stationary_unique` in the upstream package `whole`. -/
 theorem stationary_unique {ε : ℝ} (hpos : 0 < qBA a b c d N ε + qAB a b c d N ε) :
     piA a b c d N ε + piB a b c d N ε = 1 ∧
       piB a b c d N ε * qBA a b c d N ε = piA a b c d N ε * qAB a b c d N ε ∧
       ∀ pA pB : ℝ, pA + pB = 1 → pB * qBA a b c d N ε = pA * qAB a b c d N ε →
-        pA = piA a b c d N ε ∧ pB = piB a b c d N ε := by
-  unfold piA piB
-  generalize qBA a b c d N ε = x at *
-  generalize qAB a b c d N ε = y at *
-  have hne : x + y ≠ 0 := hpos.ne'
-  refine ⟨?_, ?_, ?_⟩
-  · rw [← add_div, div_self hne]
-  · ring
-  · intro pA pB h1 h2
-    constructor
-    · rw [eq_div_iff hne]
-      have : pB = 1 - pA := by linarith
-      subst this
-      linear_combination -h2
-    · rw [eq_div_iff hne]
-      have : pA = 1 - pB := by linarith
-      subst this
-      linear_combination h2
+        pA = piA a b c d N ε ∧ pB = piB a b c d N ε :=
+  Unification.Spine.MarkovChain.twoState_stationary_unique hpos.ne'
 
 /-- PROVED. Without ties, with `k ≤ N` individuals playing `A`, exactly one action is the
 strict best reply: `A` (`ToA k`) or `B` (`ToB (N − k)`, counting the `N − k` playing `B`). -/

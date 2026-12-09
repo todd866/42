@@ -148,8 +148,10 @@ multiplicative luck (log-wealth variance).
 
 ## Upstream-move queue (nine-fourths PR candidates, in order)
 
-General lemmas in 42 that do not mention people. Each would move to nine-fourths, and
-the 42 statement would then be derived from it. Nothing here edits nine-fourths.
+General lemmas in 42 that do not mention people. All 14 rows below have now been upstreamed
+into `nine-fourths` (`v2026.12.09-spine`) and rewired in `42` so that the consumer theorems
+derive directly from `whole`, reducing modules with no import path to `whole` from 291 to 218
+of 351 non-aggregator modules (generated tables below).
 
 | # | General lemma | Current 42 location | Target in nine-fourths | Why first |
 |---|---|---|---|---|
@@ -184,16 +186,16 @@ Generated from source by `python3 tools/depgraph.py --update-doc` (graph in
 
 | Measure | Value |
 |---|---|
-| `modules_42` | 227 |
-| `modules_42_non_aggregator` | 202 |
-| `modules_upstream_reached` | 20 |
-| `declarations_42` | 4428 |
-| `theorems_42` | 2362 |
-| `import_edges` | 527 |
-| `use_edges` | 354 |
-| `cross_domain_theorem_uses` | 2036 |
-| `isolated` | 99 |
-| `isolated_without_throughline` | 103 |
+| `modules_42` | 395 |
+| `modules_42_non_aggregator` | 351 |
+| `modules_upstream_reached` | 27 |
+| `declarations_42` | 6543 |
+| `theorems_42` | 3764 |
+| `import_edges` | 818 |
+| `use_edges` | 500 |
+| `cross_domain_theorem_uses` | 2354 |
+| `isolated` | 205 |
+| `isolated_without_throughline` | 206 |
 
 ### Spine status by domain
 
@@ -201,14 +203,14 @@ Generated from source by `python3 tools/depgraph.py --update-doc` (graph in
 
 | Domain | theorem-spine | import-spine | gap | of which gap-bridged |
 |---|---|---|---|---|
-| anthro | 22 | 12 | 65 | 3 |
-| bridge | 5 | 0 | 13 | 0 |
-| core | 0 | 0 | 5 | 0 |
-| economics | 0 | 0 | 13 | 1 |
-| ethics | 0 | 1 | 6 | 0 |
-| games | 10 | 1 | 22 | 1 |
-| law | 0 | 0 | 4 | 0 |
-| literature | 0 | 0 | 23 | 1 |
+| anthro | 49 | 16 | 107 | 1 |
+| bridge | 9 | 9 | 0 | 0 |
+| core | 1 | 0 | 4 | 0 |
+| economics | 1 | 0 | 24 | 0 |
+| ethics | 1 | 1 | 5 | 0 |
+| games | 19 | 1 | 37 | 0 |
+| law | 0 | 0 | 34 | 0 |
+| literature | 25 | 1 | 7 | 0 |
 
 ### Domain-to-domain link matrix
 
@@ -216,207 +218,317 @@ Rows link to columns. A cell counts module pairs joined by an import or by a the
 
 | from \ to | anthro | economics | law | games | literature | ethics | bridge | core | 9/4 |
 |---|---|---|---|---|---|---|---|---|---|
-| anthro | · | 1 | 0 | 8 | 0 | 0 | 5 | 19 | 81 |
-| economics | 0 | · | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
-| law | 0 | 0 | · | 0 | 0 | 0 | 0 | 4 | 0 |
-| games | 0 | 0 | 0 | · | 0 | 0 | 0 | 0 | 41 |
-| literature | 0 | 37 | 0 | 0 | · | 0 | 6 | 39 | 0 |
+| anthro | · | 1 | 0 | 8 | 0 | 0 | 5 | 19 | 116 |
+| economics | 0 | · | 0 | 0 | 0 | 0 | 0 | 2 | 2 |
+| law | 2 | 0 | · | 2 | 0 | 0 | 0 | 4 | 0 |
+| games | 0 | 0 | 0 | · | 0 | 0 | 0 | 0 | 55 |
+| literature | 23 | 40 | 0 | 12 | · | 0 | 6 | 57 | 0 |
 | ethics | 2 | 2 | 0 | 0 | 4 | · | 3 | 7 | 1 |
-| bridge | 14 | 11 | 0 | 2 | 2 | 0 | · | 31 | 7 |
+| bridge | 14 | 11 | 0 | 2 | 2 | 0 | · | 31 | 11 |
 | core | 0 | 2 | 4 | 0 | 0 | 0 | 6 | · | 0 |
 
-Weakest pairs (no link in either direction): anthro–law, anthro–literature, economics–games, economics–law, economics–upstream-9/4, games–ethics, games–literature, law–bridge, law–ethics, law–games, law–literature, law–upstream-9/4, literature–upstream-9/4.
+Weakest pairs (no link in either direction): economics–games, economics–law, games–ethics, law–bridge, law–ethics, law–literature, law–upstream-9/4, literature–upstream-9/4.
 
-### Isolated modules (99)
+### Isolated modules (205)
 
 No import or theorem use to or from another domain.
 
-- `Anthro.Behaviour`: Conformist, EmbodiedCapital, HuntingSignal, RiskSensitive
+- `Anthro.Ageing`: Hamilton, Menopause, Pleiotropy, Soma
+- `Anthro.Appetite`: BingeCycle, Ratchet, Rebound, SetPoint
+- `Anthro.Assemblies`: Council, Insurance, MedianVoter, Sortition
+- `Anthro.Behaviour`: EmbodiedCapital, HuntingSignal, RiskSensitive
+- `Anthro.Cities`: KulaCycle, Scaling, Schelling, Zipf
 - `Anthro.Codes`: CodeSubstitution, HierarchyCodes, Landau, MeasuredFlatness, Prestige, WinnerLoser, WinnerLoserRandom
 - `Anthro.Commons`: Gini, Ostrom, Tragedy
-- `Anthro.Culture`: Internalisation, Markers, Ratchet, Tasmania
+- `Anthro.Culture`: Internalisation, Language, Markers, Tasmania, Writing
 - `Anthro.Decisions`: ScoringGap, TakeTheBest, TwoResolutions
-- `Anthro.Demography`: MarriagePayments, QuantityQuality, TimeBudget
-- `Anthro.Family`: OperationalSexRatio, ParentOffspring, PolygynyThreshold, TriversWillard
+- `Anthro.Demography`: TimeBudget
+- `Anthro.Epidemics`: CommunitySize, FinalSize, GroupSize
+- `Anthro.Family`: OperationalSexRatio, PolygynyThreshold, TriversWillard
 - `Anthro.Foraging`: FoodSharing, IdealFree, MarginalValue, PreyChoice
+- `Anthro.Gifts`: GiftExchange, Kula, Potlatch, Reciprocity
+- `Anthro.Honour`: Deterrence, FeudScale
+- `Anthro.KinshipAlgebra`: Exchange, Sections, Weil
 - `Anthro.Legibility`: BigMan, ExitVoice, TaxCode
-- `Anthro.LifeHistory`: EulerLotka, ForceOfSelection, Grandmother, Leslie, SexRatio, SmithFretwell
+- `Anthro.LifeHistory`: ForceOfSelection, Grandmother, SexRatio, SmithFretwell
+- `Anthro.Mating`: Assortative, Bateman, Runaway
+- `Anthro.Medicine`: Fever, Mismatch, Resistance
+- `Anthro.Mind`: LowMood, SocialRank, Variance
+- `Anthro.Multilevel`: Aggregation, BachelorThreat, FlatVsTiered, Infanticide, Socioecology
 - `Anthro.PoliticalEconomy`: AuthorityGradient, HonourCulture, Monopoly, RuleLifecycle, Scapegoat
-- `Anthro.Power`: Asabiya, Lanchester, ReverseDominance
-- `Anthro.Property`: Bourgeois, Inheritance, MarriageRights, Tenure
+- `Anthro.Property`: Bourgeois, MarriageRights, Tenure
+- `Anthro.Rearing`: Charnov, SecretaryDerived, Weaning
+- `Anthro.Regimes`: Coups, Democratisation, Tipping
 - `Anthro.Religion`: ClassicalPilots, RulingsAndDrift
+- `Anthro.Ritual`: BelievedMonitoring, CRED, CostlyRitual, RitualReach
+- `Anthro.Scaling`: Codes, FlatBound, Layers, MeasuredFlat
+- `Anthro.Selectorate`: Core, Forecast, Handbook, Loyalty, Survival
 - `Anthro.SocialStructure`: SecularCycles, StructuralDemographic
-- `Anthro.States`: Circumscription, FlatPower, Olson
+- `Anthro.States`: Circumscription, FlatPower
 - `Ethics`: DyadicDeontic, GewirthPGC, GodelOntological, InputOutput, SemanticalEmbedding
-- `FortyTwo.Economics`: Arrow, Auctions, BilateralTrade, GibbardSatterthwaite, Lemons, Matching, MatchingIncentives, May, PublicGood, RevenueEquivalence, Ricardo, Welfare
+- `FortyTwo.Economics`: Arrow, Auctions, BankRuns, BilateralTrade, Bondareva, Coase, Condorcet, EfficiencyWage, GibbardSatterthwaite, KiyotakiWright, Lemons, MatchingIncentives, May, NashBargaining, PrincipalAgent, PropertyRights, PublicGood, Reputation, RevenueEquivalence, Ricardo, Shapley, Tournament, Welfare
+- `FortyTwo.Law.Enforcement`: Becker, Community, Compliance, Constitution, Contagion, Corruption, Displacement, Dixit, Ellickson, Holdup, Lockin, Plea, Protection, Record, Reputation, Trust
 - `FortyTwo.Law.Medicolegal`: Causation
-- `Signalling.Games`: ArgmaxUniform, CodeReach, Coordination, CostlySignals, CrawfordSobel, FocalPoints, GrimTrigger, GroupSelection, IndependentReplies, IndirectReciprocity, Lewis, LocalConventions, ManyPlayerReplies, MultiSelection, NetworkReciprocity, NoEquilibrium, PublicGoods, RandomGames, Rubinstein, Selection, StochasticStability
+- `FortyTwo.Law.War`: Ambiguity, Bargaining, Commitment, Escalation, Legitimacy, Linkage, NegativeSum, PowerTransition, PrivateInfo, Threats, Trap, Triangle
+- `Signalling.Games`: AgreeToDisagree, ArgmaxUniform, ChainStore, CodeReach, Connections, Contagion, Coordination, CorrelatedEq, CostlySignals, EmailGame, FolkTheorem, FudenbergLevine, GroupSelection, ImperfectMonitoring, IndependentReplies, KeyPlayer, KrepsWilson, KrepsWilsonEq, Lewis, ManyPlayerReplies, MultiSelection, NetworkReciprocity, NoEquilibrium, OneShot, OutsideOption, PublicGoods, RandomGames, RubinsteinSPE, Selection, StackelbergReply, ToughPartners, WarOfAttrition, WeakTies
+- `Signalling.Games.Axelrod`: ClusterInvasion, CollectiveStability, ErrorsAndWSLS, NiceProvocable
 
-### Spine gaps, cheapest first (151)
+### Spine gaps, cheapest first (218)
 
 Every module with no import path to upstream. Rank: already bridged first, then a sibling module in the same folder that imports the spine (an import away), then shared rare vocabulary with an upstream module that 42 already reaches (a hint, not a proof of fit).
 
 | # | Module | Bridged by | Sibling on spine | Nearest upstream module (vocabulary) | Shared words |
 |---|---|---|---|---|---|
-| 1 | `Signalling.Games.CooperationRules` | `Throughline.Hamilton` | yes | `Games.Replicator` | stable, ess |
-| 2 | `FortyTwo.PoliticalEconomy` | `Throughline.Threshold` | no | `Unification.Anthro.ErrorManagement` | bias, dominates, action, error, full, knowledge |
-| 3 | `Anthro.Commons.MultiplicativeLuck` | `Throughline.Luck` | no | `Unification.NeuroMeasure` | bounds, share, var |
-| 4 | `FortyTwo.Literature.BillyBudd` | `Throughline.Threshold` | no | `Unification.Anthro.ErrorManagement` | act, full, threshold |
-| 5 | `Anthro.States.EliteContest` | `Throughline.Contest` | no | `Unification.TimeFromReversibleWhole` | per, tendsto |
-| 6 | `Anthro.Legibility.Segmentary` | `Throughline.Segmentary` | no | `Unification.Anthro.Price` | group, level |
-| 7 | `Anthro.Power.Asabiya` | — | yes | `Games.Replicator` | antitone, exact, orbit, stays, fixed |
-| 8 | `Anthro.SocialStructure.StructuralDemographic` | — | yes | `Games.Replicator` | orbit, fixed, monotone, periodic |
-| 9 | `Signalling.Games.GroupSelection` | — | yes | `Unification.Anthro.Price` | group, price, var, within |
-| 10 | `Signalling.Games.CostlySignals` | — | yes | `Unification.Signalling.Classical` | honest, separating, spence |
-| 11 | `Signalling.Games.GrimTrigger` | — | yes | `Unification.TimeFromReversibleWhole` | clean, hist, succ |
-| 12 | `Anthro.Decisions.ScoringGap` | — | yes | `Unification.Alignment.Readout` | feasible, maximiser, readout |
-| 13 | `Ethics.DyadicDeontic` | — | yes | `Unification.FeedbackBound` | ideal, abs, ext |
-| 14 | `Ethics.SemanticalEmbedding` | — | yes | `Unification.TimeFromReversibleWhole` | valid, equiv, forall |
-| 15 | `Signalling.Games.IndependentReplies` | — | yes | `Games.Core` | col, pure, set |
-| 16 | `Signalling.Games.PublicGoods` | — | yes | `Unification.AlignmentArrow` | all, order, update |
-| 17 | `Anthro.LifeHistory.ForceOfSelection` | — | yes | `Unification.NeuroMeasure` | root, split |
-| 18 | `Anthro.LifeHistory.Grandmother` | — | yes | `Unification.TimeFromReversibleWhole` | extension, post |
-| 19 | `Ethics.GewirthPGC` | — | yes | `Unification.NeuroMeasure` | mod, non |
-| 20 | `Signalling.Games.CrawfordSobel` | — | yes | `Unification.NeuroMeasure` | bounds, root |
-| 21 | `Signalling.Games.FocalPoints` | — | yes | `Unification.FeedbackBound` | code, delta |
-| 22 | `Anthro.LifeHistory.Leslie` | — | yes | `Unification.NeuroMeasure` | eigenvalue, vec |
-| 23 | `Anthro.LifeHistory.SexRatio` | — | yes | `Unification.Anthro.ErrorManagement` | fraction, half |
-| 24 | `Anthro.LifeHistory.SmithFretwell` | — | yes | `Unification.Anthro.Nested` | parent, optimum |
-| 25 | `Signalling.Games.MultiSelection` | — | yes | `Unification.Anthro.Nested` | anti, set |
-| 26 | `Signalling.Games.NetworkReciprocity` | — | yes | `Unification.Engine.Performativity` | true, false |
-| 27 | `Signalling.Games.NoEquilibrium` | — | yes | `Unification.TimeFromReversibleWhole` | tendsto, update |
-| 28 | `Anthro.Power.Lanchester` | — | yes | `Unification.NeuroMeasure` | equal, invariant |
-| 29 | `Ethics.InputOutput` | — | yes | `Unification.Engine.Performativity` | strictly, system |
-| 30 | `Signalling.Games.ArgmaxUniform` | — | yes | `Unification.Anthro.Nested` | set, subset |
-| 31 | `Signalling.Games.ManyPlayerReplies` | — | yes | `Games.Core` | pure, set |
-| 32 | `Anthro.Decisions.TakeTheBest` | — | yes | `Unification.Anthro.Price` | linear |
-| 33 | `Anthro.Decisions.TwoResolutions` | — | yes | `Unification.Anthro.ErrorManagement` | bayes |
-| 34 | `Anthro.LifeHistory.EulerLotka` | — | yes | `Unification.Anthro.Nested` | anti |
-| 35 | `Anthro.Power.ReverseDominance` | — | yes | `Games.Replicator` | stable |
-| 36 | `Anthro.SocialStructure.SecularCycles` | — | yes | `Unification.Anthro.ErrorManagement` | minus |
-| 37 | `Signalling.Games.CodeReach` | — | yes | `Unification.AlignmentArrow` | coord |
-| 38 | `Signalling.Games.Coordination` | — | yes | `Unification.Anthro.Nested` | coordination |
-| 39 | `Signalling.Games.IndirectReciprocity` | — | yes | `Games.RockPaperScissors` | tie |
-| 40 | `Signalling.Games.Lewis` | — | yes | `Unification.Signalling.Classical` | pooling |
-| 41 | `Signalling.Games.LocalConventions` | — | yes | `Unification.Anthro.Nested` | three |
-| 42 | `Signalling.Games.RandomGames` | — | yes | `Unification.Anthro.ErrorManagement` | fraction |
-| 43 | `Signalling.Games.Rubinstein` | — | yes | `Unification.FeedbackBound` | beats |
-| 44 | `Signalling.Games.Selection` | — | yes | `Unification.AlignmentArrow` | coord |
-| 45 | `Signalling.Games.StochasticStability` | — | yes | `Games.RockPaperScissors` | tie |
-| 46 | `Ethics.GodelOntological` | — | yes | — |  |
-| 47 | `FortyTwo.Primitives` | — | no | `Unification.Alignment.Readout` | behaviours, claim, coordinate, dropped, future, futures |
-| 48 | `FortyTwo.Bridge.Historiography` | — | no | `Unification.Engine.Performativity` | engine, incompatible, publication, true, underdetermines, both |
-| 49 | `FortyTwo.Bridge.Immune` | — | no | `Unification.NeuroMeasure` | active, complex, dimension, empirical, trace, under |
-| 50 | `FortyTwo.Bridge.Quantum` | — | no | `Unification.NeuroMeasure` | apply, rank, empirical, matrix, real |
-| 51 | `FortyTwo.Corpus` | — | no | `Unification.FeedbackBound` | code, yet, free, readout, work |
-| 52 | `FortyTwo.GraeberWengrow.DawnOfEverything` | — | no | `Unification.NeuroMeasure` | apply, space, empirical, trace, under |
-| 53 | `FortyTwo.Guardrails` | — | no | `Games.Replicator` | exact, gain, fixed, monotone, subset |
-| 54 | `Anthro.Behaviour.HuntingSignal` | — | no | `Unification.Signalling.Classical` | crossing, separating, single, free |
-| 55 | `FortyTwo.Alignment.Disclosure` | — | no | `Unification.FeedbackBound` | code, outcome, readout, strictly |
-| 56 | `FortyTwo.Economics.Matching` | — | no | `Unification.TimeFromReversibleWhole` | bijective, succ, after, injective |
-| 57 | `Anthro.Codes.CodeSubstitution` | — | no | `Unification.FeedbackBound` | beats, code, swap |
-| 58 | `Anthro.Foraging.FoodSharing` | — | no | `Unification.NeuroMeasure` | share, shared, split |
-| 59 | `FortyTwo.Bridge.Ageing` | — | no | `Unification.TimeFromReversibleWhole` | merges, sided, misses |
-| 60 | `FortyTwo.Catalogue.OpaqueTrials` | — | no | `Unification.Alignment.Readout` | conjecture, projection, readout |
-| 61 | `FortyTwo.DebtOverride` | — | no | `Unification.Anthro.ErrorManagement` | dominates, optimal, optimum |
-| 62 | `FortyTwo.GraeberWengrow.Debt` | — | no | `Unification.Anthro.ErrorManagement` | negative, positive, full |
-| 63 | `FortyTwo.GraeberWengrow.OnKings` | — | no | `Unification.FeedbackBound` | code, swap, strictly |
-| 64 | `FortyTwo.Literature.Bacchae` | — | no | `Unification.Alignment.Readout` | conjecture, target, readout |
-| 65 | `FortyTwo.Literature.CrossWork` | — | no | `Unification.Alignment.Readout` | conjecture, projection, readout |
-| 66 | `Anthro.Family.ParentOffspring` | — | no | `Games.Replicator` | antitone, max, monotone |
-| 67 | `Anthro.Family.TriversWillard` | — | no | `Unification.Anthro.ErrorManagement` | optimal, optimum, threshold |
-| 68 | `FortyTwo.Catalogue.LiteratureBatch2Trials` | — | no | `Unification.FeedbackBound` | code, readout, work |
-| 69 | `FortyTwo.Catalogue.TraditionsBatch2Trials` | — | no | `Unification.FeedbackBound` | code, readout, work |
-| 70 | `FortyTwo.Traditions.CrossTradition` | — | no | `Unification.Anthro.ErrorManagement` | dominates, full, under |
-| 71 | `Anthro.Legibility.TaxCode` | — | no | `Unification.Alignment.Readout` | coordinate, kept |
-| 72 | `Anthro.Property.Tenure` | — | no | `Unification.Anthro.Nested` | anti, inv |
-| 73 | `FortyTwo.Bridge.Aviation` | — | no | `Games.Replicator` | exact, gain |
-| 74 | `FortyTwo.Economics.GibbardSatterthwaite` | — | no | `Unification.Anthro.Price` | comm, linear |
-| 75 | `FortyTwo.GraeberWengrow.AnarchistAnthropology` | — | no | `Unification.Alignment.Readout` | feasible, status |
-| 76 | `FortyTwo.Law.Medicolegal.ConsentCode` | — | no | `Unification.FeedbackBound` | code, outcome |
-| 77 | `FortyTwo.Literature.DonQuixote` | — | no | `Unification.FeedbackBound` | beats, code |
-| 78 | `FortyTwo.Literature.GulliversTravels` | — | no | `Unification.Alignment.Readout` | conjecture, projection |
-| 79 | `FortyTwo.Literature.OedipusRex` | — | no | `Unification.TimeFromReversibleWhole` | clean, merges |
-| 80 | `FortyTwo.Literature.Oresteia` | — | no | `Unification.TimeFromReversibleWhole` | erased, lower |
-| 81 | `Anthro.Behaviour.Conformist` | — | no | `Games.Replicator` | orbit, fixed |
-| 82 | `Anthro.Codes.HierarchyCodes` | — | no | `Unification.Anthro.Nested` | size, hierarchy |
-| 83 | `Anthro.Codes.Landau` | — | no | `Unification.Anthro.Nested` | three, count |
-| 84 | `Anthro.Codes.MeasuredFlatness` | — | no | `Unification.Anthro.Nested` | lift, chain |
-| 85 | `Anthro.Commons.Ostrom` | — | no | `Games.Replicator` | gain, max |
-| 86 | `Anthro.Commons.Tragedy` | — | no | `Unification.Anthro.Nested` | exceeds, optimum |
-| 87 | `Anthro.Demography.QuantityQuality` | — | no | `Unification.Anthro.Nested` | anti, optimum |
-| 88 | `Anthro.Foraging.IdealFree` | — | no | `Games.Replicator` | gain, from |
-| 89 | `Anthro.Foraging.PreyChoice` | — | no | `Unification.Anthro.ErrorManagement` | optimal, threshold |
-| 90 | `Anthro.Legibility.BigMan` | — | no | `Unification.Signalling.Classical` | pooling, free |
-| 91 | `Anthro.Property.Inheritance` | — | no | `Unification.Anthro.Nested` | size, count |
-| 92 | `Anthro.States.Circumscription` | — | no | `Unification.TimeFromReversibleWhole` | valid, after |
-| 93 | `FortyTwo.Bridge.Ethics` | — | no | `Unification.Alignment.Readout` | status, readout |
-| 94 | `FortyTwo.Bridge.Functor` | — | no | `Unification.Anthro.Nested` | four, optimum |
-| 95 | `FortyTwo.Catalogue.Matcher` | — | no | `Unification.FeedbackBound` | outcome, work |
-| 96 | `FortyTwo.Catalogue.Structures` | — | no | `Unification.Alignment.Readout` | projection, readout |
-| 97 | `FortyTwo.Economics.Arrow` | — | no | `Unification.FeedbackBound` | code, ext |
-| 98 | `FortyTwo.Economics.BilateralTrade` | — | no | `Games.Replicator` | exact, discrete |
-| 99 | `FortyTwo.GraeberWengrow.Synthesis` | — | no | `Unification.Anthro.Nested` | four, hierarchy |
-| 100 | `FortyTwo.GraeberWengrow.UtopiaOfRules` | — | no | `Unification.Anthro.Nested` | branching, empirical |
-| 101 | `FortyTwo.GraeberWengrow.ValueTheory` | — | no | `Unification.Alignment.Readout` | status, readout |
-| 102 | `FortyTwo.Law.Medicolegal.Causation` | — | no | `Unification.Alignment.Readout` | claim, monotone |
-| 103 | `FortyTwo.Literature.BhagavadGita` | — | no | `Unification.FeedbackBound` | code, strictly |
-| 104 | `FortyTwo.Literature.DerProcess` | — | no | `Unification.FeedbackBound` | code, strictly |
-| 105 | `FortyTwo.Literature.NjalsSaga` | — | no | `Unification.Anthro.Price` | without, high |
-| 106 | `Anthro.Property.Bourgeois` | — | no | `Games.Replicator` | ess, pure |
-| 107 | `FortyTwo.Economics.Auctions` | — | no | `Unification.Engine.Performativity` | dominant, strictly |
-| 108 | `FortyTwo.GraeberWengrow.BullshitJobs` | — | no | `Unification.NeuroMeasure` | empirical, real |
-| 109 | `FortyTwo.GraeberWengrow.WengrowMonsters` | — | no | `Unification.Engine.Performativity` | strictly, system |
-| 110 | `FortyTwo.Literature.MerchantOfVenice` | — | no | `Unification.Anthro.ErrorManagement` | optimum, under |
-| 111 | `Anthro.Behaviour.EmbodiedCapital` | — | no | `Unification.Anthro.ErrorManagement` | optimal |
-| 112 | `Anthro.Behaviour.RiskSensitive` | — | no | `Games.RockPaperScissors` | tie |
-| 113 | `Anthro.Codes.Prestige` | — | no | `Games.Replicator` | stable |
-| 114 | `Anthro.Codes.WinnerLoser` | — | no | `Unification.NeuroMeasure` | rank |
-| 115 | `Anthro.Codes.WinnerLoserRandom` | — | no | `Games.Replicator` | antitone |
-| 116 | `Anthro.Commons.Gini` | — | no | `Unification.NeuroMeasure` | smul |
-| 117 | `Anthro.Culture.Internalisation` | — | no | `Games.RockPaperScissors` | regime |
-| 118 | `Anthro.Culture.Markers` | — | no | `Unification.Anthro.Price` | without |
-| 119 | `Anthro.Culture.Ratchet` | — | no | `Unification.TimeFromReversibleWhole` | tendsto |
-| 120 | `Anthro.Culture.Tasmania` | — | no | `Unification.FeedbackBound` | delta |
-| 121 | `Anthro.Demography.MarriagePayments` | — | no | `Games.Replicator` | stable |
-| 122 | `Anthro.Demography.TimeBudget` | — | no | `Unification.Alignment.Readout` | feasible |
-| 123 | `Anthro.Family.OperationalSexRatio` | — | no | `Unification.Anthro.ErrorManagement` | more |
-| 124 | `Anthro.Family.PolygynyThreshold` | — | no | `Unification.Anthro.Price` | linear |
-| 125 | `Anthro.Foraging.MarginalValue` | — | no | `Unification.Anthro.ErrorManagement` | optimal |
-| 126 | `Anthro.Legibility.ExitVoice` | — | no | `Games.Replicator` | stays |
-| 127 | `Anthro.Property.MarriageRights` | — | no | `Unification.Signalling.Record` | floor |
-| 128 | `Anthro.States.FlatPower` | — | no | `Games.Replicator` | stable |
-| 129 | `Anthro.States.Olson` | — | no | `Unification.Anthro.ErrorManagement` | optimal |
-| 130 | `FortyTwo.Bridge.Schema` | — | no | `Unification.TimeFromReversibleWhole` | post |
-| 131 | `FortyTwo.Economics.Lemons` | — | no | `Unification.TimeFromReversibleWhole` | above |
-| 132 | `FortyTwo.Economics.MatchingIncentives` | — | no | `Unification.Alignment.Readout` | reach |
-| 133 | `FortyTwo.Economics.May` | — | no | `Unification.Anthro.ErrorManagement` | more |
-| 134 | `FortyTwo.Economics.PublicGood` | — | no | `Unification.Alignment.Readout` | feasible |
-| 135 | `FortyTwo.Economics.RevenueEquivalence` | — | no | `Unification.Landauer` | second |
-| 136 | `FortyTwo.Economics.Ricardo` | — | no | `Unification.Alignment.Readout` | feasible |
-| 137 | `FortyTwo.Economics.Welfare` | — | no | `Unification.Alignment.Readout` | feasible |
-| 138 | `FortyTwo.Law.GuardrailBridge` | — | no | `Unification.Anthro.ErrorManagement` | dominates |
-| 139 | `FortyTwo.Law.Medicolegal.Consent` | — | no | `Unification.TimeFromReversibleWhole` | univ |
-| 140 | `FortyTwo.Literature.Antigone` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 141 | `FortyTwo.Literature.BleakHouse` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 142 | `FortyTwo.Literature.Frankenstein` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 143 | `FortyTwo.Literature.GrandInquisitor` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 144 | `FortyTwo.Literature.HeartOfDarkness` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 145 | `FortyTwo.Literature.Iliad` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 146 | `FortyTwo.Literature.Inferno` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 147 | `FortyTwo.Literature.IvanIlyich` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 148 | `FortyTwo.Literature.LesMiserables` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 149 | `FortyTwo.Literature.MeasureForMeasure` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 150 | `FortyTwo.Literature.ParadiseLost` | — | no | `Unification.Alignment.Readout` | conjecture |
-| 151 | `FortyTwo.Literature.ThePrince` | — | no | `Games.RockPaperScissors` | regime |
+| 1 | `Anthro.Legibility.Segmentary` | `Throughline.Segmentary` | no | `Unification.Anthro.Price` | group, level |
+| 2 | `FortyTwo.Primitives` | — | yes | `Unification.Alignment.Readout` | behaviours, claim, coordinate, dropped, future, futures |
+| 3 | `FortyTwo.Corpus` | — | yes | `Unification.Anthro.ErrorManagement` | act, more, action, full, knowledge |
+| 4 | `Signalling.Games.NetworkReciprocity` | — | yes | `Unification.Spine.RingContagion` | block, pay, reverts, true |
+| 5 | `Signalling.Games.RubinsteinSPE` | — | yes | `Unification.TimeFromReversibleWhole` | bdd, bool, lower, succ |
+| 6 | `Anthro.Behaviour.HuntingSignal` | — | yes | `Unification.Signalling.Classical` | crossing, separating, free, single |
+| 7 | `FortyTwo.Guardrails` | — | yes | `Unification.Anthro.ErrorManagement` | dominates, gain, optimum, under |
+| 8 | `Signalling.Games.CostlySignals` | — | yes | `Unification.Signalling.Classical` | honest, separating, spence |
+| 9 | `Anthro.Decisions.ScoringGap` | — | yes | `Unification.Alignment.Readout` | feasible, maximiser, readout |
+| 10 | `FortyTwo.DebtOverride` | — | yes | `Unification.Anthro.ErrorManagement` | dominates, optimal, optimum |
+| 11 | `FortyTwo.GraeberWengrow.OnKings` | — | yes | `Unification.FeedbackBound` | code, swap, strictly |
+| 12 | `Anthro.Family.TriversWillard` | — | yes | `Unification.Anthro.ErrorManagement` | optimal, optimum, threshold |
+| 13 | `Anthro.Multilevel.Infanticide` | — | yes | `Unification.Anthro.ErrorManagement` | optimal, gain, threshold |
+| 14 | `Ethics.DyadicDeontic` | — | yes | `Unification.FeedbackBound` | ideal, abs, ext |
+| 15 | `Ethics.SemanticalEmbedding` | — | yes | `Unification.TimeFromReversibleWhole` | valid, equiv, forall |
+| 16 | `FortyTwo.GraeberWengrow.Debt` | — | yes | `Unification.Anthro.ErrorManagement` | negative, full, positive |
+| 17 | `FortyTwo.Literature.MelianDialogue` | — | yes | `Unification.NeuroMeasure` | can, share, split |
+| 18 | `Signalling.Games.GroupSelection` | — | yes | `Unification.Anthro.Price` | group, price, within |
+| 19 | `Signalling.Games.IndependentReplies` | — | yes | `Games.Core` | col, pure, set |
+| 20 | `Signalling.Games.OneShot` | — | yes | `Unification.TimeFromReversibleWhole` | prefix, succ, update |
+| 21 | `Anthro.Mind.Variance` | — | yes | `Unification.Spine.Concavity` | concave, jensen |
+| 22 | `Ethics.GewirthPGC` | — | yes | `Unification.NeuroMeasure` | mod, non |
+| 23 | `FortyTwo.Literature.KingLear` | — | yes | `Unification.Anthro.ErrorManagement` | bias, more |
+| 24 | `FortyTwo.Literature.Othello` | — | yes | `Unification.Signalling.Classical` | informative, sender |
+| 25 | `Signalling.Games.CrawfordSobel` | — | yes | `Unification.Signalling.Classical` | informative, receiver |
+| 26 | `Signalling.Games.FocalPoints` | — | yes | `Unification.FeedbackBound` | code, delta |
+| 27 | `Anthro.Commons.Tragedy` | — | yes | `Unification.Anthro.Nested` | exceeds, optimum |
+| 28 | `Anthro.LifeHistory.SmithFretwell` | — | yes | `Unification.Anthro.Nested` | parent, optimum |
+| 29 | `Anthro.Mind.LowMood` | — | yes | `Unification.Anthro.ErrorManagement` | optimal, threshold |
+| 30 | `Anthro.Mind.SocialRank` | — | yes | `Unification.Signalling.Classical` | pays, cheap |
+| 31 | `Anthro.Multilevel.BachelorThreat` | — | yes | `Unification.Anthro.ErrorManagement` | optimal, gain |
+| 32 | `Anthro.Multilevel.Socioecology` | — | yes | `Games.Contest` | contest, share |
+| 33 | `Anthro.SocialStructure.StructuralDemographic` | — | yes | `Games.Replicator` | orbit, periodic |
+| 34 | `Anthro.States.Circumscription` | — | yes | `Unification.TimeFromReversibleWhole` | valid, after |
+| 35 | `FortyTwo.GraeberWengrow.ValueTheory` | — | yes | `Unification.Alignment.Readout` | status, readout |
+| 36 | `Signalling.Games.ChainStore` | — | yes | `Unification.FeedbackBound` | outcome, chain |
+| 37 | `Signalling.Games.Contagion` | — | yes | `Unification.Anthro.Nested` | tree, count |
+| 38 | `Signalling.Games.FudenbergLevine` | — | yes | `Unification.TimeFromReversibleWhole` | post, count |
+| 39 | `Signalling.Games.KrepsWilsonEq` | — | yes | `Unification.TimeFromReversibleWhole` | post, succ |
+| 40 | `Signalling.Games.PublicGoods` | — | yes | `Unification.FeedbackBound` | beats, free |
+| 41 | `Anthro.Cities.Schelling` | — | yes | `Unification.TimeFromReversibleWhole` | same, succ |
+| 42 | `Anthro.Power.Lanchester` | — | yes | `Unification.NeuroMeasure` | equal, invariant |
+| 43 | `Ethics.InputOutput` | — | yes | `Unification.Engine.Performativity` | strictly, system |
+| 44 | `FortyTwo.GraeberWengrow.BullshitJobs` | — | yes | `Unification.NeuroMeasure` | empirical, real |
+| 45 | `FortyTwo.GraeberWengrow.WengrowMonsters` | — | yes | `Unification.Engine.Performativity` | strictly, system |
+| 46 | `Signalling.Games.ArgmaxUniform` | — | yes | `Unification.Anthro.Nested` | set, subset |
+| 47 | `Signalling.Games.ManyPlayerReplies` | — | yes | `Games.Core` | pure, set |
+| 48 | `Anthro.Ageing.Soma` | — | yes | `Unification.Anthro.ErrorManagement` | optimal |
+| 49 | `Anthro.Behaviour.EmbodiedCapital` | — | yes | `Unification.Anthro.ErrorManagement` | optimal |
+| 50 | `Anthro.Behaviour.RiskSensitive` | — | yes | `Games.RockPaperScissors` | tie |
+| 51 | `Anthro.Cities.Scaling` | — | yes | `Unification.TimeFromReversibleWhole` | per |
+| 52 | `Anthro.Commons.Ostrom` | — | yes | `Games.RockPaperScissors` | regime |
+| 53 | `Anthro.Culture.Internalisation` | — | yes | `Games.RockPaperScissors` | regime |
+| 54 | `Anthro.Culture.Tasmania` | — | yes | `Unification.FeedbackBound` | delta |
+| 55 | `Anthro.Decisions.TakeTheBest` | — | yes | `Games.Core` | first |
+| 56 | `Anthro.Decisions.TwoResolutions` | — | yes | `Unification.Anthro.ErrorManagement` | bayes |
+| 57 | `Anthro.Demography.MarriagePayments` | — | yes | `Games.Replicator` | stable |
+| 58 | `Anthro.Demography.TimeBudget` | — | yes | `Unification.Alignment.Readout` | feasible |
+| 59 | `Anthro.Epidemics.FinalSize` | — | yes | `Unification.Anthro.Nested` | size |
+| 60 | `Anthro.Family.OperationalSexRatio` | — | yes | `Unification.Anthro.ErrorManagement` | more |
+| 61 | `Anthro.LifeHistory.SexRatio` | — | yes | `Unification.Anthro.ErrorManagement` | fraction |
+| 62 | `Anthro.Medicine.Mismatch` | — | yes | `Unification.Anthro.Nested` | exceeds |
+| 63 | `Anthro.Power.ReverseDominance` | — | yes | `Games.Replicator` | stable |
+| 64 | `Anthro.Rearing.Charnov` | — | yes | `Games.Core` | general |
+| 65 | `Anthro.Rearing.SecretaryDerived` | — | yes | `Unification.Anthro.ErrorManagement` | optimal |
+| 66 | `Anthro.SocialStructure.SecularCycles` | — | yes | `Unification.Anthro.ErrorManagement` | minus |
+| 67 | `Anthro.States.FlatPower` | — | yes | `Games.Replicator` | stable |
+| 68 | `Anthro.States.Olson` | — | yes | `Unification.Anthro.ErrorManagement` | optimal |
+| 69 | `FortyTwo.Literature.GreatExpectations` | — | yes | `Unification.Alignment.Readout` | conjecture |
+| 70 | `FortyTwo.Literature.JuliusCaesar` | — | yes | `Games.Replicator` | stable |
+| 71 | `FortyTwo.Literature.Middlemarch` | — | yes | `Unification.Alignment.Readout` | conjecture |
+| 72 | `FortyTwo.Literature.PrideAndPrejudice` | — | yes | `Games.Replicator` | stable |
+| 73 | `Signalling.Games.AgreeToDisagree` | — | yes | `Unification.TimeFromReversibleWhole` | post |
+| 74 | `Signalling.Games.CodeReach` | — | yes | `Unification.AlignmentArrow` | coord |
+| 75 | `Signalling.Games.Connections` | — | yes | `Games.Replicator` | stable |
+| 76 | `Signalling.Games.Coordination` | — | yes | `Unification.Anthro.Nested` | coordination |
+| 77 | `Signalling.Games.CorrelatedEq` | — | yes | `Games.Replicator` | mix |
+| 78 | `Signalling.Games.EmailGame` | — | yes | `Unification.Anthro.Nested` | prefers |
+| 79 | `Signalling.Games.FolkTheorem` | — | yes | `Unification.Spine.RingContagion` | pay |
+| 80 | `Signalling.Games.ImperfectMonitoring` | — | yes | `Unification.TimeFromReversibleWhole` | post |
+| 81 | `Signalling.Games.IndirectReciprocity` | — | yes | `Games.Core` | disc |
+| 82 | `Signalling.Games.KeyPlayer` | — | yes | `Games.Contest` | effort |
+| 83 | `Signalling.Games.KrepsWilson` | — | yes | `Unification.Anthro.ErrorManagement` | posterior |
+| 84 | `Signalling.Games.Lewis` | — | yes | `Unification.Signalling.Classical` | pooling |
+| 85 | `Signalling.Games.MultiSelection` | — | yes | `Unification.AlignmentArrow` | coord |
+| 86 | `Signalling.Games.OutsideOption` | — | yes | `Unification.Spine.MarkovChain` | stationary |
+| 87 | `Signalling.Games.RandomGames` | — | yes | `Unification.Anthro.ErrorManagement` | fraction |
+| 88 | `Signalling.Games.Rubinstein` | — | yes | `Unification.FeedbackBound` | beats |
+| 89 | `Signalling.Games.Selection` | — | yes | `Unification.AlignmentArrow` | coord |
+| 90 | `Signalling.Games.StackelbergReply` | — | yes | `Unification.Spine.RingContagion` | reply |
+| 91 | `Signalling.Games.WarOfAttrition` | — | yes | `Unification.FeedbackBound` | beats |
+| 92 | `Signalling.Games.WeakTies` | — | yes | `Unification.Signalling.Classical` | weak |
+| 93 | `Anthro.Epidemics.CommunitySize` | — | yes | `Games.Replicator` | antitone |
+| 94 | `Anthro.Epidemics.GroupSize` | — | yes | `Unification.Anthro.ErrorManagement` | optimum |
+| 95 | `Anthro.Family.PolygynyThreshold` | — | yes | `Games.Contest` | share |
+| 96 | `Anthro.Medicine.Fever` | — | yes | `Unification.Anthro.ErrorManagement` | optimum |
+| 97 | `Anthro.Rearing.Weaning` | — | yes | `Unification.Anthro.ErrorManagement` | optimum |
+| 98 | `Signalling.Games.NoEquilibrium` | — | yes | `Unification.AlignmentArrow` | update |
+| 99 | `Signalling.Games.ToughPartners` | — | yes | `Games.Replicator` | subset |
+| 100 | `Anthro.Cities.KulaCycle` | — | yes | — |  |
+| 101 | `Anthro.Medicine.Resistance` | — | yes | — |  |
+| 102 | `Ethics.GodelOntological` | — | yes | — |  |
+| 103 | `FortyTwo.Economics.Matching` | — | no | `Unification.TimeFromReversibleWhole` | bijective, after, injective, succ |
+| 104 | `Anthro.Codes.CodeSubstitution` | — | no | `Unification.FeedbackBound` | beats, code, swap |
+| 105 | `Anthro.Honour.HostMeal` | — | no | `Unification.Signalling.Classical` | pooling, pools, separating |
+| 106 | `Anthro.Scaling.FlatBound` | — | no | `Unification.Anthro.Nested` | size, tree, hierarchy |
+| 107 | `FortyTwo.Law.Enforcement.Displacement` | — | no | `Unification.Anthro.ErrorManagement` | less, more, full |
+| 108 | `FortyTwo.Law.Enforcement.Holdup` | — | no | `Unification.Anthro.ErrorManagement` | dominates, optimal, threshold |
+| 109 | `Anthro.Appetite.SetPoint` | — | no | `Games.Replicator` | stable, gain, trajectory |
+| 110 | `Anthro.Assemblies.MedianVoter` | — | no | `Unification.FeedbackBound` | beats, abs, strictly |
+| 111 | `Anthro.Foraging.FoodSharing` | — | no | `Unification.NeuroMeasure` | shared, share, split |
+| 112 | `Anthro.Foraging.PreyChoice` | — | no | `Unification.Anthro.ErrorManagement` | optimal, gain, threshold |
+| 113 | `FortyTwo.Economics.Reputation` | — | no | `Unification.Anthro.ErrorManagement` | posterior, full, threshold |
+| 114 | `Anthro.Assemblies.Sortition` | — | no | `Unification.Anthro.Nested` | four, size |
+| 115 | `Anthro.Gifts.Potlatch` | — | no | `Unification.TimeFromReversibleWhole` | above, rich |
+| 116 | `Anthro.Legibility.TaxCode` | — | no | `Unification.Alignment.Readout` | coordinate, kept |
+| 117 | `Anthro.Ritual.BelievedMonitoring` | — | no | `Unification.Signalling.Classical` | belief, paid |
+| 118 | `Anthro.Ritual.CRED` | — | no | `Games.Replicator` | invasion, replicator |
+| 119 | `Anthro.Ritual.RitualReach` | — | no | `Unification.Alignment.Readout` | feasible, reach |
+| 120 | `FortyTwo.Law.Enforcement.Plea` | — | no | `Unification.Signalling.Classical` | pooling, separating |
+| 121 | `FortyTwo.Law.Enforcement.Reputation` | — | no | `Unification.Signalling.Classical` | break, keep |
+| 122 | `FortyTwo.Law.Medicolegal.ConsentCode` | — | no | `Unification.FeedbackBound` | code, outcome |
+| 123 | `FortyTwo.Law.War.Threats` | — | no | `Unification.Signalling.Classical` | pays, separating |
+| 124 | `Anthro.Codes.HierarchyCodes` | — | no | `Unification.Anthro.Nested` | size, hierarchy |
+| 125 | `Anthro.Codes.Landau` | — | no | `Unification.Anthro.Nested` | three, count |
+| 126 | `Anthro.Codes.MeasuredFlatness` | — | no | `Unification.Anthro.Nested` | lift, chain |
+| 127 | `Anthro.Legibility.BigMan` | — | no | `Unification.Signalling.Classical` | pooling, free |
+| 128 | `Anthro.Property.Inheritance` | — | no | `Unification.Anthro.Nested` | size, count |
+| 129 | `Anthro.Property.Tenure` | — | no | `Unification.Anthro.ErrorManagement` | optimal, gain |
+| 130 | `Anthro.Selectorate.Core` | — | no | `Unification.Anthro.ErrorManagement` | optimal, threshold |
+| 131 | `Anthro.Selectorate.Forecast` | — | no | `Unification.FeedbackBound` | beats, weighted |
+| 132 | `FortyTwo.Economics.Arrow` | — | no | `Unification.FeedbackBound` | code, ext |
+| 133 | `FortyTwo.Economics.Coase` | — | no | `Unification.Anthro.ErrorManagement` | dominates, action |
+| 134 | `FortyTwo.Economics.GibbardSatterthwaite` | — | no | `Unification.Anthro.Price` | comm, linear |
+| 135 | `FortyTwo.Economics.PropertyRights` | — | no | `Games.Core` | first, split |
+| 136 | `FortyTwo.Law.Enforcement.Dixit` | — | no | `Unification.TimeFromReversibleWhole` | valid, succ |
+| 137 | `FortyTwo.Law.Medicolegal.Causation` | — | no | `Unification.NeuroMeasure` | non, within |
+| 138 | `FortyTwo.Law.War.Trap` | — | no | `Unification.TimeFromReversibleWhole` | sided, succ |
+| 139 | `Anthro.Assemblies.Council` | — | no | `Games.Replicator` | antitone, subset |
+| 140 | `Anthro.Foraging.IdealFree` | — | no | `Games.Replicator` | from, gain |
+| 141 | `Anthro.Property.Bourgeois` | — | no | `Games.Replicator` | ess, pure |
+| 142 | `Anthro.Selectorate.Survival` | — | no | `Unification.NeuroMeasure` | bounds, share |
+| 143 | `FortyTwo.Economics.Auctions` | — | no | `Unification.Engine.Performativity` | dominant, strictly |
+| 144 | `FortyTwo.Economics.BilateralTrade` | — | no | `Games.Replicator` | discrete, exact |
+| 145 | `FortyTwo.Law.Enforcement.Record` | — | no | `Unification.Anthro.ErrorManagement` | optimum, threshold |
+| 146 | `FortyTwo.Law.War.Conflict` | — | no | `Unification.Anthro.ErrorManagement` | gain, threshold |
+| 147 | `FortyTwo.Law.War.Triangle` | — | no | `Unification.NeuroMeasure` | share, split |
+| 148 | `Anthro.Appetite.Ratchet` | — | no | `Unification.TwoOscillatorLock` | drift |
+| 149 | `Anthro.Assemblies.Insurance` | — | no | `Unification.Anthro.Nested` | size |
+| 150 | `Anthro.Codes.Prestige` | — | no | `Games.Replicator` | stable |
+| 151 | `Anthro.Codes.WinnerLoser` | — | no | `Unification.NeuroMeasure` | rank |
+| 152 | `Anthro.Codes.WinnerLoserRandom` | — | no | `Games.Core` | first |
+| 153 | `Anthro.Foraging.MarginalValue` | — | no | `Games.Core` | first |
+| 154 | `Anthro.Gifts.GiftExchange` | — | no | `Unification.Spine.MarkovChain` | balance |
+| 155 | `Anthro.Gifts.Kula` | — | no | `Games.Replicator` | reaches |
+| 156 | `Anthro.Gifts.Reciprocity` | — | no | `Unification.Anthro.Price` | group |
+| 157 | `Anthro.Honour.Deterrence` | — | no | `Unification.Signalling.Classical` | pays |
+| 158 | `Anthro.Honour.FeudScale` | — | no | `Unification.Signalling.Record` | binary |
+| 159 | `Anthro.KinshipAlgebra.Sections` | — | no | `Games.Core` | first |
+| 160 | `Anthro.KinshipAlgebra.Weil` | — | no | `Games.Replicator` | orbit |
+| 161 | `Anthro.Legibility.ExitVoice` | — | no | `Games.Replicator` | stays |
+| 162 | `Anthro.Mating.Assortative` | — | no | `Unification.Spine.MarkovChain` | stationary |
+| 163 | `Anthro.Mating.Bateman` | — | no | `Unification.Anthro.Regression` | decomp |
+| 164 | `Anthro.Property.MarriageRights` | — | no | `Unification.Signalling.Record` | floor |
+| 165 | `Anthro.Regimes.Democratisation` | — | no | `Unification.TimeFromReversibleWhole` | valid |
+| 166 | `Anthro.Regimes.Tipping` | — | no | `Games.Replicator` | stable |
+| 167 | `Anthro.Ritual.CostlyRitual` | — | no | `Games.Replicator` | stays |
+| 168 | `Anthro.Scaling.Codes` | — | no | `Unification.Alignment.Readout` | feasible |
+| 169 | `Anthro.Scaling.Layers` | — | no | `Unification.Anthro.Nested` | layer |
+| 170 | `Anthro.Scaling.MeasuredFlat` | — | no | `Unification.NeuroMeasure` | sample |
+| 171 | `Anthro.Selectorate.Handbook` | — | no | `Unification.FeedbackBound` | small |
+| 172 | `Anthro.Selectorate.Loyalty` | — | no | `Games.RockPaperScissors` | regime |
+| 173 | `FortyTwo.Economics.Bondareva` | — | no | `Unification.Spine.LeslieMatrix` | weights |
+| 174 | `FortyTwo.Economics.Condorcet` | — | no | `Unification.Anthro.ErrorManagement` | accuracy |
+| 175 | `FortyTwo.Economics.EfficiencyWage` | — | no | `Unification.Signalling.Classical` | wage |
+| 176 | `FortyTwo.Economics.KiyotakiWright` | — | no | `Games.Core` | response |
+| 177 | `FortyTwo.Economics.Lemons` | — | no | `Unification.TimeFromReversibleWhole` | above |
+| 178 | `FortyTwo.Economics.MatchingIncentives` | — | no | `Unification.Alignment.Readout` | reach |
+| 179 | `FortyTwo.Economics.May` | — | no | `Unification.Anthro.ErrorManagement` | more |
+| 180 | `FortyTwo.Economics.PrincipalAgent` | — | no | `Games.Contest` | effort |
+| 181 | `FortyTwo.Economics.PublicGood` | — | no | `Unification.Alignment.Readout` | feasible |
+| 182 | `FortyTwo.Economics.RevenueEquivalence` | — | no | `Games.Core` | first |
+| 183 | `FortyTwo.Economics.Ricardo` | — | no | `Unification.Alignment.Readout` | feasible |
+| 184 | `FortyTwo.Economics.Shapley` | — | no | `Unification.FeedbackBound` | swap |
+| 185 | `FortyTwo.Economics.Tournament` | — | no | `Unification.Spine.RingContagion` | spread |
+| 186 | `FortyTwo.Economics.Welfare` | — | no | `Games.Core` | first |
+| 187 | `FortyTwo.Law.Enforcement.Becker` | — | no | `Unification.Alignment.Readout` | feasible |
+| 188 | `FortyTwo.Law.Enforcement.Community` | — | no | `Unification.Signalling.Classical` | honest |
+| 189 | `FortyTwo.Law.Enforcement.Compliance` | — | no | `Unification.Signalling.Record` | floor |
+| 190 | `FortyTwo.Law.Enforcement.Constitution` | — | no | `Unification.Signalling.Classical` | pays |
+| 191 | `FortyTwo.Law.Enforcement.Contagion` | — | no | `Unification.NeuroMeasure` | kernel |
+| 192 | `FortyTwo.Law.Enforcement.Corruption` | — | no | `Unification.Signalling.Classical` | wage |
+| 193 | `FortyTwo.Law.Enforcement.Lockin` | — | no | `Unification.Alignment.Readout` | reach |
+| 194 | `FortyTwo.Law.Enforcement.Protection` | — | no | `Unification.Anthro.ErrorManagement` | optimal |
+| 195 | `FortyTwo.Law.Enforcement.Trust` | — | no | `Unification.Signalling.SelfOpaque` | needs |
+| 196 | `FortyTwo.Law.GuardrailBridge` | — | no | `Unification.Anthro.ErrorManagement` | dominates |
+| 197 | `FortyTwo.Law.Medicolegal.Consent` | — | no | `Unification.Anthro.Regression` | independent |
+| 198 | `FortyTwo.Law.War.Bargaining` | — | no | `Games.RockPaperScissors` | side |
+| 199 | `FortyTwo.Law.War.Escalation` | — | no | `Games.Contest` | effort |
+| 200 | `FortyTwo.Law.War.Legitimacy` | — | no | `Games.Replicator` | stable |
+| 201 | `FortyTwo.Law.War.Linkage` | — | no | `Unification.Anthro.ErrorManagement` | fails |
+| 202 | `FortyTwo.Law.War.NegativeSum` | — | no | `Unification.Anthro.ErrorManagement` | negative |
+| 203 | `FortyTwo.Law.War.PowerTransition` | — | no | `Unification.Anthro.Nested` | prefers |
+| 204 | `FortyTwo.Law.War.PrivateInfo` | — | no | `Unification.Anthro.ErrorManagement` | optimal |
+| 205 | `Anthro.Appetite.Rebound` | — | no | `Unification.AlignmentArrow` | time |
+| 206 | `Anthro.Honour.Feud` | — | no | `Games.Replicator` | cont |
+| 207 | `Anthro.KinshipAlgebra.Exchange` | — | no | `Unification.AlignmentArrow` | order |
+| 208 | `Anthro.Mating.Runaway` | — | no | `Games.Replicator` | trajectory |
+| 209 | `Anthro.Mating.Secretary` | — | no | `Unification.Anthro.Price` | bounds |
+| 210 | `Anthro.Regimes.Coups` | — | no | `Games.Core` | split |
+| 211 | `FortyTwo.Economics.NashBargaining` | — | no | `Games.Replicator` | gain |
+| 212 | `FortyTwo.Law.War.Balance` | — | no | `Unification.NeuroMeasure` | equal |
+| 213 | `Anthro.Appetite.BingeCycle` | — | no | — |  |
+| 214 | `Anthro.Honour.Compensation` | — | no | — |  |
+| 215 | `FortyTwo.Economics.BankRuns` | — | no | — |  |
+| 216 | `FortyTwo.Law.Enforcement.Ellickson` | — | no | — |  |
+| 217 | `FortyTwo.Law.War.Ambiguity` | — | no | — |  |
+| 218 | `FortyTwo.Law.War.Commitment` | — | no | — |  |
 
 ### Shortest import path to the spine (modules that have one)
 
+- `Anthro.Ageing.Hamilton`: `Anthro.LifeHistory.ForceOfSelection` → `Anthro.LifeHistory.EulerLotka` → `Unification.Spine.LeslieMatrix`
+- `Anthro.Ageing.Menopause`: `Anthro.LifeHistory.ForceOfSelection` → `Anthro.LifeHistory.EulerLotka` → `Unification.Spine.LeslieMatrix`
+- `Anthro.Ageing.Pleiotropy`: `Anthro.LifeHistory.ForceOfSelection` → `Anthro.LifeHistory.EulerLotka` → `Unification.Spine.LeslieMatrix`
 - `Anthro.Badge`: `Unification.Anthro.ErrorManagement`
+- `Anthro.Behaviour.Conformist`: `Games.Replicator`
+- `Anthro.Cities.Zipf`: `Anthro.Commons.MultiplicativeLuck` → `Unification.Anthro.Price`
+- `Anthro.Commons.Gini`: `Anthro.Commons.MultiplicativeLuck` → `Unification.Anthro.Price`
+- `Anthro.Commons.MultiplicativeLuck`: `Unification.Anthro.Price`
+- `Anthro.Culture.Language`: `Anthro.Culture.Ratchet` → `Unification.Spine.AffineRecursion`
+- `Anthro.Culture.Markers`: `Anthro.Behaviour.Conformist` → `Games.Replicator`
+- `Anthro.Culture.Ratchet`: `Unification.Spine.AffineRecursion`
+- `Anthro.Culture.Writing`: `Anthro.Culture.Ratchet` → `Unification.Spine.AffineRecursion`
 - `Anthro.Decisions.ErrorManagementSDT`: `Unification.Anthro.ErrorManagement`
 - `Anthro.Decisions.LessIsMore`: `Unification.Anthro.ErrorManagement`
-- `Anthro.LifeHistory.DualInheritance`: `Anthro.LifeHistory.Hamilton` → `Unification.Anthro.Price`
+- `Anthro.Demography.QuantityQuality`: `Unification.Spine.Concavity`
+- `Anthro.Epidemics.KinCare`: `Anthro.LifeHistory.Hamilton` → `Unification.Anthro.Price`
+- `Anthro.Family.ParentOffspring`: `Unification.Spine.Concavity`
+- `Anthro.LifeHistory.DualInheritance`: `Unification.Spine.AffineRecursion`
+- `Anthro.LifeHistory.EulerLotka`: `Unification.Spine.LeslieMatrix`
+- `Anthro.LifeHistory.ForceOfSelection`: `Anthro.LifeHistory.EulerLotka` → `Unification.Spine.LeslieMatrix`
+- `Anthro.LifeHistory.Grandmother`: `Anthro.LifeHistory.EulerLotka` → `Unification.Spine.LeslieMatrix`
 - `Anthro.LifeHistory.Hamilton`: `Unification.Anthro.Price`
+- `Anthro.LifeHistory.Leslie`: `Unification.Spine.LeslieMatrix`
+- `Anthro.Medicine.SmokeDetector`: `Unification.Anthro.ErrorManagement`
+- `Anthro.Mind.AnxietyCalibration`: `Anthro.Medicine.SmokeDetector` → `Unification.Anthro.ErrorManagement`
+- `Anthro.Multilevel.Aggregation`: `Anthro.SocialStructure.FissionFusion` → `Unification.Anthro.Price`
+- `Anthro.Multilevel.DeepStructure`: `Unification.Anthro.Nested`
+- `Anthro.Multilevel.FlatVsTiered`: `Anthro.SocialStructure.FissionFusion` → `Unification.Anthro.Price`
+- `Anthro.Multilevel.PatchFission`: `Anthro.Badge` → `Unification.Anthro.ErrorManagement`
 - `Anthro.PoliticalEconomy.AuthorityGradient`: `Anthro.PoliticalEconomy.Tiers` → `Unification.Anthro.Nested`
 - `Anthro.PoliticalEconomy.ChannelSaturation`: `Unification.Landauer`
 - `Anthro.PoliticalEconomy.DebtCodeLayer`: `Anthro.PoliticalEconomy.RulesAndGood` → `Unification.Alignment.Readout`
@@ -432,7 +544,9 @@ Every module with no import path to upstream. Rank: already bridged first, then 
 - `Anthro.PoliticalEconomy.Tiers`: `Unification.Anthro.Nested`
 - `Anthro.PoliticalEconomy.VoluntarySignal`: `Unification.Anthro.ErrorManagement`
 - `Anthro.PoliticalEconomy.WeaponsBadges`: `Unification.Signalling.Classical`
+- `Anthro.Power.Asabiya`: `Games.Replicator`
 - `Anthro.Power.WarAltruism`: `Anthro.SocialStructure.GroupCompetition` → `Unification.Anthro.Price`
+- `Anthro.Rearing.Alloparenting`: `Anthro.LifeHistory.Hamilton` → `Unification.Anthro.Price`
 - `Anthro.Religion.ClassicalPilots`: `Anthro.PoliticalEconomy.Tiers` → `Unification.Anthro.Nested`
 - `Anthro.Religion.RulingsAndDrift`: `Anthro.PoliticalEconomy.RulesAndGood` → `Unification.Alignment.Readout`
 - `Anthro.Religion.UndefinedGood`: `Anthro.PoliticalEconomy.RulesAndGood` → `Unification.Alignment.Readout`
@@ -441,24 +555,80 @@ Every module with no import path to upstream. Rank: already bridged first, then 
 - `Anthro.SocialStructure.GroupCompetition`: `Unification.Anthro.Price`
 - `Anthro.SocialStructure.LayerRatios`: `Anthro.SocialStructure.NestedLayers` → `Unification.Anthro.Nested`
 - `Anthro.SocialStructure.NestedLayers`: `Unification.Anthro.Nested`
-- `Anthro.SocialStructure.NonlinearCompetition`: `Anthro.SocialStructure.GroupCompetition` → `Unification.Anthro.Price`
+- `Anthro.SocialStructure.NonlinearCompetition`: `Games.Contest`
+- `Anthro.States.EliteContest`: `Games.Contest`
 - `Anthro.Swarm.CertifiedCompression`: `Unification.Signalling.Classical`
 - `Anthro.Swarm.MissionCommand`: `Unification.Anthro.Nested`
 - `Anthro.Swarm.Readout`: `Unification.Anthro.ErrorManagement`
-- `Anthro.Swarm.Veto`: `Anthro.Badge` → `Unification.Anthro.ErrorManagement`
+- `Anthro.Swarm.Veto`: `Unification.Anthro.ErrorManagement`
 - `Ethics.FortyTwoBridge`: `Anthro.PoliticalEconomy.RulesAndGood` → `Unification.Alignment.Readout`
+- `FortyTwo.Alignment.Disclosure`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Bridge.Ageing`: `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Bridge.Aviation`: `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Bridge.Ethics`: `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Bridge.Functor`: `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Bridge.Historiography`: `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Bridge.Immune`: `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Bridge.Quantum`: `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Bridge.Schema`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Catalogue.LiteratureBatch2Trials`: `FortyTwo.Catalogue.Matcher` → `FortyTwo.Catalogue.Structures` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Catalogue.Matcher`: `FortyTwo.Catalogue.Structures` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Catalogue.OpaqueTrials`: `FortyTwo.Catalogue.Matcher` → `FortyTwo.Catalogue.Structures` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Catalogue.Structures`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Catalogue.TraditionsBatch2Trials`: `FortyTwo.Catalogue.Matcher` → `FortyTwo.Catalogue.Structures` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.GraeberWengrow.AnarchistAnthropology`: `FortyTwo.GraeberWengrow.DawnOfEverything` → `FortyTwo.Bridge.Historiography` → `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.GraeberWengrow.DawnOfEverything`: `FortyTwo.Bridge.Historiography` → `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.GraeberWengrow.Synthesis`: `FortyTwo.Bridge.Schema` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.GraeberWengrow.UtopiaOfRules`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.Antigone`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.Bacchae`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.BhagavadGita`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.BillyBudd`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.BleakHouse`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.CrossWork`: `FortyTwo.Literature.Antigone` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.DerProcess`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.DonQuixote`: `FortyTwo.Literature.MeasureForMeasure` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.Frankenstein`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.GrandInquisitor`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.GulliversTravels`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.HeartOfDarkness`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.Iliad`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.Inferno`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.IvanIlyich`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.LesMiserables`: `FortyTwo.Literature.Antigone` → `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.Macbeth`: `Anthro.States.EliteContest` → `Games.Contest`
+- `FortyTwo.Literature.MeasureForMeasure`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.MerchantOfVenice`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.MonteCristo`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.NjalsSaga`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.Odyssey`: `Signalling.Games.GrimTrigger` → `Games.Core`
+- `FortyTwo.Literature.OedipusRex`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.Oresteia`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.ParadiseLost`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Literature.ThePrince`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
+- `FortyTwo.PoliticalEconomy`: `Unification.Anthro.ErrorManagement`
+- `FortyTwo.Traditions.CrossTradition`: `FortyTwo.PoliticalEconomy` → `Unification.Anthro.ErrorManagement`
 - `Signalling.ByResolution`: `Unification.Signalling.Record`
+- `Signalling.Games.Axelrod.ClusterInvasion`: `Signalling.Games.Axelrod.CollectiveStability` → `Signalling.Games.CooperationRules` → `Games.Core`
+- `Signalling.Games.Axelrod.CollectiveStability`: `Signalling.Games.CooperationRules` → `Games.Core`
+- `Signalling.Games.Axelrod.ErrorsAndWSLS`: `Signalling.Games.Axelrod.NiceProvocable` → `Signalling.Games.Axelrod.ClusterInvasion` → `Signalling.Games.Axelrod.CollectiveStability` → `Signalling.Games.CooperationRules` → `Games.Core`
+- `Signalling.Games.Axelrod.NeutralDrift`: `Games.Replicator`
+- `Signalling.Games.Axelrod.NiceProvocable`: `Signalling.Games.Axelrod.ClusterInvasion` → `Signalling.Games.Axelrod.CollectiveStability` → `Signalling.Games.CooperationRules` → `Games.Core`
 - `Signalling.Games.Commitment`: `Games.Core`
+- `Signalling.Games.CooperationRules`: `Games.Core`
 - `Signalling.Games.ESS`: `Games.Replicator`
 - `Signalling.Games.Exploitable`: `Games.RockPaperScissors`
+- `Signalling.Games.GrimTrigger`: `Games.Core`
+- `Signalling.Games.LocalConventions`: `Unification.Spine.RingContagion`
 - `Signalling.Games.OpaqueCommitment`: `Unification.Signalling.SelfOpaque`
 - `Signalling.Games.PricedRecord`: `Unification.Signalling.SelfOpaque`
 - `Signalling.Games.ReplicatorStability`: `Signalling.Games.ESS` → `Games.Replicator`
 - `Signalling.Games.SelfForecast`: `Unification.Signalling.SelfOpaque`
+- `Signalling.Games.StochasticStability`: `Unification.Spine.MarkovChain`
 - `Signalling.Games.ZeroSumCycles`: `Games.RockPaperScissors`
 - `Signalling.PhysicsLinks.Honesty`: `Unification.Landauer`
 - `Signalling.Resolution`: `Unification.Landauer`
-- `Throughline.Contest`: `Anthro.SocialStructure.NonlinearCompetition` → `Anthro.SocialStructure.GroupCompetition` → `Unification.Anthro.Price`
+- `Throughline.Contest`: `Games.Contest`
 - `Throughline.Hamilton`: `Unification.Anthro.Price`
 - `Throughline.Luck`: `Unification.Anthro.Price`
 - `Throughline.Segmentary`: `Anthro.SocialStructure.NestedLayers` → `Unification.Anthro.Nested`

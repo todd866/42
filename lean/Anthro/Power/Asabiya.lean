@@ -7,6 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic
+import Games.Replicator
 
 /-!
 # Asabiya and the metaethnic frontier: why imperial expansion stops
@@ -65,30 +66,18 @@ def frontierRate (r S : ℝ) : ℝ := r * S * (1 - S)
 /-- Interior asabiya decay rate. -/
 def interiorRate (δ S : ℝ) : ℝ := -δ * S
 
-/-- **Frontier fixed points** (`r ≠ 0`): `0` and `1`. -/
+/-- **Frontier fixed points** (`r ≠ 0`): `0` and `1`.
+Proof: the general lemma `Games.Replicator.logisticRate_eq_zero_iff` in the upstream package `whole`. -/
 theorem frontier_fixed_iff {r : ℝ} (hr : r ≠ 0) (S : ℝ) :
-    frontierRate r S = 0 ↔ S = 0 ∨ S = 1 := by
-  unfold frontierRate
-  constructor
-  · intro h
-    rcases mul_eq_zero.1 h with h1 | h1
-    · exact Or.inl ((mul_eq_zero.1 h1).resolve_left hr)
-    · exact Or.inr (by linarith)
-  · rintro (h | h) <;> simp [h]
+    frontierRate r S = 0 ↔ S = 0 ∨ S = 1 :=
+  Games.Replicator.logisticRate_eq_zero_iff hr S
 
 /-- **Frontier linearisation**: the derivative of `S ↦ r·S·(1-S)` is `r` at `0` and `-r` at `1`.
-Stability of the fixed points is not proved here. -/
+Stability of the fixed points is not proved here.
+Proof: the general lemma `Games.Replicator.logisticRate_linearization` in the upstream package `whole`. -/
 theorem frontier_linearisation (r : ℝ) :
-    HasDerivAt (frontierRate r) r 0 ∧ HasDerivAt (frontierRate r) (-r) 1 := by
-  have h : ∀ S, HasDerivAt (frontierRate r) (r * (1 - S) + r * S * (-1)) S := by
-    intro S
-    have := ((hasDerivAt_id' S).const_mul r).mul ((hasDerivAt_id' S).const_sub 1)
-    unfold frontierRate
-    convert this using 1
-    ring
-  constructor
-  · simpa using h 0
-  · simpa using h 1
+    HasDerivAt (frontierRate r) r 0 ∧ HasDerivAt (frontierRate r) (-r) 1 :=
+  Games.Replicator.logisticRate_linearization r
 
 /-- **Interior fixed point** (`δ ≠ 0`): only `0`. -/
 theorem interior_fixed_iff {δ : ℝ} (hδ : δ ≠ 0) (S : ℝ) : interiorRate δ S = 0 ↔ S = 0 := by
@@ -98,22 +87,11 @@ theorem interior_fixed_iff {δ : ℝ} (hδ : δ ≠ 0) (S : ℝ) : interiorRate 
     exact (mul_eq_zero.1 h).resolve_left (neg_ne_zero.2 hδ)
   · intro h; simp [h]
 
-/-- **Interior decay.** Every solution of `S' = -δ·S` is `S t = S 0 · e^{-δ t}`. -/
+/-- **Interior decay.** Every solution of `S' = -δ·S` is `S t = S 0 · e^{-δ t}`.
+Proof: the general lemma `Games.Replicator.exp_decay_unique` in the upstream package `whole`. -/
 theorem interior_decay {δ : ℝ} {S : ℝ → ℝ} (hS : ∀ t, HasDerivAt S (interiorRate δ (S t)) t)
-    (t : ℝ) : S t = S 0 * Real.exp (-δ * t) := by
-  let F : ℝ → ℝ := fun t => S t * Real.exp (δ * t)
-  have hF : ∀ t, HasDerivAt F 0 t := by
-    intro t
-    have he : HasDerivAt (fun t => Real.exp (δ * t)) (Real.exp (δ * t) * δ) t := by
-      simpa using ((hasDerivAt_id t).const_mul δ).exp
-    convert (hS t).mul he using 1
-    unfold interiorRate
-    ring
-  have hc := is_const_of_deriv_eq_zero (fun t => (hF t).differentiableAt)
-    (fun t => (hF t).deriv) t 0
-  simp only [F, mul_zero, Real.exp_zero, mul_one] at hc
-  rw [← hc, mul_assoc, ← Real.exp_add]
-  simp
+    (t : ℝ) : S t = S 0 * Real.exp (-δ * t) :=
+  Games.Replicator.exp_decay_unique hS t
 
 /-- **One period in the interior multiplies asabiya by `q = e^{-δ}`.** -/
 theorem interior_decay_one_period {δ : ℝ} {S : ℝ → ℝ}

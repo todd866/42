@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
+import Unification.Spine.Concavity
 
 /-!
 # Parent–offspring conflict
@@ -52,51 +53,41 @@ def valuation (r : ℝ) (B C : ℝ → ℝ) (x : ℝ) : ℝ := B x - r * C x
 /-- DEFINITION. `x₀ > 0` maximises `g` over positive investments. -/
 def IsOptimum (g : ℝ → ℝ) (x₀ : ℝ) : Prop := 0 < x₀ ∧ ∀ x, 0 < x → g x ≤ g x₀
 
+/-- Proof: the general lemma `Unification.Spine.Concavity.isLocalMax_of_isMaxOn_Ioi` in the upstream package `whole`. -/
 lemma IsOptimum.isLocalMax {g : ℝ → ℝ} {x₀ : ℝ} (h : IsOptimum g x₀) : IsLocalMax g x₀ :=
-  Filter.eventually_of_mem (Ioi_mem_nhds h.1) fun x hx => h.2 x hx
+  Unification.Spine.Concavity.isLocalMax_of_isMaxOn_Ioi h.1 h.2
 
-/-- BRIDGE (Trivers 1974; Godfray 1995 [verify]). First-order condition `B' = r C'`. -/
+/-- BRIDGE (Trivers 1974; Godfray 1995 [verify]). First-order condition `B' = r C'`.
+Proof: the general lemma `Unification.Spine.Concavity.hasDerivAt_eq_zero_of_isMaxOn_Ioi` in the upstream package `whole`. -/
 theorem first_order {r : ℝ} {B C : ℝ → ℝ} {x₀ b c : ℝ}
     (hopt : IsOptimum (valuation r B C) x₀) (hB : HasDerivAt B b x₀) (hC : HasDerivAt C c x₀) :
     b = r * c := by
   have hd : HasDerivAt (valuation r B C) (b - r * c) x₀ := hB.sub (hC.const_mul r)
-  have := hopt.isLocalMax.hasDerivAt_eq_zero hd
+  have := Unification.Spine.Concavity.hasDerivAt_eq_zero_of_isMaxOn_Ioi hopt.1 hopt.2 hd
   linarith
 
+/-- Proof: the general lemma `Unification.Spine.Concavity.concaveOn_sub_smul_convexOn` in the upstream package `whole`. -/
 lemma valuation_concave {r : ℝ} (hr : 0 ≤ r) {B C : ℝ → ℝ} (hB : ConcaveOn ℝ (Ioi 0) B)
-    (hC : ConvexOn ℝ (Ioi 0) C) : ConcaveOn ℝ (Ioi 0) (valuation r B C) := by
-  have := hB.sub (hC.smul hr)
-  convert this using 1
-  funext x
-  simp [valuation, smul_eq_mul]
+    (hC : ConvexOn ℝ (Ioi 0) C) : ConcaveOn ℝ (Ioi 0) (valuation r B C) :=
+  Unification.Spine.Concavity.concaveOn_sub_smul_convexOn hr hB hC
 
 /-- A concave function on `(0, ∞)` with positive derivative at `a > 0` has every maximiser
-strictly to the right of `a`. -/
+strictly to the right of `a`.
+Proof: the general lemma `Unification.Spine.Concavity.lt_of_concaveOn_hasDerivAt_pos` in the upstream package `whole`. -/
 lemma lt_of_deriv_pos {g : ℝ → ℝ} (hg : ConcaveOn ℝ (Ioi 0) g) {a b d : ℝ} (ha : 0 < a)
-    (hd : HasDerivAt g d a) (hdpos : 0 < d) (hb : IsOptimum g b) : a < b := by
-  by_contra hle
-  push Not at hle
-  rcases hle.lt_or_eq with hlt | heq
-  · have := hg.le_slope_of_hasDerivAt (mem_Ioi.mpr hb.1) (mem_Ioi.mpr ha) hlt hd
-    rw [slope_def_field, le_div_iff₀ (by linarith)] at this
-    have := hb.2 a ha
-    nlinarith
-  · subst heq
-    have := hb.isLocalMax.hasDerivAt_eq_zero hd
-    linarith
+    (hd : HasDerivAt g d a) (hdpos : 0 < d) (hb : IsOptimum g b) : a < b :=
+  Unification.Spine.Concavity.lt_of_concaveOn_hasDerivAt_pos hg ha hd hdpos hb.1 hb.2
 
 /-- PROVED. The optimum falls with relatedness to the future offspring. If `B` is concave,
 `C` convex, `0 ≤ r < r'`, `x'` is the optimum for `r'` with `C'(x') > 0`, and `x` is the
-optimum for `r`, then `x' < x`. -/
+optimum for `r`, then `x' < x`.
+Proof: the general lemma `Unification.Spine.Concavity.argmax_strictAnti_of_concave_sub_convex` in the upstream package `whole`. -/
 theorem optimum_decreasing_in_relatedness {B C : ℝ → ℝ} (hB : ConcaveOn ℝ (Ioi 0) B)
     (hC : ConvexOn ℝ (Ioi 0) C) {r r' : ℝ} (hr : 0 ≤ r) (hrr' : r < r') {x x' b c : ℝ}
     (hx' : IsOptimum (valuation r' B C) x') (hx : IsOptimum (valuation r B C) x)
-    (hBd : HasDerivAt B b x') (hCd : HasDerivAt C c x') (hc : 0 < c) : x' < x := by
-  have hfoc := first_order hx' hBd hCd
-  have hd : HasDerivAt (valuation r B C) (b - r * c) x' := hBd.sub (hCd.const_mul r)
-  refine lt_of_deriv_pos (valuation_concave hr hB hC) hx'.1 hd ?_ hx
-  rw [hfoc]
-  nlinarith
+    (hBd : HasDerivAt B b x') (hCd : HasDerivAt C c x') (hc : 0 < c) : x' < x :=
+  Unification.Spine.Concavity.argmax_strictAnti_of_concave_sub_convex
+    hB hC hr hrr' hx'.1 hx'.2 hx.1 hx.2 hBd hCd hc
 
 /-- BRIDGE (Trivers 1974). The offspring (relatedness `r < 1` to its future siblings) prefers strictly more
 investment than the parent's optimum, provided the marginal cost to future offspring is
@@ -116,18 +107,15 @@ theorem half_sibs_want_more {B C : ℝ → ℝ} (hB : ConcaveOn ℝ (Ioi 0) B)
     (hBd : HasDerivAt B b xfull) (hCd : HasDerivAt C c xfull) (hc : 0 < c) : xfull < xhalf :=
   optimum_decreasing_in_relatedness hB hC (by norm_num) (by norm_num) hfull hhalf hBd hCd hc
 
+/-- Proof: the general lemma `Unification.Spine.Concavity.monotoneOn_Ioc_of_concaveOn_isMaxOn` in the upstream package `whole`. -/
 lemma monotoneOn_below {g : ℝ → ℝ} (hg : ConcaveOn ℝ (Ioi 0) g) {a : ℝ} (ha : IsOptimum g a) :
-    MonotoneOn g (Ioc 0 a) := by
-  intro x hx y hy hxy
-  have h := hg.min_le_of_mem_Icc (mem_Ioi.mpr hx.1) (mem_Ioi.mpr ha.1) ⟨hxy, hy.2⟩
-  rwa [min_eq_left (ha.2 x hx.1)] at h
+    MonotoneOn g (Ioc 0 a) :=
+  Unification.Spine.Concavity.monotoneOn_Ioc_of_concaveOn_isMaxOn hg ha.1 ha.2
 
+/-- Proof: the general lemma `Unification.Spine.Concavity.antitoneOn_Ici_of_concaveOn_isMaxOn` in the upstream package `whole`. -/
 lemma antitoneOn_above {g : ℝ → ℝ} (hg : ConcaveOn ℝ (Ioi 0) g) {a : ℝ} (ha : IsOptimum g a) :
-    AntitoneOn g (Ici a) := by
-  intro x hx y hy hxy
-  have hy0 : 0 < y := lt_of_lt_of_le ha.1 (le_trans hx hxy)
-  have h := hg.min_le_of_mem_Icc (mem_Ioi.mpr ha.1) (mem_Ioi.mpr hy0) ⟨hx, hxy⟩
-  rwa [min_eq_right (ha.2 y hy0)] at h
+    AntitoneOn g (Ici a) :=
+  Unification.Spine.Concavity.antitoneOn_Ici_of_concaveOn_isMaxOn hg ha.1 ha.2
 
 /-- PROVED. The conflict zone, weak form. With `B` concave, `C` convex, `0 ≤ r`, parent optimum
 `xp` and offspring optimum `xo ≥ xp`: on `(0, xp]` both valuations are non-decreasing (both
