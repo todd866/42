@@ -25,6 +25,14 @@ import Signalling.Games.NoEquilibrium
 import Signalling.Games.Coordination
 import Signalling.Games.OpaqueCommitment
 import Signalling.Games.ArgmaxUniform
+import Signalling.Games.IndependentReplies
+import Signalling.Games.Selection
+import Signalling.Games.FocalPoints
+import Signalling.Games.ManyPlayerReplies
+import Signalling.Games.CodeReach
+import Signalling.Games.MultiSelection
+import Signalling.Games.StochasticStability
+import Signalling.Games.LocalConventions
 
 /-!
 # Game theory of signalling and stability
