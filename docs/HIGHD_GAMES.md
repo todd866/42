@@ -22,7 +22,8 @@ Model: a draw assigns every player a best reply to every profile of the others, 
 equally likely. This is what i.i.d. continuous payoffs induce (unique, uniform, independent
 best replies). Section 4 proves the uniformity for each best reply; section 8 proves, for two
 players, that the whole draw is uniform (independent across profiles and players) and that the
-expected count is `1` from the payoffs directly. The `n`-player count still rests on the model.
+expected count is `1` from the payoffs directly; section 11 does the same for any finite number
+of players, so the model is derived, not assumed.
 Section 5 proves the `1/e` limit for the probability of
 no pure equilibrium.
 
@@ -91,7 +92,8 @@ large enough to make `a_c` the strict best reply.
 ## 4. Uniform best replies from i.i.d. continuous payoffs (`Signalling.Games.ArgmaxUniform`)
 
 Closes the first gap in section 1, for a single player and a single profile of the others.
-Independence across profiles and players, for two players, is in section 8.
+Independence across profiles and players is in section 8 (two players) and section 11 (any
+finite number).
 
 | Declaration | Statement in words | Label |
 |---|---|---|
@@ -228,3 +230,77 @@ coordination by `1/N`: a shared pure strategy gives `1` (`same_strategy_countere
 | `code_value` | If the code has exactly one focal action, some invariant strategy self-coordinates with probability `1`; with the constant labelling, every invariant strategy coordinates with any strategy at `1/N`. | PROVED |
 | `same_strategy_counterexample` | Without invariance, both picking action `0` coordinates with probability `1 > 1/N`. | ILLUSTRATION |
 | (reading) | Codes are what make selection possible in high-dimensional games; the payoffs alone leave the actions interchangeable. | THESIS |
+
+## 11. Any number of players, from i.i.d. payoffs (`Signalling.Games.ManyPlayerReplies`)
+
+Finitely many players, player `k` with `n k ≥ 1` actions; for every player and every profile of
+the others, the payoffs to that player's actions are entries i.i.d. from a law with no point
+masses.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Act`, `Payoffs`, `law`, `DrawSet`, `IsPureNE`, `NESet`, `numPureNE` | Actions; payoff vectors; the i.i.d. product law; the event that the strict best replies equal a draw; pure Nash equilibrium (weak inequalities); its event; the number of them. | DEFINITION |
+| `law_eval`, `measurableSet_NESet` | Marginal of one payoff vector; measurability. | PROVED |
+| `draw_prob_prod` | Each best-reply draw `F` has probability `∏ₖ ∏ₒ 1/n k`. | BRIDGE |
+| `draw_prob` | `|BR|` times that probability is `1`: the draw is uniform, the model of section 1. | BRIDGE |
+| `draw_indep` | That probability is the product of the single best-reply probabilities over players and profiles. | BRIDGE |
+| `ne_prob` | Each profile is a pure Nash equilibrium with probability exactly `∏ₖ 1/n k`. | BRIDGE |
+| `expected_numPureNE` | The expected number of pure Nash equilibria is exactly `1`. | BRIDGE |
+| `isPureNE_iff_isNE`, `numPureNE_eq` | When the strict best replies are a draw `F`, the payoff game's pure equilibria are exactly `F`'s (`RandomGames.IsNE`), and the counts agree. | PROVED |
+| `measurableSet_drawSet`, `drawSet_disjoint`, `ae_mem_drawSet` | Draw events are measurable, disjoint, and cover almost every payoff. | PROVED |
+| `expected_eq_model` | The expected count equals the model average `(Σ_F numNE F)/|BR|`. | PROVED |
+| `expected_one_via_model` | With the sum identity `RandomGames.expected_one` (`Σ_F numNE F = |BR|`), the expected count is `1`, now derived from the payoffs. | BRIDGE |
+
+## 12. The reach of a code (`Signalling.Games.CodeReach`)
+
+A code partitions the `N` actions into labelled classes of sizes `s₁, …, s_k`; strategies are
+invariant under code-preserving relabellings (section 10). The best two such individuals can
+do is to pick uniformly within a smallest class (the rarity rule of variable-frame theory:
+M. Bacharach (1993); M. C. W. Janssen, Theory and Decision 50 (2001), 119–148 [verify]). The
+model assumes the labels are shared, not only the partition. Remark, not proved here: with only
+the partition shared, classes of equal size would be interchangeable too (two singleton classes
+would give `1/2`, not `1`).
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `uniformOn`, `Reachable` | Uniform over one class; coordination probabilities reachable by two invariant strategies. | DEFINITION |
+| `cls_pos`, `uniformOn_invariant`, `uniformOn_dist`, `coord_uniformOn`, `exists_min_class` | Classes are nonempty; uniform over a class is an invariant strategy matching with itself with probability `1/s`; a smallest class exists. | PROVED |
+| `max_coord` | The largest reachable coordination probability is exactly `1/min sᵢ`. | BRIDGE |
+| `max_coord_no_code` | With no code it is `1/N`, the fraction counted in `Coordination.coordination_prob`. | PROVED |
+| `focal_iff_cls`, `max_coord_singleton` | An action is focal (section 10) iff its class is a singleton; then the value is `1`. | PROVED |
+| `refine_cls_le`, `refine_value` | Refining a code never enlarges a class, so never lowers the value. | PROVED |
+| (reading) | A code's value is how finely it resolves the actions; its reach is its finest class. | THESIS |
+
+## 13. Selection with many actions (`Signalling.Games.MultiSelection`)
+
+Symmetric `N`-action game, payoff `U i j` for playing `i` against `j`; a coordination game when
+every matched profile is a strict equilibrium. `(i, i)` risk-dominates `(j, j)` when it does in
+the `2 × 2` game on `{i, j}`; the multi-action selection is an action that risk-dominates every
+other.
+
+The probability that payoff dominance and pairwise risk
+dominance coincide, with all payoffs i.i.d., has no law-free value: at `N = 3` simulation gives
+`0.39` (uniform) and `0.48` (normal), both symmetric laws. Simulation (seed 2; 20 000 games per
+point for uniform and normal, 5 000 for exponential and Pareto; conditioned on a coordination
+game) gives for `N = 2, 3, 5, 10, 20`: uniform `0.67, 0.39, 0.11, 0.003, 0.000`, normal
+`0.67, 0.48, 0.28, 0.10, 0.02`; for `N = 3, 5, 10, 20, 40`: exponential
+`0.73, 0.62, 0.50, 0.41, 0.35`, Pareto with index `1/2` `0.95, 0.97, 0.98, 0.996, 0.999`. So it
+falls in simulation for light tails and rises towards `1` for heavy tails (not formalised). The
+exact theorem below covers the special case in which matched payoffs are equal, so payoffs
+select nothing, and off-diagonal payoffs are i.i.d. below them from a law with no point masses;
+there risk dominance is a uniformly random tournament.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `IsCoord`, `RD`, `PayoffDom`, `RDWinner` | Coordination game; pairwise risk dominance (deviation-loss products); strict payoff dominance; risk-dominating every other action. | DEFINITION |
+| `rd_iff_sum`, `rd_asymm` | On a coordination game, risk dominance compares `U i i + U i j` with `U j j + U j i`; it is asymmetric. | PROVED |
+| `rd_two` | For two actions it is `Selection.RiskA`. | PROVED |
+| `cycleGame` | A `3`-action coordination game with matched payoffs `10, 10.1, 10.2`. | DEFINITION |
+| `cycle_example` | In it action `2` is strictly payoff dominant, risk dominance cycles `0 ≻ 1 ≻ 2 ≻ 0`, and no action risk-dominates both others. | ILLUSTRATION |
+| `Pair`, `Omega`, `game`, `Below`, `Box`, `law`, `LawBelow`, `WinnerExists` | Equal matched payoffs `c`, off-diagonal payoffs i.i.d. per unordered pair; the event that a pairwise risk-dominant action exists. | DEFINITION |
+| `game_diag`, `game_lt`, `game_lt_c`, `game_coord`, `rd_game`, `winner_iff_box`, `box_disjoint`, `measurableSet_box`, `card_pairs_with`, `below_ae` | Below `c` the game is a coordination game, risk dominance is `U j i < U i j`, and a winner is a box event; counting and null-set lemmas. | PROVED |
+| `half_lt` | Of two i.i.d. draws with no point masses, each is larger with probability `1/2`. | BRIDGE |
+| `box_prob` | For a law with no point masses, the box of a given action (it wins every pairwise off-diagonal comparison) has probability `(1/2)^(N−1)`. Under `LawBelow` the box is, up to a null set, the event that the action risk-dominates all others (`winner_iff_box`, `below_ae`). | PROVED (cf. Moon 1968) |
+| `winner_prob` | With equal matched payoffs `c` and off-diagonal payoffs i.i.d. below `c` from a law with no point masses, a pairwise risk-dominant action exists with probability exactly `N / 2^(N−1)`. | PROVED (cf. Moon 1968) |
+| `winner_prob_tendsto` | `N / 2^(N−1) → 0`. | PROVED |
+| (reading) | The selection problem grows with dimension. Carried here only when payoffs select nothing (equal matched payoffs) and, in simulation, for light-tailed payoff laws; it fails in simulation for heavy-tailed laws. | THESIS |
