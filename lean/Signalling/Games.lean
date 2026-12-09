@@ -44,6 +44,7 @@ import Signalling.Games.ImperfectMonitoring
 import Signalling.Games.RubinsteinSPE
 import Signalling.Games.WarOfAttrition
 import Signalling.Games.OutsideOption
+import Signalling.Games.CorrelatedEq
 import Signalling.Games.Connections
 import Signalling.Games.KeyPlayer
 import Signalling.Games.Contagion
