@@ -23,12 +23,16 @@ in the period it does so (its backing-down cost).
 
 * `war_iff` (PROVED): war is strictly better for the ruler iff
   `δ(Δ - κ) + (1 - δ)b > (1 - δ)(1 - p_t + c₁)`.
-* `war_mono_speed`, `war_mono_cost` (PROVED): if war occurs at speed `Δ` and backing-down cost `b`,
-  it occurs at every faster speed and every larger cost.
-* `slow_transition_peace` (PROVED): if the shift `p - p'` is spread over `T` periods with
-  `δ((p - p')/T - κ) + (1 - δ)b ≤ (1 - δ)(1 - p + c₁)`, the ruler prefers peace in every period, since the
-  condition is hardest at the start, when its power is greatest.
-* `exists_slow_enough` (PROVED): if `(1 - δ)b < (1 - δ)(1 - p + c₁)` and `κ ≥ 0`, a long enough transition does this.
+* `war_mono_speed` (PROVED): with `δ ≥ 0`, if war occurs at speed `Δ` it occurs at every faster
+  speed. `war_mono_cost` (PROVED): with `δ < 1`, if war occurs at backing-down cost `b` it occurs
+  at every larger cost.
+* `slow_transition_peace` (PROVED): with `T > 0`, `p' ≤ p` and `δ < 1`, if the shift `p - p'` is
+  spread over `T` periods with `δ((p - p')/T - κ) + (1 - δ)b ≤ (1 - δ)(1 - p + c₁)`, the ruler
+  prefers peace in every period, since the condition is hardest at the start, when its power is
+  greatest.
+* `exists_slow_enough` (PROVED): if `(1 - δ)b < (1 - δ)(1 - p + c₁)`, `δ > 0` and `κ ≥ 0`, some
+  `T > 0` makes that opening condition hold. (Combined with `slow_transition_peace`, given
+  `p' ≤ p` and `δ < 1`, the peace then holds in every period.)
 * `escape_iff` (PROVED): a promise device restores peace iff
   `δ(Δ - κ) + (1 - δ)b ≤ (1 - δ)(1 - p_t + c₁)`, i.e. iff
   `κ ≥ Δ - ((1 - δ)(1 - p_t + c₁) - (1 - δ)b)/δ`
@@ -47,7 +51,7 @@ theorem war_iff {pt Δ κ b c₁ δ : ℝ} :
     PrefersWar pt Δ κ b c₁ δ ↔ (1 - δ) * (1 - pt + c₁) < δ * (Δ - κ) + b - δ * b := by
   unfold PrefersWar; constructor <;> intro h <;> nlinarith
 
-/-- **PROVED. Faster shifts make war more likely.** -/
+/-- **PROVED. Faster shifts make war more likely** (`δ ≥ 0`). -/
 theorem war_mono_speed {pt Δ Δ' κ b c₁ δ : ℝ} (hδ : 0 ≤ δ) (hΔ : Δ ≤ Δ')
     (h : PrefersWar pt Δ κ b c₁ δ) : PrefersWar pt Δ' κ b c₁ δ := by
   unfold PrefersWar at *; nlinarith
@@ -71,8 +75,9 @@ theorem slow_transition_peace {p p' c₁ δ b κ : ℝ} {T : ℕ} (hT : 0 < T) (
     mul_nonneg (by linarith) (mul_nonneg (Nat.cast_nonneg t) hΔ)
   nlinarith
 
-/-- **PROVED. A long enough transition exists** when `b(1 - δ) < (1 - δ)(1 - p + c₁)` (that is,
-the backing-down cost alone does not force war), `δ > 0` and `κ ≥ 0`. -/
+/-- **PROVED. A slow enough start exists** when `b(1 - δ) < (1 - δ)(1 - p + c₁)` (that is,
+the backing-down cost alone does not force war), `δ > 0` and `κ ≥ 0`: some `T > 0` makes the
+opening condition of `slow_transition_peace` hold. -/
 theorem exists_slow_enough {p p' c₁ δ b κ : ℝ} (hδ0 : 0 < δ) (hκ : 0 ≤ κ)
     (hb : b - δ * b < (1 - δ) * (1 - p + c₁)) :
     ∃ T : ℕ, 0 < T ∧ δ * ((p - p') / T - κ) + b - δ * b ≤ (1 - δ) * (1 - p + c₁) := by

@@ -52,10 +52,16 @@ checked against the source.
 - **No theorem makes a state an agent.** Every index `i`, `P`, `A`, `B` labels a capability or a
   payoff. One definition, `Balance.Attacks` ("power `i` attacks"), is named for an act; it is read
   throughout as "the leader of `i` attacks" and is used in the statements of
-  `balanced_iff_deters` and `equal_defenders_winning`.
+  `balanced_iff_deters`, `equal_defenders_winning` and `Threats.detach_flips_iff`.
 - **Two parties, scalars, clocked periods.** Each model is pairwise, compresses mobilisation,
   alliances and domestic politics into scalars `p` and `c`, and (§3) runs in discrete periods with
   a constant discount factor. These are low-dimensional proxies for a high-dimensional process.
+- **Sections 5 to 9.** Schelling's games and chicken give each side one chooser with fixed
+  payoffs; here the choosers are leaders. Backing-down costs `b`, reputations and hostages are
+  costs to a leader (standing with his own coalition), not to a country, and the lock-in of §7 is
+  read as leaders bound by commitments made to their own supporters (THESIS). §8 and the hostage
+  engine of §9 run in clocked periods with a constant `δ`, and §6 states best responses rather
+  than deriving them.
 - **What the framework gets right.** War is inefficient ex post (§0), so a rational explanation
   must say why the bargaining range is not used; private information, commitment problems and
   indivisibility are where it must look. That argument survives the move from states to leaders.
@@ -210,11 +216,11 @@ bargaining solution with disagreement payoffs `d₁, d₂`; a credible threat re
 | `nashShare` | Leader 1's Nash share `(1 + d₁ - d₂)/2` | DEFINITION |
 | `nash_share` | It maximises the Nash product | PROVED |
 | `threat_shift` | A credible threat moves the split by exactly half the change in `d₁ - d₂` | PROVED |
-| `threat_no_war` | With `c₁ + c₂ > 0` the Nash split gives each leader strictly more than war: no war on the path | PROVED |
-| `commitment_takes_range` | A leader who commits first to a take-it-or-leave-it demand gets `p + c₂`, a gain of exactly `c₁ + c₂` (the whole range) over war | PROVED |
+| `threat_no_war` | With `c₁ + c₂ > 0` the Nash split at the war disagreement point gives each leader strictly more than war (no path of play is modelled) | PROVED |
+| `commitment_takes_range` | Leader 2 accepts `x` iff `x ≤ p + c₂`, and `(p + c₂) - (p - c₁) = c₁ + c₂`; no first move is modelled | ILLUSTRATION (algebra) |
 | `win_without_fighting` | Taking by threat the prize that victory brings beats winning it by war by exactly `c₁` | ILLUSTRATION (algebra) |
 | `detach_ally_shift` | Removing ally `j` from the coalition against `i` lowers the opposing total by exactly `x j` | PROVED |
-| `detach_flips_iff` | A power deterred by the full coalition attacks once `j` is detached iff `others i - x j < x i ≤ others i` (link to §4a) | PROVED |
+| `detach_flips_iff` | The leader of `i`, deterred by the full coalition, attacks once `j` is detached iff `others i - x j < x i ≤ others i` (link to §4a) | PROVED |
 | `Separating` | A show of strength separates the types | DEFINITION |
 | `deception_pays_iff` | Feigning strength pays the weak type iff the concession exceeds its cost | ILLUSTRATION (algebra) |
 | `separating_iff` | When the strong type signals, the profile separates iff deception does not pay: deception pays only where signals fail to separate | ILLUSTRATION (unfolding) |
@@ -245,12 +251,13 @@ War, where mobilisation schedules and public guarantees locked their makers in.
 | `crash_worst` | If both commit, each gets `X`, the worst outcome | PROVED |
 | `FollowerStands`, `LeaderStands` | Stand-or-back-down with backing-down costs `b₁, b₂ ≥ 0` | DEFINITION |
 | `war_iff` | War is on the subgame-perfect path iff `b₂ > k₂ - w₂` and `b₁ > k₁ - w₁` | PROVED |
-| `one_sided_wins` | If only leader 1 is locked in (and standing beats backing down), he wins without war | PROVED |
+| `one_sided_wins` | If leader 2 is not locked in (`b₂ ≤ k₂ - w₂`) and `k₁ - b₁ < v₁`, then `LeaderStands` and `¬ FollowerStands` | PROVED |
 | `chainProb` | War probability `1 - Π(1 - p i)` with `k` independent allied triggers | DEFINITION |
-| `chain_prob_succ`, `chain_strictMono` | Each extra ally with `p k > 0` strictly raises it | PROVED |
-| `chain_ge_each` | It is at least each ally's `p j`: the most reckless ally decides | PROVED |
+| `chain_prob_succ` | One more ally changes it by exactly `p k·Π_{i<k}(1 - p i)` (identity) | PROVED |
+| `chain_strictMono` | It strictly increases if `p k > 0` and every earlier `p i < 1` | PROVED |
+| `chain_ge_each` | With every `p i ∈ [0,1]`, it is at least each ally's `p j` | PROVED |
 | `preempt_dominant_iff` | Striking first is strictly dominant iff `0 < f` and `P - w < f` (Schelling 1960, ch. 9 [verify]) | PROVED |
-| `preempt_trap` | If also `w < P`, both strike and each gets `w < P` | PROVED |
+| `preempt_trap` | If `w < P` and `P - w < f`, then `P < w + f` and `w - f < w` (that both then strike, each getting `w < P`, is the reading) | PROVED |
 
 ## 8. The rising and the ruling power (`PowerTransition`)
 
@@ -264,10 +271,10 @@ period. THESIS (not encoded): Allison's count that most historical cases of this
 |---|---|---|
 | `PrefersWar` | The ruler prefers war in a period | DEFINITION |
 | `war_iff` | Iff `(1 - δ)(1 - p_t + c₁) < δ(Δ - κ) + (1 - δ)b` | PROVED |
-| `war_mono_speed` | War at speed `Δ` implies war at every faster speed | PROVED |
+| `war_mono_speed` | With `δ ≥ 0`, war at speed `Δ` implies war at every faster speed | PROVED |
 | `war_mono_cost` | War at cost `b` implies war at every larger cost (`δ < 1`) | PROVED |
-| `slow_transition_peace` | Spread over `T` periods, if the condition holds at the start it holds in every period | PROVED |
-| `exists_slow_enough` | If `(1 - δ)b < (1 - δ)(1 - p + c₁)`, `δ > 0` and `κ ≥ 0`, some `T` keeps the peace throughout | PROVED |
+| `slow_transition_peace` | With `T > 0`, `p' ≤ p` and `δ < 1`: spread over `T` periods, if the condition holds at the start it holds in every period | PROVED |
+| `exists_slow_enough` | If `(1 - δ)b < (1 - δ)(1 - p + c₁)`, `δ > 0` and `κ ≥ 0`, some `T > 0` makes the opening condition hold (with `slow_transition_peace`, peace in every period) | PROVED |
 | `escape_iff` | With `δ > 0`, a promise device keeps the peace iff `κ ≥ Δ - ((1 - δ)(1 - p_t + c₁) - (1 - δ)b)/δ` | PROVED |
 
 ## 9. The strategy of conflict (`Conflict`)
@@ -276,18 +283,17 @@ T. C. Schelling, *The Strategy of Conflict* (1960) [verify].
 
 | Declaration | Statement in words | Label |
 |---|---|---|
-| `certain_threat_incredible` | Once defied, fighting at cost `K > 0` is worse than not fighting | ILLUSTRATION |
 | `Concedes` | The opponent concedes iff `-C ≥ -π·Lw` | DEFINITION |
 | `concedes_iff` | Iff `C ≤ π·Lw` | DEFINITION (unfolding) |
-| `minimal_risk` | The least sufficient risk is `π* = C/Lw`, and `π* < 1` iff `C < Lw`: a threat that leaves something to chance works where a certain one is not credible | PROVED |
+| `minimal_risk` | With `Lw > 0`: concedes iff `C/Lw ≤ π`, and `C/Lw < 1` iff `C < Lw` | DEFINITION (unfolding) |
 | `burn_bridges_gain` | Removing one's own option to yield turns `L` into `W` (§7a; the one-sided commitment of `one_sided_wins`, §7b, is the same device). Payoff comparisons only; the removal is not modelled as a game | ILLUSTRATION |
 | `both_burn` | If both remove it, each gets `X`, the worst outcome (restates `crash_worst`) | ILLUSTRATION |
-| `concede_to_reputation_iff` | Facing a committed type with probability `ρ`, the opponent concedes iff `ρ ≥ (G + C)/(G + Lw)` | PROVED |
-| `reputation_threshold_lt_one` | That threshold is below `1` iff `C < Lw` | PROVED |
+| `concede_to_reputation_iff` | With `G + Lw > 0`, facing a committed type with probability `ρ`, the opponent concedes iff `ρ ≥ (G + C)/(G + Lw)` | PROVED |
+| `reputation_threshold_lt_one` | With `G + Lw > 0`, that threshold is below `1` iff `C < Lw` | PROVED |
 | `hostage` | Keep-or-break problem on `Enforcement.Reputation`: keep `c`, or break once for `c + g - h` | DEFINITION |
-| `hostage_iff` | Cooperation is optimal over every plan iff `(1 - δ)(g - h) ≤ δc` | PROVED |
-| `hostage_one_shot` | One-shot (`δ = 0`): iff `g ≤ h` | PROVED |
-| `mutual_hostages_iff` | Hostages on both sides: both keep iff both conditions hold. Honour-culture analogue: `honour_equilibrium_exists_iff` (`Anthro.PoliticalEconomy.HonourCulture`, not imported) | PROVED |
+| `hostage_iff` | With `c ≥ 0` and `0 ≤ δ < 1`, cooperation is optimal over every plan iff `(1 - δ)(g - h) ≤ δc` | PROVED |
+| `hostage_one_shot` | With `c ≥ 0`, one-shot (`δ = 0`): iff `g ≤ h` | PROVED |
+| `mutual_hostages_iff` | With `c₁, c₂ ≥ 0` and `0 ≤ δ < 1`, hostages on both sides: both keep iff both conditions hold. Honour-culture analogue: `Unification.Anthro.PoliticalEconomy.HonourCulture.honour_equilibrium_exists_iff` (not imported) | PROVED |
 | `tacit_gain` | Using `Signalling.Games.FocalPoints.code_value`: a shared salient division agrees with probability `1`; without one, `1/N`; the gain is exactly `1 - 1/N` | PROVED |
 
 ---

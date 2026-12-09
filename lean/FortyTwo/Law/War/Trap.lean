@@ -20,8 +20,7 @@ Leader 1 moves first; leader 2 sees the move.
 
 * `spe_iff` (PROVED): a profile is a subgame-perfect equilibrium iff leader 2 yields after a
   commitment and commits after a wait, and leader 1 commits. The first to commit wins.
-* `crash_worst` (PROVED): if both commit, which happens when they move without seeing each other,
-  each gets `X`, less than every other outcome.
+* `crash_worst` (PROVED): if both commit, each gets `X`, less than every other outcome.
 
 ## (b) Commitment devices
 
@@ -39,11 +38,12 @@ backing down.
 
 Guarantees link `k` allies, each of whom independently triggers war with probability `p i`.
 
-* `chain_prob_succ` (PROVED): adding an ally raises the war probability
-  `1 - ∏ (1 - p i)` by `p k·∏_{i<k}(1 - p i)`; strictly if `p k > 0` and no earlier
-  `p i = 1` (`chain_strictMono`).
-* `chain_ge_each` (PROVED): the war probability is at least each ally's own `p j`: the decision
-  passes to the most reckless ally.
+* `chain_prob_succ` (PROVED): adding an ally changes the war probability `1 - ∏ (1 - p i)` by
+  exactly `p k·∏_{i<k}(1 - p i)` (an identity, any `p`).
+* `chain_strictMono` (PROVED): the war probability strictly increases if `p k > 0` and every
+  earlier `p i < 1`.
+* `chain_ge_each` (PROVED): with every `p i ∈ [0, 1]`, the war probability is at least each
+  ally's own `p j`.
 
 ## (d) Reciprocal fear of surprise attack
 
@@ -53,7 +53,9 @@ Both wait: `P` each. One strikes first: `w + f` for the striker, `w - f` for the
 strike: `w` each (DEFINITION).
 
 * `preempt_dominant_iff` (PROVED): striking is strictly dominant iff `0 < f` and `P - w < f`.
-* `preempt_trap` (PROVED): if moreover `w < P`, both strike and each gets `w < P`.
+* `preempt_trap` (PROVED): if `w < P` and `P - w < f`, then `P < w + f` and `w - f < w`
+  (striking is strictly dominant). Reading (THESIS): both strike and each gets `w`, less than
+  the `P` of mutual waiting; no strategy profile is defined here.
 -/
 
 namespace FortyTwo.Law.War.Trap
@@ -162,8 +164,8 @@ theorem chain_strictMono (p : ℕ → ℝ) (k : ℕ) (hk : 0 < p k) (h : ∀ i <
   have := chain_prob_succ p k
   nlinarith [mul_pos hk hpos]
 
-/-- **PROVED. The most reckless ally decides.** With every `p i ∈ [0, 1]`, the war probability
-of a chain of `k` is at least `p j` for each `j < k`. -/
+/-- **PROVED. A lower bound.** With every `p i ∈ [0, 1]`, the war probability of a chain of `k`
+is at least `p j` for each `j < k`. -/
 theorem chain_ge_each (p : ℕ → ℝ) (k : ℕ) (h0 : ∀ i, 0 ≤ p i) (h1 : ∀ i, p i ≤ 1) {j : ℕ}
     (hj : j < k) : p j ≤ chainProb p k := by
   unfold chainProb
@@ -185,10 +187,11 @@ exceeds the value of peace over war.** Against a waiting rival, striking gives `
 theorem preempt_dominant_iff {P w f : ℝ} : (P < w + f ∧ w - f < w) ↔ 0 < f ∧ P - w < f := by
   constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨by linarith, by linarith⟩
 
-/-- **PROVED. The trap.** If peace beats war (`w < P`) and `P - w < f`, striking is strictly
-dominant for both, so both strike and each gets `w < P`. -/
+/-- **PROVED. The trap.** If peace beats war (`w < P`) and `P - w < f`, then `P < w + f` and
+`w - f < w`: striking is strictly dominant for each leader. (That both then strike and each gets
+`w < P` is the reading; no profile is defined here.) -/
 theorem preempt_trap {P w f : ℝ} (hwP : w < P) (hf : P - w < f) :
-    (P < w + f ∧ w - f < w) ∧ w < P :=
-  ⟨preempt_dominant_iff.mpr ⟨by linarith, hf⟩, hwP⟩
+    P < w + f ∧ w - f < w :=
+  preempt_dominant_iff.mpr ⟨by linarith, hf⟩
 
 end FortyTwo.Law.War.Trap

@@ -21,19 +21,19 @@ with the war payoffs `(p - c₁, 1 - p - c₂)` (DEFINITION).
 
 * `threat_shift` (PROVED): the split moves by exactly half the change in the difference of the
   disagreement payoffs.
-* `threat_no_war` (PROVED): with the threat in place and war negative-sum, the Nash split gives
-  each leader strictly more than war, so war does not occur on the equilibrium path.
-* `commitment_takes_range` (PROVED): a leader who can commit first to fight unless given `x`
-  (take-it-or-leave-it) obtains `x = p + c₂`, the top of the bargaining range: a gain of exactly
-  `c₁ + c₂` over his war payoff, the whole width of the range, with no war cost paid.
+* `threat_no_war` (PROVED): with `c₁ + c₂ > 0`, the Nash split at the war disagreement point
+  gives each leader strictly more than his war payoff. (No path of play is modelled.)
+* `commitment_takes_range` (ILLUSTRATION, algebra): leader 2 accepts `x` iff `x ≤ p + c₂`, and
+  `(p + c₂) - (p - c₁) = c₁ + c₂`. Reading (THESIS): a leader who can commit first to a
+  take-it-or-leave-it demand takes the top of the range; no first move is modelled.
 
 ## Sun Tzu, stylised
 
 * `win_without_fighting` (ILLUSTRATION, algebra): securing by threat the outcome a victorious war
   would bring is worth exactly `c₁` more than winning the war.
 * `detach_ally_shift`, `detach_flips_iff` (PROVED): detaching power `j` from the coalition against
-  power `i` (in `Balance`) lowers the opposing total by exactly `x j`; it turns a deterred `i`
-  into an attacker iff `others i - x j < x i ≤ others i`.
+  power `i` (in `Balance`) lowers the opposing total by exactly `x j`; the leader of `i`, deterred
+  before, attacks afterwards iff `others i - x j < x i ≤ others i`.
 * `deception_pays_iff`, `separating_iff` (ILLUSTRATION): in a costly-signal model, a weak leader gains by
   posing as strong iff the concession to the strong exceeds the weak's signalling cost, which is
   exactly when separation fails: deception pays only in a pooling world.
@@ -56,16 +56,16 @@ theorem threat_shift (s₁ s₂ p c₁ c₂ : ℝ) :
       (((p - c₁) - s₁) - ((1 - p - c₂) - s₂)) / 2 := by
   unfold nashShare; ring
 
-/-- **PROVED. No war on the path.** With `c₁ + c₂ > 0`, the Nash split at the war disagreement
-point gives each leader strictly more than war (each gains `(c₁ + c₂)/2`). -/
+/-- **PROVED. The threat split beats war for both.** With `c₁ + c₂ > 0`, the Nash split at the war
+disagreement point gives each leader strictly more than war (each gains `(c₁ + c₂)/2`). -/
 theorem threat_no_war {p c₁ c₂ : ℝ} (h : 0 < c₁ + c₂) :
     p - c₁ < nashShare (p - c₁) (1 - p - c₂) ∧
       1 - p - c₂ < 1 - nashShare (p - c₁) (1 - p - c₂) := by
   unfold nashShare; constructor <;> linarith
 
-/-- **PROVED. First commitment takes the whole range.** Leader 2 accepts a demand `x` iff
-`1 - x ≥ 1 - p - c₂`. The largest accepted demand is `p + c₂`, and it exceeds leader 1's war
-payoff by exactly `c₁ + c₂`. -/
+/-- **ILLUSTRATION (algebra).** Leader 2 accepts a demand `x` iff `1 - x ≥ 1 - p - c₂`, i.e.
+`x ≤ p + c₂`; and `p + c₂` exceeds leader 1's war payoff by exactly `c₁ + c₂`. No first move is
+modelled. -/
 theorem commitment_takes_range {p c₁ c₂ x : ℝ} :
     (1 - p - c₂ ≤ 1 - x ↔ x ≤ p + c₂) ∧ (p + c₂) - (p - c₁) = c₁ + c₂ := by
   constructor
@@ -87,7 +87,7 @@ theorem detach_ally_shift {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι →
   ring
 
 open FortyTwo.Law.War.Balance Finset in
-/-- **PROVED. When detaching an ally flips deterrence.** Power `i` is deterred by the full
+/-- **PROVED. When detaching an ally flips deterrence.** The leader of `i` is deterred by the full
 coalition but attacks the coalition without `j` iff `others i - x j < x i ≤ others i`. -/
 theorem detach_flips_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → ℝ) {i j : ι}
     (hij : j ≠ i) :

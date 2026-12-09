@@ -16,15 +16,15 @@ actor is a person.
 
 ## (a) The threat that leaves something to chance
 
-A threatener's certain threat to fight is not credible: once defied, fighting costs him `K > 0`
-against `0` for not fighting (`certain_threat_incredible`). He can instead take a step now (a
+A threatener's certain threat to fight is not credible once fighting costs him more than not
+fighting (NAMED PREMISE, not a theorem here). He can instead take a step now (a
 crisis move he cannot fully control) that makes war happen with probability `π` if the opponent
 resists. The opponent concedes at cost `C` or resists and, with probability `π`, suffers a war
 loss `Lw` (DEFINITION).
 
-* `concedes_iff` (PROVED): the opponent concedes iff `C ≤ π·Lw`.
-* `minimal_risk` (PROVED): the least sufficient probability is `π* = C/Lw`, and `π* < 1` iff
-  `C < Lw`: a probabilistic threat works where a certain one is not credible.
+* `concedes_iff` (DEFINITION, unfolding): the opponent concedes iff `C ≤ π·Lw`.
+* `minimal_risk` (DEFINITION, unfolding): with `Lw > 0`, the opponent concedes iff `C/Lw ≤ π`,
+  and `C/Lw < 1` iff `C < Lw`.
 
 ## (b) Burning bridges
 
@@ -39,8 +39,9 @@ With probability `ρ` the other side is a committed type that fights whenever pu
 reputation type, stated here). Pushing gains `G` against a normal type and loses `Lw` against a
 committed one; conceding costs `C` (DEFINITION).
 
-* `concede_to_reputation_iff` (PROVED): the opponent concedes iff `ρ ≥ (G + C)/(G + Lw)`, a
-  threshold strictly below `1` iff `C < Lw`.
+* `concede_to_reputation_iff` (PROVED): with `G + Lw > 0`, the opponent concedes iff
+  `ρ ≥ (G + C)/(G + Lw)`, a threshold strictly below `1` iff `C < Lw`
+  (`reputation_threshold_lt_one`, same hypothesis).
 
 ## (d) Mutual hostages
 
@@ -48,8 +49,9 @@ On the keep-or-break engine of `FortyTwo.Law.Enforcement.Reputation`: cooperatio
 period; defecting gains `g` once and forfeits a hostage (a bond) worth `h`, and ends the
 relationship.
 
-* `hostage_iff` (PROVED): cooperation is optimal over every plan iff `(1 - δ)(g - h) ≤ δc`.
-* `hostage_one_shot` (PROVED): in a one-shot exchange (`δ = 0`), iff `g ≤ h`.
+* `hostage_iff` (PROVED): with `c ≥ 0` and `0 ≤ δ < 1`, cooperation is optimal over every plan
+  iff `(1 - δ)(g - h) ≤ δc`.
+* `hostage_one_shot` (PROVED): with `c ≥ 0`, in a one-shot exchange (`δ = 0`), iff `g ≤ h`.
 * `mutual_hostages_iff` (PROVED): with hostages on both sides, both keep iff both conditions hold.
 
 ## (e) Tacit bargaining
@@ -65,9 +67,6 @@ namespace FortyTwo.Law.War.Conflict
 
 /-! ## (a) Brinkmanship -/
 
-/-- **ILLUSTRATION. A certain threat is not credible.** Once defied, fighting gives the threatener
-`-K < 0`, not fighting gives `0`. -/
-theorem certain_threat_incredible {K : ℝ} (hK : 0 < K) : -K < 0 := by linarith
 
 /-- **DEFINITION. The opponent concedes** iff conceding costs no more than the expected war loss
 from resisting. -/
@@ -77,8 +76,8 @@ def Concedes (π C Lw : ℝ) : Prop := -C ≥ -(π * Lw)
 theorem concedes_iff {π C Lw : ℝ} : Concedes π C Lw ↔ C ≤ π * Lw := by
   unfold Concedes; constructor <;> intro h <;> linarith
 
-/-- **PROVED. The minimal sufficient risk.** With `Lw > 0`, the opponent concedes iff
-`C/Lw ≤ π`; and `C/Lw < 1` iff `C < Lw`. -/
+/-- **DEFINITION (unfolding). The minimal sufficient risk.** With `Lw > 0`, the opponent concedes
+iff `C/Lw ≤ π`; and `C/Lw < 1` iff `C < Lw`. -/
 theorem minimal_risk {π C Lw : ℝ} (hL : 0 < Lw) :
     (Concedes π C Lw ↔ C / Lw ≤ π) ∧ (C / Lw < 1 ↔ C < Lw) := by
   rw [concedes_iff, div_le_iff₀ hL, div_lt_one hL]
@@ -150,7 +149,8 @@ theorem hostage_one_shot {c g h : ℝ} (hc : 0 ≤ c) :
 /-- **PROVED. Mutual hostages.** Two leaders each hold a hostage from the other, with the same
 `δ`. Both keep their side optimally iff each one's hostage covers his net gain from defecting.
 The honour-culture analogue, where a visible yield forfeits standing, is
-`honour_equilibrium_exists_iff` in `Anthro.PoliticalEconomy.HonourCulture` (not imported). -/
+`Unification.Anthro.PoliticalEconomy.HonourCulture.honour_equilibrium_exists_iff` (file
+`Anthro/PoliticalEconomy/HonourCulture.lean`, not imported). -/
 theorem mutual_hostages_iff {c₁ g₁ h₁ c₂ g₂ h₂ δ : ℝ} (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) (hδ0 : 0 ≤ δ)
     (hδ1 : δ < 1) :
     ((∀ plan, (hostage c₁ g₁ h₁ δ).value plan ≤ (hostage c₁ g₁ h₁ δ).value Problem.keepAlways) ∧
