@@ -22,6 +22,8 @@ import Signalling.Games.RandomGames
 import Signalling.Games.Commitment
 import Signalling.Games.PricedRecord
 import Signalling.Games.NoEquilibrium
+import Signalling.Games.Coordination
+import Signalling.Games.NoisyCommitment
 
 /-!
 # Game theory of signalling and stability

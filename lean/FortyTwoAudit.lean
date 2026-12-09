@@ -40,6 +40,8 @@ run_cmd do
     `Signalling.Games.Commitment,
     `Signalling.Games.PricedRecord,
     `Signalling.Games.NoEquilibrium,
+    `Signalling.Games.Coordination,
+    `Signalling.Games.NoisyCommitment,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,

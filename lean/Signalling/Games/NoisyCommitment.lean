@@ -1,0 +1,177 @@
+/-
+Copyright (c) 2026 Ian Todd. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+-/
+
+import Signalling.Games.Commitment
+import Unification.Signalling.SelfOpaque
+
+set_option linter.unusedSectionVars false
+
+/-!
+# Commitment seen through a noisy record loses its value (pure strategies)
+
+The leader chooses an action `a`; the follower does not see `a` but a signal `s` drawn from a
+channel `κ.kernel a` (upstream `SelfOpaque.SelfChannel`), and chooses `σ s`. Payoffs are
+expected over the signal. A pure equilibrium is a leader action `a` and a follower rule `σ`
+from which neither gains by deviating.
+
+* `follower_best_reply`: if every signal has positive probability under every action (full
+  support), then in a pure equilibrium the follower's choice after every signal is a best
+  reply to the leader's equilibrium action.
+* `collapse`: if moreover that best reply `b` is unique, the follower plays `b` after every
+  signal, `(a, b)` is a pure Nash equilibrium of the simultaneous game, and the leader earns
+  `u₁ a b`. `simultaneous_to_noisy` is the converse: every pure Nash equilibrium of the
+  simultaneous game is a pure equilibrium of the noisy game, whatever the channel.
+* `example_observed`, `example_noisy`: in `Commitment.exGame`, with the identity channel
+  (the follower sees the action) the leader has a pure equilibrium paying `2`; with any
+  full-support channel every pure equilibrium pays her `1`, the simultaneous-game payoff.
+
+So a full-support noisy record of the commitment returns the leader to the simultaneous game,
+in pure strategies. Not formalised: mixed-strategy equilibria of the noisy game, which can
+approximate the commitment payoff (van Damme & Hurkens 1997).
+
+## References
+* K. Bagwell, *Commitment and observability in games*, Games Econ. Behav. 8 (1995), 271–280.
+* E. van Damme & S. Hurkens, *Games with imperfectly observable commitment*, Games Econ.
+  Behav. 21 (1997), 282–308.
+-/
+
+open Finset Unification.Landauer Unification.Signalling.SelfOpaque
+
+namespace Unification.Signalling.GameTheory.NoisyCommitment
+
+noncomputable section
+
+variable {A B ι : Type*} [Fintype A] [Fintype ι] [DecidableEq ι]
+
+/-- DEFINITION. Expected payoff when the leader plays `a` and the follower uses `σ` on the
+signal. -/
+def U (κ : SelfChannel A ι) (u : A → B → ℝ) (a : A) (σ : ι → B) : ℝ :=
+  ∑ s, (κ.kernel a).prob s * u a (σ s)
+
+/-- DEFINITION. Pure equilibrium of the noisy leader game. -/
+def IsPureEq (κ : SelfChannel A ι) (u₁ u₂ : A → B → ℝ) (a : A) (σ : ι → B) : Prop :=
+  (∀ a', U κ u₁ a' σ ≤ U κ u₁ a σ) ∧ (∀ σ', U κ u₂ a σ' ≤ U κ u₂ a σ)
+
+/-- DEFINITION. Every signal has positive probability under every action. -/
+def FullSupport (κ : SelfChannel A ι) : Prop := ∀ a s, 0 < (κ.kernel a).prob s
+
+theorem U_const (κ : SelfChannel A ι) (u : A → B → ℝ) (a : A) (b : B) :
+    U κ u a (fun _ => b) = u a b := by
+  unfold U
+  rw [← Finset.sum_mul, (κ.kernel a).sum_eq_one, one_mul]
+
+/-- BRIDGE. With full support, the follower best-replies to the equilibrium action after
+every signal. -/
+theorem follower_best_reply {κ : SelfChannel A ι} (hfs : FullSupport κ) {u₁ u₂ : A → B → ℝ}
+    {a : A} {σ : ι → B} (h : IsPureEq κ u₁ u₂ a σ) (s : ι) (b : B) :
+    u₂ a b ≤ u₂ a (σ s) := by
+  have hdev := h.2 (Function.update σ s b)
+  have hdiff : U κ u₂ a (Function.update σ s b) - U κ u₂ a σ =
+      (κ.kernel a).prob s * (u₂ a b - u₂ a (σ s)) := by
+    unfold U
+    rw [← Finset.sum_sub_distrib, Finset.sum_eq_single s]
+    · rw [Function.update_self]; ring
+    · intro t _ hts
+      rw [Function.update_of_ne hts]; ring
+    · intro hs; exact absurd (Finset.mem_univ s) hs
+  have hpos := hfs a s
+  by_contra hlt
+  push Not at hlt
+  have : 0 < (κ.kernel a).prob s * (u₂ a b - u₂ a (σ s)) := mul_pos hpos (by linarith)
+  linarith
+
+/-- BRIDGE (Bagwell 1995, pure strategies). With full support and a unique best reply `b` to
+the equilibrium action, the follower plays `b` after every signal, `(a, b)` is a pure Nash
+equilibrium of the simultaneous game, and the leader earns `u₁ a b`. -/
+theorem collapse {κ : SelfChannel A ι} (hfs : FullSupport κ) {u₁ u₂ : A → B → ℝ}
+    {a : A} {σ : ι → B} (h : IsPureEq κ u₁ u₂ a σ) {b : B}
+    (huniq : ∀ b', b' ≠ b → u₂ a b' < u₂ a b) :
+    σ = (fun _ => b) ∧ ((∀ a', u₁ a' b ≤ u₁ a b) ∧ (∀ b', u₂ a b' ≤ u₂ a b)) ∧
+      U κ u₁ a σ = u₁ a b := by
+  have hσ : σ = fun _ => b := by
+    funext s
+    by_contra hne
+    linarith [huniq (σ s) hne, follower_best_reply hfs h s b]
+  subst hσ
+  refine ⟨rfl, ⟨fun a' => ?_, fun b' => ?_⟩, U_const κ u₁ a b⟩
+  · have := h.1 a'
+    rwa [U_const, U_const] at this
+  · by_cases hb : b' = b
+    · rw [hb]
+    · exact (huniq b' hb).le
+
+/-- BRIDGE. Every pure Nash equilibrium of the simultaneous game is a pure equilibrium of the
+noisy game, for every channel. -/
+theorem simultaneous_to_noisy (κ : SelfChannel A ι) {u₁ u₂ : A → B → ℝ} {a : A} {b : B}
+    (h₁ : ∀ a', u₁ a' b ≤ u₁ a b) (h₂ : ∀ b', u₂ a b' ≤ u₂ a b) :
+    IsPureEq κ u₁ u₂ a (fun _ => b) := by
+  refine ⟨fun a' => by rw [U_const, U_const]; exact h₁ a', fun σ' => ?_⟩
+  rw [U_const]
+  unfold U
+  calc ∑ s, (κ.kernel a).prob s * u₂ a (σ' s) ≤ ∑ s, (κ.kernel a).prob s * u₂ a b :=
+        Finset.sum_le_sum fun s _ => mul_le_mul_of_nonneg_left (h₂ _) ((κ.kernel a).nonneg s)
+    _ = u₂ a b := by rw [← Finset.sum_mul, (κ.kernel a).sum_eq_one, one_mul]
+
+/-! ### The example -/
+
+open Commitment in
+/-- PROVED. With the identity channel (the follower sees the action), "down" with the
+follower matching what it sees is a pure equilibrium paying the leader `2`. -/
+theorem example_observed :
+    IsPureEq (identityChannel : SelfChannel (Fin 2) (Fin 2)) exGame.u₁ exGame.u₂ 1 id ∧
+      U (identityChannel : SelfChannel (Fin 2) (Fin 2)) exGame.u₁ 1 id = 2 := by
+  have hU : ∀ (u : Fin 2 → Fin 2 → ℝ) (a : Fin 2) (σ : Fin 2 → Fin 2),
+      U (identityChannel : SelfChannel (Fin 2) (Fin 2)) u a σ = u a (σ a) := by
+    intro u a σ
+    simp [U, identityChannel, ProbDist.pointMass]
+  refine ⟨⟨fun a' => ?_, fun σ' => ?_⟩, ?_⟩
+  · rw [hU, hU]; fin_cases a' <;> simp [exGame]
+  · rw [hU, hU]; simp only [id, exGame]; split_ifs <;> norm_num
+  · rw [hU]; simp [exGame]
+
+open Commitment in
+/-- PROVED. With any full-support channel, every pure equilibrium of the noisy game has the
+leader playing "up" and earning `1`, the payoff of the simultaneous game. -/
+theorem example_noisy {ι : Type*} [Fintype ι] [DecidableEq ι] {κ : SelfChannel (Fin 2) ι}
+    (hfs : FullSupport κ) {a : Fin 2} {σ : ι → Fin 2} (h : IsPureEq κ exGame.u₁ exGame.u₂ a σ) :
+    a = 0 ∧ U κ exGame.u₁ a σ = 1 := by
+  have huniq : ∀ b', b' ≠ a → exGame.u₂ a b' < exGame.u₂ a a := by
+    intro b' hb'
+    simp [exGame, Ne.symm hb']
+  obtain ⟨_, ⟨h₁, _⟩, hU⟩ := collapse hfs h huniq
+  have ha : a = 0 := by
+    by_contra ha
+    have ha1 : a = 1 := by fin_cases a <;> simp_all
+    subst ha1
+    have := h₁ 0
+    simp [exGame] at this
+    linarith
+  subst ha
+  exact ⟨rfl, by rw [hU]; simp [exGame]⟩
+
+open Commitment in
+/-- PROVED (non-vacuity). The channel that reports a uniformly random bit whatever the action
+has full support, and "up" with the follower always playing "left" is a pure equilibrium of
+the noisy game under it. -/
+theorem example_noisy_exists :
+    FullSupport (⟨fun _ => ProbDist.uniform⟩ : SelfChannel (Fin 2) (Fin 2)) ∧
+      IsPureEq (⟨fun _ => ProbDist.uniform⟩ : SelfChannel (Fin 2) (Fin 2)) exGame.u₁ exGame.u₂ 0
+        (fun _ => 0) := by
+  refine ⟨fun a s => ?_, simultaneous_to_noisy _ (fun a' => ?_) (fun b' => ?_)⟩
+  · show (0 : ℝ) < (Fintype.card (Fin 2) : ℝ)⁻¹
+    norm_num
+  · fin_cases a' <;> simp [exGame]
+  · fin_cases b' <;> simp [exGame]
+
+end
+
+end Unification.Signalling.GameTheory.NoisyCommitment
+
+#print axioms Unification.Signalling.GameTheory.NoisyCommitment.follower_best_reply
+#print axioms Unification.Signalling.GameTheory.NoisyCommitment.collapse
+#print axioms Unification.Signalling.GameTheory.NoisyCommitment.simultaneous_to_noisy
+#print axioms Unification.Signalling.GameTheory.NoisyCommitment.example_observed
+#print axioms Unification.Signalling.GameTheory.NoisyCommitment.example_noisy
+#print axioms Unification.Signalling.GameTheory.NoisyCommitment.example_noisy_exists
