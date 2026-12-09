@@ -17,7 +17,7 @@ are formalised:
 The statecraft section then gives devices that keep the game from being played: balance,
 legitimacy, linkage, triangular diplomacy and ambiguity.
 
-Sections 5 to 10 take the other side of the anchor. A credible threat to play the negative-sum
+Sections 5 to 9 take the other side of the anchor. A credible threat to play the negative-sum
 game wins the zero-sum division without playing it. But threats are made credible by commitment
 devices, and commitments lock in: when both sides hold them, the negative-sum game is played
 after all (credible threats, Sun Tzu, Clausewitz, the lock-in trap, the rising and the ruling
