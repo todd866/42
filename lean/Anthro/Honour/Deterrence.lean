@@ -9,7 +9,7 @@ import Mathlib.Tactic
 # A reputation for retaliation as protection where formal enforcement is weak (stylised)
 
 R. E. Nisbett and D. Cohen (1996), *Culture of Honor: The Psychology of Violence in the South*,
-Boulder, CO: Westview Press. Only the incentive structure is modelled. A related decision model
+Boulder, CO: Westview Press (reissued by Routledge, doi 10.4324/9780429501142). Only the incentive structure is modelled. A related decision model
 (honour versus deference to the rule-tier, thresholds in enforcement reliability and
 legitimacy) is `Anthro/PoliticalEconomy/HonourCulture.lean`; this module models the deterrence
 of theft instead.
