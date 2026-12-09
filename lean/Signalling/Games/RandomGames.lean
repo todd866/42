@@ -78,7 +78,7 @@ theorem fib_eq (x : X) (y y' : Y) : fib x y = fib x y' := by
   · intro f _; funext z; simp
   · intro f _; funext z; simp
 
-/-- Every value is taken at `x` by the same number of functions. -/
+/-- Every value is taken at `x` by the same number of functions: `|Y| · fib x y = |(X → Y)|`. -/
 theorem card_mul_fib (x : X) (y : Y) : Fintype.card Y * fib x y = Fintype.card (X → Y) := by
   rw [← Finset.card_univ (α := X → Y),
     Finset.card_eq_sum_card_fiberwise (f := fun f : X → Y => f x) (t := univ)

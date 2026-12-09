@@ -21,10 +21,11 @@ Timeline. (1) Player 1 may buy a commitment device at cost `κ`: a public record
 forfeit a bond `β` if she later plays anything other than a target action `a_c`. (2) Player 2
 sees whether the device was bought and chooses `b`. (3) Player 1 sees `b` and chooses `a`.
 Payoffs `u₁ a b` and `u₂ a b`; with the device, player 1's stage-3 payoff is
-`u₁ a b − β·[a ≠ a_c]`. This is the setting of `SelfForecast`: `chosen_isReply` shows that
-upstream `SelfOpaque.chosen T c` (keep unless the temptation `T` exceeds the bond `c`) is
-exactly a stage-3 best-reply rule of this model with target `keep` and bond `c`; here the
-bond's effect on the other player's response is priced.
+`u₁ a b − β·[a ≠ a_c]`. `chosen_isReply` links this to `SelfOpaque`: in the tempted payoff `temptU T`
+(breaking is worth `T` more than keeping), the constant rule playing upstream
+`SelfOpaque.chosen T c 1` (keep unless the temptation `T` exceeds the bond `c`) is a stage-3
+best reply with target `keep` and bond `c`. Here the bond's effect on the other player's
+response is priced as well.
 
 Premises about the game (generic payoffs, stated as hypotheses, not conclusions):
 * without the device, player 1's best reply to each `b` is unique, `r₀ b`;
@@ -33,15 +34,15 @@ Premises about the game (generic payoffs, stated as hypotheses, not conclusions)
 
 Results:
 * `reply_without`, `reply_with`: in every subgame-perfect play, player 1's later reply is `r₀`
-  without the device and the constant `a_c` with it; the device changes the reply to `b`
-  exactly when `r₀ b ≠ a_c`.
+  without the device and the constant `a_c` with it.
 * `choice_without`, `choice_with`: player 2 then chooses `b₀`, respectively `b_c`.
 * `buy_iff`: player 1 strictly prefers buying the device iff
   `κ < Δ = u₁ a_c b_c − u₁ (r₀ b₀) b₀`, and is indifferent iff `κ = Δ`. The bond is never paid
   on the path; only the set-up cost `κ` is.
 * `spe_without`, `spe_with`: under the premises those plays exist, so the threshold theorem is
   not vacuous.
-* `chosen_isReply`: the upstream keep/break rule `SelfOpaque.chosen` is a best-reply rule.
+* `chosen_isReply`: in the tempted payoff, the constant rule playing `SelfOpaque.chosen T c 1`
+  is a best reply.
 * `example_threshold`: in the 2 × 2 game of `Commitment.exGame`, with player 1 moving last, the
   premises hold for target `down` and bond `2`, the device changes player 1's reply, and
   `Δ = 1`.

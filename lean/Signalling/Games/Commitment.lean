@@ -135,6 +135,7 @@ theorem ex_u₂ (p q : MixedStrategy (Fin 2)) :
     bilinearPayoff exGame.u₂ p q = p.prob 0 * q.prob 0 + p.prob 1 * q.prob 1 := by
   simp [bilinearPayoff, exGame, Fin.sum_univ_two]
 
+/-- ILLUSTRATION (unpacks `MixedStrategy.pure`). The point mass at `a`. -/
 theorem pure_prob (a b : Fin 2) : (MixedStrategy.pure a).prob b = if b = a then 1 else 0 := by
   simp [MixedStrategy.pure, ProbDist.pointMass]
 
@@ -145,7 +146,7 @@ theorem example_nash : exGame.IsNash (MixedStrategy.pure 0) (MixedStrategy.pure 
   · rw [ex_u₂, ex_u₂]; simp [pure_prob]; exact ProbDist.prob_le_one q' 0
 
 /-- PROVED. In the example every Nash equilibrium pays the leader `1`, and committing to the
-dominated action `down` pays her `2`. -/
+dominated action `down` pays her at least `2`. -/
 theorem example_strict :
     (∀ p q, exGame.IsNash p q → bilinearPayoff exGame.u₁ p q = 1) ∧
       2 ≤ commitValue exGame (MixedStrategy.pure 1) := by
