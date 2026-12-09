@@ -56,6 +56,7 @@ run_cmd do
     `Anthro.Ritual.CRED,
     `Anthro.Ritual.BelievedMonitoring,
     `Anthro.Ritual.RitualReach,
+    `Anthro.Honour.Deterrence,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
