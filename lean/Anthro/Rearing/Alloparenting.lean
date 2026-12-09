@@ -37,12 +37,15 @@ household is organised by codes (who cares for whom, and when) that the model om
 * `helping_spreads_iff` (CONDITIONAL): under Hamilton's assumptions, helping spreads iff
   `r B > C`.
 * `threshold_relatedness` (ILLUSTRATION): for `B > 0`, `r B > C` iff `r > C/B`.
-* `pooled_capacity` (PROVED): the care capacity of the mother and `k` helpers is the mother's
+* `pooled_capacity` (ILLUSTRATION): the care capacity of the mother and `k` helpers is the mother's
   plus `k` times one helper's (reusing `capacity_linear`).
-* `rate_feasible_iff` (PROVED): `b` is feasible iff `b ≤ bmax k = (Tm + k·Th)/(τ D)`.
-* `bmax_eq` (PROVED): `bmax k = bmax 0 + k · Th/(τ D)`, an exact rise of `Th/(τ D)` per helper.
-* `interval_eq`, `interval_shortening` (PROVED): the shortest interbirth interval is
-  `τ D / (Tm + k·Th)`, shorter than the mother's alone by `τ D k Th / (Tm (Tm + k Th))`.
+* `rate_feasible_iff`, `bmax_isGreatest` (PROVED): `b` is feasible iff
+  `b ≤ bmax k = (Tm + k·Th)/(τ D)`, so `bmax k` is the highest feasible birth rate.
+* `bmax_eq` (ILLUSTRATION): `bmax k = bmax 0 + k · Th/(τ D)`, an exact rise of `Th/(τ D)` per
+  helper.
+* `interval_eq`, `interval_shortening` (ILLUSTRATION): the shortest interbirth interval
+  `1/bmax k` is `τ D / (Tm + k·Th)`, shorter than the mother's alone by
+  `τ D k Th / (Tm (Tm + k Th))`.
 * `dependents_feasible_iff` (ILLUSTRATION): the whole-number form, `N` dependents can be cared
   for at once iff `N ≤ ⌊(Tm + k·Th)/τ⌋` (an instance of `groom_feasible_iff`).
 -/
@@ -78,7 +81,7 @@ noncomputable def bmax (Tm Th τ D : ℝ) (k : ℕ) : ℝ := pooled Tm Th k / (�
 /-- DEFINITION. Shortest feasible interbirth interval with `k` helpers. -/
 noncomputable def interval (Tm Th τ D : ℝ) (k : ℕ) : ℝ := τ * D / pooled Tm Th k
 
-/-- PROVED. The pooled care capacity is the mother's plus `k` times one helper's. -/
+/-- ILLUSTRATION (an instance of `capacity_linear`). The pooled care capacity is the mother's plus `k` times one helper's. -/
 theorem pooled_capacity (Tm Th τ : ℝ) (k : ℕ) :
     capacity (pooled Tm Th k) τ = capacity Tm τ + k * capacity Th τ := by
   have := capacity_linear 1 (k : ℝ) Tm Th τ
@@ -92,20 +95,24 @@ theorem rate_feasible_iff {Tm Th τ D b : ℝ} (hτ : 0 < τ) (hD : 0 < D) (k : 
   rw [le_div_iff₀ (mul_pos hτ hD)]
   constructor <;> intro h <;> linarith
 
-/-- PROVED. Each helper raises the highest feasible birth rate by exactly `Th/(τ D)`. -/
+/-- PROVED. `bmax k` is the highest feasible birth rate with `k` helpers. -/
+theorem bmax_isGreatest {Tm Th τ D : ℝ} (hτ : 0 < τ) (hD : 0 < D) (k : ℕ) :
+    IsGreatest {b : ℝ | b * D * τ ≤ pooled Tm Th k} (bmax Tm Th τ D k) :=
+  ⟨(rate_feasible_iff hτ hD k).mpr le_rfl, fun _ hb => (rate_feasible_iff hτ hD k).mp hb⟩
+
+/-- ILLUSTRATION (rearrangement). Each helper raises the highest feasible birth rate by
+exactly `Th/(τ D)`. -/
 theorem bmax_eq (Tm Th τ D : ℝ) (k : ℕ) :
     bmax Tm Th τ D k = bmax Tm Th τ D 0 + k * (Th / (τ * D)) := by
   unfold bmax pooled; push_cast; ring
 
-/-- PROVED. The shortest interbirth interval with `k` helpers is `τ D / (Tm + k·Th)`, the
-reciprocal of the highest birth rate. -/
-theorem interval_eq {Tm Th τ D : ℝ} (hTm : 0 < Tm) (hTh : 0 ≤ Th) (hτ : 0 < τ) (hD : 0 < D)
-    (k : ℕ) : interval Tm Th τ D k = 1 / bmax Tm Th τ D k := by
-  have : 0 < pooled Tm Th k := by unfold pooled; positivity
-  unfold interval bmax
-  field_simp
+/-- ILLUSTRATION (rearrangement). The shortest interbirth interval with `k` helpers,
+`τ D / (Tm + k·Th)`, is the reciprocal of the highest birth rate. -/
+theorem interval_eq (Tm Th τ D : ℝ) (k : ℕ) :
+    interval Tm Th τ D k = 1 / bmax Tm Th τ D k := by
+  unfold interval bmax; rw [one_div_div]
 
-/-- PROVED. Pooled care by `k` helpers shortens the interbirth interval by exactly
+/-- ILLUSTRATION (rearrangement). Pooled care by `k` helpers shortens the interbirth interval by exactly
 `τ D k Th / (Tm (Tm + k Th))`. -/
 theorem interval_shortening {Tm Th τ D : ℝ} (hTm : 0 < Tm) (hTh : 0 ≤ Th) (k : ℕ) :
     interval Tm Th τ D 0 - interval Tm Th τ D k = τ * D * (k * Th) / (Tm * (Tm + k * Th)) := by

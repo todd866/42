@@ -26,8 +26,9 @@ succeeds with probability
   `P(m) = (m/n) · ∑_{j=m}^{n-1} 1/j`,  and `P(0) = 1/n`.
 
 Here `r = m + 1` is the position of the first candidate who can be taken. That formula is the
-classical success probability; it is assumed, and its derivation from random permutations is
-not formalised here. Everything below is proved about it.
+classical success probability. It is derived from uniformly random orders in
+`Anthro.Rearing.SecretaryDerived` (`succProb_eq`, `succProb_zero`); everything below is proved
+about the formula.
 
 ## Main results
 
@@ -52,7 +53,7 @@ noncomputable section
 def T (n m : ℕ) : ℝ := ∑ j ∈ Ico m n, (1 : ℝ) / j
 
 /-- DEFINITION. Success probability of rejecting the first `m`; the classical formula,
-assumed rather than derived. -/
+derived from random orders in `Anthro.Rearing.SecretaryDerived`. -/
 def P (n m : ℕ) : ℝ := if m = 0 then 1 / n else (m / n) * T n m
 
 /-- PROVED (helper). Peeling off the first term. -/
