@@ -11,8 +11,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
 
 Extends `FortyTwo.Law.Enforcement.Holdup`. A principal known to underpay by `D` after the work is
 done gains the discount, but loses the better contractors, and once the reputation exists it is
-hard to shed. Generic; no particular person is modelled. That such a reputation, once established,
-is a stable locked-in strategy in any real case is a THESIS.
+hard to shed. That such a reputation, once established, is a stable locked-in strategy in general
+is a THESIS.
 
 ## 1. Adverse selection of contractors (supply-side lemons)
 
@@ -23,27 +23,37 @@ at least `u` (DEFINITION). Better contractors have better alternatives: quality 
 * `pool_avg_mono`, `pool_avg_strictMono` (finite population, any increasing quality): the pool
   accepting `w' ≤ w` has weakly lower average quality, strictly lower if some contractor has
   `w' < u ≤ w` and quality is strictly increasing.
-* `uniform_pool_quality` (outside options uniform on `[0, ū]`, quality `q₀ + κ·u`): the pool at
-  pay `w ∈ (0, ū]` is `[0, w]`, a share `w/ū` of contractors, with average quality `q₀ + κ·w/2`.
-* `underpay_profitable_iff`: valuing quality at `θ` per unit and hiring from the pool (NAMED
-  PREMISE: a contractor is always found), being known to underpay by `D` pays iff
-  `D > θ·(Q(P) - Q(P - D))`; in the uniform–linear case iff `θ·κ < 2` (`uniform_underpay_iff`).
+* `uniform_pool_quality` (quality `q₀ + κ·u`, outside options spread uniformly): the average
+  quality of contractors with outside option in `[0, w]` is `q₀ + κ·w/2`.
+* `underpay_profitable_iff` (ILLUSTRATION, algebra): valuing quality at `θ` per unit and hiring
+  from the pool (NAMED PREMISE: a contractor is always found), being known to underpay by `D` pays
+  iff `D > θ·(Q(P) - Q(P - D))`; in the uniform–linear case iff `θ·κ < 2` (`uniform_underpay_iff`).
 
-## 2. Two regimes and lock-in
+## 2. Two regimes, hysteresis and lock-in
 
-Per-period payoffs: fair regime `πN = θ·Q(P) - P`; fighter regime `πF = θ·Q(P - D) - (P - D)`;
-while switching (paying in full, still facing the residual pool) `πF - D`. Let `G = πN - πF`.
+Per-period payoffs: fair regime `πN = θ·Q(P) - P` (full pool); fighter regime
+`πF = θ·Q(P - D) - (P - D)` (residual pool of contractors who expect to be underpaid and price it
+in). Contractors' beliefs lag the principal's policy. Let `G = πN - πF`. The deviations considered
+are **permanent switches of policy**: a fighter who starts paying in full (facing the residual pool
+at full pay, `πF - D`, until beliefs catch up), or a fair payer who starts underpaying (facing the
+full pool at reduced pay, `πN + D`, until beliefs catch up). A regime is *stable* if no permanent
+switch pays.
 
-* `fighter_self_confirming`: under fighter beliefs, paying in full in a period lowers that period's
-  payoff by `D`; contractors' acceptance is a best response to correct beliefs by construction.
-  (The fair regime's self-confirmation is `Holdup.fair_optimal_iff`.)
 * `switch_value_fixed`, `switch_pays_iff_fixed`: if the old reputation lasts exactly `T` periods,
-  switching beats staying iff `δ^T (G + D) > D`. `fixed_absorbing`: for `D > 0` there is a `T₀`
-  beyond which switching never pays.
+  a fighter's switch pays iff `δ^T (G + D) > D`; `fixed_absorbing`: for `D > 0` there is `T₀`
+  beyond which it never pays.
 * `switch_value_rate`, `switch_pays_iff_rate`: if beliefs update with probability `ρ` each period,
-  switching pays iff `δ·ρ·G > (1 - δ)·D`. `rate_absorbing_low_reach`, `rate_absorbing_low_patience`:
-  the fighter regime is absorbing for `ρ ≤ (1 - δ)D/(δG)` or `δ ≤ D/(D + ρG)`, even when `G > 0`
-  (the fair regime is better in the long run): lock-in.
+  a fighter's switch pays iff `δ·ρ·G > (1 - δ)·D`; `rate_absorbing_low_reach`,
+  `rate_absorbing_low_patience`: absorbing for `ρ ≤ (1 - δ)D/(δG)` or `δ ≤ D/(D + ρG)`.
+* `fair_to_fighter_pays_iff_rate`, `fair_to_fighter_pays_iff_fixed`: the mirror switch pays iff
+  `δ·ρ·G < (1 - δ)·D` (resp. `δ^T (G + D) < D`).
+* `symmetric_no_hysteresis`: with one updating rate for losing and regaining a name, both regimes
+  are stable only on the knife edge `δ·ρ·G = (1 - δ)·D`. Off it, exactly one regime is stable,
+  whatever the starting point. This is the result for symmetric updating; it is not lock-in.
+* `two_regimes_iff_rate`, `two_regimes_iff_fixed`: with a rate `ρL` (or lag `TL`) at which a fair
+  name is lost and `ρR` (or `TR`) at which a fighter's name is shed, both regimes are stable iff
+  `δ·ρR·G ≤ (1 - δ)·D ≤ δ·ρL·G` (resp. `δ^TR (G + D) ≤ D ≤ δ^TL (G + D)`). Hysteresis and lock-in
+  need reputations to be lost faster than they are regained.
 
 ## 3. Deterrence benefit in bargaining
 
@@ -52,7 +62,7 @@ while switching (paying in full, still facing the residual pool) `πF - D`. Let 
   `t⋆ = (dO - dP)/2` maximises the Nash product.
 * `fight_reputation_gain`: if the counterparty's disagreement payoff is `π·X - L₀` and a known
   readiness to fight adds `a` to their cost, the settlement falls by exactly `a/2`.
-* `net_reputation_value`: per period, the reputation is worth `m·a/2 - G` net (with `m` disputes a
+* `netValue`, `net_value_uniform`: per period, the reputation is worth `m·a/2 - G` net (with `m` disputes a
   period): deterrence minus the net loss from the residual pool.
 -/
 
@@ -188,7 +198,7 @@ theorem uniform_pool_quality {q₀ κ w : ℝ} (hw : 0 < w) : uniformQ q₀ κ w
   simp
   ring
 
-/-- **PROVED (algebra). Being a known underpayer pays iff the discount exceeds the quality loss.**
+/-- **ILLUSTRATION (algebra). Being a known underpayer pays iff the discount exceeds the quality loss.**
 Per hire the principal gets `θ·Q(w) - w`. -/
 theorem underpay_profitable_iff (Q : ℝ → ℝ) (θ P D : ℝ) :
     θ * Q P - P < θ * Q (P - D) - (P - D) ↔ θ * (Q P - Q (P - D)) < D := by
@@ -208,10 +218,6 @@ theorem uniform_underpay_iff {q₀ κ θ P D : ℝ} (hD : 0 < D) (hDP : D < P) :
 
 /-- DEFINITION. Discounted value of a payoff stream. -/
 def dval (δ : ℝ) (x : ℕ → ℝ) : ℝ := ∑' t, δ ^ t * x t
-
-/-- PROVED (ILLUSTRATION of self-confirmation). Under fighter beliefs, paying in full in a period
-lowers that period's payoff by `D > 0`. -/
-theorem fighter_self_confirming {πF D : ℝ} (hD : 0 < D) : πF - D < πF := by linarith
 
 /-- DEFINITION. Switching with the old reputation lasting exactly `T` periods. -/
 def switchFixed (πN πF D : ℝ) (T : ℕ) : ℕ → ℝ := fun t => if t < T then πF - D else πN
@@ -249,7 +255,8 @@ theorem switch_value_fixed {πN πF D δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ < 1
   field_simp
   ring
 
-/-- **PROVED. With a `T`-period memory, switching pays iff `δ^T (G + D) > D`,** where
+/-- **PROVED. With a `T`-period memory, a fighter's permanent switch to full pay
+pays iff `δ^T (G + D) > D`,** where
 `G = πN - πF`. -/
 theorem switch_pays_iff_fixed {πN πF D δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (T : ℕ) :
     dval δ (fun _ => πF) < dval δ (switchFixed πN πF D T) ↔ D < δ ^ T * (πN - πF + D) := by
@@ -301,7 +308,8 @@ theorem switch_value_rate {πN πF D ρ δ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ �
     tsum_geometric_of_lt_one hδ0 hδ1, tsum_geometric_of_lt_one hq0 hq1]
   rw [div_eq_inv_mul, div_eq_mul_inv]
 
-/-- **PROVED. With belief updating at rate `ρ`, switching pays iff `δ·ρ·G > (1 - δ)·D`,** where
+/-- **PROVED. With belief updating at rate `ρ`, a fighter's permanent switch to full pay
+pays iff `δ·ρ·G > (1 - δ)·D`,** where
 `G = πN - πF`. -/
 theorem switch_pays_iff_rate {πN πF D ρ δ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hδ0 : 0 ≤ δ)
     (hδ1 : δ < 1) :
@@ -330,6 +338,64 @@ theorem rate_absorbing_low_patience {πN πF D ρ δ : ℝ} (hρ0 : 0 ≤ ρ) (h
   rw [le_div_iff₀ hpos] at hδ
   linarith
 
+/-- **PROVED. The mirror switch, fixed lag.** A fair payer who switches permanently to
+underpaying, while contractors keep believing them fair for `T` periods (full pool at pay
+`P - D`, payoff `πN + D`), gains iff `δ^T (G + D) < D`. -/
+theorem fair_to_fighter_pays_iff_fixed {πN πF D δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (T : ℕ) :
+    dval δ (fun _ => πN) < dval δ (switchFixed πF πN (-D) T) ↔ δ ^ T * (πN - πF + D) < D := by
+  rw [switch_pays_iff_fixed hδ0 hδ1]
+  have e : δ ^ T * (πF - πN + -D) = -(δ ^ T * (πN - πF + D)) := by ring
+  rw [e]
+  constructor <;> intro h <;> linarith
+
+/-- **PROVED. The mirror switch, updating at rate `ρ`.** A fair payer's permanent switch to
+underpaying gains iff `δ·ρ·G < (1 - δ)·D`. -/
+theorem fair_to_fighter_pays_iff_rate {πN πF D ρ δ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1)
+    (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) :
+    dval δ (fun _ => πN) < dval δ (switchRate πF πN (-D) ρ) ↔
+      δ * ρ * (πN - πF) < (1 - δ) * D := by
+  rw [switch_pays_iff_rate hρ0 hρ1 hδ0 hδ1]
+  have e : δ * ρ * (πF - πN) = -(δ * ρ * (πN - πF)) := by ring
+  rw [e]
+  constructor <;> intro h <;> linarith
+
+/-- **PROVED. With symmetric updating there is no hysteresis.** If a fair name is lost and a
+fighter's name is shed at the same rate `ρ`, both regimes are stable (no permanent switch pays from
+either) iff `δ·ρ·G = (1 - δ)·D`; off that knife edge exactly one is stable. -/
+theorem symmetric_no_hysteresis {πN πF D ρ δ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hδ0 : 0 ≤ δ)
+    (hδ1 : δ < 1) :
+    (¬ dval δ (fun _ => πN) < dval δ (switchRate πF πN (-D) ρ) ∧
+        ¬ dval δ (fun _ => πF) < dval δ (switchRate πN πF D ρ)) ↔
+      δ * ρ * (πN - πF) = (1 - δ) * D := by
+  rw [fair_to_fighter_pays_iff_rate hρ0 hρ1 hδ0 hδ1, switch_pays_iff_rate hρ0 hρ1 hδ0 hδ1,
+    not_lt, not_lt]
+  constructor
+  · rintro ⟨h1, h2⟩; linarith
+  · intro h; exact ⟨h.ge, h.le⟩
+
+/-- **PROVED. Two stable regimes iff names are lost faster than they are regained.** With a rate
+`ρL` at which a fair payer who starts underpaying loses the fair name and a rate `ρR` at which a
+fighter who starts paying sheds the fighter's name, both regimes are stable iff
+`δ·ρR·G ≤ (1 - δ)·D ≤ δ·ρL·G`. -/
+theorem two_regimes_iff_rate {πN πF D ρL ρR δ : ℝ} (hL0 : 0 ≤ ρL) (hL1 : ρL ≤ 1) (hR0 : 0 ≤ ρR)
+    (hR1 : ρR ≤ 1) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) :
+    (¬ dval δ (fun _ => πN) < dval δ (switchRate πF πN (-D) ρL) ∧
+        ¬ dval δ (fun _ => πF) < dval δ (switchRate πN πF D ρR)) ↔
+      δ * ρR * (πN - πF) ≤ (1 - δ) * D ∧ (1 - δ) * D ≤ δ * ρL * (πN - πF) := by
+  rw [fair_to_fighter_pays_iff_rate hL0 hL1 hδ0 hδ1, switch_pays_iff_rate hR0 hR1 hδ0 hδ1,
+    not_lt, not_lt]
+  exact and_comm
+
+/-- **PROVED. Two stable regimes with fixed lags.** With a lag `TL` before a fair name is lost and
+`TR` before a fighter's name is shed, both regimes are stable iff
+`δ^TR (G + D) ≤ D ≤ δ^TL (G + D)`. -/
+theorem two_regimes_iff_fixed {πN πF D δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (TL TR : ℕ) :
+    (¬ dval δ (fun _ => πN) < dval δ (switchFixed πF πN (-D) TL) ∧
+        ¬ dval δ (fun _ => πF) < dval δ (switchFixed πN πF D TR)) ↔
+      δ ^ TR * (πN - πF + D) ≤ D ∧ D ≤ δ ^ TL * (πN - πF + D) := by
+  rw [fair_to_fighter_pays_iff_fixed hδ0 hδ1, switch_pays_iff_fixed hδ0 hδ1, not_lt, not_lt]
+  exact and_comm
+
 /-! ### 3. Deterrence benefit in bargaining -/
 
 /-- **PROVED. Symmetric Nash bargaining.** With disagreement payoffs `dO` (counterparty, who
@@ -342,7 +408,7 @@ theorem nash_settlement {dO dP : ℝ} (hgain : dO + dP ≤ 0) :
   refine ⟨by linarith, by linarith, fun t => ?_⟩
   nlinarith [sq_nonneg (t - (dO - dP) / 2)]
 
-/-- **PROVED. What a reputation for fighting gains in each dispute.** If the counterparty's
+/-- **ILLUSTRATION (algebra). What a reputation for fighting gains in each dispute.** If the counterparty's
 disagreement payoff is `π·X - L₀` and a known readiness to fight adds `a` to their cost, the Nash
 settlement falls by exactly `a/2`. -/
 theorem fight_reputation_gain (π X L₀ dP a : ℝ) :

@@ -9,8 +9,7 @@ import FortyTwo.Law.Enforcement.Dixit
 # Hold-up after performance: the litigation discount, reach, shame and a shared record
 
 A principal (a person who commissions work) owes a contractor `P` once the work is done. Nothing
-stops the principal offering less except what the contractor can do about it. This module is
-generic: it concerns no particular person.
+stops the principal offering less except what the contractor can do about it.
 
 ## 1. The litigation discount
 
@@ -44,6 +43,9 @@ underpaid again.
 * `underpays_iff`: the principal underpays (some plan beats fair dealing) iff
   `D > h + δρ(ℓ + D - h)`: the discount exceeds shame plus the reputational loss.
 * `critical_reach`: for `d > 0`, `δ > 0`, underpaying pays iff `ρ < d / (δ(d + ℓ))`.
+* `once_then_fair_pays_iff`: a principal who underpays once and then pays in full gains iff
+  `d > δρℓ/(1 - δ)`; `once_pays_implies_habitual_pays`: for `d > 0` the habitual threshold above
+  is the binding one.
 * `stiffing_pays_in_large_markets`: with reach averaged over social distance as in
   `FortyTwo.Law.Enforcement.Dixit` (summable decay), underpaying pays in every large enough market.
 * `shared_record_threshold`: if contractors share a record (a lien registry, an association, a
@@ -227,7 +229,8 @@ theorem critical_reach {V ℓ d ρ δ : ℝ} (hV : 0 ≤ V) (hℓ : 0 ≤ ℓ) (
   constructor <;> intro h <;> nlinarith
 
 /-- **PROVED. With no shared record, stiffing pays in large markets.** Take reach averaged over
-social distance as in `Dixit.reach`, with antitone decay in `[0, 1]` and summable tail. If
+social distance as in `Dixit.reach` (decay in `[0, 1]`, summable tail); here reach is the chance
+that a given future contractor has heard, not exclusion by everyone. If
 `d > 0`, then in every market of `n ≥ N` contractors underpaying beats fair dealing. -/
 theorem stiffing_pays_in_large_markets {V ℓ d δ : ℝ} {φ : ℕ → ℝ} (hV : 0 ≤ V) (hℓ : 0 ≤ ℓ)
     (hd : 0 < d) (hδ0 : 0 < δ) (hδ1 : δ < 1) (h0 : ∀ k, 0 ≤ φ k) (h1 : ∀ k, φ k ≤ 1)
@@ -247,6 +250,42 @@ theorem stiffing_pays_in_large_markets {V ℓ d δ : ℝ} {φ : ℕ → ℝ} (hV
   rw [div_lt_iff₀ (by linarith)]
   rw [div_lt_iff₀ hθpos] at hK
   nlinarith
+
+/-! ### The one-shot variant: underpay once, then pay in full -/
+
+/-- DEFINITION. A principal who underpays once and then pays in full forever: after the
+underpayment, informed contractors (probability `ρ`) still cost `ℓ`, so each later job is worth
+`V - ρℓ`. -/
+def principalOnce (V ℓ d ρ δ : ℝ) : Problem := ⟨V, δ, V + d + δ * ((V - ρ * ℓ) / (1 - δ)), 0⟩
+
+/-- **PROVED. Underpaying once and then reforming pays iff `d > δρℓ/(1 - δ)`**: the per-job net
+gain exceeds the discounted expected loss from informed future contractors. -/
+theorem once_then_fair_pays_iff {V ℓ d ρ δ : ℝ} (hV : 0 ≤ V) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) :
+    (principalOnce V ℓ d ρ δ).value Problem.keepAlways <
+        (principalOnce V ℓ d ρ δ).value Problem.breakOnce ↔ δ * ρ * ℓ / (1 - δ) < d := by
+  have hP : (principalOnce V ℓ d ρ δ).Valid := ⟨hV, hδ0, hδ1, le_rfl, zero_lt_one⟩
+  rw [Problem.value_keepAlways hP, Problem.value_breakOnce hP]
+  show V / (1 - δ) < V + d + δ * ((V - ρ * ℓ) / (1 - δ)) + 0 * (V / (1 - δ)) ↔ _
+  have h1 : 0 < 1 - δ := by linarith
+  rw [zero_mul, add_zero, mul_div_assoc', add_div' _ _ _ h1.ne', div_lt_div_iff_of_pos_right h1,
+    div_lt_iff₀ h1]
+  constructor <;> intro h <;> nlinarith
+
+/-- **PROVED. The habitual threshold binds.** If `d > 0` and underpaying once then reforming pays,
+then (habitual) underpaying beats fair dealing in the sense of `FairOptimal`; by `tainted_best`
+a tainted principal does best to keep underpaying, so the binding condition is
+`fair_optimal_iff`, not the one-shot one. -/
+theorem once_pays_implies_habitual_pays {V ℓ d ρ δ : ℝ} (hV : 0 ≤ V) (hℓ : 0 ≤ ℓ) (hd : 0 < d)
+    (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
+    (h : (principalOnce V ℓ d ρ δ).value Problem.keepAlways <
+        (principalOnce V ℓ d ρ δ).value Problem.breakOnce) :
+    ¬ FairOptimal V ℓ d ρ δ := by
+  rw [once_then_fair_pays_iff hV hδ0 hδ1, div_lt_iff₀ (by linarith)] at h
+  rw [fair_optimal_iff hV hℓ hρ0 hρ1 hδ0 hδ1, not_le]
+  have : d * (1 - δ) ≤ d * (1 - δ * ρ) := by
+    apply mul_le_mul_of_nonneg_left _ hd.le
+    nlinarith
+  linarith
 
 /-! ### 4. A shared record -/
 

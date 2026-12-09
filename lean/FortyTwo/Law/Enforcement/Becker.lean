@@ -280,7 +280,7 @@ theorem wrongful_proportional_neutral {k n ε κ s W : ℝ} (hk : 0 < k) (hs : 0
 `(p₂, f₂)`) to the lesser (gain `g₁`, sanction `(p₁, f₁)`). -/
 def PrefersGreater (g₁ g₂ p₁ f₁ p₂ f₂ : ℝ) : Prop := g₁ - p₁ * f₁ < g₂ - p₂ * f₂
 
-/-- **PROVED. A single maximal sanction gives no marginal deterrence.** With a common detection
+/-- **ILLUSTRATION (algebra). A single maximal sanction gives no marginal deterrence.** With a common detection
 probability `p` and the maximal fine `W` on both offences, every person ranks the greater offence
 against the lesser exactly as they would with no sanctions at all. -/
 theorem uniform_sanction_no_marginal_deterrence (g₁ g₂ p W : ℝ) :

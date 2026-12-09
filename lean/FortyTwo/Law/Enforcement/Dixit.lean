@@ -22,7 +22,8 @@ critical group size, and past that point paying for formal enforcement can be wo
   where `φ` is antitone with values in `[0, 1]`. In a group of `n` people the cheat's next partner
   is equally likely to be any of the other `n - 1`, at distances `1, …, n - 1`, so word reaches
   that partner with probability `reach φ (n - 1) = (φ 1 + ⋯ + φ (n - 1)) / (n - 1)` (DEFINITION).
-* A cheat who is found out is never trusted again (outside option `0`); one who is not remains in
+* NAMED PREMISE: a cheat who is found out (word reaches the community, probability `r`) is
+  excluded by everyone thereafter: never trusted again (outside option `0`); one who is not remains in
   good standing. In the keep-or-break engine of `Reputation` this is keep `(b, δ)`,
   break `(b + g, δ·(1 - r))`.
 
