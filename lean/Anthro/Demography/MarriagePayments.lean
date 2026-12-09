@@ -40,12 +40,12 @@ market of interchangeable partners on each side, with transfers. Everything belo
 * `stable_of_scarce_positions` (CONDITIONAL): if `D < S`, the stable payment is exactly
   `-S_f < 0`: dowry.
 * `stable_of_balanced` (CONDITIONAL): if `D = S`, every payment in `[-S_f, S_m]` is stable,
-  so the sign is not determined by the market.
+  and with both surpluses positive the market allows either sign (`balanced_sign_free`).
 * `bridewealth_iff` / `dowry_iff` (CONDITIONAL): every stable payment is bridewealth (and one
   exists) iff `S < D`; every stable payment is dowry iff `D < S`. These are the exact sign
   conditions.
-* `polygyny_bridewealth` (CONDITIONAL): if each man may take `w` wives and `N_f < w N_m`, the
-  stable payment is bridewealth.
+* `polygyny_bridewealth` (CONDITIONAL): if `D = w N_m` (each of `N_m` men may take `w` wives)
+  and `S < D`, with `0 < S_m` and `0 < S_f`, every stable payment is positive (bridewealth).
 -/
 
 namespace Anthro.Demography.MarriagePayments
@@ -74,7 +74,7 @@ def Stable (M : Market) (t : ℝ) : Prop :=
 
 /-- CONDITIONAL (market premise). Women scarce relative to positions: the stable payment is
 exactly the groom's side's surplus. -/
-theorem stable_of_scarce_women (M : Market) (h : M.S < M.D) (hm : 0 ≤ M.Sm) (hf : 0 ≤ M.Sf)
+theorem stable_of_scarce_women (M : Market) (h : M.S < M.D) (hm : 0 < M.Sm) (hf : 0 < M.Sf)
     (t : ℝ) : Stable M t ↔ t = M.Sm := by
   unfold Stable
   unfold Market.Sf at hf
@@ -86,7 +86,7 @@ theorem stable_of_scarce_women (M : Market) (h : M.S < M.D) (hm : 0 ≤ M.Sm) (h
 
 /-- CONDITIONAL (market premise). Positions scarce relative to women: the stable payment is
 exactly minus the bride's side's surplus. -/
-theorem stable_of_scarce_positions (M : Market) (h : M.D < M.S) (hm : 0 ≤ M.Sm) (hf : 0 ≤ M.Sf)
+theorem stable_of_scarce_positions (M : Market) (h : M.D < M.S) (hm : 0 < M.Sm) (hf : 0 < M.Sf)
     (t : ℝ) : Stable M t ↔ t = -M.Sf := by
   unfold Stable
   unfold Market.Sm at hm
@@ -105,6 +105,13 @@ theorem stable_of_balanced (M : Market) (h : M.D = M.S) (t : ℝ) :
   · rintro ⟨h1, h2⟩
     exact ⟨by linarith, by linarith, fun h' => absurd h (ne_of_gt h'), fun h' => absurd h (ne_of_lt h')⟩
 
+/-- CONDITIONAL (market premise). Balanced market with both surpluses positive: there is a
+stable bridewealth payment and a stable dowry payment, so the market does not fix the sign. -/
+theorem balanced_sign_free (M : Market) (h : M.D = M.S) (hm : 0 < M.Sm) (hf : 0 < M.Sf) :
+    (∃ t, Stable M t ∧ 0 < t) ∧ (∃ t, Stable M t ∧ t < 0) :=
+  ⟨⟨M.Sm, (stable_of_balanced M h _).mpr ⟨by linarith, le_rfl⟩, hm⟩,
+    ⟨-M.Sf, (stable_of_balanced M h _).mpr ⟨le_rfl, by linarith⟩, by linarith⟩⟩
+
 /-- CONDITIONAL (market premise). Exact sign condition for bridewealth: with positive
 surpluses, a stable payment exists and every stable payment is positive iff `S < D`. -/
 theorem bridewealth_iff (M : Market) (hm : 0 < M.Sm) (hf : 0 < M.Sf) :
@@ -115,10 +122,10 @@ theorem bridewealth_iff (M : Market) (hm : 0 < M.Sm) (hf : 0 < M.Sf) :
     · exact h
     · exact absurd (hpos 0 ((stable_of_balanced M h.symm 0).mpr ⟨by linarith, hm.le⟩))
         (lt_irrefl 0)
-    · have := hpos _ ((stable_of_scarce_positions M h hm.le hf.le _).mpr rfl); linarith
+    · have := hpos _ ((stable_of_scarce_positions M h hm hf _).mpr rfl); linarith
   · intro h
-    refine ⟨⟨M.Sm, (stable_of_scarce_women M h hm.le hf.le _).mpr rfl⟩, fun t ht => ?_⟩
-    rw [(stable_of_scarce_women M h hm.le hf.le t).mp ht]; exact hm
+    refine ⟨⟨M.Sm, (stable_of_scarce_women M h hm hf _).mpr rfl⟩, fun t ht => ?_⟩
+    rw [(stable_of_scarce_women M h hm hf t).mp ht]; exact hm
 
 /-- CONDITIONAL (market premise). Exact sign condition for dowry: with positive surpluses, a
 stable payment exists and every stable payment is negative iff `D < S`. -/
@@ -130,13 +137,13 @@ theorem dowry_iff (M : Market) (hm : 0 < M.Sm) (hf : 0 < M.Sf) :
     · exact h
     · exact absurd (hneg 0 ((stable_of_balanced M h 0).mpr ⟨by linarith, hm.le⟩))
         (lt_irrefl 0)
-    · have := hneg _ ((stable_of_scarce_women M h hm.le hf.le _).mpr rfl); linarith
+    · have := hneg _ ((stable_of_scarce_women M h hm hf _).mpr rfl); linarith
   · intro h
-    refine ⟨⟨-M.Sf, (stable_of_scarce_positions M h hm.le hf.le _).mpr rfl⟩, fun t ht => ?_⟩
-    rw [(stable_of_scarce_positions M h hm.le hf.le t).mp ht]; linarith
+    refine ⟨⟨-M.Sf, (stable_of_scarce_positions M h hm hf _).mpr rfl⟩, fun t ht => ?_⟩
+    rw [(stable_of_scarce_positions M h hm hf t).mp ht]; linarith
 
-/-- CONDITIONAL (market premise). Polygyny: if each of `N_m` men may take `w` wives
-(`D = w N_m`) and `N_f < w N_m`, every stable payment is bridewealth. -/
+/-- CONDITIONAL (market premise). Polygyny: if `D = w N_m` (each of `N_m` men may take `w`
+wives) and `S < D`, with both surpluses positive, every stable payment is positive. -/
 theorem polygyny_bridewealth (M : Market) {w Nm : ℝ} (hD : M.D = w * Nm)
     (hfew : M.S < w * Nm) (hm : 0 < M.Sm) (hf : 0 < M.Sf) :
     ∀ t, Stable M t → 0 < t :=
