@@ -36,6 +36,7 @@ run_cmd do
     `Signalling.Games.GroupSelection,
     `Signalling.Games.PublicGoods,
     `Signalling.Games.IndirectReciprocity,
+    `Signalling.Games.RandomGames,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
