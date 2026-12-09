@@ -33,6 +33,7 @@ import Signalling.Games.CodeReach
 import Signalling.Games.MultiSelection
 import Signalling.Games.StochasticStability
 import Signalling.Games.LocalConventions
+import Signalling.Games.ChainStore
 
 /-!
 # Game theory of signalling and stability

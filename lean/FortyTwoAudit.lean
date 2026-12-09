@@ -51,6 +51,7 @@ run_cmd do
     `Signalling.Games.MultiSelection,
     `Signalling.Games.StochasticStability,
     `Signalling.Games.LocalConventions,
+    `Signalling.Games.ChainStore,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
