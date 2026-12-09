@@ -54,6 +54,7 @@ run_cmd do
     `Anthro.Property.MarriageRights,
     `Anthro.Ritual.CostlyRitual,
     `Anthro.Ritual.CRED,
+    `Anthro.Ritual.BelievedMonitoring,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
