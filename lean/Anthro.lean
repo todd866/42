@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Anthro.Badge
+import Anthro.Assemblies
 import Anthro.Cities
 import Anthro.Commons
 import Anthro.Gifts

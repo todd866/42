@@ -69,6 +69,7 @@ run_cmd do
     `Anthro.Cities.Scaling,
     `Anthro.Cities.Schelling,
     `Anthro.Cities.KulaCycle,
+    `Anthro.Assemblies.Council,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
