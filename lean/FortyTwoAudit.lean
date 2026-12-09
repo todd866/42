@@ -70,6 +70,7 @@ run_cmd do
     `Anthro.Cities.Schelling,
     `Anthro.Cities.KulaCycle,
     `Anthro.Assemblies.Council,
+    `Anthro.Assemblies.MedianVoter,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
