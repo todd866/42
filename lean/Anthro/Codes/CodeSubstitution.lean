@@ -29,7 +29,9 @@ reach `t + ∑_{r ∈ K} n r`.
   constraint is the number of roles, not the number of people.
 * `swap_tie_for_code`: dropping `s` ties with `s τ ≥ σ` frees time for one more code; reach
   changes from `t + s + ∑_K n` to `t + n r + ∑_K n`, a gain iff `n r > s`.
-* `code_beats_ties_iff`: per unit of time, a code beats ties iff `n r / σ > 1 / τ`.
+* `code_beats_ties_iff` (ILLUSTRATION, a rearrangement): `1 / τ < n / σ ↔ σ / τ < n`. Read
+  with `1 / τ` and `n / σ` as people per unit of time through ties and through one code; the
+  statement does not mention `cost` or `reach`.
 -/
 
 namespace Anthro.Codes.CodeSubstitution
@@ -106,8 +108,9 @@ theorem swap_tie_for_code {T τ σ : ℝ} {n : Fin R → ℕ} {t s : ℕ} {K : F
     rw [sum_insert hr]
     ring
 
-/-- PROVED. Per unit of time, a code for a category of size `n` beats personal ties iff
-`n / σ > 1 / τ`, i.e. iff `n > σ / τ`. -/
+/-- ILLUSTRATION (a rearrangement). For `0 < τ` and `0 < σ`, `1 / τ < n / σ ↔ σ / τ < n`.
+Read with `1 / τ` as people per unit of time through ties and `n / σ` through one code for a
+category of size `n`; the statement itself does not mention `cost` or `reach`. -/
 theorem code_beats_ties_iff {τ σ n : ℝ} (hτ : 0 < τ) (hσ : 0 < σ) :
     1 / τ < n / σ ↔ σ / τ < n := by
   rw [div_lt_div_iff₀ hτ hσ, div_lt_iff₀ hτ]

@@ -29,7 +29,8 @@ omits `c` is an example (`restrict_ignores`).
   no information about hierarchy in `c`.
 * `flat_vs_chain`: in particular, a fully tied group and a strict chain of the same size give
   identical readings.
-* `chain_landau_zero`: combining the two, a strict chain scored by such contests has `h = 0`.
+* `chain_landau_zero`: combining the two, for `n ≥ 2` a strict chain scored by such contests
+  has `h = 0`.
 * `draw_score_landau_zero`: if contest outcomes depend only on readings, and every contest
   hands out one point, then on such a group every contest is a draw, every score is
   `(n - 1)/2`, and Landau's `h` is `0`, although status is a total order.
@@ -117,12 +118,12 @@ the person with reading `a` against reading `b`. -/
 def readingScore {n : ℕ} (o : β → β → ℝ) (r : Fin n → β) (i : Fin n) : ℝ :=
   ∑ j, if i = j then 0 else o (r i) (r j)
 
-/-- PROVED. If each contest hands out one point (`o a b + o b a = 1`) and outcomes depend only
-on readings, then on a group with identical readings every score is `(n - 1)/2` and Landau's
-`h` is `0`. Combined with `hidden_chain`, this holds for a group whose status is a strict
+/-- PROVED. For `n ≥ 2` (where Landau's index is defined), if each contest hands out one point
+(`o a b + o b a = 1`) and outcomes depend only on readings, then on a group with identical
+readings every score is `(n - 1)/2` and Landau's `h` is `0`. Combined with `hidden_chain`, this holds for a group whose status is a strict
 chain. -/
-theorem draw_score_landau_zero {n : ℕ} {o : β → β → ℝ} (ho : ∀ a b, o a b + o b a = 1)
-    {r : Fin n → β} (hr : ∀ i j, r i = r j) :
+theorem draw_score_landau_zero {n : ℕ} (_hn : 2 ≤ n) {o : β → β → ℝ}
+    (ho : ∀ a b, o a b + o b a = 1) {r : Fin n → β} (hr : ∀ i j, r i = r j) :
     (∀ i, readingScore o r i = ((n : ℝ) - 1) / 2) ∧ landau n (readingScore o r) = 0 := by
   have hs : ∀ i, readingScore o r i = ((n : ℝ) - 1) / 2 := by
     intro i
@@ -148,12 +149,12 @@ theorem draw_score_landau_zero {n : ℕ} {o : β → β → ℝ} (ho : ∀ a b, 
 
 /-- PROVED. A strict chain of statuses whose contest points depend only on a measurement that
 ignores coordinate `c`, with one point per contest: Landau's `h` is `0` although status is a
-linear order (`n` people). -/
+linear order (`n ≥ 2` people, where the index is defined). -/
 theorem chain_landau_zero {μ : (Fin d → ℝ) → β} {c : Fin d} (hμ : Ignores μ c)
-    (v₀ : Fin d → ℝ) (n : ℕ) {o : β → β → ℝ} (ho : ∀ a b, o a b + o b a = 1) :
+    (v₀ : Fin d → ℝ) {n : ℕ} (hn : 2 ≤ n) {o : β → β → ℝ} (ho : ∀ a b, o a b + o b a = 1) :
     ∃ x : Fin n → (Fin d → ℝ), StrictMono x ∧ landau n (readingScore o (μ ∘ x)) = 0 := by
   obtain ⟨x, hx, hr⟩ := hidden_chain hμ v₀ n
-  exact ⟨x, hx, (draw_score_landau_zero ho (r := μ ∘ x) hr).2⟩
+  exact ⟨x, hx, (draw_score_landau_zero hn ho (r := μ ∘ x) hr).2⟩
 
 /-- DEFINITION. The cyclic three-person tournament: `i` beats `i + 1`. -/
 def cyclic3 : Tournament 3 where

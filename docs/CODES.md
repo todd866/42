@@ -22,14 +22,17 @@ All theorems depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry
 
 * Group size is unbounded at a fixed time budget when role categories are unbounded:
   `reach_unbounded` (§1). Without codes it is capped at `⌊T/τ⌋` (`ties_only_bounded`).
-* Exact crossover for adopting a code: a code beats personal ties per unit of time iff
-  `n_r/σ > 1/τ` (`code_beats_ties_iff`, §1).
-* Exact reachable size when hierarchy and codes compose: `b^k (b + ∑ n_r)` (`unitSize_eq`,
-  §2). It is at least the flat size `b` and the codes-only size `b + S` (`combined_ge`), and
-  strictly above codes only when `b ≥ 2` and `k ≥ 1` (`combined_gt_codes`).
+* Crossover for adopting a code (ILLUSTRATION): with people per unit of time `1/τ` for ties
+  and `n/σ` for a code, the code does better iff `σ/τ < n` (`code_beats_ties_iff`, §1, a
+  rearrangement of the inequality).
+* Exact reachable size when hierarchy and codes compose: `b^k (b + S)` (`unitSize_eq`, §2),
+  with `S = ∑ n_r` (`unitSize_codes`). It is at least the flat size `b` and the codes-only
+  size `b + S` (`combined_ge`), and strictly above codes when `b ≥ 2` and `k ≥ 1`
+  (`combined_gt_codes`).
 * Prestige threshold: deference `d` is traded for access to a model worth copying iff
-  `a ≤ d ≤ g`, and some such `d` exists iff `a ≤ g` (`prestige_exists_iff`, §5). The copier
-  gains strictly iff `d < g`.
+  `a ≤ d ≤ g` (`prestige_stable_iff`, ILLUSTRATION), and some such `d` exists iff `a ≤ g`
+  (`prestige_exists_iff`, §5). The copier gains strictly iff `d < g` (`copier_threshold`,
+  ILLUSTRATION).
 
 Status legend as in [`LIFE_HISTORY.md`](LIFE_HISTORY.md). Each row carries one label:
 **PROVED**, **PROVED-WEAKER**, **CONDITIONAL**, **DEFINITION**, **ILLUSTRATION**,
@@ -54,7 +57,7 @@ ties are counted as disjoint.
 | `ties_only_bounded` | With `0 < τ`, `0 ≤ T` and no codes, reach is at most `⌊T/τ⌋` | PROVED | — |
 | `reach_unbounded` | At fixed `T ≥ σ`, with at least one role category, for every `M` some category sizes and a feasible choice reach more than `M` people | PROVED | — |
 | `swap_tie_for_code` | If `t + s` ties and the roles `K` are feasible, `r ∉ K` and `σ ≤ s τ`, then `t` ties with `K ∪ {r}` are feasible; new reach plus `s` equals old reach plus `n r` | PROVED | — |
-| `code_beats_ties_iff` | With `0 < τ` and `0 < σ`, per unit of time a code beats ties iff `1/τ < n/σ`, i.e. iff `σ/τ < n` | PROVED | — |
+| `code_beats_ties_iff` | With `0 < τ` and `0 < σ`: `1/τ < n/σ ↔ σ/τ < n`. Read with `1/τ` and `n/σ` as people per unit of time through ties and through one code; the statement does not mention `cost` or `reach` (a rearrangement) | ILLUSTRATION | — |
 
 The binding constraint under codes is the number of roles a person can learn, not the number
 of people. `⌊T/τ⌋` is the limit of the code-free case only.
@@ -79,21 +82,22 @@ representatives' ties: `u (l + 1) = b · u l`. The bound for nested layers witho
 | `unitSize_codes` | With codes for categories of sizes `n r`, the top unit has `b^k (b + ∑ n)` members (an instance of `unitSize_eq`) | ILLUSTRATION | — |
 | `combined_ge` | For `b ≥ 1`, `b^k (b + S)` is at least each of `b^(k+1)` (hierarchy only), `b + S` (codes only) and `b` (flat) | PROVED | — |
 | `combined_gt_hierarchy` | For `b ≥ 1`, the composed size strictly exceeds hierarchy only iff `S > 0` | PROVED | — |
-| `combined_gt_codes` | For `b ≥ 2` and `k ≥ 1`, the composed size strictly exceeds codes only | PROVED | — |
+| `combined_gt_codes` | For `b ≥ 2` and `k ≥ 1`, the composed size exceeds the codes-only size `b + S` | PROVED | — |
 
 ## 3. Linear dominance from pairwise contests — `Anthro.Codes.Landau`
 
 Model (DEFINITION): a tournament on `n` people: in every pair exactly one wins. The score `s_i`
 is the number of people `i` beats. Landau's index is
-`h = 12/(n³ − n) · ∑_i (s_i − (n − 1)/2)²`. With `Q = ∑ s_i (s_i − 1)` and `C` the number of
-ordered cyclic triples, the proof counts each distinct triple by its source (the person who
+`h = 12/(n³ − n) · ∑_i (s_i − (n − 1)/2)²`. With `Q = ∑ s_i (s_i − 1)` and `C = ∑_{i,j,k} cyc i j k`, where
+`cyc` is `1` on every ordering of the three members of a cyclic triad (in either direction), so
+`C` is six times the number `c` of circular triads, the proof counts each distinct triple by its source (the person who
 beats the other two): a triple has one source unless it is cyclic.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `Tournament`, `score`, `IsTransitive`, `landau` | Tournament, score, linear order, Landau's index | DEFINITION | Landau 1951, Bull. Math. Biophys. 13, 1–19 [verify] |
 | `sum_score` | Scores sum to `n(n − 1)/2` | BRIDGE | — |
-| `three_Q_add_cyclic` | `3Q + C = n(n − 1)(n − 2)` | BRIDGE | Kendall & Babington Smith 1940, Biometrika 31, 324–345 [verify] |
+| `three_Q_add_cyclic` | `3Q + C = n(n − 1)(n − 2)` with `C = 6c`, i.e. the circular-triad count `c = n(n − 1)(n − 2)/6 − Q/2` | BRIDGE | Kendall & Babington Smith 1940, Biometrika 31, 324–345 [verify] |
 | `transitive_iff_no_cyclic` | Transitive iff there is no cyclic triple | PROVED | — |
 | `landau_nonneg` | `0 ≤ h` (`n ≥ 2`) | BRIDGE | Landau 1951 [verify] |
 | `landau_le_one` | `h ≤ 1` (`n ≥ 2`) | BRIDGE | Landau 1951 [verify] |
@@ -142,16 +146,19 @@ out, not derived from a probability space.
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `persist` | Probability that the order persists for `t` rounds | DEFINITION | — |
-| `first_round` | The first round confirms the order with probability `q^m` | PROVED | — |
-| `persist_no_effect` | With no winner effect, persistence for `t` rounds has probability `q^(m t)` | PROVED | — |
-| `persist_tendsto_zero` | With no winner effect, `0 ≤ q < 1` and `m ≥ 1`, persistence probability tends to `0`: every order is eventually overturned | PROVED | — |
-| `persist_antitone` | With `q, r ∈ [0, 1]`, persistence probability never rises with `t` | PROVED | — |
-| `persist_ge` | With `0 ≤ r < 1`, `0 ≤ q ≤ 1` and `m(1 − q) ≤ 1 − r`: for every `t`, persistence probability is at least `1 − m(1 − q)/(1 − r)` | PROVED | — |
-| `persist_bounded_below` | If moreover `m(1 − q) < 1 − r`, persistence probability stays above a fixed positive constant for all `t`: the order persists forever with positive probability | PROVED | — |
+| `first_round` | `persist m q r 1 = q^m` (unfolding the product) | ILLUSTRATION | — |
+| `persist_no_effect` | With no winner effect, `persist m q 1 t = q^(m t)` (unfolding the product) | ILLUSTRATION | — |
+| `persist_tendsto_zero` | With no winner effect, `0 ≤ q < 1` and `m ≥ 1`, the product `persist m q 1 t` tends to `0` as `t → ∞` | PROVED | — |
+| `persist_antitone` | With `q, r ∈ [0, 1]`, `persist` never rises with `t` | PROVED | — |
+| `persist_ge` | With `0 ≤ r < 1`, `0 ≤ q ≤ 1` and `m(1 − q) ≤ 1 − r`: for every `t`, `persist m q r t ≥ 1 − m(1 − q)/(1 − r)` | PROVED | — |
+| `persist_bounded_below` | If moreover `m(1 − q) < 1 − r`, there is `c > 0` with `c ≤ persist m q r t` for every `t` | PROVED | — |
 
-The contrast is the result: without a winner effect every order is eventually overturned;
-with a strong enough winner effect relative to group size (`m(1 − q) < 1 − r`), an order, once
-confirmed, persists forever with probability bounded away from zero. The bound is sufficient,
+The contrast is the result, stated for the product `persist`: without a winner effect it tends
+to `0`; with a strong enough winner effect relative to group size (`m(1 − q) < 1 − r`) it stays
+above a fixed positive constant. THESIS (reading, not a theorem about events): read as a
+probability under the independence assumption, without a winner effect every order is
+eventually overturned, and with one an order, once confirmed, persists forever with probability
+bounded away from zero. The bound is sufficient,
 not necessary. Not proved: the probability that a particular order forms from equal standings,
 since that needs the full chain over all `n!` orders and is not treated here.
 
@@ -191,8 +198,8 @@ against reading `b`, with one point per contest (`o a b + o b a = 1`).
 | `hidden_chain` | If `μ` ignores `c`, for every `n` there are `n` statuses forming a strict chain (a linear order) with identical readings | PROVED | — |
 | `no_information` | If `μ` ignores `c`, every status pattern in `c` (all tied, a strict chain, any depth) is realised by statuses whose readings all equal the same constant | PROVED | — |
 | `flat_vs_chain` | A fully tied group and a strict chain of the same size give identical readings | PROVED | — |
-| `draw_score_landau_zero` | With one point per contest (`o a b + o b a = 1`) and identical readings, every score is `(n − 1)/2` and Landau's `h = 0` | PROVED | — |
-| `chain_landau_zero` | If `μ` ignores `c` and each contest hands out one point, there is a strict chain of `n` statuses whose reading-based scores give `h = 0` | PROVED | — |
+| `draw_score_landau_zero` | For `n ≥ 2`, with one point per contest (`o a b + o b a = 1`) and identical readings, every score is `(n − 1)/2` and Landau's `h = 0` | PROVED | — |
+| `chain_landau_zero` | For `n ≥ 2`, if `μ` ignores `c` and each contest hands out one point, there is a strict chain of `n` statuses whose reading-based scores give `h = 0` | PROVED | — |
 | `cyclic3_landau_zero` | A balanced three-person tournament (each beats the next, cyclically) has `h = 0` | PROVED | — |
 | `cyclic3_with_chain` | If `μ` ignores `c`: three statuses in a strict chain with identical readings exist, and the balanced three-person tournament has `h = 0` (the two facts side by side) | ILLUSTRATION | — |
 
@@ -232,5 +239,5 @@ would not establish that assumption. `DEMOGRAPHY.md` §3 carries the same caveat
 | `MeasuredFlatness` | 10 | 4 |
 
 Theorem counts include helper lemmas, which carry the label PROVED (helper) in the Lean and
-are not tabled. Labels on the rows of this document: PROVED 34, BRIDGE 6, ILLUSTRATION 5,
-DEFINITION 7, plus three THESIS paragraphs.
+are not tabled. Labels on the rows of this document: PROVED 31, BRIDGE 6, ILLUSTRATION 8,
+DEFINITION 7, plus four THESIS paragraphs.

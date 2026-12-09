@@ -27,11 +27,11 @@ flat (one unit of personal ties) `b`; codes only (one base unit) `b + S`; hierar
 
 ## Main results (PROVED unless marked)
 
-* `unitSize_eq`: `u k = b^k (b + S)`; with the codes' categories summed, `b^k (b + ∑ n)`
-  (`unitSize_codes`, ILLUSTRATION: an instance).
+* `unitSize_eq`: `u k = b^k (b + S)`. With `S = ∑ n` over the codes' categories this is
+  `b^k (b + ∑ n)` (`unitSize_codes`, ILLUSTRATION: an instance).
 * `combined_ge`: `b^k (b + S)` is at least each of `b^(k+1)`, `b + S` and `b` (for `b ≥ 1`).
 * `combined_gt_hierarchy`: strictly above hierarchy only iff `S > 0` (for `b ≥ 1`).
-* `combined_gt_codes`: strictly above codes only when `b ≥ 2` and `k ≥ 1`.
+* `combined_gt_codes`: when `b ≥ 2` and `k ≥ 1`, strictly above the codes-only size `b + S`.
 -/
 
 namespace Anthro.Codes.HierarchyCodes

@@ -23,8 +23,10 @@ number of people `i` beats. Landau's index is
 ## Main results
 
 * `sum_score` (BRIDGE): scores sum to `n (n - 1) / 2`.
-* `three_Q_add_cyclic` (BRIDGE, Kendall–Babington Smith): with `Q = ∑ sᵢ (sᵢ - 1)` and `C` the
-  number of ordered cyclic triples, `3 Q + C = n (n - 1)(n - 2)`.
+* `three_Q_add_cyclic` (BRIDGE, Kendall–Babington Smith): with `Q = ∑ sᵢ (sᵢ - 1)` and
+  `C = ∑ cyc`, `3 Q + C = n (n - 1)(n - 2)`. `cyc` is `1` on all six orderings of a cyclic
+  triad, so `C = 6 c` with `c` the number of circular triads, and this is the usual
+  `c = n (n - 1)(n - 2)/6 - Q/2`.
 * `landau_nonneg`, `landau_le_one` (BRIDGE): `0 ≤ h ≤ 1` for `n ≥ 2`.
 * `landau_eq_one_iff` (BRIDGE): `h = 1` iff the tournament is transitive (a linear order).
 * `transitive_beats_iff_score` (BRIDGE): in a transitive tournament, `i` beats `j` iff
@@ -167,8 +169,9 @@ lemma sum_D : ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, D i j k = n * (n - 1)
 /-- DEFINITION. `Q = ∑ᵢ sᵢ (sᵢ - 1)`. -/
 def Q : ℝ := ∑ i, (T.score i ^ 2 - T.score i)
 
-/-- BRIDGE (Kendall & Babington Smith 1940). `3 Q + C = n (n - 1)(n - 2)`, with `C` the
-number of ordered cyclic triples. -/
+/-- BRIDGE (Kendall & Babington Smith 1940). `3 Q + C = n (n - 1)(n - 2)`, with `C = ∑ cyc`
+six times the number `c` of circular triads (`cyc` counts all six orderings of each); that is,
+`c = n (n - 1)(n - 2)/6 - Q/2`. -/
 theorem three_Q_add_cyclic :
     3 * T.Q + ∑ i, ∑ j, ∑ k, T.cyc i j k = n * (n - 1) * (n - 2) := by
   rw [← sum_D]

@@ -32,18 +32,24 @@ probability that the order persists for `t` rounds is
 That formula is the model's definition (it encodes the independence assumption); it is not
 derived from a probability space here.
 
-## Main results (PROVED)
+## Main results (PROVED unless marked)
 
-* `persist_no_effect`: with no winner effect (`r = 1`), `persist = q^(m t)`.
-* `persist_tendsto_zero`: with no winner effect, `q < 1` and `m ≥ 1`, persistence probability
-  tends to `0`: every order is eventually overturned.
-* `persist_antitone`: persistence probability never rises with `t`.
+All are facts about the product `persist`; no probability space is built.
+
+* `persist_no_effect` (ILLUSTRATION, unfolding): with no winner effect (`r = 1`),
+  `persist = q^(m t)`.
+* `persist_tendsto_zero`: with no winner effect, `0 ≤ q < 1` and `m ≥ 1`, `persist m q 1 t`
+  tends to `0`.
+* `persist_antitone`: `persist` never rises with `t`.
 * `persist_ge`: with a winner effect `0 ≤ r < 1` and `m (1 - q) ≤ 1 - r`, for every `t`,
   `persist m q r t ≥ 1 - m (1 - q) / (1 - r)`.
-* `persist_bounded_below`: if `m (1 - q) < 1 - r`, the persistence probability stays above a
-  fixed positive constant for all `t`: the order persists forever with positive probability.
-* `first_round`: the probability that the given order is confirmed in the first round is
-  `q^m`.
+* `persist_bounded_below`: if `m (1 - q) < 1 - r`, there is `c > 0` with `c ≤ persist m q r t`
+  for every `t`.
+* `first_round` (ILLUSTRATION, unfolding): `persist m q r 1 = q^m`.
+
+THESIS (reading): under the independence assumption, without a winner effect every order is
+eventually overturned; with a strong enough one an order, once confirmed, persists forever with
+probability bounded away from zero.
 -/
 
 namespace Anthro.Codes.WinnerLoserRandom
@@ -54,11 +60,11 @@ open Finset Filter Topology
 noncomputable def persist (m : ℕ) (q r : ℝ) (t : ℕ) : ℝ :=
   ∏ k ∈ range t, (1 - (1 - q) * r ^ k) ^ m
 
-/-- PROVED. The first round confirms the order with probability `q^m`. -/
+/-- ILLUSTRATION (unfolding the product). `persist m q r 1 = q^m`. -/
 theorem first_round (m : ℕ) (q r : ℝ) : persist m q r 1 = q ^ m := by
   simp [persist]
 
-/-- PROVED. Without a winner effect, persistence for `t` rounds has probability `q^(m t)`. -/
+/-- ILLUSTRATION (unfolding the product). Without a winner effect, `persist m q 1 t = q^(m t)`. -/
 theorem persist_no_effect (m : ℕ) (q : ℝ) (t : ℕ) : persist m q 1 t = q ^ (m * t) := by
   unfold persist
   simp [← pow_mul]
