@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.LifeHistory.Hamilton
 import Mathlib.Analysis.SpecificLimits.Basic
+import Unification.Spine.AffineRecursion
 
 /-!
 # Two-channel (gene–culture) inheritance
@@ -64,9 +65,10 @@ term, `R_c = Cov(w, c) + E[w(c' - c)]`. -/
 def culturalResponse (s : Finset ι) (q w c c' : ι → ℝ) : ℝ :=
   wCov s q w c + transmissionTerm s q w c c'
 
+/-- Proof: the general lemma `Unification.Anthro.Price.wCov_add_right` in the upstream package `whole`. -/
 lemma wCov_add_right {s : Finset ι} {q : ι → ℝ} (hq : ∑ i ∈ s, q i = 1) (f g h : ι → ℝ) :
-    wCov s q f (fun i => g i + h i) = wCov s q f g + wCov s q f h := by
-  rw [wCov_comm, wCov_add_left hq, wCov_comm s q g f, wCov_comm s q h f]
+    wCov s q f (fun i => g i + h i) = wCov s q f g + wCov s q f h :=
+  Unification.Anthro.Price.wCov_add_right hq f g h
 
 lemma transmissionTerm_add (s : Finset ι) (q w g c g' c' : ι → ℝ) :
     transmissionTerm s q w (phenotype g c) (phenotype g' c') =
@@ -96,7 +98,7 @@ theorem price_two_channel {s : Finset ι} {q : ι → ℝ} (hq : ∑ i ∈ s, q 
         (transmissionTerm s q w g g' + transmissionTerm s q w c c') := by
   rw [price_equation hq hw, transmissionTerm_add]
   unfold phenotype
-  rw [wCov_add_right hq]
+  rw [Unification.Anthro.Price.wCov_add_right hq]
 
 /-- PROVED. Divided form: `Δz̄ = Cov(w,g)/w̄ + E[w(g'-g)]/w̄ + Cov(w,c)/w̄ + E[w(c'-c)]/w̄`,
 genetic change plus cultural change. -/
@@ -176,7 +178,7 @@ theorem wCov_residual_phenotype {s : Finset ι} {q : ι → ℝ}
     wCov s q (residual w g y a β₁ β₂) (phenotype g c) =
       wCov s q (residual w g y a β₁ β₂) c := by
   unfold phenotype
-  rw [wCov_add_right hq, wCov_residual_left_eq_zero hq hq0 hLS, zero_add]
+  rw [Unification.Anthro.Price.wCov_add_right hq, wCov_residual_left_eq_zero hq hq0 hLS, zero_add]
 
 /-- PROVED. Queller's premise for the phenotype (`Cov(residual, z) = 0`, the premise of
 `hamilton_phenotypic` with target `z`) holds iff the residual of the genetic regression is
@@ -336,36 +338,26 @@ lemma meanStep_affine {φ v κ p P δ S : ℝ} (hsum : v + κ + p = 1) (x : ℝ)
 /-- CONDITIONAL (constant `S` across generations, a NAMED PREMISE). Closed form. With
 weights summing to one and `φ (1 - p) ≠ 1`, after `t`
 generations (constant `S`) the mean cultural value is
-`x* + (φ (1 - p))^t (x₀ - x*)`. -/
+`x* + (φ (1 - p))^t (x₀ - x*)`.
+Proof: the general lemma `Unification.Spine.AffineRecursion.affineStep_iterate_eq` in the upstream package `whole`. -/
 theorem iterate_closed_form {φ v κ p P δ S : ℝ} (hsum : v + κ + p = 1)
     (ha : φ * (1 - p) ≠ 1) (x₀ : ℝ) (t : ℕ) :
     (meanStep φ v κ p P δ S)^[t] x₀ =
       stationary φ v p P δ S + (φ * (1 - p)) ^ t * (x₀ - stationary φ v p P δ S) := by
-  have h1 : 1 - φ * (1 - p) ≠ 0 := sub_ne_zero.mpr (Ne.symm ha)
-  induction t with
-  | zero => simp
-  | succ t ih =>
-    rw [Function.iterate_succ_apply', ih, meanStep_affine hsum]
-    unfold stationary
-    field_simp
-    ring
+  have hstep : meanStep φ v κ p P δ S =
+      Unification.Spine.AffineRecursion.affineStep (φ * (1 - p)) (φ * (v * S + p * P) + δ) :=
+    funext (meanStep_affine hsum)
+  rw [hstep]
+  exact Unification.Spine.AffineRecursion.affineStep_iterate_eq ha (φ * (v * S + p * P) + δ) x₀ t
 
 /-- CONDITIONAL (constant `S`). The stationary value is the unique fixed point of the mean
-map. -/
+map.
+Proof: the general lemma `Unification.Spine.AffineRecursion.affineStep_fixed_iff` in the upstream package `whole`. -/
 theorem stationary_unique_fixed {φ v κ p P δ S : ℝ} (hsum : v + κ + p = 1)
     (ha : φ * (1 - p) ≠ 1) (x : ℝ) :
     meanStep φ v κ p P δ S x = x ↔ x = stationary φ v p P δ S := by
-  have h1 : 1 - φ * (1 - p) ≠ 0 := sub_ne_zero.mpr (Ne.symm ha)
   rw [meanStep_affine hsum]
-  unfold stationary
-  constructor
-  · intro h
-    field_simp
-    linarith
-  · intro h
-    rw [h]
-    field_simp
-    ring
+  exact Unification.Spine.AffineRecursion.affineStep_fixed_iff ha (φ * (v * S + p * P) + δ) x
 
 /-- PROVED. With fidelity `0 ≤ φ ≤ 1`, prestige weight `0 ≤ p ≤ 1`, and either imperfect
 fidelity or positive prestige weight, `0 ≤ φ (1 - p) < 1`. -/
@@ -379,19 +371,20 @@ lemma contraction_of {φ p : ℝ} (hφ0 : 0 ≤ φ) (hφ1 : φ ≤ 1) (hp0 : 0 �
 /-- CONDITIONAL (NAMED PREMISE: the selection differential `S` on culture is the same in
 every generation; `S = 0` when culture is not under selection). Under fidelity `φ ∈ [0, 1]`,
 weights `v, κ, p` summing to one with `p ∈ [0, 1]`, and either `φ < 1` or `p > 0`, the mean
-cultural value converges to the stationary value from any start. -/
+cultural value converges to the stationary value from any start.
+Proof: the general lemma `Unification.Spine.AffineRecursion.affineStep_tendsto` in the upstream package `whole`. -/
 theorem tendsto_stationary {φ v κ p P δ S : ℝ} (hsum : v + κ + p = 1)
     (hφ0 : 0 ≤ φ) (hφ1 : φ ≤ 1) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hlt : φ < 1 ∨ 0 < p)
     (x₀ : ℝ) :
     Tendsto (fun t : ℕ => (meanStep φ v κ p P δ S)^[t] x₀) atTop
       (𝓝 (stationary φ v p P δ S)) := by
   obtain ⟨ha0, ha1⟩ := contraction_of hφ0 hφ1 hp0 hp1 hlt
-  have hne : φ * (1 - p) ≠ 1 := ne_of_lt ha1
-  simp_rw [iterate_closed_form hsum hne x₀]
-  have hpow : Tendsto (fun t : ℕ => (φ * (1 - p)) ^ t) atTop (𝓝 0) :=
-    tendsto_pow_atTop_nhds_zero_of_lt_one ha0 ha1
-  have := (hpow.mul_const (x₀ - stationary φ v p P δ S)).const_add (stationary φ v p P δ S)
-  simpa using this
+  have hstep : meanStep φ v κ p P δ S =
+      Unification.Spine.AffineRecursion.affineStep (φ * (1 - p)) (φ * (v * S + p * P) + δ) :=
+    funext (meanStep_affine hsum)
+  rw [hstep]
+  exact Unification.Spine.AffineRecursion.affineStep_tendsto
+    (by rw [abs_of_nonneg ha0]; exact ha1) (φ * (v * S + p * P) + δ) x₀
 
 /-- PROVED. Perfect fidelity, no bias and no selection on culture: with any positive
 prestige weight the stationary mean cultural value is the model's value `P`, whatever the
@@ -405,18 +398,18 @@ theorem stationary_eq_model {v p P : ℝ} (hp : 0 < p) :
 
 /-- CONDITIONAL (constant `S`). Without prestige (`p = 0`), with perfect fidelity and
 `v + κ = 1`, the mean cultural value after `t` generations is `x₀ + t (v S + δ)`: every start
-is fixed if `v S + δ = 0`, and there is no fixed point otherwise. -/
+is fixed if `v S + δ = 0`, and there is no fixed point otherwise.
+Proof: the general lemma `Unification.Spine.AffineRecursion.affineStep_one_iterate` in the upstream package `whole`. -/
 theorem no_prestige_drift {v κ δ S P : ℝ} (hsum : v + κ = 1) (x₀ : ℝ) (t : ℕ) :
     (meanStep 1 v κ 0 P δ S)^[t] x₀ = x₀ + t * (v * S + δ) := by
-  induction t with
-  | zero => simp
-  | succ t ih =>
-    rw [Function.iterate_succ_apply', ih]
-    unfold meanStep
-    have : κ = 1 - v := by linarith
-    subst this
-    push_cast
+  have hstep : meanStep 1 v κ 0 P δ S =
+      Unification.Spine.AffineRecursion.affineStep 1 (v * S + δ) := by
+    funext x
+    rw [meanStep_affine (by linarith : v + κ + 0 = 1)]
+    unfold Unification.Spine.AffineRecursion.affineStep
     ring
+  rw [hstep]
+  exact Unification.Spine.AffineRecursion.affineStep_one_iterate (v * S + δ) x₀ t
 
 end
 

@@ -11,6 +11,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
+import Unification.Spine.RingContagion
 
 set_option linter.unusedSectionVars false
 
@@ -63,86 +64,77 @@ noncomputable def step (s : ZMod N → Bool) (i : ZMod N) : Bool :=
 
 variable {a b c d}
 
-/-- PROVED. If `A` is risk dominant, an individual plays `A` next iff a neighbour plays `A`. -/
+private lemma step_eq_twoNeighborBestReply (a b c d : ℝ) :
+    step (N := N) a b c d = Unification.Spine.RingContagion.twoNeighborBestReply a b c d := by
+  funext s i
+  unfold step Unification.Spine.RingContagion.twoNeighborBestReply
+  congr 1
+
+/-- PROVED. If `A` is risk dominant, an individual plays `A` next iff a neighbour plays `A`.
+Proof: the general lemma `Unification.Spine.RingContagion.twoNeighborBestReply_eq_orStep` in the upstream package `whole`. -/
 theorem step_eq (hac : c < a) (hbd : b < d) (hrd : d - b < a - c) (s : ZMod N → Bool)
     (i : ZMod N) : step a b c d s i = (s (i - 1) || s (i + 1)) := by
-  unfold step
-  cases h1 : s (i - 1) <;> cases h2 : s (i + 1) <;>
-    simp only [pay, Bool.or_false, Bool.or_true] <;>
-    first
-      | exact decide_eq_true (by linarith)
-      | exact decide_eq_false (by intro h; linarith)
+  rw [step_eq_twoNeighborBestReply]
+  exact congrFun (Unification.Spine.RingContagion.twoNeighborBestReply_eq_orStep hac hbd hrd s) i
 
 /-- DEFINITION. Positions `j, j+1, …, j+m−1` all play `A`. -/
 def Block (s : ZMod N → Bool) (j : ZMod N) (m : ℕ) : Prop := ∀ t : ℕ, t < m → s (j + t) = true
 
-/-- PROVED. A block of at least two `A`s grows by one at each end. -/
+private lemma step_eq_orStep (hac : c < a) (hbd : b < d) (hrd : d - b < a - c) :
+    step (N := N) a b c d = Unification.Spine.RingContagion.orStep := by
+  funext s
+  rw [step_eq_twoNeighborBestReply]
+  exact Unification.Spine.RingContagion.twoNeighborBestReply_eq_orStep hac hbd hrd s
+
+/-- PROVED. A block of at least two `A`s grows by one at each end.
+Proof: the general lemma `Unification.Spine.RingContagion.orStep_block_spread` in the upstream package `whole`. -/
 theorem block_spread (hac : c < a) (hbd : b < d) (hrd : d - b < a - c) {s : ZMod N → Bool}
     {j : ZMod N} {m : ℕ} (hm : 2 ≤ m) (hb : Block s j m) :
     Block (step a b c d s) (j - 1) (m + 2) := by
-  intro t ht
-  rw [step_eq hac hbd hrd]
-  rcases Nat.lt_or_ge t 2 with h | h
-  · -- left end and first element: the right neighbour `j + t` is in the block
-    have := hb t (by omega)
-    simp only [Bool.or_eq_true]
-    right
-    have e : j - 1 + (t : ZMod N) + 1 = j + t := by ring
-    rw [e]; exact this
-  · -- otherwise the left neighbour `j + (t - 2)` is in the block
-    have := hb (t - 2) (by omega)
-    simp only [Bool.or_eq_true]
-    left
-    have e : j - 1 + (t : ZMod N) - 1 = j + ((t - 2 : ℕ) : ZMod N) := by
-      rw [Nat.cast_sub h]; push_cast; ring
-    rw [e]; exact this
+  rw [step_eq_orStep hac hbd hrd]
+  exact Unification.Spine.RingContagion.orStep_block_spread hm hb
 
-/-- PROVED. After `r` periods the block covers `m + 2r` positions. -/
+/-- PROVED. After `r` periods the block covers `m + 2r` positions.
+Proof: the general lemma `Unification.Spine.RingContagion.orStep_block_iterate` in the upstream package `whole`. -/
 theorem block_iterate (hac : c < a) (hbd : b < d) (hrd : d - b < a - c) {s : ZMod N → Bool}
     {j : ZMod N} {m : ℕ} (hm : 2 ≤ m) (hb : Block s j m) (r : ℕ) :
     Block ((step a b c d)^[r] s) (j - r) (m + 2 * r) := by
-  induction r with
-  | zero => simpa using hb
-  | succ r ih =>
-    rw [Function.iterate_succ_apply']
-    have := block_spread hac hbd hrd (by omega) ih
-    have e : j - (r : ZMod N) - 1 = j - ((r + 1 : ℕ) : ZMod N) := by push_cast; ring
-    rw [e] at this
-    simpa [Nat.mul_succ, Nat.add_assoc] using this
+  rw [step_eq_orStep hac hbd hrd]
+  exact Unification.Spine.RingContagion.orStep_block_iterate hm hb r
 
-/-- PROVED. A block of length at least `N` is the whole cycle. -/
+/-- PROVED. A block of length at least `N` is the whole cycle.
+Proof: the general lemma `Unification.Spine.RingContagion.block_all` in the upstream package `whole`. -/
 theorem block_all [NeZero N] {s : ZMod N → Bool} {j : ZMod N} {m : ℕ} (hmN : N ≤ m)
-    (hb : Block s j m) (i : ZMod N) : s i = true := by
-  have := hb (i - j).val (lt_of_lt_of_le (ZMod.val_lt _) hmN)
-  rwa [ZMod.natCast_zmod_val, add_sub_cancel] at this
+    (hb : Block s j m) (i : ZMod N) : s i = true :=
+  Unification.Spine.RingContagion.block_all hmN hb i
 
-/-- PROVED. From a contiguous seed of at least two `A`s, everyone plays `A` after `N` periods. -/
+/-- PROVED. From a contiguous seed of at least two `A`s, everyone plays `A` after `N` periods.
+Proof: the general lemma `Unification.Spine.RingContagion.orStep_spread_all` in the upstream package `whole`. -/
 theorem spread_all [NeZero N] (hac : c < a) (hbd : b < d) (hrd : d - b < a - c)
     {s : ZMod N → Bool} {j : ZMod N} {m : ℕ} (hm : 2 ≤ m) (hb : Block s j m) (i : ZMod N) :
-    ((step a b c d)^[N] s) i = true :=
-  block_all (by omega) (block_iterate hac hbd hrd hm hb N) i
+    ((step a b c d)^[N] s) i = true := by
+  rw [step_eq_orStep hac hbd hrd]
+  exact Unification.Spine.RingContagion.orStep_spread_all hm hb i
 
-/-- PROVED. All-`A` is absorbing. -/
+/-- PROVED. All-`A` is absorbing.
+Proof: the general lemma `Unification.Spine.RingContagion.orStep_allTrue_fixed` in the upstream package `whole`. -/
 theorem allA_fixed (hac : c < a) (hbd : b < d) (hrd : d - b < a - c) :
     step a b c d (fun _ : ZMod N => true) = fun _ => true := by
-  funext i; rw [step_eq hac hbd hrd]; rfl
+  rw [step_eq_orStep hac hbd hrd]
+  exact Unification.Spine.RingContagion.orStep_allTrue_fixed
 
 /-- PROVED. `2` is the smallest contiguous block that persists: on a cycle of at least `3`, a
-single `A` among `B`s plays `B` next period. -/
+single `A` among `B`s plays `B` next period.
+Proof: the general lemma `Unification.Spine.RingContagion.orStep_single_reverts` in the upstream package `whole`. -/
 theorem single_seed_reverts (hbd : b < d) (hN : 3 ≤ N) (j : ZMod N) :
     step a b c d (fun i => decide (i = j)) j = false := by
-  have h1 : (j - 1) ≠ j := by
-    intro h
-    have : (1 : ZMod N) = 0 := by linear_combination -h
-    have hN' : Fact (1 < N) := ⟨by omega⟩
-    exact one_ne_zero this
-  have h2 : (j + 1) ≠ j := by
-    intro h
-    have : (1 : ZMod N) = 0 := by linear_combination h
-    have hN' : Fact (1 < N) := ⟨by omega⟩
-    exact one_ne_zero this
+  have hor := Unification.Spine.RingContagion.orStep_single_reverts hN j
+  unfold Unification.Spine.RingContagion.orStep at hor
+  have ⟨h1, h2⟩ := Bool.or_eq_false_iff.mp hor
+  have h1' : j - 1 ≠ j := of_decide_eq_false h1
+  have h2' : j + 1 ≠ j := of_decide_eq_false h2
   unfold step
-  simp [h1, h2, pay]
+  simp [h1', h2', pay]
   linarith
 
 /-- ILLUSTRATION. On a cycle of `3` a single seed still takes over: after one period its two

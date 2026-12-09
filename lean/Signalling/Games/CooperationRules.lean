@@ -8,6 +8,8 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Unification.Anthro.Price
+import Games.Core
 
 set_option linter.unusedSectionVars false
 
@@ -62,14 +64,21 @@ def kinC (b c r x : ℝ) : ℝ := b * (r + (1 - r) * x) - c
 def kinD (b r x : ℝ) : ℝ := b * ((1 - r) * x)
 
 /-- BRIDGE (Hamilton's rule, assortment form). Cooperators earn strictly more than defectors
-at every population frequency iff `r b > c`, that is `r > c / b`. -/
+at every population frequency iff `r b > c`, that is `r > c / b`.
+Proof: the general lemma `Unification.Anthro.Price.hamilton_sign` in the upstream package `whole`. -/
 theorem kin_favoured_iff {b c r : ℝ} (hb : 0 < b) :
     (∀ x : ℝ, 0 ≤ x → x ≤ 1 → kinD b r x < kinC b c r x) ↔ c / b < r := by
+  have hpt : ∀ x : ℝ, kinD b r x < kinC b c r x ↔ c < r * b := fun x => by
+    have h := Unification.Anthro.Price.hamilton_sign (W := 1) (V := 1)
+      (Δ := kinC b c r x - kinD b r x) (r := r) (b := b) (c := c) one_pos one_pos
+      (by unfold kinC kinD; ring)
+    rwa [sub_pos] at h
   rw [div_lt_iff₀ hb]
-  unfold kinC kinD
   constructor
-  · intro h; have := h 0 le_rfl zero_le_one; linarith
-  · intro h x _ _; nlinarith
+  · intro h
+    exact (hpt 0).mp (h 0 le_rfl zero_le_one)
+  · intro h x _ _
+    exact (hpt x).mpr h
 
 /-! ### Direct reciprocity -/
 
@@ -126,13 +135,11 @@ theorem play_TFT_ALLD (t : ℕ) : play TFT ALLD (t + 1) = (.D, .D) := by
 theorem play_ALLD_ALLD (t : ℕ) : play ALLD ALLD t = (.D, .D) := by
   cases t <;> rfl
 
-/-- Only round `0` contributes when every later round gives `0`. -/
+/-- Only round `0` contributes when every later round gives `0`.
+Proof: the general lemma `Games.Core.tsum_first` in the upstream package `whole`. -/
 theorem tsum_first {w : ℝ} {f : ℕ → ℝ} (hf : ∀ t, f (t + 1) = 0) :
-    ∑' t, w ^ t * f t = f 0 := by
-  rw [tsum_eq_single 0 (fun t ht => by
-    obtain ⟨s, rfl⟩ := Nat.exists_eq_succ_of_ne_zero ht
-    rw [hf s, mul_zero])]
-  simp
+    ∑' t, w ^ t * f t = f 0 :=
+  Games.Core.tsum_first hf
 
 theorem V_TFT_TFT {b c w : ℝ} (hw0 : 0 ≤ w) (hw1 : w < 1) :
     V b c w TFT TFT = (b - c) / (1 - w) := by

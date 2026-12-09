@@ -6,6 +6,7 @@ Released under MIT license as described in the file LICENSE.
 import FortyTwo.Primitives
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Unification.Anthro.ErrorManagement
 
 /-!
 # Political Economy and Honour-Swarm Primitives for 42
@@ -641,15 +642,22 @@ theorem deniability_incentivizes_skipping_veto (taskValue cReview hUnsup hVeto :
   exact ⟨by linarith, by linarith⟩
 
 /-- **Exact partial-liability threshold:** when the veto saves positive harm, exercising it is
-privately optimal iff `cReview / (hUnsup - hVeto) ≤ liabilityShare`. -/
+privately optimal iff `cReview / (hUnsup - hVeto) ≤ liabilityShare`.
+Proof: the general lemma `Unification.Anthro.ErrorManagement.affine_threshold_iff` in the upstream package `whole`. -/
 theorem partial_liability_threshold_iff (taskValue cReview liabilityShare hUnsup hVeto : ℝ)
     (hsave : 0 < hUnsup - hVeto) :
     commanderPayoff taskValue 0 liabilityShare hUnsup ≤
         commanderPayoff taskValue cReview liabilityShare hVeto ↔
       cReview / (hUnsup - hVeto) ≤ liabilityShare := by
-  unfold commanderPayoff
-  rw [div_le_iff₀ hsave]
-  constructor <;> intro h <;> linarith
+  have h := Unification.Anthro.ErrorManagement.affine_threshold_iff
+    (slope := hUnsup - hVeto) (cost := cReview) (t := liabilityShare) hsave
+  have hgain : commanderPayoff taskValue cReview liabilityShare hVeto -
+      commanderPayoff taskValue 0 liabilityShare hUnsup =
+      (hUnsup - hVeto) * liabilityShare - cReview := by
+    unfold commanderPayoff
+    ring
+  rw [← hgain, sub_nonneg] at h
+  exact h
 
 /-- Under full accountability (`liabilityShare = 1`), private commander payoff equals social payoff. -/
 theorem full_accountability_equals_social_payoff (taskValue reviewCost harm : ℝ) :

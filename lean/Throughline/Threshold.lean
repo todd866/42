@@ -37,25 +37,25 @@ namespace Unification.Throughline.Threshold
 open Unification.Anthro.ErrorManagement
 
 /-- PROVED. **The one threshold lemma.** With a positive slope, the affine gain
-`slope · t - cost` is non-negative iff `t` is at least `cost / slope`. -/
+`slope · t - cost` is non-negative iff `t` is at least `cost / slope`.
+Proof: the general lemma `Unification.Anthro.ErrorManagement.affine_threshold_iff` in the upstream package `whole`. -/
 theorem affine_threshold_iff {slope cost t : ℝ} (hs : 0 < slope) :
-    0 ≤ slope * t - cost ↔ cost / slope ≤ t := by
-  rw [div_le_iff₀ hs]
-  constructor <;> intro h <;> linarith
+    0 ≤ slope * t - cost ↔ cost / slope ≤ t :=
+  Unification.Anthro.ErrorManagement.affine_threshold_iff hs
 
 /-- DEFINITION (the costs unfolded). The error-management gain from acting is affine in the posterior `p`, with
-slope `cFP + cFN` and cost `cFP`. -/
+slope `cFP + cFN` and cost `cFP`.
+Proof: the general lemma `Unification.Anthro.ErrorManagement.emt_gain_affine` in the upstream package `whole`. -/
 theorem emt_gain_affine (cFP cFN p : ℝ) :
-    noActCost cFN p - actCost cFP p = (cFP + cFN) * p - cFP := by
-  unfold noActCost actCost
-  ring
+    noActCost cFN p - actCost cFP p = (cFP + cFN) * p - cFP :=
+  Unification.Anthro.ErrorManagement.emt_gain_affine cFP cFN p
 
 /-- PROVED. The upstream error-management theorem recovered from the one lemma. -/
 theorem emt_from_affine {cFP cFN p : ℝ} (hFP : 0 < cFP) (hFN : 0 < cFN) :
     actCost cFP p ≤ noActCost cFN p ↔ emtThreshold cFP cFN ≤ p := by
-  have h := affine_threshold_iff (slope := cFP + cFN) (cost := cFP) (t := p)
-    (add_pos hFP hFN)
-  rw [← emt_gain_affine, sub_nonneg] at h
+  have h := Unification.Anthro.ErrorManagement.affine_threshold_iff
+    (slope := cFP + cFN) (cost := cFP) (t := p) (add_pos hFP hFN)
+  rw [← Unification.Anthro.ErrorManagement.emt_gain_affine, sub_nonneg] at h
   exact h
 
 /-- DEFINITION (the payoff unfolded). The commander's gain from enforcing the veto is affine in the liability share

@@ -6,6 +6,7 @@ Released under MIT license as described in the file LICENSE.
 import Mathlib.Probability.Moments.Variance
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
+import Unification.Anthro.Price
 
 /-!
 # Inequality from multiplicative luck, and what pooling does to it
@@ -102,35 +103,41 @@ def popMean (x : Fin N → ℝ) : ℝ := (∑ i, x i) / N
 /-- Population variance. -/
 def popVar (x : Fin N → ℝ) : ℝ := (∑ i, (x i - popMean x) ^ 2) / N
 
-/-- The sum of squared deviations is smallest about the mean. -/
+private lemma popMean_eq_wMean_local (x : Fin N → ℝ) :
+    popMean x = Unification.Anthro.Price.wMean univ (Unification.Anthro.Price.unifWeight univ) x := by
+  rw [Unification.Anthro.Price.wMean_unifWeight, card_univ, Fintype.card_fin]
+  rfl
+
+private lemma popVar_eq_wVar_local (x : Fin N → ℝ) :
+    popVar x = Unification.Anthro.Price.wVar univ (Unification.Anthro.Price.unifWeight univ) x := by
+  rw [Unification.Anthro.Price.wVar_unifWeight, card_univ, Fintype.card_fin,
+    ← popMean_eq_wMean_local]
+  rfl
+
+/-- The sum of squared deviations is smallest about the mean.
+Proof: the general lemma `Unification.Anthro.Price.wVar_le_wMean_sq_sub` in the upstream package `whole`. -/
 theorem sum_sq_dev_le (hN : 1 ≤ N) (x : Fin N → ℝ) (c : ℝ) :
     ∑ i, (x i - popMean x) ^ 2 ≤ ∑ i, (x i - c) ^ 2 := by
-  have hN' : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
-  have hdev : ∑ i, (x i - popMean x) = 0 := by
-    rw [sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, popMean]
-    field_simp
-    ring
-  have hexp : ∀ i, (x i - c) ^ 2 =
-      (x i - popMean x) ^ 2 + 2 * (popMean x - c) * (x i - popMean x) + (popMean x - c) ^ 2 := by
-    intro i; ring
-  rw [sum_congr rfl fun i _ => hexp i, sum_add_distrib, sum_add_distrib, ← mul_sum, hdev]
-  have : 0 ≤ ∑ _i : Fin N, (popMean x - c) ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
-  linarith
+  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
+  have hne : (univ : Finset (Fin N)).Nonempty := ⟨⟨0, by omega⟩, mem_univ _⟩
+  have hq : ∑ i ∈ (univ : Finset (Fin N)), Unification.Anthro.Price.unifWeight univ i = 1 :=
+    Unification.Anthro.Price.unifWeight_sum hne
+  have h := Unification.Anthro.Price.wVar_le_wMean_sq_sub hq x c
+  rw [← popVar_eq_wVar_local, Unification.Anthro.Price.wMean_unifWeight,
+    card_univ, Fintype.card_fin] at h
+  unfold popVar at h
+  exact (div_le_div_iff_of_pos_right hNpos).mp h
 
-/-- **Popoviciu-type bound.** Values in `[m, M]` have population variance at most `(M - m)²/4`. -/
+/-- **Popoviciu-type bound.** Values in `[m, M]` have population variance at most `(M - m)²/4`.
+Proof: the general lemma `Unification.Anthro.Price.wVar_le_of_bounds` in the upstream package `whole`. -/
 theorem popVar_le (hN : 1 ≤ N) {x : Fin N → ℝ} {m M : ℝ} (hx : ∀ i, m ≤ x i ∧ x i ≤ M) :
     popVar x ≤ (M - m) ^ 2 / 4 := by
-  have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
-  unfold popVar
-  rw [div_le_iff₀ hNpos]
-  have hterm : ∀ i, (x i - (m + M) / 2) ^ 2 ≤ (M - m) ^ 2 / 4 := by
-    intro i
-    obtain ⟨h1, h2⟩ := hx i
-    nlinarith
-  calc ∑ i, (x i - popMean x) ^ 2 ≤ ∑ i, (x i - (m + M) / 2) ^ 2 := sum_sq_dev_le hN x _
-    _ ≤ ∑ _i : Fin N, (M - m) ^ 2 / 4 := sum_le_sum fun i _ => hterm i
-    _ = (M - m) ^ 2 / 4 * N := by
-      rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, mul_comm]
+  have hne : (univ : Finset (Fin N)).Nonempty := ⟨⟨0, by omega⟩, mem_univ _⟩
+  rw [popVar_eq_wVar_local]
+  exact Unification.Anthro.Price.wVar_le_of_bounds
+    (Unification.Anthro.Price.unifWeight_sum hne)
+    (fun i _ => Unification.Anthro.Price.unifWeight_nonneg univ i)
+    (fun i _ => hx i)
 
 end Spread
 
@@ -228,18 +235,13 @@ theorem pooled_log_share_variance_bounded (hN : 1 ≤ N) {τ : ℝ} (hτ0 : 0 < 
   rw [hlog]
   simpa using this
 
-/-- Subtracting a constant leaves the population variance unchanged. -/
+/-- Subtracting a constant leaves the population variance unchanged.
+Proof: the general lemma `Unification.Anthro.Price.wVar_sub_const` in the upstream package `whole`. -/
 theorem popVar_sub_const (hN : 1 ≤ N) (x : Fin N → ℝ) (c : ℝ) :
     popVar (fun i => x i - c) = popVar x := by
-  have hN' : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
-  have hmean : popMean (fun i => x i - c) = popMean x - c := by
-    unfold popMean
-    rw [sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
-    field_simp
-  unfold popVar
-  rw [hmean]
-  congr 1
-  exact sum_congr rfl fun i _ => by ring
+  have hne : (univ : Finset (Fin N)).Nonempty := ⟨⟨0, by omega⟩, mem_univ _⟩
+  rw [popVar_eq_wVar_local, popVar_eq_wVar_local]
+  exact Unification.Anthro.Price.wVar_sub_const (Unification.Anthro.Price.unifWeight_sum hne) x c
 
 /-- **Pooling bounds the spread of log wealth too.** Same hypotheses as
 `pooled_log_share_variance_bounded`; the population variance of log wealth at every time

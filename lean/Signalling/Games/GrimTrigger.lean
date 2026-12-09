@@ -6,6 +6,7 @@ Released under MIT license as described in the file LICENSE.
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Algebra.Field.GeomSum
+import Games.Core
 
 set_option linter.unusedSectionVars false
 
@@ -54,40 +55,34 @@ noncomputable section
 
 /-! ### Discounted sums -/
 
-/-- DEFINITION. `∑ₜ δᵗ xₜ`. -/
-def disc (δ : ℝ) (x : ℕ → ℝ) : ℝ := ∑' t, δ ^ t * x t
+/-- DEFINITION. `∑ₜ δᵗ xₜ`.
+Alias of `Games.Core.disc` in the upstream package `whole`. -/
+abbrev disc (δ : ℝ) (x : ℕ → ℝ) : ℝ := Games.Core.disc δ x
 
 variable {δ : ℝ}
 
+/-- Proof: the general lemma `Games.Core.summable_disc` in the upstream package `whole`. -/
 theorem summable_disc (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) {x : ℕ → ℝ} {M : ℝ} (hx : ∀ t, |x t| ≤ M) :
-    Summable (fun t => δ ^ t * x t) := by
-  refine Summable.of_norm_bounded ((summable_geometric_of_lt_one hδ0 hδ1).mul_right M) ?_
-  intro t
-  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (pow_nonneg hδ0 t)]
-  exact mul_le_mul_of_nonneg_left (hx t) (pow_nonneg hδ0 t)
+    Summable (fun t => δ ^ t * x t) :=
+  Games.Core.summable_disc hδ0 hδ1 hx
 
+/-- Proof: the general lemma `Games.Core.disc_const` in the upstream package `whole`. -/
 theorem disc_const (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (c : ℝ) :
-    disc δ (fun _ => c) = c / (1 - δ) := by
-  unfold disc
-  rw [tsum_mul_right, tsum_geometric_of_lt_one hδ0 hδ1]
-  field_simp
+    disc δ (fun _ => c) = c / (1 - δ) :=
+  Games.Core.disc_const hδ0 hδ1 c
 
+/-- Proof: the general lemma `Games.Core.disc_mono` in the upstream package `whole`. -/
 theorem disc_mono (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) {x y : ℕ → ℝ} {M : ℝ}
     (hx : ∀ t, |x t| ≤ M) (hy : ∀ t, |y t| ≤ M) (hxy : ∀ t, x t ≤ y t) :
     disc δ x ≤ disc δ y :=
-  Summable.tsum_le_tsum (fun t => mul_le_mul_of_nonneg_left (hxy t) (pow_nonneg hδ0 t))
-    (summable_disc hδ0 hδ1 hx) (summable_disc hδ0 hδ1 hy)
+  Games.Core.disc_mono hδ0 hδ1 hx hy hxy
 
-/-- Split after the first `k + 1` periods. -/
+/-- Split after the first `k + 1` periods.
+Proof: the general lemma `Games.Core.disc_split` in the upstream package `whole`. -/
 theorem disc_split (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) {x : ℕ → ℝ} {M : ℝ} (hx : ∀ t, |x t| ≤ M)
     (k : ℕ) :
-    disc δ x = ∑ t ∈ range (k + 1), δ ^ t * x t + δ ^ (k + 1) * disc δ (fun t => x (t + (k + 1))) := by
-  unfold disc
-  rw [← (summable_disc hδ0 hδ1 hx).sum_add_tsum_nat_add (k + 1), ← tsum_mul_left]
-  congr 1
-  refine tsum_congr fun t => ?_
-  rw [pow_add]
-  ring
+    disc δ x = ∑ t ∈ range (k + 1), δ ^ t * x t + δ ^ (k + 1) * disc δ (fun t => x (t + (k + 1))) :=
+  Games.Core.disc_split hδ0 hδ1 hx k
 
 /-! ### The stage game, histories and strategies -/
 
@@ -252,13 +247,13 @@ theorem grim_value (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (T R P S : ℝ) (h : Hist) 
         · simp [play, grim, ih]
         · exact ih x hx
     rw [V₀, ← disc_const hδ0 hδ1 R]
-    unfold disc
+    unfold disc Games.Core.disc
     exact tsum_congr fun t => by simp [play, grim, hall t, u]
   · intro hh
     have hall : ∀ t, ¬ Clean (hist grim grim h t) :=
       fun t => dirty_persists (t := 0) hh t (Nat.zero_le t)
     rw [V₀, ← disc_const hδ0 hδ1 P]
-    unfold disc
+    unfold disc Games.Core.disc
     exact tsum_congr fun t => by simp [play, grim, hall t, u]
 
 theorem act_eq_D {a : Act} (h : a ≠ C) : a = D := by cases a <;> simp_all
@@ -281,7 +276,7 @@ theorem no_profitable_deviation₀ (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) {T R P S : 
         fun t => clean_while_cooperating hh t (fun s _ => hall s)
       rw [V₀, ← disc_const hδ0 hδ1 R]
       apply le_of_eq
-      unfold disc
+      unfold disc Games.Core.disc
       refine tsum_congr fun t => ?_
       show δ ^ t * u T R P S (play σ grim h t).1 (play σ grim h t).2 = δ ^ t * R
       rw [hall t, grim_clean (hc t)]; rfl
@@ -330,7 +325,7 @@ theorem alwaysDefect_value (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (T R P S : ℝ) :
   have htail : disc δ (fun t => u T R P S (play (fun _ => D) grim [] (t + (0 + 1))).1
       (play (fun _ => D) grim [] (t + (0 + 1))).2) = P / (1 - δ) := by
     rw [← disc_const hδ0 hδ1 P]
-    unfold disc
+    unfold disc Games.Core.disc
     refine tsum_congr fun t => ?_
     show δ ^ t * u T R P S (play (fun _ => D) grim [] (t + (0 + 1))).1
       (play (fun _ => D) grim [] (t + (0 + 1))).2 = δ ^ t * P
@@ -378,7 +373,7 @@ theorem hist_swap (σ : Strat) (h : Hist) :
 
 theorem V₁_eq_V₀_swap (T R P S δ : ℝ) (σ : Strat) (h : Hist) :
     V₁ T R P S δ grim σ h = V₀ T R P S δ (σ ∘ swapH) grim (swapH h) := by
-  unfold V₁ V₀ disc
+  unfold V₁ V₀ disc Games.Core.disc
   refine tsum_congr fun t => ?_
   simp only [play, hist_swap σ h t, Function.comp, grim_swapH]
 

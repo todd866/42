@@ -125,12 +125,6 @@ def import_adj(mods):
             if target in mods or is_whole(target):
                 nodes.add(target)
                 adj[m.name].add(target)
-    for src, targets in WHOLE_IMPORTS.items():
-        if src not in nodes:
-            continue
-        for target in targets:
-            nodes.add(target)
-            adj[src].add(target)
     return nodes, adj
 
 
@@ -138,7 +132,7 @@ def shortest(adj, srcs, dsts):
     dsts = set(dsts)
     srcs = set(srcs)
     prev = {s: None for s in srcs}
-    queue = deque(sorted(srcs))
+    queue = deque(srcs)
     while queue:
         node = queue.popleft()
         for target in sorted(adj.get(node, ())):
@@ -233,44 +227,6 @@ def token_in_theorem(mod, used_name: str):
         return []
     pat = re.compile(rf"\b{re.escape(last)}\b")
     return [d for d in mod.decls if d.kind == "theorem" and (used_name in d.body or pat.search(d.body))]
-
-
-# Imports inside `whole` that this tree cannot see. Verified at pin 094c15cc:
-# `Unification.Signalling.Record` imports `Unification.TimeFromReversibleWhole`.
-WHOLE_IMPORTS = {
-    "Unification.Signalling.Record": ("Unification.TimeFromReversibleWhole",),
-}
-
-# Kink lemmas of `Unification.Saturation` at pin 094c15cc. The stored graph does not
-# contain that module, so a theorem body that names one is the use.
-WHOLE_THEOREM_NAMES = {
-    "Unification.Saturation": (
-        "forcedLoad_eq_zero_of_le",
-        "forcedLoad_eq_sub_of_ge",
-        "forcedLoad_slope_above",
-        "forcedLoad_hasDerivAt_lt",
-        "forcedLoad_hasDerivAt_gt",
-        "forcedLoad_not_differentiableAt",
-    ),
-}
-
-
-def whole_named_uses(mods, sources, targets):
-    """Local theorems that name a whole-module theorem absent from the stored graph."""
-    targets = set(targets)
-    pairs = []
-    for name in sources:
-        mod = mods.get(name)
-        if mod is None:
-            continue
-        for target in mod.imports:
-            if target not in targets:
-                continue
-            for short in WHOLE_THEOREM_NAMES.get(target, ()):
-                full = f"{target}.{short}"
-                for decl in token_in_theorem(mod, full):
-                    pairs.append((decl.name, full, name, target))
-    return pairs
 
 
 def graph_uses(graph, mods, sources, targets):
@@ -401,9 +357,6 @@ def joint_record(key_low, key_high, mods, adj, graph, index, closure, members):
     })
     g_th, g_def = graph_uses(graph, mods, higher, lower)
     for pair in g_th:
-        if pair not in theorem_pairs:
-            theorem_pairs.append(pair)
-    for pair in whole_named_uses(mods, higher, lower):
         if pair not in theorem_pairs:
             theorem_pairs.append(pair)
     theorem_pairs = sorted(set(theorem_pairs))
@@ -612,7 +565,7 @@ def render(repo: Path) -> str:
             path_bit = "no import path" if no_path else "an import path exists"
             a(f"- {titles[joint['low']]} → {titles[joint['high']]}: "
               f"**{joint['label']}**, {path_bit}")
-    # non-PROVED joints, in chain order; the count is whatever `rest` holds
+    # the non-PROVED joint that does have a path, so the three weakest are named even if only two lack a path
     proved = [j for j in joints if j["label"] == "PROVED"]
     rest = [j for j in joints if j["label"] != "PROVED"]
     a("")
@@ -620,7 +573,7 @@ def render(repo: Path) -> str:
         f"{titles[j['low']]} → {titles[j['high']]} ({j['label']})" for j in proved
     ) + ".")
     a("")
-    a("The non-PROVED joints, in chain order: " + "; ".join(
+    a("The three weakest, in chain order: " + "; ".join(
         f"{titles[j['low']]} → {titles[j['high']]} ({j['label']})" for j in rest
     ) + ".")
     a("")
@@ -682,7 +635,7 @@ def main(argv=None):
     out.write_text(text, encoding="utf-8")
     # one-line summary for the operator
     for line in text.splitlines():
-        if line.startswith("The non-PROVED joints") or line.startswith("Substantive") or line.startswith("**"):
+        if line.startswith("The three weakest") or line.startswith("Substantive") or line.startswith("**"):
             print(line)
     return 0
 

@@ -6,6 +6,7 @@ Released under MIT license as described in the file LICENSE.
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Tactic
+import Unification.Spine.Concavity
 
 /-!
 # The quantity–quality trade-off
@@ -57,13 +58,11 @@ def qstar (α β p c : ℝ) : ℝ := β * p / ((α - β) * c)
 /-- DEFINITION. Optimal number of children. -/
 def nstar (α β I p : ℝ) : ℝ := I * (α - β) / (α * p)
 
-/-- PROVED. Jensen for `log` at the points `1` and `x`. -/
+/-- PROVED. Jensen for `log` at the points `1` and `x`.
+Proof: the general lemma `Unification.Spine.Concavity.log_jensen` in the upstream package `whole`. -/
 lemma log_jensen {w x : ℝ} (hw0 : 0 ≤ w) (hw1 : w ≤ 1) (hx : 0 < x) :
-    w * log x ≤ log (1 - w + w * x) := by
-  have h := strictConcaveOn_log_Ioi.concaveOn.2 (Set.mem_Ioi.mpr one_pos) (Set.mem_Ioi.mpr hx)
-    (sub_nonneg.mpr hw1) hw0 (by ring)
-  simp only [smul_eq_mul, log_one, mul_zero, zero_add, mul_one] at h
-  exact h
+    w * log x ≤ log (1 - w + w * x) :=
+  Unification.Spine.Concavity.log_jensen hw0 hw1 hx
 
 /-- PROVED. `q*` maximises `U` over all positive qualities. -/
 theorem qq_optimum {α β I p c : ℝ} (hβ : 0 < β) (hαβ : β < α) (hI : 0 < I) (hp : 0 < p)

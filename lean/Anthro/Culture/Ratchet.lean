@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Unification.Spine.AffineRecursion
 
 /-!
 # A cumulative code with loss: how many teachers keep it alive
@@ -65,11 +66,30 @@ def trajA (ρ μ p₀ : ℝ) : ℕ → ℝ
 /-- DEFINITION. Stationary holding probability `μ/(1 - ρ + μ)`. -/
 def pstar (ρ μ : ℝ) : ℝ := μ / (1 - ρ + μ)
 
-/-- PROVED. `p*` is a fixed point of Model A (when `1 - ρ + μ ≠ 0`). -/
-theorem stationary_fixed {ρ μ : ℝ} (h : 1 - ρ + μ ≠ 0) : stepA ρ μ (pstar ρ μ) = pstar ρ μ := by
-  unfold stepA pstar
-  field_simp
+private lemma stepA_eq_affineStep (ρ μ : ℝ) :
+    stepA ρ μ = Unification.Spine.AffineRecursion.affineStep (ρ - μ) μ := by
+  funext p
+  unfold stepA Unification.Spine.AffineRecursion.affineStep
   ring
+
+private lemma pstar_eq_affineFixed (ρ μ : ℝ) :
+    pstar ρ μ = Unification.Spine.AffineRecursion.affineFixed (ρ - μ) μ := by
+  unfold pstar Unification.Spine.AffineRecursion.affineFixed
+  congr 1
+  ring
+
+private lemma trajA_eq_iterate (ρ μ p₀ : ℝ) (t : ℕ) :
+    trajA ρ μ p₀ t = (Unification.Spine.AffineRecursion.affineStep (ρ - μ) μ)^[t] p₀ := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    rw [trajA, Function.iterate_succ_apply', ih, stepA_eq_affineStep]
+
+/-- PROVED. `p*` is a fixed point of Model A (when `1 - ρ + μ ≠ 0`).
+Proof: the general lemma `Unification.Spine.AffineRecursion.affineStep_fixed` in the upstream package `whole`. -/
+theorem stationary_fixed {ρ μ : ℝ} (h : 1 - ρ + μ ≠ 0) : stepA ρ μ (pstar ρ μ) = pstar ρ μ := by
+  rw [stepA_eq_affineStep, pstar_eq_affineFixed]
+  exact Unification.Spine.AffineRecursion.affineStep_fixed (by intro h'; apply h; linarith) μ
 
 /-- ILLUSTRATION (algebra). With `n` teachers the stationary expected repertoire is
 `K μ / (μ + (1 - s)^n)`. -/
@@ -80,29 +100,23 @@ theorem stationary_eq (K s μ : ℝ) (n : ℕ) :
   congr 2
   ring
 
-/-- PROVED. Model A in closed form: `p_t - p* = (ρ - μ)^t (p₀ - p*)`. -/
+/-- PROVED. Model A in closed form: `p_t - p* = (ρ - μ)^t (p₀ - p*)`.
+Proof: the general lemma `Unification.Spine.AffineRecursion.affineStep_iterate_sub_fixed` in the upstream package `whole`. -/
 theorem trajA_eq {ρ μ : ℝ} (h : 1 - ρ + μ ≠ 0) (p₀ : ℝ) (t : ℕ) :
     trajA ρ μ p₀ t - pstar ρ μ = (ρ - μ) ^ t * (p₀ - pstar ρ μ) := by
-  induction t with
-  | zero => simp [trajA]
-  | succ t ih =>
-    have hf := stationary_fixed h
-    simp only [trajA]
-    rw [pow_succ]
-    have : stepA ρ μ (trajA ρ μ p₀ t) - pstar ρ μ =
-        (ρ - μ) * (trajA ρ μ p₀ t - pstar ρ μ) := by
-      conv_lhs => rw [← hf]
-      unfold stepA; ring
-    rw [this, ih]; ring
+  rw [trajA_eq_iterate, pstar_eq_affineFixed]
+  exact Unification.Spine.AffineRecursion.affineStep_iterate_sub_fixed
+    (by intro h'; apply h; linarith) μ p₀ t
 
-/-- PROVED. If `|ρ - μ| < 1`, the holding probability converges to `p*` from any start. -/
+/-- PROVED. If `|ρ - μ| < 1`, the holding probability converges to `p*` from any start.
+Proof: the general lemma `Unification.Spine.AffineRecursion.affineStep_tendsto` in the upstream package `whole`. -/
 theorem holding_tendsto {ρ μ : ℝ} (h : 1 - ρ + μ ≠ 0) (hc : |ρ - μ| < 1) (p₀ : ℝ) :
     Tendsto (trajA ρ μ p₀) atTop (𝓝 (pstar ρ μ)) := by
-  have e : trajA ρ μ p₀ = fun t => (ρ - μ) ^ t * (p₀ - pstar ρ μ) + pstar ρ μ := by
-    funext t; rw [← trajA_eq h]; ring
-  rw [e]
-  have := (tendsto_pow_atTop_nhds_zero_iff.mpr hc).mul_const (p₀ - pstar ρ μ)
-  simpa using this.add_const (pstar ρ μ)
+  have heq : trajA ρ μ p₀ =
+      fun t => (Unification.Spine.AffineRecursion.affineStep (ρ - μ) μ)^[t] p₀ :=
+    funext (trajA_eq_iterate ρ μ p₀)
+  rw [heq, pstar_eq_affineFixed]
+  exact Unification.Spine.AffineRecursion.affineStep_tendsto hc μ p₀
 
 /-- PROVED. Retention rises strictly with the number of teachers (`0 < s < 1`). -/
 theorem retention_strictMono {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) :
