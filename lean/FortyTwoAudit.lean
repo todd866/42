@@ -42,6 +42,7 @@ run_cmd do
     `Anthro.States,
     `Anthro.States.Olson,
     `Anthro.States.Circumscription,
+    `Anthro.States.EliteContest,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
