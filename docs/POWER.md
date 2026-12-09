@@ -20,7 +20,8 @@ empire is a set of individuals, and the decisions in the models are individual d
 * **NAMED PREMISE**: an assumption the model makes and does not derive.
 * **DEFINITION**: our formal model of a concept; not a result.
 * **ILLUSTRATION**: a finite worked case; not a general theorem.
-* **BRIDGE**: an upstream or classical result used as given, with its source.
+* **BRIDGE**: a classical result, re-proved in Lean in the exact model stated, or an upstream
+  result used as given; the source is given.
 * **THESIS**: a claim that the mathematics here does not prove.
 
 Model hypotheses that appear as theorem arguments (signs of rates, `0 ≤ q < 1`, and so on) are
@@ -40,20 +41,17 @@ not test them against battles.
 
 | Claim | Declaration | Status |
 |---|---|---|
-| Square law: `a·x(t)² - b·y(t)²` is constant | `square_law_invariant` | PROVED |
-| Square law: if `y` is eliminated at `T` with `x T ≥ 0`, then `x T = √(x₀² - (b/a)·y₀²)` (`a > 0`) | `square_law_survivors` | PROVED |
+| Square law: `a·x(t)² - b·y(t)²` is constant | `square_law_invariant` | BRIDGE |
+| Square law: if `y` is eliminated at `T` with `x T ≥ 0`, then `x T = √(x₀² - (b/a)·y₀²)` (`a > 0`) | `square_law_survivors` | BRIDGE |
 | Square law: if `a·x₀² > b·y₀²` (`a > 0`, `b ≥ 0`), at every time `x(t)² ≥ x₀² - (b/a)y₀² > 0`, so `x` is never annihilated | `square_law_never_annihilated` | PROVED |
-| Square law winner: with `a, b, x₀, y₀ > 0` and `a·x₀² > b·y₀²`, `y` is eliminated at a finite `T ≥ 0`, `x > 0` on `[0, T]`, and `x T = √(x₀² - (b/a)·y₀²)` | `square_law_winner` | PROVED |
-| Converse: if `y` is eliminated at some time while `x > 0` (`a > 0`), then `a·x₀² > b·y₀²`; with the row above, the winner condition is an iff | `square_law_winner_converse` | PROVED |
-| Equal quality (`a = b > 0`): the larger group eliminates the smaller and keeps `√(x₀² - y₀²)` | `square_law_equal_quality` | PROVED |
-| Against a group `k` times larger the winning condition holds iff `a > k²·b`: numbers count squared | `square_law_size_vs_quality` | PROVED |
-| Linear law: `a·x(t) - b·y(t)` is constant | `linear_law_invariant` | PROVED |
-| Linear law: if `a·x₀ > b·y₀`, then whenever `y(t) ≥ 0`, `x(t) ≥ x₀ - (b/a)·y₀ > 0` | `linear_law_never_annihilated` | PROVED |
+| Square law winner: with `a, b, x₀, y₀ > 0` and `a·x₀² > b·y₀²`, `y` is eliminated at a finite `T ≥ 0`, `x > 0` on `[0, T]`, and `x T = √(x₀² - (b/a)·y₀²)` | `square_law_winner` | BRIDGE |
+| Converse: if `y` is eliminated at some time while `x > 0` (`a > 0`), then `a·x₀² > b·y₀²`; with the row above, the winner condition is an iff | `square_law_winner_converse` | BRIDGE |
+| Equal quality (`a = b > 0`): the larger group eliminates the smaller and keeps `√(x₀² - y₀²)` | `square_law_equal_quality` | BRIDGE |
+| Against a group `k` times larger the winning condition holds iff `a > k²·b`: numbers count squared | `square_law_size_vs_quality` | BRIDGE |
+| Linear law: `a·x(t) - b·y(t)` is constant | `linear_law_invariant` | BRIDGE |
+| Linear law: if `a > 0`, `b ≥ 0` and `a·x₀ > b·y₀`, then whenever `y(t) ≥ 0`, `x(t) ≥ x₀ - (b/a)·y₀ > 0` | `linear_law_never_annihilated` | PROVED |
 | Linear law: if `y(t) → 0` then `x(t) → x₀ - (b/a)·y₀` | `linear_law_limit` | PROVED |
 | Linear-law winner: if `a > 0`, `b ≥ 0`, `a·x₀ > b·y₀` and `y(t) ≥ 0` for `t ≥ 0`, then `y(t) ≤ y₀·e^{-(a·x₀ - b·y₀)t}`, `y → 0` and `x → x₀ - (b/a)·y₀`. Premise: `y` stays nonnegative (assumed, not derived) | `linear_law_winner` | CONDITIONAL |
-
-Under the linear law `y = 0` is invariant, so the weaker side is never eliminated at a finite time;
-it only dwindles toward zero.
 
 This is the formal reason group size matters in conflict between groups: under the square law a
 group's fighting strength is effectiveness times size squared.
@@ -76,8 +74,8 @@ results below hold.
 | Minimal winning size with equal strengths `e`, `kmin = ⌊E/e⌋₊ + 1`; winning predicate `E < k·e` | `kmin`, `Winning` | DEFINITION |
 | Equal strengths (`E ≥ 0`, `e > 0`): `k` members win iff `k ≥ kmin` | `additive_winning_iff` | PROVED |
 | The minimal coalition wins and loses if any one member leaves | `kmin_pivotal` | PROVED |
-| Square law: `k` members of effectiveness `e` beat a faction of `d` of effectiveness `E` iff `d·√(E/e) < k` | `square_winning_iff` | PROVED |
-| A coalition (`k ≥ 1`) that wins additively against a lone dominant also wins under the square law | `additive_imp_square` | PROVED |
+| Square law (`E, d, k ≥ 0`, `e > 0`): for `k` members of effectiveness `e` against a faction of `d` of effectiveness `E`, the winning inequality `E·d² < e·k²` holds iff `d·√(E/e) < k` (an inequality, not the ODE) | `square_winning_iff` | PROVED |
+| A coalition (`k ≥ 1`) that wins additively against a lone dominant satisfies `E < e·k²` | `additive_imp_square` | PROVED |
 | A dominant four times as strong as each subordinate: five needed additively, three under the square law | `four_times_stronger_example` | ILLUSTRATION |
 | Under the square-law ODE, a coalition with `E·d² < e·k²` eliminates the dominant's faction in finite time | `coalition_eliminates_faction` | PROVED (from `square_law_winner`) |
 | Parameters; member and outsider payoffs; stability (no member gains by leaving, no outsider by joining) | `Params`, `memberPayoff`, `outsiderPayoff`, `Stable` | DEFINITION |
@@ -106,17 +104,17 @@ Turchin's argument, not his own equations [verify against Historical Dynamics].
 | Frontier solutions starting in `(0, 1)` converge to 1 | (not proved) | THESIS |
 | Territory of `N` cells ranked by age; the newest `h` are frontier at `S_f`, a cell of rank `i ≥ h` has `S_f·q^(i-h)`; total and average; standing assumptions `0 ≤ S_f`, `0 ≤ q < 1` | `Params`, `cellAsabiya`, `total`, `avg`, `Valid` | DEFINITION |
 | Cell asabiya is nonnegative, at most `S_f`, and does not rise with age | `cellAsabiya_nonneg`, `cellAsabiya_le_Sf`, `cellAsabiya_antitone` | PROVED |
-| Average asabiya never rises as the territory grows | `avg_antitone` | PROVED |
+| Average asabiya never rises as the territory grows from `N ≥ 1` | `avg_antitone` | PROVED |
 | Total asabiya is at most `S_f·(h + 1/(1-q))` | `total_le` | PROVED |
-| If `N > S_f·(h + 1/(1-q))/θ`, average asabiya is below `θ` | `avg_lt_of_large` | PROVED |
-| If `h ≤ N` and `N·θ ≤ h·S_f`, average asabiya is at least `θ` | `avg_ge_of_small` | PROVED |
+| If `θ > 0` and `N > S_f·(h + 1/(1-q))/θ`, average asabiya is below `θ` | `avg_lt_of_large` | PROVED |
+| If `N ≥ 1`, `h ≤ N` and `N·θ ≤ h·S_f`, average asabiya is at least `θ` | `avg_ge_of_small` | PROVED |
 | Sizes below threshold are upward closed (`N ≥ 1`) | `avg_lt_of_le` | PROVED |
 | Expansion rule: add a cell iff average asabiya `≥ θ`; territory size over time | `step`, `orbit` | DEFINITION |
 | At each time the territory is either at a fixed point or has grown every period so far | `orbit_fixed_or_grows` | PROVED |
 | Once at a fixed point, the territory stays there | `orbit_stays` | PROVED |
 | Every size the territory has passed through had average asabiya at least `θ` | `passed_sizes_above` | PROVED |
-| **Imperial expansion stops**: from any start, the territory is constant after finitely many periods, at a size where average asabiya is below `θ`, no larger than `max N₀ (⌊S_f·(h + 1/(1-q))/θ⌋₊ + 1)` | `expansion_stops` | PROVED |
-| **Exact stopping size** (`N₀ ≥ 1`): the final size is the least size `≥ N₀` with average below `θ`; all sizes in `[N₀, N*)` are at or above `θ`, all sizes `≥ N*` below | `expansion_stops_exact` | PROVED |
+| **Imperial expansion stops** (`θ > 0`): from any start, the territory is constant after finitely many periods, at a size where average asabiya is below `θ`, no larger than `max N₀ (⌊S_f·(h + 1/(1-q))/θ⌋₊ + 1)` | `expansion_stops` | PROVED |
+| **Exact stopping size** (`θ > 0`, `N₀ ≥ 1`): the final size is the least size `≥ N₀` with average below `θ`; all sizes in `[N₀, N*)` are at or above `θ`, all sizes `≥ N*` below | `expansion_stops_exact` | PROVED |
 | Rise-and-fall cycles (contraction, renewed frontier asabiya) | (not modelled) | THESIS |
 
 ## 4. War and altruism (`WarAltruism.lean`)
@@ -129,13 +127,13 @@ form of his condition].
 
 | Claim | Declaration | Status |
 |---|---|---|
-| Expected fitness with war frequency `κ`, win probability `1/2 + λ·(Z_g - z̄)`, the loser extinct and the winner doubling | `warFitness` | DEFINITION |
+| Expected fitness with war frequency `κ`, win probability `1/2 + λ·(Z_g - z̄)`, and an additive shock of `+1` to each member's fitness for a win and `-1` for a loss | `warFitness` | DEFINITION |
 | War is between-group competition of strength `β = 2κλ` | `warFitness_eq` | PROVED |
-| The altruistic trait's mean rises iff `c·Var(z) < 2κλ·Var_between` | `war_altruism_rises_iff` | PROVED (via `cooperation_rises_iff`) |
+| With `w̄ > 0`: the altruistic trait's mean rises iff `c·Var(z) < 2κλ·Var_between` | `war_altruism_rises_iff` | PROVED (via `cooperation_rises_iff`) |
 | Between-group share of variance `F_ST = Var_between / Var(z)` | `fst` | DEFINITION |
-| With `Var(z) > 0`: rises iff `c < 2κλ·F_ST` | `war_altruism_rises_iff_fst` | PROVED |
-| With `c, λ, F_ST, Var(z) > 0`: rises iff `κ > c / (2λ·F_ST)` (critical war frequency) | `critical_war_frequency` | PROVED |
-| No war (`κ = 0`), `c > 0`, `Var(z) > 0`: the trait does not rise | `no_war_no_altruism` | PROVED |
+| With `w̄ > 0`, `Var(z) > 0`: rises iff `c < 2κλ·F_ST` | `war_altruism_rises_iff_fst` | PROVED |
+| With `w̄ > 0` and `λ, F_ST, Var(z) > 0`: rises iff `κ > c / (2λ·F_ST)` (critical war frequency) | `critical_war_frequency` | PROVED |
+| No war (`κ = 0`), `w̄ > 0`, `c > 0`, `Var(z) > 0`: the trait does not rise | `no_war_no_altruism` | PROVED |
 | Ancestral war rates and `F_ST` values met the condition | — | THESIS (empirical; not addressed) |
 
 All four results are one-generation Price-equation statements; nothing is iterated.

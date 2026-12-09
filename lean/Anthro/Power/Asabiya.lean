@@ -21,8 +21,8 @@ stylised model **in the style of** that argument, not a transcription of Turchin
 
 ## Per-cell dynamics (`S` = asabiya of the people in one territorial cell, `0 ≤ S ≤ 1`)
 
-* frontier: `S' = r·S·(1 - S)`, fixed points `0` and `1` (`frontier_fixed_iff`); at `S = 1` the
-  linearisation is `-r < 0`, at `0` it is `r > 0` (`frontier_linearisation`).
+* frontier: `S' = r·S·(1 - S)`, fixed points `0` and `1` (`frontier_fixed_iff`); the
+  derivative of the rate is `r` at `0` and `-r` at `1` (`frontier_linearisation`).
 * interior: `S' = -δ·S`, fixed point `0` only (`interior_fixed_iff`); every solution is
   `S t = S 0 · e^{-δ t}` (`interior_decay`), so a unit of time in the interior multiplies asabiya
   by `q = e^{-δ}` (`interior_decay_one_period`).
@@ -76,8 +76,8 @@ theorem frontier_fixed_iff {r : ℝ} (hr : r ≠ 0) (S : ℝ) :
     · exact Or.inr (by linarith)
   · rintro (h | h) <;> simp [h]
 
-/-- **Frontier linearisation**: the derivative of `S ↦ r·S·(1-S)` is `r` at `0` and `-r` at `1`;
-with `r > 0`, `1` is the attracting and `0` the repelling fixed point. -/
+/-- **Frontier linearisation**: the derivative of `S ↦ r·S·(1-S)` is `r` at `0` and `-r` at `1`.
+Stability of the fixed points is not proved here. -/
 theorem frontier_linearisation (r : ℝ) :
     HasDerivAt (frontierRate r) r 0 ∧ HasDerivAt (frontierRate r) (-r) 1 := by
   have h : ∀ S, HasDerivAt (frontierRate r) (r * (1 - S) + r * S * (-1)) S := by

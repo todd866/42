@@ -17,8 +17,10 @@ is not a transcription of his equations [verify the exact form of his condition]
 
 ## War as between-group competition
 
-Each generation a group is drawn into a war with probability `κ` (war frequency). The loser is
-extinct; the winner's members repopulate its territory, so the winner's line doubles. A group
+Each generation a group is drawn into a war with probability `κ` (war frequency). Winning adds
+`1` to each member's fitness and losing subtracts `1`: an additive win/loss shock, a stylised
+stand-in for the winner taking the loser's territory (it is not extinction of the loser with
+multiplicative doubling of the winner). A group
 whose share of altruists is `Z_g` wins with probability `1/2 + λ·(Z_g - z̄)` (`λ` = how much
 altruists raise the chance of winning; keeping this in `[0, 1]` is a modelling assumption that no
 proof below uses). Altruists pay a cost `c`. An individual's expected fitness is then
@@ -32,8 +34,11 @@ proof below uses). Altruists pay a cost `c`. An individual's expected fitness is
 * `war_altruism_rises_iff`: the trait's mean rises iff `c·Var(z) < 2κλ·Var_between`.
 * `war_altruism_rises_iff_fst`: writing `F_ST = Var_between / Var(z)` (`fst`), it rises iff
   `c < 2κλ·F_ST`.
-* `critical_war_frequency`: with `c, λ, F_ST > 0` it rises iff `κ > c / (2λ·F_ST)`; wars must be
-  at least that frequent.
+* `critical_war_frequency`: with `λ, F_ST > 0` it rises iff `κ > c / (2λ·F_ST)`; wars must be
+  more frequent than that.
+
+Every result assumes positive mean fitness (`w̄ > 0`); without it the sign of the Price
+equation flips.
 * `no_war_no_altruism`: with `κ = 0` (no war) and `c > 0`, `Var(z) > 0`, the trait does not rise.
 
 All results are one-generation (a Price-equation step) statements. Whether past war rates and
@@ -46,8 +51,8 @@ open Finset Unification.Anthro.Price Unification.Anthro.SocialStructure
 
 variable {ι γ : Type*} [DecidableEq γ]
 
-/-- Expected fitness under war: `κ` war frequency, win probability `1/2 + λ·(Z_g - z̄)`, the
-loser extinct and the winner doubling. -/
+/-- Expected fitness under war: `κ` war frequency, win probability `1/2 + λ·(Z_g - z̄)`, and an
+additive shock of `+1` for a win and `-1` for a loss. -/
 noncomputable def warFitness (s : Finset ι) (q : ι → ℝ) (grp : ι → γ) (z : ι → ℝ) (w₀ c κ lam : ℝ)
     (i : ι) : ℝ :=
   w₀ - c * z i + κ * (2 * (1 / 2 + lam * (groupMean s q grp z (grp i) - wMean s q z)) - 1)
@@ -85,7 +90,7 @@ theorem war_altruism_rises_iff_fst {s : Finset ι} {G : Finset γ} {grp : ι →
       c < 2 * κ * lam * fst s G q grp z := by
   rw [war_altruism_rises_iff hgrp hq hq0 z w₀ c κ lam hw, fst, mul_div_assoc', lt_div_iff₀ hvar]
 
-/-- **Critical war frequency.** If `c > 0`, `λ > 0`, `F_ST > 0` and `Var(z) > 0`, the trait rises
+/-- **Critical war frequency.** If `λ > 0`, `F_ST > 0`, `Var(z) > 0` and `w̄ > 0`, the trait rises
 iff wars are more frequent than `c / (2λ·F_ST)`. -/
 theorem critical_war_frequency {s : Finset ι} {G : Finset γ} {grp : ι → γ}
     (hgrp : ∀ i ∈ s, grp i ∈ G) {q : ι → ℝ} (hq : ∑ i ∈ s, q i = 1)

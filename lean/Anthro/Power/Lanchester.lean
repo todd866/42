@@ -40,8 +40,7 @@ existence theorem for the ODE is used. Fighters are individuals; a group is the 
    times the effectiveness (`square_law_size_vs_quality`).
 5. **Linear law** (`linear_law_invariant`, `linear_law_never_annihilated`, `linear_law_limit`,
    `linear_law_winner`): `a·x - b·y` is constant; if `a·x₀ > b·y₀`, `x` stays above
-   `x₀ - (b/a)y₀ > 0` while `y ≥ 0`; if `y → 0`, then `x → x₀ - (b/a)·y₀`. Under the linear law
-   `y` is never eliminated at a finite time (`y = 0` is invariant); instead, if `a·x₀ > b·y₀` and
+   `x₀ - (b/a)y₀ > 0` while `y ≥ 0`; if `y → 0`, then `x → x₀ - (b/a)·y₀`. If `a·x₀ > b·y₀` and
    `y` stays nonnegative, `y t ≤ y₀·e^{-(a·x₀ - b·y₀)t}`, so `y → 0` and
    `x → x₀ - (b/a)·y₀` (`linear_law_winner`).
 -/
@@ -56,7 +55,7 @@ section Square
 
 variable {a b : ℝ} {x y : ℝ → ℝ}
 
-/-- **Square-law invariant.** -/
+/-- BRIDGE (Lanchester 1916). **Square-law invariant.** -/
 theorem square_law_invariant (hx : ∀ t, HasDerivAt x (-b * y t) t)
     (hy : ∀ t, HasDerivAt y (-a * x t) t) (t : ℝ) :
     a * x t ^ 2 - b * y t ^ 2 = a * x 0 ^ 2 - b * y 0 ^ 2 := by
@@ -70,7 +69,7 @@ theorem square_law_invariant (hx : ∀ t, HasDerivAt x (-b * y t) t)
   exact is_const_of_deriv_eq_zero (fun t => (hF t).differentiableAt)
     (fun t => (hF t).deriv) t 0
 
-/-- **Square-law survivors.** If `y` is eliminated at time `T` with `x T ≥ 0`, then
+/-- BRIDGE (Lanchester 1916). **Square-law survivors.** If `y` is eliminated at time `T` with `x T ≥ 0`, then
 `x T = √(x₀² - (b/a)·y₀²)`. -/
 theorem square_law_survivors (ha : 0 < a) (hx : ∀ t, HasDerivAt x (-b * y t) t)
     (hy : ∀ t, HasDerivAt y (-a * x t) t) {T : ℝ} (hyT : y T = 0) (hxT : 0 ≤ x T) :
@@ -98,7 +97,7 @@ theorem square_law_never_annihilated (ha : 0 < a) (hb : 0 ≤ b)
   rw [h0] at hle
   linarith
 
-/-- **Square-law winner.** With `a, b > 0`, `x₀, y₀ > 0` and `a·x₀² > b·y₀²`, there is a time
+/-- BRIDGE (Lanchester 1916). **Square-law winner.** With `a, b > 0`, `x₀, y₀ > 0` and `a·x₀² > b·y₀²`, there is a time
 `T ≥ 0` at which `y` is eliminated, `x` is positive on `[0, T]`, and
 `x T = √(x₀² - (b/a)·y₀²)`. -/
 theorem square_law_winner (ha : 0 < a) (hb : 0 < b) (hx : ∀ t, HasDerivAt x (-b * y t) t)
@@ -152,7 +151,7 @@ theorem square_law_winner (ha : 0 < a) (hb : 0 < b) (hx : ∀ t, HasDerivAt x (-
   refine ⟨T, hTmem.1, hyT, fun t ht => hxpos t ht.1, ?_⟩
   exact square_law_survivors ha hx hy hyT (hxpos T hTmem.1).le
 
-/-- **Converse of the winner condition.** If `y` is eliminated at some time while `x` is still
+/-- BRIDGE (Lanchester 1916). **Converse of the winner condition.** If `y` is eliminated at some time while `x` is still
 positive (`a > 0`), then `a·x₀² > b·y₀²`. -/
 theorem square_law_winner_converse (ha : 0 < a) (hx : ∀ t, HasDerivAt x (-b * y t) t)
     (hy : ∀ t, HasDerivAt y (-a * x t) t) {T : ℝ} (hyT : y T = 0) (hxT : 0 < x T) :
@@ -162,7 +161,7 @@ theorem square_law_winner_converse (ha : 0 < a) (hx : ∀ t, HasDerivAt x (-b * 
   have : 0 < a * x T ^ 2 := mul_pos ha (pow_pos hxT 2)
   nlinarith
 
-/-- **Equal quality: size decides.** With `a = b > 0` and `x₀, y₀ > 0`, if `x₀ > y₀` then `y` is
+/-- BRIDGE (Lanchester 1916). **Equal quality: size decides.** With `a = b > 0` and `x₀, y₀ > 0`, if `x₀ > y₀` then `y` is
 eliminated at a finite time with `√(x₀² - y₀²)` of `x` left. -/
 theorem square_law_equal_quality (ha : 0 < a) (hx : ∀ t, HasDerivAt x (-a * y t) t)
     (hy : ∀ t, HasDerivAt y (-a * x t) t) (hy0 : 0 < y 0) (hxy : y 0 < x 0) :
@@ -173,7 +172,7 @@ theorem square_law_equal_quality (ha : 0 < a) (hx : ∀ t, HasDerivAt x (-a * y 
   refine ⟨T, hT, hyT, ?_⟩
   rw [hxT, div_self ha.ne', one_mul]
 
-/-- **Size versus quality.** Against a group `k > 0` times larger (`y₀ = k·x₀`, `x₀ ≠ 0`), the
+/-- BRIDGE (Lanchester 1916). **Size versus quality.** Against a group `k > 0` times larger (`y₀ = k·x₀`, `x₀ ≠ 0`), the
 square-law winning condition `a·x₀² > b·y₀²` holds iff `a > k²·b`. -/
 theorem square_law_size_vs_quality {k x₀ : ℝ} (hx₀ : x₀ ≠ 0) :
     b * (k * x₀) ^ 2 < a * x₀ ^ 2 ↔ k ^ 2 * b < a := by
@@ -188,7 +187,7 @@ section Linear
 
 variable {a b : ℝ} {x y : ℝ → ℝ}
 
-/-- **Linear-law invariant.** -/
+/-- BRIDGE (Lanchester 1916). **Linear-law invariant.** -/
 theorem linear_law_invariant (hx : ∀ t, HasDerivAt x (-b * x t * y t) t)
     (hy : ∀ t, HasDerivAt y (-a * x t * y t) t) (t : ℝ) :
     a * x t - b * y t = a * x 0 - b * y 0 := by

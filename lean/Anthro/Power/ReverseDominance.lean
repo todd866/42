@@ -25,9 +25,11 @@ An aspiring dominant has fighting strength `E > 0`. There are `n` subordinates.
   winning size is `kmin = ⌊E/e⌋₊ + 1` (`additive_winning_iff`).
 * **Lanchester square strength.** If the contest is fought under the square law
   (`Anthro.Power.Lanchester`) between `k` coalition members of effectiveness `e` and the
-  dominant's faction of `d` fighters of effectiveness `E`, the coalition wins iff
-  `E·d² < e·k²`, i.e. `k > d·√(E/e)` (`square_winning_iff`, `coalition_eliminates_faction`).
-  Any coalition that wins additively also wins under the square law (`additive_imp_square`).
+  dominant's faction of `d` fighters of effectiveness `E`, the square-law winning inequality
+  is `E·d² < e·k²`, which holds iff `d·√(E/e) < k` (`square_winning_iff`, for
+  `E, d, k ≥ 0`, `e > 0`); under the square-law equations a coalition meeting it eliminates the
+  faction in finite time (`coalition_eliminates_faction`). A coalition (`k ≥ 1`) that wins
+  additively against a lone dominant satisfies `E < e·k²` (`additive_imp_square`).
 
 ## Participation game (equal strengths, additive)
 
@@ -55,8 +57,7 @@ as ridicule and ostracism [verify]). The premise is the hypothesis `hcoord` of
 
 Under that premise the dominant, who gains `G > 0` by dominating unopposed and suffers a sanction
 `P > 0` if suppressed, prefers to refrain iff `kmin ≤ n ∧ c ≤ g` (`egalitarian_iff`). That is the
-egalitarian equilibrium: no one dominates because the many would stop it, so the sanction is
-rarely seen.
+egalitarian equilibrium: no one dominates because the many would stop it.
 -/
 
 namespace Unification.Anthro.Power.ReverseDominance
@@ -117,8 +118,10 @@ theorem kmin_pivotal {E e : ℝ} (hE : 0 ≤ E) (he : 0 < e) :
   unfold kmin at this
   omega
 
-/-- **Square-law winning condition.** `k` coalition members of effectiveness `e` against a
-dominant faction of `d` fighters of effectiveness `E` win (`E·d² < e·k²`) iff `d·√(E/e) < k`. -/
+/-- **Square-law winning condition.** For `k` coalition members of effectiveness `e` against a
+dominant faction of `d` fighters of effectiveness `E`, the square-law winning inequality
+`E·d² < e·k²` holds iff `d·√(E/e) < k`. This is an inequality, not the ODE; elimination is
+`coalition_eliminates_faction`. -/
 theorem square_winning_iff {E e d k : ℝ} (hE : 0 ≤ E) (he : 0 < e) (hd : 0 ≤ d) (hk : 0 ≤ k) :
     E * d ^ 2 < e * k ^ 2 ↔ d * Real.sqrt (E / e) < k := by
   have hs : 0 ≤ d * Real.sqrt (E / e) := mul_nonneg hd (Real.sqrt_nonneg _)
@@ -128,7 +131,7 @@ theorem square_winning_iff {E e d k : ℝ} (hE : 0 ≤ E) (he : 0 < e) (hd : 0 �
   rw [← pow_lt_pow_iff_left₀ hs hk two_ne_zero, hsq, div_lt_iff₀ he, mul_comm (k ^ 2)]
 
 /-- **The square law favours the many.** A coalition (`k ≥ 1`) that wins under additive strength
-against a lone dominant also wins under the square law. -/
+against a lone dominant also satisfies the square-law winning inequality `E < e·k²`. -/
 theorem additive_imp_square {E e : ℝ} (he : 0 < e) {k : ℕ} (hk : 1 ≤ k)
     (h : Winning E e k) : E * 1 ^ 2 < e * (k : ℝ) ^ 2 := by
   unfold Winning at h
