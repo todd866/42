@@ -5,7 +5,9 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.Codes.CodeSubstitution
 import Anthro.Codes.HierarchyCodes
+import Anthro.Codes.Landau
 import Anthro.Codes.Prestige
+import Anthro.Codes.WinnerLoser
 
 /-!
 # Codes: roles, hierarchy, dominance and measured flatness
