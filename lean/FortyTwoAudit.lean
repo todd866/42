@@ -50,6 +50,7 @@ run_cmd do
     `Anthro.Legibility.BigMan,
     `Anthro.Property.Inheritance,
     `Anthro.Property.Bourgeois,
+    `Anthro.Property.Tenure,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
