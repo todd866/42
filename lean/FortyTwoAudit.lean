@@ -47,6 +47,7 @@ run_cmd do
     `Anthro.Legibility.TaxCode,
     `Anthro.Legibility.Segmentary,
     `Anthro.Legibility.ExitVoice,
+    `Anthro.Legibility.BigMan,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
