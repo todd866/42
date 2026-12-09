@@ -9,7 +9,7 @@ import Mathlib.Tactic
 # Legibility: a ruler can tax only what the code can see
 
 J. C. Scott (1998), *Seeing Like a State: How Certain Schemes to Improve the Human Condition Have
-Failed*, Yale University Press [verify DOI]. A producer's activity is a vector over `d`
+Failed*, Yale University Press (digital edition doi 10.12987/9780300128789). A producer's activity is a vector over `d`
 coordinates (crops, trades, herds, plots). The officials who assess tax (persons) record only the
 coordinates in the code `M` (a cadastre, a census category, a register of names), and can tax
 only those.

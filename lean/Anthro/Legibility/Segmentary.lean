@@ -8,9 +8,10 @@ import Mathlib.Tactic
 /-!
 # Segmentary opposition: who sides with whom in a lineage tree
 
-E. E. Evans-Pritchard (1940), *The Nuer*, Oxford: Clarendon Press [verify]; M. D. Sahlins (1961),
+E. E. Evans-Pritchard (1940), *The Nuer: A Description of the Modes of Livelihood and Political Institutions of a
+Nilotic People*, Oxford: Clarendon Press; M. D. Sahlins (1961),
 "The segmentary lineage: an organization of predatory expansion", *American Anthropologist*
-63(2):322–345 [verify DOI]. Persons belong to nested lineage segments. In a quarrel between two
+63(2):322–345, doi 10.1525/aa.1961.63.2.02a00050. Persons belong to nested lineage segments. In a quarrel between two
 persons, each person who descends from the segment of one party, at the level just below the two
 parties' closest shared ancestor, takes that party's side; everyone else stays out. Against
 outsiders, the whole segment at the level of the shared ancestor turns out.

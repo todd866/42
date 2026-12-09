@@ -9,7 +9,7 @@ import Mathlib.Tactic
 # Exit, voice and loyalty (stylised)
 
 A. O. Hirschman (1970), *Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations,
-and States*, Harvard University Press [verify DOI]. A member of a group (a village, a chief's
+and States*, Cambridge, MA: Harvard University Press. A member of a group (a village, a chief's
 following, a congregation) faces a quality decline `δ ≥ 0`. Payoffs, measured from the
 pre-decline level:
 

@@ -10,7 +10,7 @@ import Mathlib.Tactic
 # Redistributive chiefdoms: when is a central redistributor worth his share?
 
 M. D. Sahlins (1963), "Poor man, rich man, big-man, chief: political types in Melanesia and
-Polynesia", *Comparative Studies in Society and History* 5(3):285–303 [verify DOI]. A central
+Polynesia", *Comparative Studies in Society and History* 5(3):285–303, doi 10.1017/S0010417500001729. A central
 person (a big-man, a chief) collects the harvests of `n` households, keeps a share `s`, and
 hands the rest back in equal parts. Each household then receives
 `Y = (1 - s)·(X₁ + ⋯ + Xₙ)/n` instead of its own harvest `Xᵢ`.
