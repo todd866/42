@@ -23,7 +23,7 @@ It reuses the finite-sample regression definitions (`mean`, `dev`, `S`, `grad`, 
 * `ols_pythagorean`, `ols_minimises_sse` (BRIDGE / PROVED): the OLS intercept and slope
   uniquely minimise the sum of squared residuals over all lines `a + b x`.
 * `predWeight_sum`, `predWeight_linear`, `olsPredict_eq_weighted_sum`, `predWeight_sq_sum`,
-  `pred_error_var_factor` (PROVED / BRIDGE): the point prediction at `x₀` is a linear
+  `pred_error_var_factor` (PROVED): the point prediction at `x₀` is a linear
   combination `∑ w_i(x₀) y_i` with `∑ w_i = 1`, `∑ w_i x_i = x₀`, and exact sum of squared
   weights `∑ w_i(x₀)² = 1/n + (x₀ - x̄)² / S_xx`, yielding the prediction variance factor
   `1 + 1/n + (x₀ - x̄)² / S_xx`.
@@ -242,8 +242,9 @@ theorem olsPredict_eq_weighted_sum {s : Finset ι} (hs : s.Nonempty) (x y : ι �
   unfold olsPredict olsIntercept grad
   ring
 
-/-- BRIDGE. Exact sum of squared prediction weights equals the leverage `1/n + (x₀ - x̄)² / S_xx`.
-Under independent homoscedastic errors with variance `σ²`, `Var(ŷ(x₀)) = σ² ∑ w_i(x₀)²`. -/
+/-- PROVED. Exact sum of squared prediction weights equals the leverage `1/n + (x₀ - x̄)² / S_xx`.
+The distributional relation `Var(ŷ(x₀)) = σ² ∑ w_i(x₀)²` under independent homoscedastic errors
+is recorded separately as a named premise in `docs/SOCIAL_BRAIN.md`. -/
 theorem predWeight_sq_sum {s : Finset ι} (hs : s.Nonempty) (x : ι → ℝ) (hS : S s x x ≠ 0)
     (x₀ : ℝ) : ∑ i ∈ s, predWeight s x x₀ i ^ 2 = leverage s x x₀ := by
   have hc : (s.card : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hs.card_pos.ne'

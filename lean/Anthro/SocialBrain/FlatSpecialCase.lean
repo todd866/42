@@ -33,7 +33,7 @@ societies organised through hierarchy or shared codes:
   bypass, universal-code bypass, and the `MeasuredFlat` observational caveat (a hierarchy on
   `n + 1` persons differs from a flat group yet produces an identical tie census on a sample
   of `n` pairs).
-* `sustainable_flat_cap_vs_flat_max` (PROVED): reconciles `FissionFusion.maxGroupSize`
+* `sustainable_flat_cap_eq_flat_max` (DEFINITION): reconciles `FissionFusion.maxGroupSize`
   (`⌊T / τ⌋₊ + 1`) with `FlatBound.flat_max` so both time-budget layers share one cap.
 
 Reading (THESIS): the time-budget group-size ceiling derived in the social brain literature
@@ -48,8 +48,8 @@ open Unification.Anthro.Scaling.Codes
 open Unification.Anthro.Scaling.MeasuredFlat
 open Unification.Anthro.SocialStructure
 
-/-- PROVED. Reconciles the two time-budget caps in the repository:
-`FissionFusion.maxGroupSize T τ = ⌊T / τ⌋₊ + 1`, the exact flat all-pairs maximum. -/
+/-- DEFINITION (definitional equality, `rfl`). Reconciles the two time-budget caps in the
+repository: `FissionFusion.maxGroupSize T τ = ⌊T / τ⌋₊ + 1`, the exact flat all-pairs maximum. -/
 theorem sustainable_flat_cap_eq_flat_max (T τ : ℝ) :
     maxGroupSize T τ = ⌊T / τ⌋₊ + 1 := rfl
 

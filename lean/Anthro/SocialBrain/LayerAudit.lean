@@ -16,11 +16,12 @@ organization of social group sizes", *Proceedings of the Royal Society B* 272:43
 `S_0 = 1, S_1 = 4.6, S_2 = 14.3, S_3 = 42.6, S_4 = 132.5, S_5 = 566.6, S_6 = 1728` and argue
 for a constant preferred scaling ratio close to `3` across successive circles.
 M. J. Hamilton, B. T. Milne, R. S. Walker, O. Burger & J. H. Brown (2007), *Proceedings of the
-Royal Society B* 274:2195–2203 (`doi:10.1098/rspb.2007.0564`), report a branching ratio near `4`
-across hunter–gatherer groups.
+Royal Society B* 274:2195–2203 (`doi:10.1098/rspb.2007.0564`), report a statistical branching-ratio
+estimate near `4` across hunter–gatherer groups.
 
-This module reuses `Anthro.Scaling.Layers` and `Anthro.SocialStructure.LayerRatios` to prove
-three obstructions against reading cumulative circle ratios as a single constant `r ≈ 3`:
+This module reuses `Anthro.Scaling.Layers` and `Anthro.SocialStructure.LayerRatios` to establish
+exact structural properties of the geometric-increment time-budget model and exact integer-ratio
+chains:
 
 * `cumulative_ratio_zero` (PROVED): in the per-layer time-budget model with exact exclusive
   increment ratio `r > 1`, the innermost cumulative ratio is `C_1 / C_0 = r + 1`, exceeding `r`
@@ -29,15 +30,17 @@ three obstructions against reading cumulative circle ratios as a single constant
   `C_{k+1} / C_k = (r^(k+2) - 1) / (r^(k+1) - 1)` is **strictly decreasing** in `k`.
 * `cumulative_ratio_never_constant` (PROVED): no two distinct steps `k₁ ≠ k₂` ever share the
   same cumulative ratio.
-* `nonmonotone_empirical_refutes_geometric_layers` (PROVED): if any empirical cumulative-ratio
-  sequence exhibits a non-decreasing step `R_{k+1} ≥ R_k` (as occurs in Zhou et al. 2005 at
-  `S_5 / S_4 = 566.6 / 132.5 ≈ 4.276 > S_4 / S_3 = 132.5 / 42.6 ≈ 3.110`), no parameter choice
-  `(B, τ₀, r)` with `B > 0`, `τ₀ > 0`, `r > 1` of the geometric-increment time-budget model can
-  reproduce it.
+* `nondecreasing_step_blocks_geometric_layers` (PROVED): if a sequence `R : ℕ → ℝ` has a
+  non-decreasing step `R k ≤ R (k + 1)`, then no parameter choice `(B, τ₀, r)` with `B > 0`,
+  `τ₀ > 0`, `r > 1` of the geometric-increment time-budget model matches `R` at steps `k` and
+  `k + 1`.
 * `ratio_three_vs_four_incompatible` (BRIDGE): re-exports the incompatibility between exact
-  ratio `3` and exact ratio `4` chains from `Anthro.SocialStructure.LayerRatios`.
+  ratio-`3` and exact ratio-`4` chains on one population `N > 1` from
+  `Anthro.SocialStructure.LayerRatios` (a statement about exact integer chains, not about
+  approximate empirical estimates such as Hamilton et al.'s branching ratio near `4`).
 * `golden_cumulative_ratio_three` & `empirical_nonmonotone_step_witness` (ILLUSTRATION):
-  exact rational values verified against `rust/social-brain`.
+  exact rational values verified against `rust/social-brain`, including the two rounded summary
+  ratios `132.5 / 42.6 < 566.6 / 132.5` from Zhou et al. (2005).
 -/
 
 namespace Unification.Anthro.SocialBrain.LayerAudit
@@ -84,11 +87,11 @@ theorem cumulative_ratio_never_constant {B τ₀ r : ℝ} (hτ : 0 < τ₀) (hr 
       circle B τ₀ r (k₂ + 1) / circle B τ₀ r k₂ :=
   (cumulative_ratio_strictAnti hτ hr hB).injective.ne hne
 
-/-- PROVED. **Empirical monotonicity obstruction.** If a sequence of empirical cumulative ratios
+/-- PROVED. **Monotonicity obstruction for exact geometric-increment layers.** If a sequence
 `R : ℕ → ℝ` has any non-decreasing step `R k ≤ R (k + 1)`, then no parameter tuple `(B, τ₀, r)`
 with `B > 0`, `τ₀ > 0`, `r > 1` of the geometric-increment per-layer time-budget model can
-match `R` at steps `k` and `k + 1`. -/
-theorem nonmonotone_empirical_refutes_geometric_layers {R : ℕ → ℝ} {k : ℕ}
+match `R` exactly at steps `k` and `k + 1`. -/
+theorem nondecreasing_step_blocks_geometric_layers {R : ℕ → ℝ} {k : ℕ}
     (hstep : R k ≤ R (k + 1)) :
     ¬ ∃ (B τ₀ r : ℝ), 0 < B ∧ 0 < τ₀ ∧ 1 < r ∧
         circle B τ₀ r (k + 1) / circle B τ₀ r k = R k ∧
@@ -128,10 +131,10 @@ theorem golden_cumulative_ratio_three {B τ₀ : ℝ} (hτ : 0 < τ₀) (hB : 0 
   · rw [cumulative_ratio hτ hr hB 3]; norm_num
   · rw [cumulative_ratio hτ hr hB 4]; norm_num
 
-/-- ILLUSTRATION (application of `nonmonotone_empirical_refutes_geometric_layers` to the
-published Zhou et al. 2005 mean circle series `S_3 = 42.6`, `S_4 = 132.5`, `S_5 = 566.6`).
-Because `566.6 / 132.5 > 132.5 / 42.6`, no geometric-increment time-budget model reproduces
-these cumulative ratios. -/
+/-- ILLUSTRATION (application of `nondecreasing_step_blocks_geometric_layers` to two rounded
+published summary-mean ratios from Zhou et al. 2005: `S_4 / S_3 = 132.5 / 42.6` and
+`S_5 / S_4 = 566.6 / 132.5`). Because `132.5 / 42.6 < 566.6 / 132.5`, those two rounded summary
+means are inconsistent with an exact geometric-increment time-budget fit. -/
 theorem empirical_nonmonotone_step_witness :
     (132.5 : ℝ) / 42.6 < 566.6 / 132.5 ∧
       ¬ ∃ (B τ₀ r : ℝ), 0 < B ∧ 0 < τ₀ ∧ 1 < r ∧
@@ -141,7 +144,7 @@ theorem empirical_nonmonotone_step_witness :
   refine ⟨hlt, ?_⟩
   let R : ℕ → ℝ := fun k => if k = 3 then 132.5 / 42.6 else 566.6 / 132.5
   have hstep : R 3 ≤ R 4 := by simp [R]; exact hlt.le
-  have hno := nonmonotone_empirical_refutes_geometric_layers (R := R) (k := 3) hstep
+  have hno := nondecreasing_step_blocks_geometric_layers (R := R) (k := 3) hstep
   simpa [R] using hno
 
 end

@@ -26,18 +26,19 @@ Sociobiology* 41:291–309; Chapais 2008, *Primeval Kinship*; Chapais 2011, *Sci
 
 1. **Schedule sensitivity in bachelor-threat aggregation** (`constant_risk_no_aggregation`,
    `coalition_vs_dilution_divergence`): the band-formation inequality `c k < V ρ` depends on
-   the `ρ / k` dilution premise (Model A). Under a non-diluted constant risk schedule `r k = ρ`,
-   aggregation never beats solitude for any `k ≥ 2` and `c > 0`. Moreover, Model A
+   the `ρ / k` dilution premise (Model A). Under any constant takeover-risk schedule `r n = ρ`
+   inside `BachelorThreat.aggregation_gain_iff_general`, aggregation never beats solitude
+   (`k = 1`) for any `k ≥ 2` and `c > 0`. Moreover, Model A
    (`optSize (V ρ / c)`) and Model B (`kmin E e`) make structurally divergent predictions:
    holding bachelor strength `(E, e)` fixed so Model B's optimum stays pinned at `kmin E e`,
    raising unit value `V` pushes Model A's optimum past `kmin E e + M` for every `M : ℕ`.
 2. **Sexual conflict over band formation** (`band_size_sexual_conflict`): in `Infanticide` +
    `BachelorThreat`, whenever `V * ρ < c * k` and `cf * k < W * ι * ρ` (`k ≥ 2`), the female
    strictly prefers a band of `k` to solitude while the leader male strictly prefers solitude to
-   the band of `k`. No single "group-optimal band size" exists when `V / c ≠ W * ι / cf`.
+   the band of `k`.
 3. **Sign indeterminacy of seasonality** (`seasonality_sign_indeterminate`): inside
    `Aggregation.bandCost`, increasing seasonality `σ = 0 → σ' = 1` strictly increases the
-   optimal band size (`1 → 3`) under one positive parameter tuple and strictly decreases it
+   optimal band size (`1 → 3`) under one nonnegative parameter tuple and strictly decreases it
    (`3 → 1`) under another. Comparative climate–group-size slopes cannot test the model without
    measuring huddling benefit `h` and scarcity cost `m` separately.
 4. **Unobserved-cost boundary sensitivity in the socioecological classification**
@@ -60,15 +61,17 @@ open Anthro.Power.ReverseDominance
 
 noncomputable section
 
-/-- PROVED. Without takeover-risk dilution (`r k = ρ` constant), aggregating into a band of
-`k ≥ 2` units never improves a leader's payoff when feeding competition `c > 0`. -/
-theorem constant_risk_no_aggregation {V ρ c : ℝ} (hc : 0 < c) {k : ℕ} (hk : 2 ≤ k) :
-    ¬ (V * (1 - ρ) < V * (1 - ρ) - c * ((k : ℝ) - 1)) := by
+/-- PROVED. Under any constant takeover-risk schedule (`∀ n, r n = ρ`) in
+`BachelorThreat.aggregation_gain_iff_general`, aggregating into a band of `k ≥ 2` units never
+improves a leader's payoff over solitude (`k = 1`) when feeding competition `c > 0`. -/
+theorem constant_risk_no_aggregation {V ρ c : ℝ} {r : ℕ → ℝ}
+    (hconst : ∀ n, r n = ρ) (hc : 0 < c) {k : ℕ} (hk : 2 ≤ k) :
+    ¬ (V * (1 - r 1) < V * (1 - r k) - c * ((k : ℝ) - 1)) := by
+  rw [aggregation_gain_iff_general, hconst 1, hconst k, sub_self, mul_zero]
   have hk1 : (0 : ℝ) < (k : ℝ) - 1 := by
     have : (2 : ℝ) ≤ k := by exact_mod_cast hk
     linarith
-  have hpos : 0 < c * ((k : ℝ) - 1) := mul_pos hc hk1
-  linarith
+  linarith [mul_pos hc hk1]
 
 /-- PROVED. **Model A vs. Model B divergence in bachelor-threat aggregation.**
 Fix any bachelor group strength `E ≥ 0`, leader strength `e > 0`, takeover rate `ρ > 0`,
@@ -166,12 +169,16 @@ lemma optSize_eq_of_bracket {R : ℝ} {k : ℕ} (hk : 1 ≤ k)
 
 /-- PROVED. **Sign indeterminacy of seasonality in `Anthro.Multilevel.Aggregation`.**
 Within the exact same seasonal-aggregation model (`bandCost`), increasing seasonality from
-`σ = 0` to `σ' = 1` strictly **increases** the optimal band size (`1 → 3`) under positive
+`σ = 0` to `σ' = 1` strictly **increases** the optimal band size (`1 → 3`) under nonnegative
 parameters `(P = 1, h = 11, c₀ = 1, m = 0)` and strictly **decreases** the optimal band size
-(`3 → 1`) under positive parameters `(P = 12, h = 0, c₀ = 1, m = 11)`. -/
+(`3 → 1`) under nonnegative parameters `(P = 12, h = 0, c₀ = 1, m = 11)`. -/
 theorem seasonality_sign_indeterminate :
-    (optSize ((1 + 0 * 11 : ℝ) / (1 + 0 * 0)) < optSize ((1 + 1 * 11 : ℝ) / (1 + 1 * 0))) ∧
-      (optSize ((12 + 1 * 0 : ℝ) / (1 + 1 * 11)) < optSize ((12 + 0 * 0 : ℝ) / (1 + 0 * 11))) := by
+    optSize ((1 + 0 * 11 : ℝ) / (1 + 0 * 0)) = 1 ∧
+      optSize ((1 + 1 * 11 : ℝ) / (1 + 1 * 0)) = 3 ∧
+      optSize ((1 + 0 * 11 : ℝ) / (1 + 0 * 0)) < optSize ((1 + 1 * 11 : ℝ) / (1 + 1 * 0)) ∧
+      optSize ((12 + 0 * 0 : ℝ) / (1 + 0 * 11)) = 3 ∧
+      optSize ((12 + 1 * 0 : ℝ) / (1 + 1 * 11)) = 1 ∧
+      optSize ((12 + 1 * 0 : ℝ) / (1 + 1 * 11)) < optSize ((12 + 0 * 0 : ℝ) / (1 + 0 * 11)) := by
   have h1 : optSize (1 : ℝ) = 1 := optSize_eq_of_bracket (by omega) (by norm_num) (by norm_num)
   have h3 : optSize (12 : ℝ) = 3 := optSize_eq_of_bracket (by omega) (by norm_num) (by norm_num)
   have hA0 : ((1 + 0 * 11 : ℝ) / (1 + 0 * 0)) = 1 := by norm_num
@@ -179,7 +186,7 @@ theorem seasonality_sign_indeterminate :
   have hB0 : ((12 + 0 * 0 : ℝ) / (1 + 0 * 11)) = 12 := by norm_num
   have hB1 : ((12 + 1 * 0 : ℝ) / (1 + 1 * 11)) = 1 := by norm_num
   rw [hA0, hA1, hB0, hB1, h1, h3]
-  omega
+  exact ⟨rfl, rfl, by omega, rfl, rfl, by omega⟩
 
 /-- PROVED. **Unobserved fighting-cost sensitivity in the socioecological classification.**
 For any group size `n > 0`, patch size `s` with `0 < s < n`, and patch quality `q > 0`, there
