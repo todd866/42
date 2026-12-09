@@ -20,8 +20,8 @@ Parents with income `I > 0` choose a number of children `n > 0` and a quality pe
 `q > 0` (spending on each child's health, schooling, inheritance). Each child costs `p > 0`
 plus `c > 0` per unit of quality, so the budget is `n (p + q c) = I`. The shadow price of an
 extra child, `p + q c`, rises with quality: this interaction is Becker and Lewis's point.
-Preferences are `α log n + β log q` with `0 < β < α`; the ratio `β / α` is the weight on, or
-return to, child quality. Substituting the budget, parents maximise over `q > 0`
+Preferences are `α log n + β log q` with `0 < β < α`; the ratio `β / α` is the preference
+weight on child quality. Substituting the budget, parents maximise over `q > 0`
 
   `U q = α log (I / (p + q c)) + β log q`.
 

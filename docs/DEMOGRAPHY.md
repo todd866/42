@@ -38,12 +38,13 @@ of interchangeable partners on each side, with transfers. Every theorem below is
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `Market`, `Market.Sm`, `Market.Sf`, `Stable` | Market data, surpluses, stability of a payment | DEFINITION | Becker 1991, *A Treatise on the Family*, ch. 3–4 [verify] |
-| `stable_of_scarce_women` | `S < D`: the stable payment is exactly `S_m` (bridewealth; the bride's side takes the groom's side's whole surplus) | CONDITIONAL | Becker 1991 [verify] |
-| `stable_of_scarce_positions` | `D < S`: the stable payment is exactly `−S_f` (dowry) | CONDITIONAL | Gaulin & Boster 1990, *Dowry as female competition*, Am. Anthropol. 92, 994–1005 [verify] |
-| `stable_of_balanced` | `D = S`: the stable payments are exactly `[−S_f, S_m]`; the market does not fix the sign | CONDITIONAL | — |
+| `stable_of_scarce_women` | `S < D`, `0 < S_m`, `0 < S_f`: the stable payment is exactly `S_m` (bridewealth; the bride's side takes the groom's side's whole surplus) | CONDITIONAL | Becker 1991 [verify] |
+| `stable_of_scarce_positions` | `D < S`, `0 < S_m`, `0 < S_f`: the stable payment is exactly `−S_f` (dowry) | CONDITIONAL | Gaulin & Boster 1990, *Dowry as female competition*, Am. Anthropol. 92, 994–1005 [verify] |
+| `stable_of_balanced` | `D = S`: the stable payments are exactly `[−S_f, S_m]` | CONDITIONAL | — |
+| `balanced_sign_free` | `D = S`, `0 < S_m`, `0 < S_f`: some stable payment is positive and some is negative, so the market does not fix the sign | CONDITIONAL | — |
 | `bridewealth_iff` | Some payment is stable and every stable payment is bridewealth iff `S < D` | CONDITIONAL | Gaulin & Boster 1990 [verify] |
 | `dowry_iff` | Some payment is stable and every stable payment is dowry iff `D < S` | CONDITIONAL | Gaulin & Boster 1990 [verify] |
-| `polygyny_bridewealth` | Each man may take `w` wives and `N_f < w N_m`: every stable payment is bridewealth | CONDITIONAL | Gaulin & Boster 1990 [verify] |
+| `polygyny_bridewealth` | `D = w N_m` (each man may take `w` wives) and `S < D`, with `0 < S_m` and `0 < S_f`: every stable payment is positive | CONDITIONAL | Gaulin & Boster 1990 [verify] |
 
 "Scarce in effective value" is captured by counting within the relevant market: positions
 `D` (which polygyny multiplies) against women `S`. Not modelled: differences in quality within
@@ -60,7 +61,7 @@ above it. Which side of the inequality a society falls on is an empirical questi
 
 Model (DEFINITION): income `I > 0`; number of children `n > 0`, quality per child `q > 0`; each
 child costs `p > 0` plus `c > 0` per unit of quality, so `n (p + q c) = I`. Preferences
-`α log n + β log q` with `0 < β < α`; `β/α` is the weight on, or return to, quality. With the
+`α log n + β log q` with `0 < β < α`; `β/α` is the preference weight on quality. With the
 budget substituted, `U q = α log (I/(p + q c)) + β log q`.
 
 | Declaration | Statement in words | Label | Source |
@@ -69,8 +70,8 @@ budget substituted, `U q = α log (I/(p + q c)) + β log q`.
 | `qq_optimum` | `q* > 0` maximises `U` over all `q > 0` (proof by Jensen's inequality for `log`) | PROVED | — |
 | `qq_budget` | `n* (p + q* c) = I` | PROVED | — |
 | `nstar_deriv` | Exactly, `n*(β₂) − n*(β₁) = −(I/(α p)) (β₂ − β₁)` | PROVED | — |
-| `nstar_strictAnti` | The optimal number of children strictly falls as the weight on quality rises | PROVED | Becker & Lewis 1973 [verify] |
-| `qstar_strictMono` | Optimal quality strictly rises with the weight on quality | PROVED | Becker & Lewis 1973 [verify] |
+| `nstar_strictAnti` | The optimal number of children strictly falls as the weight on quality rises | PROVED | — |
+| `qstar_strictMono` | Optimal quality strictly rises with the weight on quality | PROVED | — |
 
 Uniqueness of the maximiser is not proved. With log preferences `n*` does not depend on the
 price of quality `c`; that is an artefact of the functional form. The quantity effect here
@@ -123,10 +124,10 @@ flattens the measured dimension, which is not shown to flatten the others.
 | `GroomFeasible`, `sessions`, `BroadcastFeasible`, `capacity` | `N τ ≤ T`; `⌈N/k⌉`; `⌈N/k⌉ τ ≤ T`; `T/τ` | DEFINITION | Dunbar 1993, Behav. Brain Sci. 16, 681–735 [verify] |
 | `groom_feasible_iff` | `N` ties feasible one-to-one iff `N ≤ ⌊T/τ⌋` | PROVED | — |
 | `groom_capacity` | The one-to-one maximum is exactly `⌊T/τ⌋` | PROVED | — |
-| `capacity_linear` | Real capacity `T/τ` is linear in social time | PROVED | — |
+| `capacity_linear` | Real capacity `T/τ` is linear in social time (definitional) | ILLUSTRATION | — |
 | `broadcast_feasible_iff` | With broadcast to `k`, `N` ties feasible iff `N ≤ k ⌊T/τ⌋` | PROVED | — |
 | `broadcast_capacity` | The broadcast maximum is exactly `k` times the one-to-one maximum | PROVED | — |
-| `broadcast_one` | `k = 1` is one-to-one servicing | PROVED | — |
+| `broadcast_one` | `k = 1` is one-to-one servicing (definitional) | ILLUSTRATION | — |
 
 Not modelled: hierarchy, shared codes, ties needing different servicing times, cognitive
 limits on the number of ties tracked, and listeners who are not all ties of the speaker.
@@ -143,11 +144,11 @@ does not fix `k`, and it does not show that human group size was ever limited th
 
 | Module | Theorems/lemmas | Definitions |
 |---|---:|---:|
-| `MarriagePayments` | 6 | 4 |
+| `MarriagePayments` | 7 | 4 |
 | `QuantityQuality` | 6 | 3 |
 | `TimeBudget` | 7 | 4 |
 
-Labels on the rows of this document: CONDITIONAL 6, PROVED 11, DEFINITION 3, plus one NAMED
+Labels on the rows of this document: CONDITIONAL 7, PROVED 9, ILLUSTRATION 2, DEFINITION 3, plus one NAMED
 PREMISE and three THESIS statements in prose. No row is labelled BRIDGE: these are stylised
 models, not textbook theorems re-proved. Helper lemmas not listed: `log_jensen`,
 `sessions_le_iff`.

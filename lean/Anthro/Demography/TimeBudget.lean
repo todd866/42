@@ -26,7 +26,7 @@ session of length `τ > 0` per period.
 
 * `groom_feasible_iff` / `groom_capacity` (PROVED): `N` ties are feasible one-to-one iff
   `N ≤ ⌊T / τ⌋`; the maximum is exactly `⌊T / τ⌋`.
-* `capacity_linear` (PROVED): the real capacity `T / τ` is linear in social time.
+* `capacity_linear` (ILLUSTRATION): the real capacity `T / τ` is linear in social time.
 * `broadcast_feasible_iff` / `broadcast_capacity` (PROVED): with broadcast to `k`, `N` ties are
   feasible iff `N ≤ k ⌊T / τ⌋`; the maximum is exactly `k` times the one-to-one maximum.
 
@@ -63,7 +63,7 @@ theorem groom_capacity {T τ : ℝ} (hT : 0 ≤ T) (hτ : 0 < τ) :
     IsGreatest {N : ℕ | GroomFeasible T τ N} ⌊T / τ⌋₊ :=
   ⟨(groom_feasible_iff hT hτ _).mpr le_rfl, fun _ hN => (groom_feasible_iff hT hτ _).mp hN⟩
 
-/-- PROVED. Real capacity is linear in social time. -/
+/-- ILLUSTRATION (definitional). Real capacity is linear in social time. -/
 theorem capacity_linear (a b T₁ T₂ τ : ℝ) :
     capacity (a * T₁ + b * T₂) τ = a * capacity T₁ τ + b * capacity T₂ τ := by
   unfold capacity; ring
@@ -86,7 +86,7 @@ theorem broadcast_capacity {T τ : ℝ} (hT : 0 ≤ T) (hτ : 0 < τ) {k : ℕ} 
   ⟨(broadcast_feasible_iff hT hτ hk _).mpr le_rfl,
     fun _ hN => (broadcast_feasible_iff hT hτ hk _).mp hN⟩
 
-/-- PROVED. One-to-one servicing is the case `k = 1`. -/
+/-- ILLUSTRATION (definitional). One-to-one servicing is the case `k = 1`. -/
 theorem broadcast_one (T τ : ℝ) (N : ℕ) : BroadcastFeasible T τ 1 N ↔ GroomFeasible T τ N := by
   unfold BroadcastFeasible GroomFeasible sessions
   simp
