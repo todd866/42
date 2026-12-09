@@ -29,13 +29,14 @@ people switch norms by payoff-biased imitation at rate `k`:
 `x' = x + k x (1 - x) (b x - b (1 - x)) = x + (k b) x (1 - x)(2x - 1)`. This is the conformist
 recursion of `Anthro.Behaviour.Conformist` with strength `D = k b`.
 
-## Main results (PROVED)
+## Main results (PROVED unless marked)
 
-* `marker_favoured_iff`: displaying the marker pays strictly more iff `b (x - p₀) > c`: the gain
-  from better norm matching exceeds the cost of the marker.
+* `marker_favoured_iff` (ILLUSTRATION, a rearrangement): displaying the marker pays strictly
+  more iff `b (x - p₀) > c`: the gain from better norm matching exceeds the cost of the marker.
 * `uncorrelated_never`: a marker with no association beyond chance (`x ≤ p₀`) is never
   favoured when it has a cost.
-* `assortment_step`: the association dynamics are the conformist recursion with `D = k b`.
+* `assortment_step` (ILLUSTRATION, algebra): the association dynamics are the conformist
+  recursion with `D = k b`.
 * `association_reinforces`: for `0 < k b ≤ 1`, an association above one half rises monotonically
   to `1`; one below one half falls to `0` (it becomes an association with the other norm).
 * `eventually_favoured`: if `b (1 - p₀) > c` and the association starts above one half, the
@@ -54,7 +55,8 @@ def withMarker (b c x : ℝ) : ℝ := b * x - c
 /-- DEFINITION. Payoff without the marker. -/
 def withoutMarker (b p₀ : ℝ) : ℝ := b * p₀
 
-/-- PROVED. The marker pays strictly more iff `b (x - p₀) > c`. -/
+/-- ILLUSTRATION (rearrangement of the payoffs). The marker pays strictly more iff
+`b (x - p₀) > c`. -/
 theorem marker_favoured_iff (b c x p₀ : ℝ) :
     withoutMarker b p₀ < withMarker b c x ↔ c < b * (x - p₀) := by
   unfold withMarker withoutMarker; constructor <;> intro h <;> linarith
@@ -70,7 +72,8 @@ theorem uncorrelated_never {b c x p₀ : ℝ} (hb : 0 ≤ b) (hc : 0 < c) (hx : 
 /-- DEFINITION. One generation of payoff-biased norm switching among marker bearers. -/
 def assort (k b x : ℝ) : ℝ := x + k * x * (1 - x) * (b * x - b * (1 - x))
 
-/-- PROVED. The association dynamics are the conformist recursion with strength `k b`. -/
+/-- ILLUSTRATION (algebra). The association dynamics are the conformist recursion with
+strength `k b`. -/
 theorem assortment_step (k b x : ℝ) : assort k b x = conform (k * b) x := by
   unfold assort conform; ring
 

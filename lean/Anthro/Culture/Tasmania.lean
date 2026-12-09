@@ -62,7 +62,7 @@ theorem gumbel_max_cdf {β : ℝ} (hβ : 0 < β) {N : ℕ} (hN : 1 ≤ N) (μ x 
   rw [e, exp_add, exp_log hN']
   ring
 
-/-- DEFINITION, recording the NAMED PREMISE that the mean of `Gumbel(μ, β)` is `μ + β γ`. -/
+/-- NAMED PREMISE, recorded as a definition: the mean of `Gumbel(μ, β)` is `μ + β γ`. -/
 def gumbelMean (μ β : ℝ) : ℝ := μ + β * eulerMascheroniConstant
 
 /-- DEFINITION. Expected change in the top skill: the mean of the new maximum,

@@ -28,10 +28,10 @@ component is retained into the next generation with probability
 repertoire follows `x_{t+1} = (ρ(n) + λ) x_t` with building rate `λ ∈ (0, 1)`, below any upper
 limit on the repertoire.
 
-## Main results (PROVED)
+## Main results (PROVED unless marked)
 
-* `stationary_fixed`, `stationary_eq`: Model A's stationary holding probability is
-  `p* = μ/(1 - ρ + μ)`; with `n` teachers the stationary expected repertoire is
+* `stationary_fixed`; `stationary_eq` (ILLUSTRATION, algebra): Model A's stationary holding
+  probability is `p* = μ/(1 - ρ + μ)`; with `n` teachers the stationary expected repertoire is
   `K μ / (μ + (1 - s)^n)`.
 * `holding_tendsto`: from any start, `p_t → p*` when `|ρ - μ| < 1`.
 * `retention_strictMono`, `repertoire_strictMono`: retention and the stationary repertoire rise
@@ -39,7 +39,7 @@ limit on the repertoire.
 * `no_invention_collapse`: in Model A without re-invention (`μ = 0`) and `ρ < 1`, the
   repertoire tends to `0` for any number of teachers. Re-invention alone keeps Model A off 0.
 * `cumulative_collapse_iff`: in Model B, a positive repertoire tends to `0` iff
-  `ρ(n) + λ < 1`, iff `λ < (1 - s)^n` (`threshold_iff`), iff `n < log λ / log (1 - s)`
+  `ρ(n) + λ < 1`, iff `λ < (1 - s)^n` (`threshold_iff`, ILLUSTRATION), iff `n < log λ / log (1 - s)`
   (`threshold_n_iff`). `cumulative_grows`: if `ρ(n) + λ > 1` it grows without bound.
 -/
 
@@ -69,7 +69,8 @@ theorem stationary_fixed {ρ μ : ℝ} (h : 1 - ρ + μ ≠ 0) : stepA ρ μ (ps
   field_simp
   ring
 
-/-- PROVED. With `n` teachers the stationary expected repertoire is `K μ / (μ + (1 - s)^n)`. -/
+/-- ILLUSTRATION (algebra). With `n` teachers the stationary expected repertoire is
+`K μ / (μ + (1 - s)^n)`. -/
 theorem stationary_eq (K s μ : ℝ) (n : ℕ) :
     K * pstar (retention s n) μ = K * μ / (μ + (1 - s) ^ n) := by
   unfold pstar retention
@@ -151,7 +152,8 @@ theorem cumulative_grows {a x₀ : ℝ} (ha : 1 < a) (hx : 0 < x₀) :
   unfold trajB
   exact (tendsto_pow_atTop_atTop_of_one_lt ha).atTop_mul_const hx
 
-/-- PROVED. The threshold in terms of teaching: `ρ(n) + λ < 1` iff `λ < (1 - s)^n`. -/
+/-- ILLUSTRATION (rearrangement). The threshold in terms of teaching: `ρ(n) + λ < 1` iff
+`λ < (1 - s)^n`. -/
 theorem threshold_iff (s l : ℝ) (n : ℕ) : retention s n + l < 1 ↔ l < (1 - s) ^ n := by
   unfold retention; constructor <;> intro h <;> linarith
 

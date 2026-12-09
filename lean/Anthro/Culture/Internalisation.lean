@@ -29,7 +29,7 @@ iff `G - h ≤ (μ - ε) s` (`Comply`). The regime is workable iff it deters and
 taking part: `Comply` and `ε s ≤ B` (`Workable`). With `h = 0` these are the external-only
 conditions.
 
-## Main results (PROVED)
+## Main results (PROVED unless marked)
 
 * `internal_alone`: if `h ≥ G`, the rule is kept with no sanction at all, at any monitoring.
 * `min_monitoring_iff`: with sanction `s > 0`, the rule is kept iff `μ ≥ ε + (G - h)/s`.
