@@ -22,7 +22,8 @@ Model: a draw assigns every player a best reply to every profile of the others, 
 equally likely. This is what i.i.d. continuous payoffs induce (unique, uniform, independent
 best replies). Section 4 proves the uniformity for each best reply; section 8 proves, for two
 players, that the whole draw is uniform (independent across profiles and players) and that the
-expected count is `1` from the payoffs directly. The `n`-player count still rests on the model.
+expected count is `1` from the payoffs directly; section 11 does the same for any finite number
+of players, so the model is derived, not assumed.
 Section 5 proves the `1/e` limit for the probability of
 no pure equilibrium.
 
@@ -91,7 +92,8 @@ large enough to make `a_c` the strict best reply.
 ## 4. Uniform best replies from i.i.d. continuous payoffs (`Signalling.Games.ArgmaxUniform`)
 
 Closes the first gap in section 1, for a single player and a single profile of the others.
-Independence across profiles and players, for two players, is in section 8.
+Independence across profiles and players is in section 8 (two players) and section 11 (any
+finite number).
 
 | Declaration | Statement in words | Label |
 |---|---|---|
@@ -228,3 +230,142 @@ coordination by `1/N`: a shared pure strategy gives `1` (`same_strategy_countere
 | `code_value` | If the code has exactly one focal action, some invariant strategy self-coordinates with probability `1`; with the constant labelling, every invariant strategy coordinates with any strategy at `1/N`. | PROVED |
 | `same_strategy_counterexample` | Without invariance, both picking action `0` coordinates with probability `1 > 1/N`. | ILLUSTRATION |
 | (reading) | Codes are what make selection possible in high-dimensional games; the payoffs alone leave the actions interchangeable. | THESIS |
+
+## 11. Any number of players, from i.i.d. payoffs (`Signalling.Games.ManyPlayerReplies`)
+
+Finitely many players, player `k` with `n k ≥ 1` actions; for every player and every profile of
+the others, the payoffs to that player's actions are entries i.i.d. from a law with no point
+masses.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Act`, `Payoffs`, `law`, `DrawSet`, `IsPureNE`, `NESet`, `numPureNE` | Actions; payoff vectors; the i.i.d. product law; the event that the strict best replies equal a draw; pure Nash equilibrium (weak inequalities); its event; the number of them. | DEFINITION |
+| `law_eval`, `measurableSet_NESet` | Marginal of one payoff vector; measurability. | PROVED |
+| `draw_prob_prod` | Each best-reply draw `F` has probability `∏ₖ ∏ₒ 1/n k`. | BRIDGE |
+| `draw_prob` | `|BR|` times that probability is `1`: the draw is uniform, the model of section 1. | BRIDGE |
+| `draw_indep` | That probability is the product of the single best-reply probabilities over players and profiles. | BRIDGE |
+| `ne_prob` | Each profile is a pure Nash equilibrium with probability exactly `∏ₖ 1/n k`. | BRIDGE |
+| `expected_numPureNE` | The expected number of pure Nash equilibria is exactly `1`. | BRIDGE |
+| `isPureNE_iff_isNE`, `numPureNE_eq` | When the strict best replies are a draw `F`, the payoff game's pure equilibria are exactly `F`'s (`RandomGames.IsNE`), and the counts agree. | PROVED |
+| `measurableSet_drawSet`, `drawSet_disjoint`, `ae_mem_drawSet` | Draw events are measurable, disjoint, and cover almost every payoff. | PROVED |
+| `expected_eq_model` | The expected count equals the model average `(Σ_F numNE F)/|BR|`. | PROVED |
+| `expected_one_via_model` | With the sum identity `RandomGames.expected_one` (`Σ_F numNE F = |BR|`), the expected count is `1`, now derived from the payoffs. | BRIDGE |
+
+## 12. The reach of a code (`Signalling.Games.CodeReach`)
+
+A code partitions the `N` actions into labelled classes of sizes `s₁, …, s_k`; strategies are
+invariant under code-preserving relabellings (section 10). The best two such individuals can
+do is to pick uniformly within a smallest class (the rarity rule of variable-frame theory:
+M. Bacharach (1993); M. C. W. Janssen, Theory and Decision 50 (2001), 119–148 [verify]). The
+model assumes the labels are shared, not only the partition. Remark, not proved here: with only
+the partition shared, classes of equal size would be interchangeable too (two singleton classes
+would give `1/2`, not `1`).
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `uniformOn`, `Reachable` | Uniform over one class; coordination probabilities reachable by two invariant strategies. | DEFINITION |
+| `cls_pos`, `uniformOn_invariant`, `uniformOn_dist`, `coord_uniformOn`, `exists_min_class` | Classes are nonempty; uniform over a class is an invariant strategy matching with itself with probability `1/s`; a smallest class exists. | PROVED |
+| `max_coord` | The largest reachable coordination probability is exactly `1/min sᵢ`. | BRIDGE |
+| `max_coord_no_code` | With no code it is `1/N`, the fraction counted in `Coordination.coordination_prob`. | PROVED |
+| `focal_iff_cls`, `max_coord_singleton` | An action is focal (section 10) iff its class is a singleton; then the value is `1`. | PROVED |
+| `refine_cls_le`, `refine_value` | Refining a code never enlarges a class, so never lowers the value. | PROVED |
+| (reading) | A code's value is how finely it resolves the actions; its reach is its finest class. | THESIS |
+
+## 13. Selection with many actions (`Signalling.Games.MultiSelection`)
+
+Symmetric `N`-action game, payoff `U i j` for playing `i` against `j`; a coordination game when
+every matched profile is a strict equilibrium. `(i, i)` risk-dominates `(j, j)` when it does in
+the `2 × 2` game on `{i, j}`; the multi-action selection is an action that risk-dominates every
+other.
+
+The probability that payoff dominance and pairwise risk
+dominance coincide, with all payoffs i.i.d., has no law-free value: at `N = 3` simulation gives
+`0.39` (uniform) and `0.48` (normal), both symmetric laws. Simulation (seed 2; 20 000 games per
+point for uniform and normal, 5 000 for exponential and Pareto; conditioned on a coordination
+game) gives for `N = 2, 3, 5, 10, 20`: uniform `0.67, 0.39, 0.11, 0.003, 0.000`, normal
+`0.67, 0.48, 0.28, 0.10, 0.02`; for `N = 3, 5, 10, 20, 40`: exponential
+`0.73, 0.62, 0.50, 0.41, 0.35`, Pareto with index `1/2` `0.95, 0.97, 0.98, 0.996, 0.999`. So it
+falls in simulation for light tails and rises towards `1` for heavy tails (not formalised). The
+exact theorem below covers the special case in which matched payoffs are equal, so payoffs
+select nothing, and off-diagonal payoffs are i.i.d. below them from a law with no point masses;
+there risk dominance is a uniformly random tournament.
+
+Why the general case is not pinned down exactly here (neither option of the brief was achieved).
+For `N = 3` and uniform payoffs the agreement probability should be a rational number (not
+formalised): the agreement event, given a coordination game, is
+cut out of the unit cube in `ℝ⁹` by linear inequalities among sums of payoffs, so the
+probability is a polytope volume (a sum over which action is payoff dominant and over the
+orderings that fix it). It is not ordinal: risk dominance compares sums, so it cannot be
+reduced to counting orderings as in sections 4 and 9. Computing it needs an exact polytope
+volume in nine dimensions, and proving it in Lean needs iterated integrals over that
+polytope; neither is attempted. `winner_prob_strictAnti` is monotone in `N`, but it holds for
+every law, so it does not settle a tail direction.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `IsCoord`, `RD`, `PayoffDom`, `RDWinner` | Coordination game; pairwise risk dominance (deviation-loss products); strict payoff dominance; risk-dominating every other action. | DEFINITION |
+| `rd_iff_sum`, `rd_asymm` | On a coordination game, risk dominance compares `U i i + U i j` with `U j j + U j i`; it is asymmetric. | PROVED |
+| `rd_two` | For two actions it is `Selection.RiskA`. | PROVED |
+| `cycleGame` | A `3`-action coordination game with matched payoffs `10, 10.1, 10.2`. | DEFINITION |
+| `cycle_example` | In it action `2` is strictly payoff dominant, risk dominance cycles `0 ≻ 1 ≻ 2 ≻ 0`, and no action risk-dominates both others. | ILLUSTRATION |
+| `Pair`, `Omega`, `game`, `Below`, `Box`, `law`, `LawBelow`, `WinnerExists` | Equal matched payoffs `c`, off-diagonal payoffs i.i.d. per unordered pair; the event that a pairwise risk-dominant action exists. | DEFINITION |
+| `game_diag`, `game_lt`, `game_lt_c`, `game_coord`, `rd_game`, `winner_iff_box`, `box_disjoint`, `measurableSet_box`, `card_pairs_with`, `below_ae` | Below `c` the game is a coordination game, risk dominance is `U j i < U i j`, and a winner is a box event; counting and null-set lemmas. | PROVED |
+| `half_lt` | Of two i.i.d. draws with no point masses, each is larger with probability `1/2`. | BRIDGE |
+| `box_prob` | For a law with no point masses, the box of a given action (it wins every pairwise off-diagonal comparison) has probability `(1/2)^(N−1)`. Under `LawBelow` the box is, up to a null set, the event that the action risk-dominates all others (`winner_iff_box`, `below_ae`). | PROVED (cf. Moon 1968) |
+| `winner_prob` | With equal matched payoffs `c` and off-diagonal payoffs i.i.d. below `c` from a law with no point masses, a pairwise risk-dominant action exists with probability exactly `N / 2^(N−1)`. | PROVED (cf. Moon 1968) |
+| `winner_prob_tendsto` | `N / 2^(N−1) → 0`. | PROVED |
+| `winner_prob_strictAnti` | `N / 2^(N−1)` strictly decreases from `N = 2` on. | PROVED |
+| (reading) | The selection problem grows with dimension. Carried here only when payoffs select nothing (equal matched payoffs) and, in simulation, for light-tailed payoff laws; it fails in simulation for heavy-tailed laws. | THESIS |
+
+## 14. Stochastic stability selects risk dominance (`Signalling.Games.StochasticStability`)
+
+Related sources: M. Kandori, G. J. Mailath & R. Rob, Econometrica 61 (1993), 29–56; H. P. Young,
+Econometrica 61 (1993), 57–84. Model: `N` individuals play the symmetric `2 × 2` coordination
+game against the population; each period each mutates (switches action) independently with
+probability `ε`, then all revise simultaneously to the strict best reply. Observed at
+conventions, the process is a two-state chain; its transition probabilities are binomial tail
+sums. A mutant count at which the two actions tie is in neither sum, so it does not tip;
+`NoTie` is not a hypothesis of the limit theorems. The limit is proved directly for this chain,
+so no Freidlin–Wentzell premise is needed. This mutate-then-best-reply chain and its gap
+condition are not claimed to be the theorems of those papers. The selection theorem below
+needs the gap condition, not only strict risk dominance: with `N = 3`, `a − c = 3`, `d − b = 2`, `A` is risk dominant but both resistances
+are `2`, `qBA = qAB`, and the weight of all-`A` is `1/2` for every `0 < ε < 1`.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `ToA`, `ToB`, `NoTie`, `binTerm`, `qBA`, `qAB`, `piA`, `piB`, `resB`, `resA`, `Gap` | Tipping conditions; no tie state; mutation probabilities; transition probabilities between conventions; stationary weights; resistances (least number of mutations that tips each convention); basins differing by a whole individual. | DEFINITION |
+| `stationary_unique` | If `qBA + qAB > 0`, `(πA, πB)` is the unique stationary distribution of the two-state chain. | PROVED |
+| `noTie_dichotomy` | Without ties, at every state exactly one action is the strict best reply. | PROVED |
+| `gap_iff_res` | The gap is exactly `resB < resA`. | PROVED |
+| `gap_riskDominant` | The gap forces `A` to be risk dominant. | PROVED |
+| `toA_N`, `toB_N`, `toA_mono`, `toB_mono`, `toB_imp_toA`, `binTerm_nonneg`, `qBA_ge`, `qAB_le`, `piB_nonneg` | Tipping is monotone in the number of mutants; if `A` is risk dominant, whatever tips all-`A` tips all-`B`; binomial bounds. | PROVED |
+| `res_le` | If `A` is risk dominant, leaving all-`B` needs no more mutations than leaving all-`A`. | PROVED |
+| `res_lt` | Strictly fewer, given the gap. | PROVED |
+| `gap_of_large` | The gap holds once `N((a − c) − (d − b)) > (a − c) + (d − b)`. | PROVED |
+| `piB_le` | If `b < d`, `c < a` and `Gap`, then for `0 < ε ≤ 1/2`, `πB ≤ 4^N ε`. | PROVED |
+| `piB_tendsto`, `piA_tendsto` | If `b < d`, `c < a` and `Gap`, as `ε → 0` the stationary distribution of this chain concentrates on all-`A`. | PROVED (cf. Kandori–Mailath–Rob 1993; Young 1993) |
+| `selects_riskDominant` | If `c < a`, `b < d` and `N((a − c) − (d − b)) > (a − c) + (d − b)` (which makes `A` risk dominant), the weight of all-`A` in this chain tends to `1`. | PROVED (cf. Kandori–Mailath–Rob 1993; Young 1993) |
+| (reading) | Dynamics act as a selection code: where payoffs leave two conventions, the rare-mutation dynamics select the one that is harder to leave. | THESIS |
+
+## 15. Conventions on a cycle (`Signalling.Games.LocalConventions`)
+
+Source: G. Ellison, *Learning, local interaction, and coordination*, Econometrica 61 (1993),
+1047–1071. The lemmas here are deterministic contagion without mutation and are not claimed to
+be that paper's theorems. `N ≥ 3` individuals on a cycle, each playing the
+`2 × 2` coordination game with its two neighbours; simultaneous best-reply revision. With two
+neighbours, if `A` is risk dominant, one neighbour playing `A` already makes `A` the best reply
+(`step_eq`; the converse is not proved). Under simultaneous revision `2` is the smallest
+contiguous block that persists and grows; a single seed reverts itself, and on a cycle of `3`
+the seed at `0` still takes over. The single-seed orbit on longer cycles is not formalised.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `pay`, `step`, `Block` | Payoff against one neighbour; simultaneous best reply (ties keep `B`); a contiguous block playing `A`. | DEFINITION |
+| `step_eq` | If `A` is risk dominant, an individual plays `A` next iff a neighbour plays `A`. | PROVED |
+| `block_spread`, `block_iterate` | If `A` is risk dominant, a block of at least two `A`s grows by one at each end every period. | PROVED (cf. Ellison 1993) |
+| `block_all` | A block of length at least `N` is the whole cycle. | PROVED |
+| `spread_all` | If `A` is risk dominant, from a block of at least two `A`s everyone plays `A` after `N` periods. | PROVED (cf. Ellison 1993) |
+| `allA_fixed` | All-`A` is absorbing. | PROVED |
+| `single_seed_reverts` | A single `A` among `B`s plays `B` next period: `2` is the smallest persisting block. | PROVED |
+| `three_cycle_takeover` | On a cycle of `3`, a single seed at `0` takes over within four periods. | ILLUSTRATION |
+| (reading) | Local contact lets the risk-dominant convention spread from a seed of two, so the selection runs fast on a network. | THESIS |

@@ -6,12 +6,14 @@ Released under MIT license as described in the file LICENSE.
 import Anthro.Badge
 import Anthro.Behaviour
 import Anthro.Codes
+import Anthro.Culture
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Decisions
 import Anthro.Foraging
 import Anthro.LifeHistory
 import Anthro.Commons
+import Anthro.Legibility
 import Anthro.PoliticalEconomy.AuthorityGradient
 import Anthro.PoliticalEconomy.ChannelSaturation
 import Anthro.PoliticalEconomy.DebtCodeLayer
@@ -28,6 +30,7 @@ import Anthro.PoliticalEconomy.Tiers
 import Anthro.PoliticalEconomy.VoluntarySignal
 import Anthro.PoliticalEconomy.WeaponsBadges
 import Anthro.Power
+import Anthro.Property
 import Anthro.Religion
 import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
