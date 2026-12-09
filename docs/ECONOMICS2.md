@@ -62,3 +62,38 @@ Sources: R. B. Myerson and M. A. Satterthwaite (1983), "Efficient mechanisms for
 *Journal of Economic Theory* 29(2), 265–281; T. Matsuo (1989), *Journal of Economic Theory* 49(1),
 189–194 [verify]; K. M. Hagerty and W. P. Rogerson (1987), "Robust trading mechanisms", *Journal of
 Economic Theory* 42(1), 94–107 [verify].
+
+## 3. Revenue equivalence; first-price versus second-price (`FortyTwo.Economics.RevenueEquivalence`)
+
+Setting. Independent private values; each bidder's problem in an auction is summarised by an
+interim mechanism on values in `[lo, hi]`: win probability `Q v`, expected payment `P v`. `IsIC` is
+Bayesian incentive compatibility of truthful reporting. Types form a real interval (not a discrete
+set): with finitely many types the payment is pinned down only within bounds, so equivalence fails.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `util`, `IsIC` | Interim utility; interim incentive compatibility on `[lo, hi]`. | DEFINITION | |
+| `util_sandwich`, `diff_bound`, `eq_zero_of_le_div` | IC sandwiches utility differences between `(v-w)Q w` and `(v-w)Q v`; two IC payment rules with one `Q` differ in utility by at most `(v-w)(Q v - Q w)` between `w ≤ v`. | PROVED (helper) | |
+| `payment_unique` | Two IC interim mechanisms with the same allocation and the same lowest-type payment have the same payment at every value. Proof by telescoping over `N` equal steps; no derivatives or integrals. | BRIDGE | Myerson (1981), Riley and Samuelson (1981) |
+| `expected_revenue_eq` | Hence two auctions with the same interim allocations and lowest-type payments raise the same expected revenue under any value distributions supported on `[lo, hi]`. | BRIDGE | same |
+| `c`, `clamp01`, `winProb` | Bid factor `m/(m+1) = (n-1)/n`; clamp to `[0,1]`; probability that all others bid below `x`. | DEFINITION | |
+| `winProb_measure` | With `m ≥ 1` other bidders, values i.i.d. uniform on `[0,1]` and bids `c m · value`, the product measure of "all bid below `x`" equals `winProb m x`. | PROVED | |
+| `key_ineq`, `winProb_of_mem`, `volume_Iio_inter`, `c_pos` | `(m+1) v y^m - m y^(m+1) ≤ v^(m+1)` (Bernoulli); auxiliary facts. | PROVED (helper) | |
+| `firstPrice_equilibrium` | With `n = m+1 ≥ 2` uniform bidders, if the others bid `(n-1)/n` times their values, no bid beats `(n-1)/n · v` (symmetric Bayes–Nash equilibrium). | BRIDGE | Vickrey (1961) |
+| `alloc`, `payFP`, `paySP`, `revenue` | Interim allocation `v^m`; first-price interim payment; second-price interim payment as `∫₀^v t · m t^(m-1) dt`; expected revenue `(m+1) ∫₀¹ P`. | DEFINITION | |
+| `paySP_eq`, `firstPrice_IC`, `secondPrice_IC` | Closed form of `paySP`; both auctions are IC as interim mechanisms. | PROVED (helper) | |
+| `firstPrice_secondPrice_payments_eq` | Revenue equivalence applied: the two interim payment rules agree on `[0,1]` (derived from `payment_unique`, not computed). | PROVED | |
+| `firstPrice_revenue`, `secondPrice_revenue` | Both expected revenues equal `(n-1)/(n+1)`. | BRIDGE | Vickrey (1961) |
+
+Limits, stated plainly. (1) `payment_unique` is the interim statement; the passage from an
+auction's ex post rules to its interim `Q` and `P` is by definition, not formalised for general
+auctions. (2) In `paySP`, the density `m t^(m-1)` of the highest of `m` uniform values is written
+into the definition, not derived from the product measure (the first-price side does derive its win
+probability from the product measure, in `winProb_measure`). (3) Uniqueness of the first-price
+equilibrium is not proved.
+
+Sources: R. B. Myerson (1981), "Optimal auction design", *Mathematics of Operations Research* 6(1),
+58–73; J. G. Riley and W. F. Samuelson (1981), "Optimal auctions", *American Economic Review* 71(3),
+381–392; W. Vickrey (1961), "Counterspeculation, auctions, and competitive sealed tenders",
+*Journal of Finance* 16(1), 8–37. Prior art: no Lean formalisation of revenue equivalence was
+found [verify]; Mathlib has none.
