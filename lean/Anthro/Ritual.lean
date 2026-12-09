@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Anthro.Ritual.CostlyRitual
+import Anthro.Ritual.CRED
 
 /-!
 # Ritual: the incentive structure of costly practice, credible display and believed monitoring
