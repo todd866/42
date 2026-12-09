@@ -19,12 +19,12 @@ hands the rest back in equal parts. Each household then receives
 
 * `pooled_mean`, `pooled_variance`: with harvests in `L²`, pairwise independent, each of mean
   `μ` and variance `σ²`, the payout has mean `(1-s)·μ` and variance `(1-s)²·σ²/n`.
-  These are PROVED with no distributional assumption beyond those moments.
+  Standard facts re-proved (BRIDGE), with no distributional assumption beyond those moments.
 * Valuation: each household ranks risky incomes by the certainty equivalent
   `mean - (ρ/2)·variance` (`ρ > 0` measures risk aversion). This is exact for constant absolute
   risk aversion with normally distributed income and a second-order approximation for other
   concave utilities; here it is a NAMED PREMISE (`certEquiv`).
-* `redistribution_preferred_iff`: the redistributor is preferred to autarky iff
+* `redistribution_preferred_iff`, `harvest_preferred_iff` (the same, over the harvests): the redistributor is preferred to autarky iff
   `(ρ/2)·σ²·(1 - (1-s)²/n) > s·μ`: the value of the variance removed exceeds the mean income the
   redistributor keeps.
 * `risk_neutral_never`: with `ρ = 0` and `s·μ > 0` it is never preferred: the case rests on
@@ -94,6 +94,19 @@ theorem redistribution_preferred_iff {ρ μ σ2 s : ℝ} {n : ℕ} :
   · have : ρ / 2 * σ2 * (1 - (1 - s) ^ 2 / n) = ρ / 2 * σ2 - ρ / 2 * ((1 - s) ^ 2 * σ2 / n) := by
       ring
     rw [this] at h; linarith
+
+/-- **The same condition, stated over the harvests themselves.** With harvests in `L²`, pairwise
+independent, each of mean `μ` and variance `σ²`, a household's own harvest `X i` has a lower
+certainty equivalent than its payout iff `s·μ < (ρ/2)·σ²·(1 - (1-s)²/n)`. -/
+theorem harvest_preferred_iff {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    [IsProbabilityMeasure P] {n : ℕ} (hn : 0 < n) {ρ s μ σ2 : ℝ} {X : Fin n → Ω → ℝ}
+    (hL2 : ∀ j, MemLp (X j) 2 P) (hind : Pairwise fun i j => IndepFun (X i) (X j) P)
+    (hmean : ∀ j, ∫ ω, X j ω ∂P = μ) (hvar : ∀ j, variance (X j) P = σ2) (i : Fin n) :
+    certEquiv ρ (∫ ω, X i ω ∂P) (variance (X i) P) <
+        certEquiv ρ (∫ ω, payout s X ω ∂P) (variance (payout s X) P) ↔
+      s * μ < ρ / 2 * σ2 * (1 - (1 - s) ^ 2 / n) := by
+  rw [hmean, hvar, pooled_mean hn hL2 hmean, pooled_variance hn hL2 hind hvar]
+  exact redistribution_preferred_iff
 
 /-- **Without concavity, never**: risk-neutral households (`ρ = 0`) never prefer a redistributor
 who keeps a positive share of a positive mean. -/

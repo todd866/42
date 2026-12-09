@@ -19,6 +19,8 @@ those and nothing else; a genealogy decides who counts as kin in a quarrel.
 ## Status legend
 
 * **PROVED**: the Lean statement is the claim in the row, and the statement is new here.
+* **PROVED-WEAKER**: a related exact statement is proved; the row says how it differs from the
+  claim as first posed.
 * **BRIDGE**: a classical result re-proved here, with its source.
 * **CONDITIONAL**: proved under named premises listed in the row.
 * **NAMED PREMISE**: an assumption the model makes and does not derive.
@@ -43,12 +45,14 @@ taken not to move.
 |---|---|---|
 | Income from a recorded coordinate when a fraction `θ` is moved out: `(1-θ)s(1-τ) + θs(1-κ)` | `coordIncome` | DEFINITION |
 | Measured base after the response, base before, revenue `τ·base`, output by coordinate after the response (moved output lands in `j₀`) | `kept`, `measuredBase`, `baseBefore`, `revenue`, `after` | DEFINITION |
+| An unrecorded coordinate is always available to receive moved output (`measuredBase` and `revenue` assume a place to hide exists even if `M` is every coordinate; `recorded_after` takes `j₀ ∉ M` explicitly) | `kept`, `measuredBase` | NAMED PREMISE |
 | **Exact shifting threshold** (`s > 0`): moving everything beats keeping everything iff `τ > κ`; for `τ > κ` every `θ < 1` is strictly worse than `θ = 1`, for `τ < κ` every `θ > 0` is strictly worse than `θ = 0` | `shift_iff` | PROVED |
+| **The response is a best response**: for `s ≥ 0` the fraction `if κ < τ then 1 else 0` maximises `coordIncome` over `θ ∈ [0,1]`; `kept` is the output it leaves in place | `best_response`, `kept_eq_best` | PROVED |
 | **The measured base shrinks** (`s ≥ 0`) | `measuredBase_le` | PROVED |
 | ... strictly iff some recorded coordinate with positive output has `κ i < τ` | `measuredBase_lt_iff` | PROVED |
 | **Total output is unchanged** by the response (an accounting identity: output is moved, not destroyed) | `totalOutput_after` | PROVED |
 | When the moved output lands in an unrecorded coordinate `j₀ ∉ M`, what the register records after the response is exactly the measured base | `recorded_after` | PROVED |
-| **Adding a coordinate `j ∉ M` to the register** (a new survey) raises revenue by exactly `τ·s j` if `κ j ≥ τ` and by nothing if `κ j < τ`; for `τ > 0` revenue rises iff `s j > 0` and `κ j ≥ τ`. The coordinator's phrase "its share exceeds the reallocation margin" is read as: the coordinate carries output, and its producers' margin `κ j - τ` for moving it out again is non-negative | `add_coordinate_revenue` | PROVED |
+| **Adding a coordinate `j ∉ M` to the register** (a new survey) raises revenue by exactly `τ·s j` if `κ j ≥ τ` and by nothing if `κ j < τ`; for `τ > 0` revenue rises iff `s j > 0` and `κ j ≥ τ`. The claim as first posed was "iff the coordinate's share exceeds the reallocation margin"; what holds exactly in this model is a pair of conditions (positive output, and a non-negative margin `κ j - τ` for moving it out again), not a comparison of share with margin | `add_coordinate_revenue` | PROVED-WEAKER |
 | Reading: officials who simplify what they record (fixed surnames, freehold cadastres, standard measures) make activity taxable and also push activity into what the register cannot see; schemes built on the simplified picture fail where the unrecorded coordinates carry the working life of the place | none | THESIS |
 
 So "measured flat" here is a register that shows a shrinking base, while total output is
@@ -76,8 +80,9 @@ outside the shared segment stays out.
 | Uniform tree: `D` generations, `b` children per node; a person is an address of branches | `uniform` | DEFINITION |
 | **Segment sizes**: the level-`k` segment has exactly `b^k` persons (`k ≤ D`) | `card_uniform_group` | PROVED |
 | **A quarrel in the uniform tree**: closest shared ancestor `j+1` generations up gives `b^j` persons on each side, `2·b^j` in all | `uniform_quarrel` | PROVED |
-| **Coalition against an outsider grows with the depth of the shared ancestor**: for `b ≥ 2` and `k < l ≤ D`, the level-`l` segment is strictly larger (`b^k < b^l`) | `uniform_coalition_strictMono` | PROVED |
+| **Coalition grows with the depth of the shared ancestor**: for `b ≥ 2` and `k < l ≤ D`, the level-`l` segment is strictly larger (`b^k < b^l`). Against an opponent whose closest shared ancestor with `x` is `k+1` generations up, `x`'s side is the level-`k` segment (`alliance_card`); against an outsider to the lineage, the apex segment | `uniform_coalition_strictMono` | PROVED |
 | At the apex (`k = D`) the segment is the whole tribe | `uniform_apex` | PROVED |
+| The split hypotheses are satisfiable (`b ≥ 2`, `D ≥ 1`) | `uniform_split_exists` | ILLUSTRATION |
 | Sahlins's reading: the larger the shared ancestry invoked, the larger the force a person can raise against those outside the lineage, so segmentary organisation suits predatory expansion against non-lineage neighbours | none | THESIS |
 
 ## 3. Exit, voice and loyalty (`ExitVoice.lean`)
@@ -101,7 +106,7 @@ member) and `-e` by exit (cost `e`, pre-decline quality recovered elsewhere).
 | **A higher exit cost expands voice**: voice strictly best at `e` stays so at any `e' ≥ e` | `voice_best_mono_exitCost` | PROVED |
 | ... and shrinks exit: exit strictly best at `e' ≥ e` was so at `e` | `exit_best_anti_exitCost` | PROVED |
 | **When voice is ever used** (`0 < π < 1`): some decline makes voice strictly best iff `c < π(e + λ)`; the window is `c/π < δ < (e+λ-c)/(1-π)` | `voice_window_nonempty_iff` | PROVED |
-| **Circumscription closes exit**: if `e ≥ δ - λ`, exit is not strictly best | `circumscribed_no_exit` | PROVED |
+| **Circumscription closes exit**: if `e ≥ δ - λ`, exit is not strictly best (a corollary of the exit region) | `circumscribed_no_exit` | PROVED |
 | ... and with voice futile (`π·δ < c`) and `e > δ - λ`, staying silent is strictly best | `circumscribed_stays` | PROVED |
 | Voice best at exit cost 1; the same member exits at exit cost 0 | `witness` | ILLUSTRATION |
 | Link to Carneiro (1970), "A theory of the origin of the state", *Science* 169(3947):733–738, doi 10.1126/science.169.3947.733 (see `docs/STATES.md`, §2): environmental and social circumscription is a high exit cost `e`. Where protest against the person who takes tribute seldom succeeds (small `π`), high `e` leaves staying and paying as the best option | none | THESIS |
@@ -111,21 +116,22 @@ member) and `-e` by exit (cost `e`, pre-decline quality recovered elsewhere).
 M. D. Sahlins (1963), "Poor man, rich man, big-man, chief: political types in Melanesia and
 Polynesia", *Comparative Studies in Society and History* 5(3):285–303,
 doi 10.1017/S0010417500001729. A central person collects the harvests of `n` households, keeps a
-share `s`, and hands the rest back equally: each household receives `(1-s)(X₁ + ⋯ + Xₙ)/n`. The
-moment computation follows the same pattern as the variance of a sum in
-`Anthro/Commons/MultiplicativeLuck.lean` (pairwise independence, `L²`).
+share `s`, and hands the rest back equally: each household receives `(1-s)(X₁ + ⋯ + Xₙ)/n`.
+Nothing is imported from `Anthro/Commons/`; the variance computation follows the same pattern as
+`log_wealth_variance` in `Anthro/Commons/MultiplicativeLuck.lean`.
 
 | Claim | Declaration | Status |
 |---|---|---|
 | A household's payout under redistribution | `payout` | DEFINITION |
-| **Mean of the payout**: harvests in `L²`, each of mean `μ`, give mean `(1-s)μ` | `pooled_mean` | BRIDGE (linearity of expectation) |
-| **Variance of the payout**: pairwise independent harvests of variance `σ²` give `(1-s)²σ²/n` | `pooled_variance` | BRIDGE (variance of a sum of independent variables) |
+| **Mean of the payout**: harvests in `L²`, each of mean `μ`, give mean `(1-s)μ` | `pooled_mean` | BRIDGE (linearity of expectation, textbook [verify source]) |
+| **Variance of the payout**: pairwise independent harvests of variance `σ²` give `(1-s)²σ²/n` | `pooled_variance` | BRIDGE (Bienaymé formula for the variance of a sum of uncorrelated variables [verify source]) |
 | Households rank incomes by `mean - (ρ/2)·variance` (exact for constant absolute risk aversion with normal incomes; second order otherwise) | `certEquiv` | NAMED PREMISE |
 | Preferred to autarky: the payout's certainty equivalent beats the own harvest's | `Preferred` | DEFINITION |
-| **When a redistributor is worth his share**: preferred iff `s·μ < (ρ/2)·σ²·(1 - (1-s)²/n)`: the value of the variance removed exceeds the mean income kept | `redistribution_preferred_iff` | PROVED |
-| **Without concavity, never**: with `ρ = 0` and `s·μ > 0` he is not preferred | `risk_neutral_never` | PROVED |
-| **Free pooling is always preferred** (`s = 0`, `n ≥ 2`, `ρ > 0`, `σ² > 0`) | `free_pooling_preferred` | PROVED |
-| **The take is capped by the risk premium of autarky**: whatever `n`, a preferred share has `s·μ < (ρ/2)·σ²` | `preferred_share_bound` | PROVED |
+| Preferred, in terms of the moments: `s·μ < (ρ/2)·σ²·(1 - (1-s)²/n)` | `redistribution_preferred_iff` | CONDITIONAL (on `certEquiv`) |
+| **When a redistributor is worth his share, over the harvests themselves**: for harvests in `L²`, pairwise independent, each of mean `μ` and variance `σ²`, a household's own harvest has a lower certainty equivalent than its payout iff `s·μ < (ρ/2)·σ²·(1 - (1-s)²/n)`: the value of the variance removed exceeds the mean income kept | `harvest_preferred_iff` | CONDITIONAL (on `certEquiv`) |
+| **Without concavity, never**: with `ρ = 0` and `s·μ > 0` he is not preferred | `risk_neutral_never` | CONDITIONAL (on `certEquiv`) |
+| **Free pooling is always preferred** (`s = 0`, `n ≥ 2`, `ρ > 0`, `σ² > 0`) | `free_pooling_preferred` | CONDITIONAL (on `certEquiv`) |
+| **The take is capped by the risk premium of autarky**: whatever `n`, a preferred share has `s·μ < (ρ/2)·σ²` | `preferred_share_bound` | CONDITIONAL (on `certEquiv`) |
 | Mean 10, variance 20, `ρ = 1/2`, ten households, share 1/10: preferred | `witness` | ILLUSTRATION |
 | Reading: a big-man's following lasts while what he keeps is less than the insurance he provides; a chief who raises the take past the risk premium loses the households' reason to pool | none | THESIS |
 
@@ -133,4 +139,4 @@ moment computation follows the same pattern as the variance of a sum in
 
 ## Label counts
 
-PROVED 31 · BRIDGE 2 · NAMED PREMISE 1 · DEFINITION 9 · ILLUSTRATION 2 · THESIS 4 (rows, not declarations).
+PROVED 27 · PROVED-WEAKER 1 · BRIDGE 2 · CONDITIONAL 5 · NAMED PREMISE 2 · DEFINITION 9 · ILLUSTRATION 3 · THESIS 4 (rows, not declarations).

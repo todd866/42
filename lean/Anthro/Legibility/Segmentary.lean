@@ -178,6 +178,22 @@ theorem uniform_coalition_strictMono (hb : 2 ≤ b) {k l : ℕ} (hkl : k < l) (h
   rw [card_uniform_group (by omega) x, card_uniform_group hl x]
   exact Nat.pow_lt_pow_right (by omega) hkl
 
+/-- The split hypotheses are satisfiable: with `b ≥ 2` and `D ≥ 1`, two persons can differ at
+level `0` and share their parent. -/
+theorem uniform_split_exists (hb : 2 ≤ b) (hD : 1 ≤ D) :
+    ∃ x y : Fin D → Fin b, (uniform D b).anc 0 x ≠ (uniform D b).anc 0 y ∧
+      (uniform D b).anc 1 x = (uniform D b).anc 1 y := by
+  refine ⟨fun _ => ⟨0, by omega⟩, fun i => if i.val = 0 then ⟨1, by omega⟩ else ⟨0, by omega⟩,
+    ?_, ?_⟩
+  · intro h
+    have := congrFun h ⟨0, by omega⟩
+    simp [uniform] at this
+  · funext i
+    by_cases hi : 1 ≤ i.val
+    · have : i.val ≠ 0 := by omega
+      simp [uniform, hi, this]
+    · simp [uniform, hi]
+
 /-- At the apex (`k = D`) the segment is the whole tribe. -/
 theorem uniform_apex (x : Fin D → Fin b) : group (uniform D b) D x = univ := by
   ext y

@@ -59,6 +59,16 @@ theorem shift_iff {τ κ s : ℝ} (hs : 0 < s) :
   · nlinarith [mul_pos (sub_pos.2 hθ) (mul_pos hs (sub_pos.2 h))]
   · nlinarith [mul_pos hθ (mul_pos hs (sub_pos.2 h))]
 
+/-- **The response is a best response.** For `s ≥ 0`, the fraction
+`if κ < τ then 1 else 0` maximises `coordIncome` over `θ ∈ [0,1]`. -/
+theorem best_response {τ κ s : ℝ} (hs : 0 ≤ s) {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) :
+    coordIncome τ κ s θ ≤ coordIncome τ κ s (if κ < τ then 1 else 0) := by
+  unfold coordIncome
+  split_ifs with h
+  · nlinarith [mul_nonneg (sub_nonneg.2 hθ1) (mul_nonneg hs (sub_pos.2 h).le)]
+  · push Not at h
+    nlinarith [mul_nonneg hθ0 (mul_nonneg hs (sub_nonneg.2 h))]
+
 /-! ## The whole producer -/
 
 variable {d : ℕ}
@@ -66,6 +76,11 @@ variable {d : ℕ}
 open Classical in
 /-- Output a coordinate keeps in the measured base after producers respond (tie: no move). -/
 def kept (τ : ℝ) (κ s : Fin d → ℝ) (i : Fin d) : ℝ := if κ i < τ then 0 else s i
+
+/-- `kept` is the output left in place by the best response of `best_response`. -/
+theorem kept_eq_best (τ : ℝ) (κ s : Fin d → ℝ) (i : Fin d) :
+    kept τ κ s i = (1 - if κ i < τ then 1 else 0) * s i := by
+  unfold kept; split_ifs <;> ring
 
 /-- Measured base before producers respond. -/
 def baseBefore (M : Finset (Fin d)) (s : Fin d → ℝ) : ℝ := ∑ i ∈ M, s i
