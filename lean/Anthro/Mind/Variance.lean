@@ -11,9 +11,10 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 Jensen (1906, *Sur les fonctions convexes et les inégalités entre les valeurs moyennes*, Acta
 Mathematica 30, 175–193 [verify]); Rothschild & Stiglitz (1970, *Increasing risk: I. A
-definition*, Journal of Economic Theory 2, 225–243 [verify]); Nettle (2004, *Evolutionary
-origins of depression: a review and reformulation*, Journal of Affective Disorders 81, 91–102
-[verify]) for the reading of mood variability as a trade-off.
+definition*, Journal of Economic Theory 2, 225–243 [verify]); Nettle (2001, *Strong
+imagination: madness, creativity and human nature*, Oxford University Press [verify]) and
+Jamison (1993, *Touched with fire: manic-depressive illness and the artistic temperament*,
+Free Press [verify]) for the reading of mood variability as a trade-off.
 
 ## Model (DEFINITION)
 

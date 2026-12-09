@@ -45,6 +45,7 @@ variable {ι : Type*}
 /-- DEFINITION. The cues on which the old rule alarms and the new optimum does not. -/
 def Excess (c Lold Lnew p : ℝ) : Prop := c / Lold ≤ p ∧ p < c / Lnew
 
+/-- DEFINITION (helper). Decidability of `Excess`, for use in sums. -/
 instance (c Lold Lnew p : ℝ) : Decidable (Excess c Lold Lnew p) := by
   unfold Excess; infer_instance
 

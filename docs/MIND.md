@@ -8,12 +8,13 @@ concern people. Each model is stated with its assumptions and is deliberately st
 Every clinical reading is **THESIS** and is kept out of theorem statements.
 
 Related work: §4 reuses the smoke-detector rule of `Anthro.Medicine.SmokeDetector`, which
-reduces it to `Unification.Anthro.ErrorManagement` (see [`MEDICINE.md`](MEDICINE.md)). The
-concave case in §3 is the one behind `Anthro.Commons.MultiplicativeLuck` (on the `commons`
-line of work, not imported here), where log wealth spreads under multiplicative factors.
+reduces it to `Unification.Anthro.ErrorManagement` (see [`MEDICINE.md`](MEDICINE.md)). A related
+model, not imported here, is `Anthro.Commons.MultiplicativeLuck`, where the variance of log
+wealth grows under multiplicative factors; §3's `spread_lowers_log` is the companion fact that
+a spread in growth factors lowers expected log growth.
 
 All theorems depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
-`native_decide` or custom axioms (22 theorems checked with `#print axioms`). Citations marked
+`native_decide` or custom axioms (27 theorems checked with `#print axioms`). Citations marked
 [verify] have not been checked against the source for volume, page or exact wording.
 
 Status legend as in [`LIFE_HISTORY.md`](LIFE_HISTORY.md). Each row carries one label:
@@ -40,11 +41,16 @@ Effort costs `k` per unit; the payoff is `U(e) = V q(e) − k e`. An outside opt
 | `tangent_bound` | Concave `q` on `[0, ∞)`, differentiable at 0: `q(e) ≤ q(0) + q′(0) e` for `e > 0` | PROVED (helper) | — |
 | `effort_zero_optimal` | `V ≥ 0`, `V q′(0) ≤ k`: `U(e) ≤ U(0)` for every `e ≥ 0` | PROVED | — |
 | `effort_zero_strict` | `V q′(0) < k`: `U(e) < U(0)` for every `e > 0` | PROVED | — |
+| `effort_pays` | `q` differentiable at 0, `V q′(0) > k`: some `e > 0` has `U(e) > U(0)` | PROVED | — |
+| `zero_optimal_iff` | `V ≥ 0`, `q` concave: zero effort is optimal on `[0, ∞)` iff `V q′(0) ≤ k` | PROVED | — |
+| `update_disengages` | `V, θ, k ≥ 0`, effort paid before (`V q′(0) > k`): it did pay, and after the update (value-weighted success `θ V q`) zero effort is optimal iff `θ ≤ k / (V q′(0))` | PROVED | — |
 | `disengage_after_update` | `q(0) = 0`, `O ≥ 0`, after the update `θ V q′(0) ≤ k`: `θ V q(e) − k e ≤ O` for every `e ≥ 0`, so taking the outside option is optimal | PROVED | — |
 | `update_threshold_iff` | For `V q′(0) > 0`: `θ V q′(0) ≤ k` iff `θ ≤ k / (V q′(0))` | ILLUSTRATION | — |
 
 Concavity does the work: it makes the slope at zero effort the best return any effort can
-earn, so one comparison at `e = 0` settles the whole range.
+earn, so one comparison at `e = 0` settles the whole range. `update_disengages` is the
+before-and-after statement: engaged before, and disengaged after exactly when the downgrade
+`θ` is at or below `k / (V q′(0))`. `disengage_after_update` adds an outside option.
 
 THESIS (not proved): low mood is, in part, the felt form of this regulator. When the
 prospects of a goal are revised below the threshold `k / (V q′(0))`, withdrawing effort and
@@ -65,33 +71,45 @@ criterion.
 
 **Model (DEFINITION).** Two people contest a resource worth `V`. A first round picks a
 provisional winner, each side with probability `1/2`. The provisional loser either
-**submits** (`S`: a display that ends the contest at cost `c` to the loser; the winner takes
-`V`) or **persists** (`P`: escalation, both pay `C`, each then wins with probability `1/2`).
-The submission display cuts the loser's cost from `C` to `c`. Expected payoffs:
-`E(S,S) = (V − c)/2`, `E(P,P) = V/2 − C`, `E(S,P) = (−c + V/2 − C)/2`,
-`E(P,S) = (V + V/2 − C)/2`. Stability is Maynard Smith and Price's two-part condition.
+**displays** submission or **persists**. Persisting means escalation: both pay `C`, and each
+then wins with probability `1/2`. After a display the provisional winner either **respects**
+it (takes `V`; the loser pays the display cost `c`) or **attacks** anyway (takes `V`, gains a
+further `g`, pays `a`; the loser pays `c` plus an injury `H`). A strategy is a pair: the move
+as loser and the move as winner. The payoff of `s` against `s′` averages the two roles.
+Stability is Maynard Smith and Price's two-part condition, tested against pure mutants only.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `Strat` | The two post-loss strategies, submit and persist | DEFINITION | — |
-| `E` | The payoff table above | DEFINITION | — |
-| `IsESS` | `E(t,s) < E(s,s)`, or equality and `E(t,t) < E(s,t)` | DEFINITION | Maynard Smith & Price 1973 |
-| `gain_SS` | `E(S,S) − E(P,S) = (2(C − c) − V)/4` | PROVED | — |
-| `gain_SP` | `E(S,P) − E(P,P) = (2(C − c) − V)/4` | PROVED | — |
-| `submit_ess_iff` | Submission is stable iff `V < 2 (C − c)` | PROVED | — |
-| `persist_ess_iff` | Persisting is stable iff `2 (C − c) < V` | PROVED | — |
-| `exactly_one` | Off the boundary `V = 2 (C − c)`, exactly one of the two is stable | PROVED | — |
+| `LoserMove` | Display or persist | DEFINITION | — |
+| `WinnerMove` | Respect or attack a display | DEFINITION | — |
+| `Strat` | A (loser move, winner move) pair | DEFINITION | — |
+| `Params` | `V, C, c, g, a, H` | DEFINITION | — |
+| `win` | Winner's payoff: `V/2 − C` against a persister; `V` if respecting a display; `V + g − a` if attacking one | DEFINITION | — |
+| `lose` | Loser's payoff: `V/2 − C` if persisting; `−c` if the display is respected; `−c − H` if attacked | DEFINITION | — |
+| `E` | `(win + lose)/2` over the two roles | DEFINITION | — |
+| `StrictNash` | Every other pure strategy does strictly worse against `s` | DEFINITION | — |
+| `IsESS` | Against every other pure `t`: `E(t,s) < E(s,s)`, or equality and `E(t,t) < E(s,t)` | DEFINITION | Maynard Smith & Price 1973 |
+| `StrictNash.isESS` | Strict Nash implies stable | PROVED (helper) | — |
+| `strictNash_DR_iff` | Display-and-respect is strict Nash iff `g < a` and `V < 2 (C − c)` | PROVED | — |
+| `DR_isESS` | Under those conditions display-and-respect is stable | PROVED | — |
+| `DR_not_ESS_of_attack_pays` | `a < g`: display-and-respect is not stable (attackers invade) | PROVED | — |
+| `DR_not_ESS_of_cheap_fight` | `2 (C − c) < V`: display-and-respect is not stable (persisters invade) | PROVED | — |
+| `strictNash_DA_iff` | Display-and-attack is strict Nash iff `a < g` and `V < 2 (C − c − H)` | PROVED | — |
+| `persist_not_ESS` | No strategy that persists after a loss is stable | PROVED | — |
 
-The two gains are equal, so the advantage of submitting does not depend on what the
-opponent does: where it is stable, submission is in fact a dominant strategy. The condition
-reads: submit when the escalation cost the display saves, `C − c`, exceeds half the prize.
-On the boundary neither strategy is stable in the strict sense.
+The two conditions for display-and-respect are one for each role: as winner, attacking a
+displayer must not pay (`g < a`); as loser, the escalation cost the display saves, `C − c`,
+must exceed half the prize. Where attacks pay, displaying can still be stable, but only if
+the injury `H` it invites is small (`strictNash_DA_iff`). Persisting is never stable here,
+because against a persister the winner's move has no effect, so a mutant differing only in
+that move is never driven out. The analysis covers pure mutants only.
 
 THESIS (not proved): the social-rank reading of depression, that some of its features
 (lowered gaze, reduced assertion, withdrawal) are a submission display after a lost contest,
 adaptive where further escalation would cost more than half of what is at stake. Gilbert's
-entrapment idea fits the case where the display does not end the contest, so `c` is not
-actually below `C`; the model does not cover that case.
+entrapment idea corresponds to the case where displays are not respected (`a < g`) and
+flight is unavailable: displaying then costs `c + H`, and `strictNash_DA_iff` gives the
+narrow conditions under which it still pays.
 
 ---
 
@@ -99,9 +117,10 @@ actually below `C`; the model does not cover that case.
 
 Jensen 1906, *Sur les fonctions convexes et les inégalités entre les valeurs moyennes*, Acta
 Mathematica 30, 175–193 [verify]; Rothschild & Stiglitz 1970, *Increasing risk: I. A
-definition*, Journal of Economic Theory 2, 225–243 [verify]; Nettle 2004, *Evolutionary
-origins of depression: a review and reformulation*, Journal of Affective Disorders 81,
-91–102 [verify].
+definition*, Journal of Economic Theory 2, 225–243 [verify]; Nettle 2001, *Strong
+imagination: madness, creativity and human nature*, Oxford University Press [verify];
+Jamison 1993, *Touched with fire: manic-depressive illness and the artistic temperament*,
+Free Press [verify].
 
 **Model (DEFINITION).** A person's output on different occasions takes values `x i` with
 probabilities `w i ≥ 0` summing to 1 (finite support). The payoff of output `x` is `φ(x)`. A
@@ -127,7 +146,7 @@ is the mean. `cubic a x = a x² − x³/3` is convex for `x < a` and concave for
 weighted average of its spread outcome and the mean, and Jensen is applied once to the
 spread outcomes. For the S-shaped payoff the crossover is exactly the inflection point `a`
 and does not depend on the size of the spread. `spread_lowers_log` is the concave case
-behind multiplicative luck: where gains compound, variance costs growth.
+for compounding growth: where gains compound, variance costs growth.
 
 THESIS (not proved): bipolar-type variability in energy and output can pay where returns are
 winner-take-all (a convex region, such as creative or entrepreneurial ventures where only
@@ -175,10 +194,10 @@ would on this reading be lowering `L` in the person's model of the world.
 
 | Module | Theorems | Definitions |
 |---|---|---|
-| `LowMood` | 5 | 1 |
-| `SocialRank` | 5 | 3 |
+| `LowMood` | 8 | 1 |
+| `SocialRank` | 7 | 9 |
 | `Variance` | 8 | 4 |
 | `AnxietyCalibration` | 4 | 1 |
 
 Theorem counts include helper lemmas. Labels on the rows of this document: BRIDGE 2,
-PROVED 15, PROVED (helper) 2, ILLUSTRATION 3, DEFINITION 9, plus four THESIS paragraphs.
+PROVED 19, PROVED (helper) 3, ILLUSTRATION 3, DEFINITION 15, plus four THESIS paragraphs.
