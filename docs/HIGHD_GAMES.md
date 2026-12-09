@@ -310,18 +310,22 @@ every law, so it does not settle a tail direction.
 
 ## 14. Stochastic stability selects risk dominance (`Signalling.Games.StochasticStability`)
 
-Sources: M. Kandori, G. J. Mailath & R. Rob, Econometrica 61 (1993), 29–56; H. P. Young,
+Related sources: M. Kandori, G. J. Mailath & R. Rob, Econometrica 61 (1993), 29–56; H. P. Young,
 Econometrica 61 (1993), 57–84. Model: `N` individuals play the symmetric `2 × 2` coordination
 game against the population; each period each mutates (switches action) independently with
-probability `ε`, then all revise simultaneously to the best reply. With no tie state
-(`noTie_dichotomy`), the process observed at conventions is a two-state chain; its transition probabilities are binomial
-tail sums. The limit is proved directly for this chain, so no Freidlin–Wentzell premise is
-needed.
+probability `ε`, then all revise simultaneously to the strict best reply. Observed at
+conventions, the process is a two-state chain; its transition probabilities are binomial tail
+sums. A mutant count at which the two actions tie is in neither sum, so it does not tip;
+`NoTie` is not a hypothesis of the limit theorems. The limit is proved directly for this chain,
+so no Freidlin–Wentzell premise is needed. This mutate-then-best-reply chain and its gap
+condition are not claimed to be the theorems of those papers. The selection theorem below
+needs the gap condition, not only strict risk dominance: with `N = 3`, `a − c = 3`, `d − b = 2`, `A` is risk dominant but both resistances
+are `2`, `qBA = qAB`, and the weight of all-`A` is `1/2` for every `0 < ε < 1`.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `ToA`, `ToB`, `NoTie`, `binTerm`, `qBA`, `qAB`, `piA`, `piB`, `resB`, `resA`, `Gap` | Tipping conditions; no tie state; mutation probabilities; transition probabilities between conventions; stationary weights; resistances (least number of mutations that tips each convention); basins differing by a whole individual. | DEFINITION |
-| `stationary_unique` | `(πA, πB)` is the unique stationary distribution of the two-state chain. | PROVED |
+| `stationary_unique` | If `qBA + qAB > 0`, `(πA, πB)` is the unique stationary distribution of the two-state chain. | PROVED |
 | `noTie_dichotomy` | Without ties, at every state exactly one action is the strict best reply. | PROVED |
 | `gap_iff_res` | The gap is exactly `resB < resA`. | PROVED |
 | `gap_riskDominant` | The gap forces `A` to be risk dominant. | PROVED |
@@ -329,27 +333,30 @@ needed.
 | `res_le` | If `A` is risk dominant, leaving all-`B` needs no more mutations than leaving all-`A`. | PROVED |
 | `res_lt` | Strictly fewer, given the gap. | PROVED |
 | `gap_of_large` | The gap holds once `N((a − c) − (d − b)) > (a − c) + (d − b)`. | PROVED |
-| `piB_le` | For `0 < ε ≤ 1/2`, `πB ≤ 4^N ε`. | PROVED |
-| `piB_tendsto`, `piA_tendsto` | Given the gap, as `ε → 0` the stationary distribution concentrates on all-`A`. | BRIDGE |
-| `selects_riskDominant` | If `A` is risk dominant and `N((a − c) − (d − b)) > (a − c) + (d − b)`, the weight of the risk-dominant convention tends to `1`. | BRIDGE |
+| `piB_le` | If `b < d`, `c < a` and `Gap`, then for `0 < ε ≤ 1/2`, `πB ≤ 4^N ε`. | PROVED |
+| `piB_tendsto`, `piA_tendsto` | If `b < d`, `c < a` and `Gap`, as `ε → 0` the stationary distribution of this chain concentrates on all-`A`. | PROVED (cf. Kandori–Mailath–Rob 1993; Young 1993) |
+| `selects_riskDominant` | If `c < a`, `b < d` and `N((a − c) − (d − b)) > (a − c) + (d − b)` (which makes `A` risk dominant), the weight of all-`A` in this chain tends to `1`. | PROVED (cf. Kandori–Mailath–Rob 1993; Young 1993) |
 | (reading) | Dynamics act as a selection code: where payoffs leave two conventions, the rare-mutation dynamics select the one that is harder to leave. | THESIS |
 
 ## 15. Conventions on a cycle (`Signalling.Games.LocalConventions`)
 
 Source: G. Ellison, *Learning, local interaction, and coordination*, Econometrica 61 (1993),
-1047–1071. `N ≥ 3` individuals on a cycle, each playing the `2 × 2` coordination game with its
-two neighbours; simultaneous best-reply revision. With two neighbours, one neighbour playing
-`A` already makes `A` the best reply exactly when `A` is risk dominant. Under simultaneous
-revision `2` is the smallest contiguous block that persists and grows; a single seed reverts
-itself but seeds its neighbours, and on a cycle of `3` it still takes over.
+1047–1071. The lemmas here are deterministic contagion without mutation and are not claimed to
+be that paper's theorems. `N ≥ 3` individuals on a cycle, each playing the
+`2 × 2` coordination game with its two neighbours; simultaneous best-reply revision. With two
+neighbours, if `A` is risk dominant, one neighbour playing `A` already makes `A` the best reply
+(`step_eq`; the converse is not proved). Under simultaneous revision `2` is the smallest
+contiguous block that persists and grows; a single seed reverts itself, and on a cycle of `3`
+the seed at `0` still takes over. The single-seed orbit on longer cycles is not formalised.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `pay`, `step`, `Block` | Payoff against one neighbour; simultaneous best reply (ties keep `B`); a contiguous block playing `A`. | DEFINITION |
 | `step_eq` | If `A` is risk dominant, an individual plays `A` next iff a neighbour plays `A`. | PROVED |
-| `block_spread`, `block_iterate` | A block of at least two `A`s grows by one at each end every period. | BRIDGE |
-| `block_all`, `spread_all` | After `N` periods everyone plays `A`. | BRIDGE |
+| `block_spread`, `block_iterate` | If `A` is risk dominant, a block of at least two `A`s grows by one at each end every period. | PROVED (cf. Ellison 1993) |
+| `block_all` | A block of length at least `N` is the whole cycle. | PROVED |
+| `spread_all` | If `A` is risk dominant, from a block of at least two `A`s everyone plays `A` after `N` periods. | PROVED (cf. Ellison 1993) |
 | `allA_fixed` | All-`A` is absorbing. | PROVED |
 | `single_seed_reverts` | A single `A` among `B`s plays `B` next period: `2` is the smallest persisting block. | PROVED |
-| `three_cycle_takeover` | On a cycle of `3` a single seed still takes over within four periods. | ILLUSTRATION |
+| `three_cycle_takeover` | On a cycle of `3`, a single seed at `0` takes over within four periods. | ILLUSTRATION |
 | (reading) | Local contact lets the risk-dominant convention spread from a seed of two, so the selection runs fast on a network. | THESIS |

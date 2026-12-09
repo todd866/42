@@ -29,10 +29,13 @@ actions (`step`; ties keep `B`).
   at each end every period; `spread_all`: after `N` periods everyone plays `A`, which is then
   absorbing (`allA_fixed`).
 * `single_seed_reverts`: `2` is the smallest contiguous block that persists and grows: a single
-  `A` among `B`s itself switches to `B` next period (both its neighbours play `B`). Its
-  neighbours switch to `A`, so a single seed need not die out: on a cycle of `3` it takes over
-  (`three_cycle_takeover`). On larger cycles the single-seed pattern alternates (not
-  formalised).
+  `A` among `B`s itself switches to `B` next period (both its neighbours play `B`). A single
+  seed need not die out: on a cycle of `3` the seed at `0` takes over
+  (`three_cycle_takeover`). The single-seed orbit on cycles longer than `3` is not
+  formalised.
+
+The lemmas are deterministic contagion without mutation and are not claimed to be the theorems
+of the papers below.
 
 ## References
 * G. Ellison, *Learning, local interaction, and coordination*, Econometrica 61 (1993),

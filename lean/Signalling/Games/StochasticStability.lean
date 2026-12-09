@@ -34,6 +34,11 @@ chain: from all-`B`, it moves to all-`A` iff the number `k` of mutants makes `A`
 
 The proof is direct, without the Freidlin–Wentzell tree machinery: the chain has two states.
 
+This mutate-then-best-reply chain and its gap condition are not claimed to be the theorems of
+the papers below, and the limit needs `Gap`, not only strict risk dominance (for `N = 3`,
+`a − c = 3`, `d − b = 2` the two resistances are equal and the weight of all-`A` is `1/2`). The
+references below are related sources, not the theorems proved here.
+
 ## References
 * M. Kandori, G. J. Mailath & R. Rob, *Learning, mutation, and long run equilibria in games*,
   Econometrica 61 (1993), 29–56.
@@ -288,7 +293,8 @@ theorem qAB_le (hbd : b < d) (hac : c < a) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε �
         have := Nat.sum_range_choose N
         rw [show (∑ j ∈ range (N + 1), (N.choose j : ℝ)) = 2 ^ N by exact_mod_cast this]
 
-/-- PROVED. For `0 < ε ≤ 1/2`, the weight of all-`B` is at most `4^N ε`. -/
+/-- PROVED. If `b < d`, `c < a` and `Gap`, then for `0 < ε ≤ 1/2` the weight of all-`B` is
+at most `4^N ε`. -/
 theorem piB_le (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) {ε : ℝ} (h0 : 0 < ε)
     (h1 : ε ≤ 1 / 2) : piB a b c d N ε ≤ 4 ^ N * ε := by
   obtain ⟨k, hkN, hA, hB⟩ := hgap
@@ -323,7 +329,7 @@ theorem piB_nonneg {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) : 0 ≤ piB a b c 
     (add_nonneg (Finset.sum_nonneg fun j _ => binTerm_nonneg h0 h1 j)
       (Finset.sum_nonneg fun j _ => binTerm_nonneg h0 h1 j))
 
-/-- BRIDGE (Kandori–Mailath–Rob; Young). If the basins differ by a whole individual (which
+/-- PROVED (cf. Kandori–Mailath–Rob; Young). If the basins differ by a whole individual (which
 forces `A` to be risk dominant, `gap_riskDominant`), the stationary weight of the risk-dominated convention all-`B` tends to `0`
 as the mutation rate tends to `0`. -/
 theorem piB_tendsto (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) :
@@ -341,7 +347,7 @@ theorem piB_tendsto (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) :
   · filter_upwards [hev] with ε hε
     exact piB_le hbd hac hgap hε.1 hε.2.le
 
-/-- BRIDGE. Equivalently, the weight of all-`A` tends to `1`. -/
+/-- PROVED. Equivalently, the weight of all-`A` tends to `1`. -/
 theorem piA_tendsto (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) :
     Tendsto (piA a b c d N) (𝓝[>] 0) (𝓝 1) := by
   have hB := piB_tendsto hbd hac hgap
@@ -362,9 +368,9 @@ theorem piA_tendsto (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) :
     simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub hB
   exact this.congr' hsum
 
-/-- BRIDGE (Kandori–Mailath–Rob; Young). The headline: if `A` is risk dominant and
-`N((a − c) − (d − b)) > (a − c) + (d − b)`, the long run selects the risk-dominant convention:
-its stationary weight tends to `1` as `ε → 0`. -/
+/-- PROVED (cf. Kandori–Mailath–Rob; Young). The headline for this chain: if `c < a`, `b < d`
+and `N((a − c) − (d − b)) > (a − c) + (d − b)`, the long run selects the risk-dominant
+convention: its stationary weight tends to `1` as `ε → 0`. -/
 theorem selects_riskDominant (hbd : b < d) (hac : c < a)
     (hlarge : (a - c) + (d - b) < N * ((a - c) - (d - b))) :
     Tendsto (piA a b c d N) (𝓝[>] 0) (𝓝 1) :=
