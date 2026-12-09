@@ -26,8 +26,9 @@ present now. All values are per person, as normalised discounted streams with di
 * **Status quo**: citizens get `yP = (1 - θ)/(1 - δ)`, elite members `θ/δ`.
 * **Revolution** (citizens' choice, cost share `μ ∈ [0, 1]` of income destroyed): citizens get
   `yR = (1 - μ)/(1 - δ)` for ever, elite members `0`.
-* **Democracy**: the median voter, a citizen, sets full redistribution for ever: everyone gets `1`.
-  NAMED PREMISE: no deadweight cost of redistribution.
+* **Democracy**: full redistribution for ever: everyone gets `1`. NAMED PREMISES: the median
+  person is a citizen (this needs `δ ≤ 1/2`, which `Valid` does not impose) and there is no
+  deadweight cost of redistribution, so that citizen's ideal is full redistribution.
 * **Concession** (a promise of redistribution without giving up power): full redistribution now;
   in each later period the threat recurs with probability `q`, and the elite redistribute only when
   it does. NAMED PREMISE (non-credibility): this is the promise's whole content. Citizens' value is
@@ -47,7 +48,8 @@ choose among `none`, `concede`, `democratise`; their payoff is `0` if the citize
 * `muStar_strictAnti_q`, `credible_no_democratisation`: the more often the threat recurs, the
   narrower the window; at `q = 1` it is empty.
 * `democratisation_lowers_slack`: link to `Selectorate.Loyalty`. Moving the winning coalition from
-  the elite (`δ·N`) to a majority (`N/2`) weakly lowers a leader's slack.
+  the elite (`δ·N`) to a majority (`N/2`) weakly lowers a leader's slack. This needs `δ ≤ 1/2`,
+  which is not part of `Valid` (`Valid` allows `δ < θ < 1`).
 -/
 
 namespace Unification.Anthro.Regimes.Democratisation
@@ -224,8 +226,10 @@ theorem credible_no_democratisation (hq : P.q = 1) : ¬ (P.δ ≤ P.μ ∧ P.μ 
   unfold muStar; rw [hq]; rintro ⟨h1, h2⟩; simp at h2; linarith
 
 /-- **Link to the selectorate model.** In a selectorate of `N > 0` persons, moving the winning
-coalition from the elite (`δ·N`, `0 < δ ≤ 1/2`) to a majority (`N/2`) weakly lowers a leader's
-slack (any public-good price `p > 0`, revenue `R ≥ 0`). -/
+coalition from the elite (`δ·N`, with `δ ≤ 1/2`; this is not implied by `Valid`) to a majority
+(`N/2`) weakly lowers a leader's slack (any public-good price `p > 0`, revenue `R ≥ 0`). No
+sign condition on `δ` is used by the proof; for the elite coalition to be a winning coalition in
+the selectorate model one wants `0 < δ`. -/
 theorem democratisation_lowers_slack {N δ p R : ℝ} (hN : 0 < N) (hδ : δ ≤ 1 / 2) (hp : 0 < p)
     (hR : 0 ≤ R) :
     Selectorate.Loyalty.slack p (N / 2) N R ≤ Selectorate.Loyalty.slack p (δ * N) N R :=

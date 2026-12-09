@@ -45,7 +45,8 @@ gives citizens `(1 - μ)/(1 - δ)` for ever and the elite `0`. Democracy gives e
 ever. A concession redistributes fully now and, later, only in periods when the threat recurs
 (probability `q`). Citizens revolt iff revolution is strictly better.
 
-NAMED PREMISES: (a) no deadweight cost of redistribution, so the median voter, a citizen, sets
+NAMED PREMISES: (a) the median person is a citizen (this needs `δ ≤ 1/2`, which `Valid` does
+not impose) and (a') there is no deadweight cost of redistribution, so that citizen's ideal is
 full redistribution; (b) non-credibility: the elite redistribute in a later period only if the
 threat recurs then; (c) no repression option; (d) one decision period.
 
@@ -61,13 +62,12 @@ threat recurs then; (c) no repression option; (d) one decision period.
 | **Democratisation is the elite's strict best response iff the threat is present, promises are not credible and democracy is accepted; equivalently iff `δ ≤ μ < δ + β·(1 - q)·(θ - δ)`** | `democratise_best_iff` | CONDITIONAL (premises a–d; cf. Acemoglu and Robinson 2001, 2006) |
 | More frequent threats narrow the window: `q₁ < q₂ ⇒ μ*(q₂) < μ*(q₁)` | `muStar_strictAnti_q` | PROVED |
 | At `q = 1` (promises fully credible) the window is empty | `credible_no_democratisation` | PROVED |
-| **Link to the selectorate model**: moving the winning coalition from the elite (`δ·N`) to a majority (`N/2`) weakly lowers a leader's slack | `democratisation_lowers_slack` | PROVED (application of `Selectorate.Loyalty.slack_anti_W`) |
+| **Link to the selectorate model**: for `N > 0`, `δ ≤ 1/2` (not implied by `Valid`), `p > 0`, `R ≥ 0`, moving the winning coalition from the elite (`δ·N`) to a majority (`N/2`) weakly lowers a leader's slack | `democratisation_lowers_slack` | PROVED (application of `Selectorate.Loyalty.slack_anti_W`) |
 | Franchise extensions in history happened for this reason | — | THESIS |
 
-Correction: the condition has a lower bound as well as an upper one. Democratisation needs
-`δ ≤ μ`: if revolution is cheaper than that, citizens prefer revolution even to democracy, and
-the elite gain nothing by democratising (all three options pay `0`). The original request named
-only the threat and non-credibility conditions.
+The condition has a lower bound as well as an upper one. Democratisation needs `δ ≤ μ`: if
+revolution is cheaper than that, citizens prefer revolution even to democracy, and the elite gain
+nothing by democratising (all three options pay `0`).
 
 ## 2. Protest thresholds, tipping and preference falsification (`Tipping.lean`)
 
@@ -90,8 +90,9 @@ unnormalised). Starting from nobody, everyone updates together; the equilibrium 
 | Both distributions have `n` private opponents; the gap between private opposition and public participation is `0` in one and `n - 1` in the other | `falsification_example` | ILLUSTRATION |
 | Revolutions surprise observers because of preference falsification | — | THESIS |
 
-Clarification: "from near 0 to near 1" is exact here as `1/n` to `1`. The share `1/n` is near
-`0` only for large `n`.
+Clarification: "from near 0 to near 1" is exact here as a fall from `1` to `1/n` when person
+`1`'s threshold is raised from `1` to `2` (the share `1/n` is near `0` only for large `n`); read
+the other way, lowering that threshold takes participation from `1/n` to `1`.
 
 ## 3. Coups as coordination, and the price of coup-proofing (`Coups.lean`)
 
@@ -108,7 +109,7 @@ armed opponent piecemeal, so square-law strength is `e·Σ kᵢ²` (dynamics in
 | Success in one force; success in `m` forces; square-law strength of separate forces | `UnifiedSucceeds`, `SplitSucceeds`, `squareStrength` | DEFINITION |
 | One force of `N ≥ 1`: exactly `⌊N/2⌋ + 1` conspirators needed | `unified_threshold` | PROVED |
 | `m` forces of `s ≥ 1`: exactly `m·(⌊s/2⌋ + 1)` needed | `split_threshold` | CONDITIONAL (premise a) |
-| Any split has square-law strength at most that of the whole force | `piecemeal_le_concentrated` | CONDITIONAL (premise b; cf. Lanchester's concentration principle) |
+| For `e ≥ 0`, any split has square-law strength at most that of the whole force | `piecemeal_le_concentrated` | CONDITIONAL (premise b; cf. Lanchester's concentration principle) |
 | **Trade-off**: for `m ≥ 1` forces of even size `s ≥ 2`, the least number of conspirators rises by exactly `m - 1` (from `N/2 + 1`), and square-law strength is divided by exactly `m` | `coup_proofing_tradeoff` | CONDITIONAL (premises a, b; cf. Quinlivan 1999) |
 | Leaders coup-proof at the expense of military effectiveness | — | THESIS |
 
@@ -122,3 +123,29 @@ The assemblies branch, which proves Black's median voter theorem, had not landed
 when this was written (checked 9 Dec 2026). `Selectorate.Forecast.forecast_focal` therefore still
 uses its own weighted-median proof (`median_unbeaten`). Once assemblies lands, re-derive it from
 that theorem.
+
+## Where this runs counter to the program's ontology
+
+- **Two aggregate classes and one decision period.** The democratisation model has two classes
+  with fixed incomes, a single decision, and a recurring threat that is an exogenous probability
+  `q`. Real transitions involve many groups, repeated bargaining and endogenous organisation of
+  the threat. Where the window `δ ≤ μ < μ*` is quoted, it is a result about this stylised
+  structure, not a forecast.
+- **Clocked rounds and a scalar threshold.** The tipping model updates all persons together in
+  discrete rounds, each person has one threshold, and the network of who observes whom is flat
+  (everyone sees the count). Counter-results from the literature: threshold cascades depend on
+  who is connected to whom, so a fixed threshold distribution does not fix the outcome
+  (Watts, *A simple model of global cascades on random networks*, Proc. Natl. Acad. Sci. 99
+  (2002) [verify]). Not formalised here.
+- **Natural variation in thresholds is treated as given.** Thresholds are fixed numbers; the
+  model has no account of how they form or move, which is what the source's own example turns on
+  (one person's threshold changing a whole outcome).
+- **Low-dimensional proxies.** A single cost share `μ`, a single count of participants and a
+  square-law strength stand in for processes with many dimensions (grievance, information,
+  coordination, command structure). The coup model's square law is Lanchester's attrition
+  rule, marked unverified above, applied to a coordination problem it was not written for.
+
+What the source gets right: the commitment problem is real, and the three models identify
+sharp, checkable conditions (the window for concession, the first crossing for protest, the
+`m - 1` price of splitting). They are theorems about their models, and the label on each row says
+how far the claim reaches.

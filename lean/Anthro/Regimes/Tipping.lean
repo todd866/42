@@ -28,8 +28,9 @@ everyone updates together: `r₀ = 0`, `r_{k+1} = joiners r_k`. The equilibrium 
   Raising the threshold of person `1` from `1` to `2`, and changing nothing else, gives
   equilibrium `1`: participation falls from `n/n = 1` to `1/n`. `granovetter_hundred` is his
   `n = 100` case.
-* **Preference falsification (Kuran).** A person privately opposes the regime iff she would join
-  were everyone else in (`t i ≤ n`); `privateOpposition` counts them. `public_le_private`: public
+* **Preference falsification (Kuran).** A person privately opposes the regime iff her threshold is
+  at most the population size (`t i ≤ n`), i.e. she would join at full participation;
+  `privateOpposition` counts them. `public_le_private`: public
   participation never exceeds private opposition. `falsification_example`: in both distributions
   above all `n` persons privately oppose; publicly the gap is `0` in one and `n - 1` in the other.
   The cascade in the first distribution reveals every private opponent.
@@ -47,7 +48,8 @@ def joiners (r : ℕ) : ℕ := ((range n).filter (fun i => t i ≤ r)).card
 /-- Equilibrium participation: the simultaneous-update process from nobody, run `n + 1` steps. -/
 def equilibrium : ℕ := (joiners n t)^[n + 1] 0
 
-/-- Persons who privately oppose: they would join were all others in. -/
+/-- Persons who privately oppose: those whose threshold is at most the population size `n`
+(they would join at full participation). -/
 def privateOpposition : ℕ := joiners n t n
 
 variable {n t}
