@@ -11,7 +11,7 @@ import Mathlib.Tactic
 # Land tenure, investment, and when property rights emerge
 
 H. Demsetz (1967), "Toward a theory of property rights", *American Economic Review*
-57(2):347–359. Stylised models, not Demsetz's.
+57(2):347–359 [verify DOI]. Stylised models, not Demsetz's.
 
 ## Insecure tenure
 
