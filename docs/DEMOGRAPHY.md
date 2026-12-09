@@ -83,12 +83,40 @@ while income rises.
 
 ---
 
-## 3. Social time and group size — `Anthro.Demography.TimeBudget`
+## 3. Social time and personal ties — `Anthro.Demography.TimeBudget`
 
 Model (DEFINITION): social time `T ≥ 0` per period; each tie needs a servicing session of
 length `τ > 0` per period. One-to-one servicing (a visit, grooming) covers one tie per
 session; a broadcast channel (conversation) covers up to `k ≥ 1` ties per session, so `N`
 ties need `⌈N/k⌉` sessions.
+
+**Scope.** This is a model of a flat, egalitarian, code-free group in which every member is
+reached through a uniform pairwise tie. It bounds the number of personal ties a person can
+service, not the size of a human group. `⌊T/τ⌋` is the limit of this one structure, not a
+general human limit:
+
+* **Hierarchy.** Human groups are usually layered. Nested layers are formalised on the
+  `socialstructure` branch (`Anthro/SocialStructure/NestedLayers.lean`): with at most `b` units
+  per unit at each of `k` levels, the population is at most `b^k`
+  (`card_le_pow_of_branching`). Its companion `layered_time_uniform` shows that nesting alone,
+  with a uniform cost per relationship, does not relax a time budget; what relaxes it is that
+  higher levels are not serviced tie by tie.
+* **Flatness is maintained, not default.** Egalitarian groups keep their flatness by
+  collective action against aspiring dominants (reverse dominance; Boehm 1993). That is
+  formalised on the `conflictpower` branch (`Anthro/Power/ReverseDominance.lean`,
+  `exists_suppressing_iff`, `additive_winning_iff`, `kmin_pivotal`).
+* **Codes.** Shared codes (roles, titles, kin terms, the rules of a game) let a person deal
+  appropriately with strangers without a pairwise tie. A model of that substitution is in
+  `Anthro.Codes` (on the `codes` branch).
+
+**Measured flatness is not flatness.** A group that reads as flat on one dominance measure
+(pairwise aggression or displacement wins, Landau's `h`) can still be strictly ordered in
+dimensions the measure ignores: access, deference, coalition support, information, marriage
+choice. `Anthro.Codes.MeasuredFlatness` (on the `codes` branch) proves that a measurement
+dropping any coordinate the order depends on is compatible with a total order whose measured
+image is completely tied, and with any hierarchy depth in the unmeasured coordinates. The
+same caveat applies to the reverse-dominance pointer above: suppressing an aspiring dominant
+flattens the measured dimension, which is not shown to flatten the others.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
@@ -100,13 +128,14 @@ ties need `⌈N/k⌉` sessions.
 | `broadcast_capacity` | The broadcast maximum is exactly `k` times the one-to-one maximum | PROVED | — |
 | `broadcast_one` | `k = 1` is one-to-one servicing | PROVED | — |
 
-Not modelled: ties needing different servicing times, cognitive limits on the number of ties
-tracked, and listeners who are not all ties of the speaker.
+Not modelled: hierarchy, shared codes, ties needing different servicing times, cognitive
+limits on the number of ties tracked, and listeners who are not all ties of the speaker.
 
 THESIS (not proved): language as cheap grooming (Dunbar 1996, *Grooming, Gossip, and the
 Evolution of Language* [verify]). Conversation reaches several listeners at once, so the same
-social time can sustain a larger group. The theorem gives the exact `k`-fold scaling under a
-fixed time per tie; it does not fix `k` or show that group size was time-limited.
+social time can sustain more personal ties. The theorem gives the exact `k`-fold scaling of
+the personal-tie count under a fixed time per tie, within the flat, code-free scope above. It
+does not fix `k`, and it does not show that human group size was ever limited this way.
 
 ---
 
