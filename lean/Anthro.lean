@@ -10,6 +10,7 @@ import Anthro.Culture
 import Anthro.Epidemics
 import Anthro.Mating
 import Anthro.Rearing
+import Anthro.Medicine
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Foraging
