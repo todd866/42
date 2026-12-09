@@ -8,9 +8,9 @@ import Mathlib.Tactic
 /-!
 # Linear dominance from pairwise contests: Landau's `h`
 
-Landau (1951, *On dominance relations and the structure of animal societies: I. Effect of
-inherent characteristics*, Bulletin of Mathematical Biophysics 13, 1–19 [verify]; cited for
-the index, applied here to human groups); Kendall & Babington Smith (1940, *On the method of
+Landau (1951, *On dominance relations and the structure of … societies: I. Effect of
+inherent characteristics* [title abridged], Bulletin of Mathematical Biophysics 13, 1–19
+[verify]; cited for the index, applied here to human groups); Kendall & Babington Smith (1940, *On the method of
 paired comparisons*, Biometrika 31, 324–345 [verify]) for the count of cyclic triads.
 
 ## Model (DEFINITION)
@@ -101,7 +101,8 @@ lemma ind_sq (i j : Fin n) : T.ind i j * T.ind i j = T.ind i j := by
   unfold ind; split_ifs <;> norm_num
 
 lemma score_sq_sub (i : Fin n) : T.score i ^ 2 - T.score i = ∑ j, ∑ k, T.G i j k := by
-  have e : ∀ j k, T.G i j k = T.ind i j * T.ind i k - if j = k then T.ind i j * T.ind i k else 0 := by
+  have e : ∀ j k, T.G i j k =
+      T.ind i j * T.ind i k - if j = k then T.ind i j * T.ind i k else 0 := by
     intro j k; unfold G; split_ifs <;> ring
   simp_rw [e, sum_sub_distrib, sum_ite_eq univ]
   simp only [mem_univ, ite_true]
@@ -205,7 +206,8 @@ lemma transitive_iff_cyc_zero :
     T.IsTransitive ↔ ∑ i, ∑ j, ∑ k, T.cyc i j k = 0 := by
   rw [transitive_iff_no_cyclic]
   have hn := T.cyc_nonneg
-  simp only [sum_eq_zero_iff_of_nonneg (fun i _ => sum_nonneg fun j _ => sum_nonneg fun k _ => hn i j k),
+  simp only [sum_eq_zero_iff_of_nonneg
+      (fun i _ => sum_nonneg fun j _ => sum_nonneg fun k _ => hn i j k),
     sum_eq_zero_iff_of_nonneg (fun j _ => sum_nonneg fun k _ => hn _ j k),
     sum_eq_zero_iff_of_nonneg (fun k _ => hn _ _ k), mem_univ, true_implies]
   constructor
@@ -315,7 +317,8 @@ theorem transitive_ext_of_score (T' : Tournament n) (hT : T.IsTransitive)
   have h1 := T.transitive_beats_iff_score hT i j
   have h2 := T'.transitive_beats_iff_score hT' i j
   rw [hs, hs] at h1
-  cases hb : T.beats i j <;> cases hb' : T'.beats i j <;> first | (simp_all; done) | (simp_all; linarith)
+  cases hb : T.beats i j <;> cases hb' : T'.beats i j <;>
+    first | (simp_all; done) | (simp_all; linarith)
 
 end Tournament
 

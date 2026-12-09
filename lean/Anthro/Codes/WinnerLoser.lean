@@ -9,8 +9,8 @@ import Anthro.Codes.Landau
 # Winner and loser effects make a linear order absorbing
 
 A stylised exact model of the winner–loser effect: Chase, Tovey, Spangler-Martin & Manfredonia
-(2002, *Individual differences versus social dynamics in the formation of hierarchies*, PNAS
-99, 5744–5749 [verify]) and Dugatkin (1997 [verify]) discuss the effect; the model below is
+(2002, *Individual differences versus social dynamics in the formation of … dominance
+hierarchies* [title abridged], PNAS 99, 5744–5749 [verify]) and Dugatkin (1997 [verify]) discuss the effect; the model below is
 ours and is applied to human groups.
 
 ## Model (DEFINITION)

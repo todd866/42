@@ -25,9 +25,10 @@ Comparison cases with the same `b` and number of levels `k + 1`:
 flat (one unit of personal ties) `b`; codes only (one base unit) `b + S`; hierarchy only
 (no codes) `b^(k+1)`.
 
-## Main results (PROVED)
+## Main results (PROVED unless marked)
 
-* `unitSize_eq`: `u k = b^k (b + S)`; with the codes' categories summed, `b^k (b + ∑ n)`.
+* `unitSize_eq`: `u k = b^k (b + S)`; with the codes' categories summed, `b^k (b + ∑ n)`
+  (`unitSize_codes`, ILLUSTRATION: an instance).
 * `combined_ge`: `b^k (b + S)` is at least each of `b^(k+1)`, `b + S` and `b` (for `b ≥ 1`).
 * `combined_gt_hierarchy`: strictly above hierarchy only iff `S > 0` (for `b ≥ 1`).
 * `combined_gt_codes`: strictly above codes only when `b ≥ 2` and `k ≥ 1`.
@@ -48,8 +49,8 @@ theorem unitSize_eq (b S k : ℕ) : unitSize b S k = b ^ k * (b + S) := by
   | zero => simp [unitSize]
   | succ k ih => rw [unitSize, ih, pow_succ]; ring
 
-/-- PROVED. With `R` codes for categories of sizes `n r`, the top unit has
-`b^k (b + ∑ n)` members. -/
+/-- ILLUSTRATION (instance of `unitSize_eq`). With `R` codes for categories of sizes `n r`,
+the top unit has `b^k (b + ∑ n)` members. -/
 theorem unitSize_codes {R : ℕ} (b k : ℕ) (n : Fin R → ℕ) :
     unitSize b (∑ r, n r) k = b ^ k * (b + ∑ r, n r) := unitSize_eq b _ k
 

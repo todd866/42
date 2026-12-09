@@ -42,6 +42,7 @@ run_cmd do
     `Anthro.Codes.CodeSubstitution,
     `Anthro.Codes.HierarchyCodes,
     `Anthro.Codes.Landau,
+    `Anthro.Codes.MeasuredFlatness,
     `Anthro.Codes.Prestige,
     `Anthro.Codes.WinnerLoser,
     `Anthro.Demography,

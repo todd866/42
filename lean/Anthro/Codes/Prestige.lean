@@ -22,15 +22,15 @@ can leave; leaving costs the copier `e ≥ 0` (finding another place or group).
 In a dominance relation the subordinate defers at cost `d` and gains nothing from it; it stays
 iff staying beats leaving: `-d ≥ -e`.
 
-## Main results (PROVED)
+## Main results
 
-* `prestige_stable_iff`: the prestige exchange is stable (both weakly prefer it to ending it)
-  iff `a ≤ d ≤ g`.
-* `copier_threshold`: the copier strictly gains iff `d < g`: the learning gain exceeds the
-  deference cost. `prestige_exists_iff`: some deference level sustains the exchange iff
+* `prestige_stable_iff` (ILLUSTRATION, definitional): the prestige exchange is stable (both
+  weakly prefer it to ending it) iff `a ≤ d ≤ g`.
+* `copier_threshold` (ILLUSTRATION, definitional): the copier strictly gains iff `d < g`: the
+  learning gain exceeds the deference cost. `prestige_exists_iff` (PROVED): some deference level sustains the exchange iff
   `a ≤ g`.
-* `dominance_stable_iff`: dominance deference persists iff `d ≤ e`.
-* `exit_separates`: lowering the exit cost below `d` ends dominance deference but leaves
+* `dominance_stable_iff` (ILLUSTRATION, definitional): dominance deference persists iff `d ≤ e`.
+* `exit_separates` (PROVED): lowering the exit cost below `d` ends dominance deference but leaves
   stable prestige deference intact. This is the stylised difference between the two.
 -/
 
@@ -42,12 +42,13 @@ def PrestigeStable (g a d : ℝ) : Prop := 0 ≤ g - d ∧ 0 ≤ d - a
 /-- DEFINITION. Dominance deference persists: staying (`-d`) is no worse than leaving (`-e`). -/
 def DominanceStable (d e : ℝ) : Prop := -e ≤ -d
 
-/-- PROVED. The prestige exchange is stable iff `a ≤ d ≤ g`. -/
+/-- ILLUSTRATION (definitional rearrangement). The prestige exchange is stable iff
+`a ≤ d ≤ g`. -/
 theorem prestige_stable_iff (g a d : ℝ) : PrestigeStable g a d ↔ a ≤ d ∧ d ≤ g := by
   unfold PrestigeStable; constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
 
-/-- PROVED. The copier strictly gains from deferring iff the learning gain exceeds the
-deference cost. -/
+/-- ILLUSTRATION (definitional). The copier strictly gains from deferring iff the learning
+gain exceeds the deference cost. -/
 theorem copier_threshold (g d : ℝ) : 0 < g - d ↔ d < g := sub_pos
 
 /-- PROVED. Some deference level sustains the exchange iff `a ≤ g`. -/
@@ -56,7 +57,7 @@ theorem prestige_exists_iff (g a : ℝ) : (∃ d, PrestigeStable g a d) ↔ a �
   · rintro ⟨d, h1, h2⟩; linarith
   · intro h; exact ⟨a, by unfold PrestigeStable; constructor <;> linarith⟩
 
-/-- PROVED. Dominance deference persists iff `d ≤ e`. -/
+/-- ILLUSTRATION (definitional rearrangement). Dominance deference persists iff `d ≤ e`. -/
 theorem dominance_stable_iff (d e : ℝ) : DominanceStable d e ↔ d ≤ e := by
   unfold DominanceStable; constructor <;> intro h <;> linarith
 
