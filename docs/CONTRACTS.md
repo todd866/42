@@ -32,6 +32,8 @@ has CARA utility with coefficient `r`.
 | `betaStar_pos`, `betaStar_ge` | `β* > 0` at all finite parameters. While `r k v ≤ M`, `β* ≥ 1/(1+M)`. | PROVED | |
 | `betaStar_tendsto_r`, `betaStar_tendsto_v` | `β* → 0` as `r → ∞` (for `k v > 0`) or as `v → ∞` (for `r k > 0`). | PROVED | |
 | `betaStar_eq_one_iff` | `β* = 1` iff `r v = 0`. | PROVED | |
+| `best_effort_eq` | An effort that maximises the agent's certainty equivalent is `β/k`. | PROVED (helper) | |
+| `optimal_contract_primitive` | The same optimum in primitives (for `r > 0`): over all `(α, β, e)` with `e` maximising the agent's certainty equivalent (from expected utility) and that equivalent at least `ū`, the owner's Gaussian expected-profit integral is maximised at `β*`, and only there. | BRIDGE | Holmström and Milgrom (1987) |
 
 So full insurance (`β = 0`) is never optimal at finite parameters. It is reached only in the limit
 `r k v → ∞`, which happens as `r → ∞` or `v → ∞`. The "iff" is the pair: `betaStar_ge` gives the
@@ -49,9 +51,17 @@ probability `a`. Unemployment pays `w̄`, and `δ = 1/(1+r)`.
 | `bellman_exists` | The equations have a solution (non-vacuity). | PROVED | |
 | `noShirk_iff` | Shirking does not pay iff `w ≥ w̄ + e + e(r + a + b)/((1-b)q)`. | BRIDGE (discrete-time version) | Shapiro and Stiglitz (1984) |
 | `hire_rate` | With steady-state flows `a u = b(1-u)`, `a + b = b/u`. | PROVED | |
+| `rent_needed` | Whenever shirking does not pay, the employment rent `V_N - V_U` is at least `e(1+r)/((1-b)q) > 0`. | PROVED | |
+| `costless_dismissal` | If `V_U = V_N`, shirking gains exactly `e`. | PROVED | |
+| `unemployment_floor` | With `a ≤ 1`, the steady state forces `u ≥ b/(1+b)`. | PROVED | |
 | `nsWage`, `noShirk_iff_unemployment` | The no-shirking wage at unemployment rate `u`: `ŵ(u) = w̄ + e + e(r + b/u)/((1-b)q)`. | DEFINITION; BRIDGE | Shapiro and Stiglitz (1984) |
-| `wage_tendsto_atTop` | `ŵ(u) → ∞` as `u → 0⁺`. | PROVED | |
-| `discipline_needs_unemployment` | For every wage there is a positive unemployment rate below which workers shirk. | PROVED | |
+| `wage_tendsto_atTop` | `ŵ(u) → ∞` as `u → 0⁺`. This is a statement about the formula in the short-period (rate) reading. | PROVED | |
+| `discipline_needs_unemployment` | For every wage there is a positive `u` below which the formula `ŵ(u)` exceeds it. Same reading. | PROVED | |
+
+Caveat. With per-period probabilities `a ≤ 1`, the discrete model cannot reach `u → 0`
+(`unemployment_floor`). Inside the model, unemployment disciplines through the cost of job loss:
+`rent_needed` and `costless_dismissal`. The limit `u → 0⁺` is the rate reading of `ŵ(u)`, in
+which period length shrinks and `a` is a rate.
 
 The continuous-time condition is `w ≥ w̄ + e + (e/q)(r + b/u)`. The discrete timing adds the
 factor `1/(1-b)`, because a dismissed shirker would have separated anyway with probability `b`.
@@ -73,6 +83,7 @@ Ex post, the surplus is split by Nash bargaining.
 | `ownership_gap` | `W(A owns) - W(B owns) = (a² - b²) θ (2-θ)/8`. | PROVED | |
 | `ownership_beats_none` | Either party owning beats no owner, by `a²θ(2-θ)/8` (when `A` owns) or `b²θ(2-θ)/8` (when `B` owns). | PROVED | |
 | `owner_choice` | For `θ ∈ (0,1]`, `A` owning beats `B` owning iff `a > b`: the asset goes to the person whose investment matters more. | BRIDGE (stylised) | Hart and Moore (1990) |
+| (modelling choice) | The owner's outside option is `θ` times the value of her own investment, and a non-owner's is 0. Investment is linear in value and quadratic in cost. | NAMED PREMISE | stylised from Hart and Moore (1990) |
 
 Link to law: `FortyTwo.Law.Enforcement.Holdup` (law and law2 branches) treats hold-up of payment
 *after* performance: the litigation discount, reach, shame and a shared record. This module
@@ -86,6 +97,7 @@ treats hold-up of the returns to investment made *before* trade, and ownership a
 | `symmetric_foc` | At an interior symmetric equilibrium, `Δ g(0) = c'(e₀)`. | PROVED | |
 | `efficient_spread` | If efficient effort `e*` (`c'(e*) = p`) is the symmetric equilibrium effort, then `Δ = c'(e*)/g(0)`: marginal cost over the density of the outcome difference at 0. | BRIDGE (necessary condition) | Lazear and Rosen (1981) |
 | `uniformCDF`, `uniformCDF_hasDerivAt` | An outcome difference uniform on `[-s,s]`, which has density `1/(2s)` at 0. | DEFINITION; PROVED | |
+| (note) | The uniform example posits the distribution `G` of the outcome difference directly. A uniform difference cannot arise from two independent, identically distributed components, but the general results need only `G`. | | |
 | `uniform_tournament` | With cost `k e²/2` and spread `Δ = 2sp`, effort `e* = p/k` is a best response to itself among all `e ≥ 0`, provided `e* ≤ 2s`. | PROVED | |
 | `uniform_dropout` | If `e* > 2s`, zero effort beats `e*`, so that spread does not sustain efficient effort. | PROVED | |
 
@@ -97,10 +109,26 @@ elite positions. A tournament is the rank-order contest technology.
 * **Mathlib:** a grep of Mathlib, Archive and Counterexamples for `principal-agent`,
   `moral hazard`, `efficiency wage`, `shirking`, `hold-up`, `tournament` and `Lazear` gave no
   hits. Mathlib does supply the Gaussian moment generating function and mean used in section 1.
-* **Web:** EconLib4 (edu-ap.github.io/EconLib4) lists a Lean 4 ContractTheory module covering
-  principal–agent moral hazard. I could not confirm its proofs or whether it covers the
-  Holmström–Milgrom linear case [verify]. No formalisation of efficiency wages, property-rights
-  ownership or rank-order tournaments was found.
+* **Web, principal–agent:** EconLib4 (edu-ap.github.io/EconLib4) lists a Lean 4 ContractTheory
+  module on principal–agent moral hazard. I could not confirm its proofs or whether it covers
+  the Holmström–Milgrom linear case [verify].
+* **Web, efficiency wages:** no proof-assistant formalisation found. There are lecture notes
+  (MIT 14.661, LSE EC423).
+* **Web, property rights and hold-up:** no formalisation of Grossman–Hart–Moore found. The Coq
+  "assume/guarantee contracts" work (arXiv 2108.13647) is a computer-science notion of contract.
+* **Web, tournaments:** no formalisation of Lazear–Rosen found. Nearby formal work: a Lean
+  Scarf, Brouwer and Nash pipeline (arXiv 2607.05987), and EconCSLib (arXiv 2606.13306).
+
+## Label counts
+
+| Label | Count |
+|---|---|
+| BRIDGE | 9 (`cara_certainty_equivalent`, `optimal_contract`, `optimal_contract_primitive`, `noShirk_iff`, `noShirk_iff_unemployment`, `nash_split`, `underinvestment`, `owner_choice`, `efficient_spread`) |
+| PROVED | 24 |
+| PROVED (helper) | 4 |
+| DEFINITION | 23 |
+| NAMED PREMISE | 1 (in the doc: the outside-option model in property rights) |
+| CONDITIONAL, ILLUSTRATION, THESIS, PROVED-WEAKER | 0 |
 
 ## Not done
 

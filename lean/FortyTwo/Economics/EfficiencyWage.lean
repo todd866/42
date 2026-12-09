@@ -27,9 +27,13 @@ A one-shot shirker gets `V_D = w + δ((1 - b)(1 - q) V_N + (1 - (1 - b)(1 - q)) 
 * `hire_rate`: in a steady state with unemployment rate `u ∈ (0, 1)` (hires `a u` equal
   separations `b (1 - u)`), `a + b = b / u`, so the no-shirking wage is
   `ŵ(u) = w̄ + e + e (r + b/u)/((1 - b) q)` (`noShirk_iff_unemployment`).
-* `wage_tendsto_atTop`: as `u → 0⁺` the required wage grows without bound;
-  `discipline_needs_unemployment`: for every wage there is an unemployment rate below which
-  workers shirk. Unemployment is what makes dismissal a threat.
+* `rent_needed`: whenever shirking does not pay, the employment rent `V_N - V_U` is at least
+  `e (1 + r)/((1 - b) q) > 0`; `costless_dismissal`: if `V_U = V_N`, shirking gains exactly `e`.
+  A cost of job loss, which unemployment supplies, is what makes dismissal a threat.
+* `unemployment_floor`: with per-period hiring probability `a ≤ 1`, steady state forces
+  `u ≥ b/(1 + b)`. So the limit `u → 0` lies outside the discrete model: `wage_tendsto_atTop`
+  and `discipline_needs_unemployment` are statements about the formula `ŵ(u)` in the
+  short-period (rate) reading, where `ŵ(u) → ∞` as `u → 0⁺`.
 
 The continuous-time condition of Shapiro and Stiglitz is `w ≥ w̄ + e + (e/q)(r + b/u)`; the
 discrete-time timing used here adds the factor `1/(1 - b)` (a dismissed shirker would have
@@ -125,6 +129,39 @@ rate `u > 0`, then `a + b = b / u`. -/
 theorem hire_rate {a b u : ℝ} (hu : 0 < u) (hflow : a * u = b * (1 - u)) : a + b = b / u := by
   field_simp; linarith
 
+/-- PROVED. Discipline needs a cost of job loss: whenever shirking does not pay, the
+employment rent is at least `e (1 + r)/((1 - b) q) > 0`, so a dismissed worker must lose
+something by becoming unemployed. -/
+theorem rent_needed {w e wbar a b q r VN VU : ℝ} (hr : 0 < r) (hb1 : b < 1) (hq : 0 < q)
+    (he : 0 < e) (hB : Bellman w e wbar a b r VN VU)
+    (hns : shirkValue w b q r VN VU ≤ VN) :
+    e * (1 + r) / ((1 - b) * q) ≤ VN - VU ∧ 0 < VN - VU := by
+  obtain ⟨e1, e2⟩ := hB
+  have hr1 : (0 : ℝ) < 1 + r := by linarith
+  have hs : 0 < (1 - b) * q := mul_pos (by linarith) hq
+  have hdev : VN - shirkValue w b q r VN VU = -e + (1 - b) * q * (VN - VU) / (1 + r) := by
+    unfold shirkValue
+    field_simp at e1 ⊢
+    linear_combination e1
+  have h1 : e ≤ (1 - b) * q * (VN - VU) / (1 + r) := by linarith
+  rw [le_div_iff₀ hr1] at h1
+  have h2 : e * (1 + r) / ((1 - b) * q) ≤ VN - VU := by
+    rw [div_le_iff₀ hs]; linarith
+  exact ⟨h2, lt_of_lt_of_le (by positivity) h2⟩
+
+/-- PROVED. If dismissal costs nothing (`V_U = V_N`), shirking gains exactly `e`: it always
+pays. -/
+theorem costless_dismissal {w e b q r VN : ℝ} :
+    shirkValue w b q r VN VN - (w - e + (1 / (1 + r)) * ((1 - b) * VN + b * VN)) = e := by
+  unfold shirkValue; ring
+
+/-- PROVED. With per-period hiring probability `a ≤ 1`, the steady-state flow `a u = b(1 - u)`
+forces `u ≥ b/(1 + b)`: in this discrete model unemployment cannot fall below that floor. -/
+theorem unemployment_floor {a b u : ℝ} (ha1 : a ≤ 1) (hb : 0 ≤ b) (hu : 0 < u)
+    (hflow : a * u = b * (1 - u)) : b / (1 + b) ≤ u := by
+  rw [div_le_iff₀ (by linarith)]
+  nlinarith
+
 /-- DEFINITION. The no-shirking wage at unemployment rate `u`. -/
 noncomputable def nsWage (wbar e b q r u : ℝ) : ℝ := wbar + e + e * (r + b / u) / ((1 - b) * q)
 
@@ -138,8 +175,9 @@ theorem noShirk_iff_unemployment {w e wbar a b q r u VN VU : ℝ} (hr : 0 < r) (
   rw [noShirk_iff hr ha hb0 hb1 hq hB, nsWage, ← hire_rate hu hflow]
   ring_nf
 
-/-- PROVED. As unemployment vanishes (`u → 0⁺`) the no-shirking wage grows without bound
-(for `e > 0`, `b ∈ (0, 1)`, `q > 0`). -/
+/-- PROVED (about the formula `nsWage`, read as the short-period or rate limit: within the
+discrete model `unemployment_floor` keeps `u ≥ b/(1 + b)`). As `u → 0⁺` the no-shirking wage
+formula grows without bound (for `e > 0`, `b ∈ (0, 1)`, `q > 0`). -/
 theorem wage_tendsto_atTop {wbar e b q r : ℝ} (he : 0 < e) (hb0 : 0 < b) (hb1 : b < 1)
     (hq : 0 < q) :
     Tendsto (fun u => nsWage wbar e b q r u) (𝓝[>] 0) atTop := by
@@ -154,9 +192,10 @@ theorem wage_tendsto_atTop {wbar e b q r : ℝ} (he : 0 < e) (hb0 : 0 < b) (hb1 
   have h4 := tendsto_atTop_add_const_left _ (wbar + e) h3
   exact h4.congr fun u => by ring
 
-/-- PROVED. Discipline needs unemployment: for any wage `w` there is a positive unemployment
-rate below which `w` is under the no-shirking wage, so (by `noShirk_iff_unemployment`) workers
-shirk. -/
+/-- PROVED (about the formula `nsWage`, the short-period or rate reading). For any wage `w`
+there is a positive unemployment rate below which `w` is under the no-shirking wage formula.
+Inside the discrete model the corresponding statements are `rent_needed` and
+`costless_dismissal`. -/
 theorem discipline_needs_unemployment {wbar e b q r : ℝ} (he : 0 < e) (hb0 : 0 < b)
     (hb1 : b < 1) (hq : 0 < q) (w : ℝ) :
     ∃ u₀ > 0, ∀ u, 0 < u → u < u₀ → w < nsWage wbar e b q r u := by

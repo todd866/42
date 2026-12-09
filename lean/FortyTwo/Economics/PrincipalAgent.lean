@@ -224,4 +224,50 @@ theorem betaStar_eq_one_iff {r k v : ℝ} (hk : 0 < k) (h0 : 0 ≤ r * k * v) :
     have : r * k * v = k * (r * v) := by ring
     rw [this, h]; ring
 
+/-! ### The optimal contract in primitives -/
+
+/-- PROVED (helper). With `r ≠ 0` and `k > 0`, an effort maximising the agent's certainty
+equivalent is `β / k`. -/
+lemma best_effort_eq {r α β k e : ℝ} (hr : r ≠ 0) (hk : 0 < k) (v : NNReal)
+    (hbest : ∀ e', certEquiv r α β k e' v ≤ certEquiv r α β k e v) : e = β / k := by
+  by_contra hne
+  have h1 := hbest (β / k)
+  rw [cara_certainty_equivalent hr, cara_certainty_equivalent hr] at h1
+  have h2 := agent_effort (r := r) (α := α) hk v e hne
+  linarith
+
+/-- BRIDGE (Holmström and Milgrom 1987, linear case), stated in primitives. Let `r > 0`,
+`k > 0`. Call `(α, β, e)` feasible if `e` maximises the agent's certainty equivalent (defined
+from expected CARA utility under `x ∼ N(e, v)`) and that certainty equivalent is at least `ū`.
+Then the contract `β* = 1/(1 + r k v)` with fixed pay `alphaBind` and effort `β*/k` is
+feasible, and every feasible `(α, β, e)` gives the owner an expected profit (a Gaussian
+integral) no larger, with equality only at `β = β*`. -/
+theorem optimal_contract_primitive {r k ū : ℝ} (hr : 0 < r) (hk : 0 < k) (v : NNReal) :
+    let b := betaStar r k v
+    let a := alphaBind r b k ū v
+    ((∀ e', certEquiv r a b k e' v ≤ certEquiv r a b k (b / k) v) ∧
+        ū ≤ certEquiv r a b k (b / k) v) ∧
+      ∀ α β e, (∀ e', certEquiv r α β k e' v ≤ certEquiv r α β k e v) →
+        ū ≤ certEquiv r α β k e v →
+        (∫ x, (x - (α + β * x)) ∂(gaussianReal e v) ≤
+            ∫ x, (x - (a + b * x)) ∂(gaussianReal (b / k) v)) ∧
+          (∫ x, (x - (α + β * x)) ∂(gaussianReal e v) =
+              ∫ x, (x - (a + b * x)) ∂(gaussianReal (b / k) v) → β = b) := by
+  intro b a
+  have hr0 : r ≠ 0 := hr.ne'
+  obtain ⟨hacc, hopt⟩ := optimal_contract (ū := ū) hk hr.le v
+  have hprof : ∀ α β, ∫ x, (x - (α + β * x)) ∂(gaussianReal (β / k) v) = profit α β k := by
+    intro α β; rw [expected_profit]; unfold profit; ring
+  refine ⟨⟨fun e' => ?_, ?_⟩, fun α β e hbest hacc' => ?_⟩
+  · rw [cara_certainty_equivalent hr0, cara_certainty_equivalent hr0]
+    rcases eq_or_ne e' (b / k) with h | h
+    · rw [h]
+    · exact (agent_effort hk v e' h).le
+  · rw [cara_certainty_equivalent hr0]; exact hacc
+  · have he := best_effort_eq hr0 hk v hbest
+    subst he
+    rw [cara_certainty_equivalent hr0] at hacc'
+    rw [hprof, hprof]
+    exact hopt α β hacc'
+
 end FortyTwo.Economics.PrincipalAgent
