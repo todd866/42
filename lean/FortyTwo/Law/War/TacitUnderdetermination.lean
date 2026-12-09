@@ -8,9 +8,9 @@ import FortyTwo.Law.War.Conflict
 /-!
 # No size-only prediction of tacit coordination
 
-This is the law-level half of the owner's "no single derivation from dimension to law".
-At fixed size and capacity, the law endpoint is underdetermined by the numbers the lower
-levels supply.
+Reading (THESIS): this is the law-level half of the owner's "no single derivation from
+dimension to law". At fixed size and capacity, the law endpoint is underdetermined by the
+numbers the lower levels supply.
 
 `no_size_only_tacit_coordination` (PROVED): no predicate on the number of actions and the
 code capacity decides whether perfect tacit coordination is possible. With four actions and
