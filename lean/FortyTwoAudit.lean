@@ -70,6 +70,8 @@ run_cmd do
     `FortyTwo.DebtOverride,
     `FortyTwo.Economics.Arrow,
     `FortyTwo.Economics.Auctions,
+    `FortyTwo.Economics.BilateralTrade,
+    `FortyTwo.Economics.GibbardSatterthwaite,
     `FortyTwo.Economics.Lemons,
     `FortyTwo.Economics.Matching,
     `FortyTwo.Economics.MatchingIncentives,
