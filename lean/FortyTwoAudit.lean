@@ -68,6 +68,7 @@ run_cmd do
     `Anthro.Cities.Zipf,
     `Anthro.Cities.Scaling,
     `Anthro.Cities.Schelling,
+    `Anthro.Cities.KulaCycle,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
