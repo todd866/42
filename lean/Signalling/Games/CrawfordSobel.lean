@@ -85,7 +85,7 @@ theorem integral_sq_loss (y l r : ℝ) :
   · ring
   · exact (Continuous.intervalIntegrable (by continuity) _ _)
 
-/-- PROVED. On an interval `[l, r]` with `l < r`, the receiver's integrated loss
+/-- BRIDGE. On an interval `[l, r]` with `l < r`, the receiver's integrated loss
 `∫ (y - θ)² dθ` equals the loss at the midpoint plus `(r - l)(y - m)²`; so the midpoint is
 the unique minimiser. -/
 theorem receiver_midpoint_optimal {l r : ℝ} (hlr : l < r) (y : ℝ) :
