@@ -22,13 +22,12 @@ with the larger product of deviation losses).
   `d = u(B,B)`, a coordination game when `c < a` and `b < d`. `example_conflict` is a stag hunt
   in which the payoff-dominant equilibrium is not risk dominant.
 * `agree_prob`: if `a, b, c, d` are i.i.d. from a law with no point masses and symmetric about
-  `0` (`ν.map Neg.neg = ν`), the game is a coordination game with probability `1/4`
+  some centre (`ν.map (s − ·) = ν` for some `s`; the uniform law on an interval, the normal
+  law), the game is a coordination game with probability `1/4`
   (`coord_prob`), and the payoff-dominant equilibrium is also risk dominant with probability
   `1/6`, so with probability exactly `2/3` given a coordination game (`agree_ratio`).
 
-The `2/3` depends on the law: risk dominance compares sums of payoffs, not their order. A
-translate of a symmetric law gives the same answer, since both criteria are unchanged by adding a
-constant to every payoff (not formalised). Skewed laws do not: a simulation gives about `5/6`
+The `2/3` depends on the law: risk dominance compares sums of payoffs, not their order. Skewed laws do not: a simulation gives about `5/6`
 for the exponential law and `1/2` for its mirror image (not formalised).
 
 ## References
@@ -255,21 +254,21 @@ theorem L_R_disjoint (A : Set (Fin 4 → ℝ)) : Disjoint (A ∩ L) (A ∩ R) :=
   simp only [L, R, Set.mem_ofPred_eq] at h h'
   linarith
 
-/-- PROVED. For a law symmetric about `0`, the map `(a, b, c, d) ↦ (−b, −a, −d, −c)` preserves
+/-- PROVED. For a law symmetric about `s/2`, the map `(a, b, c, d) ↦ (s−b, s−a, s−d, s−c)` preserves
 probability; it preserves the orderings `O2`, `O3` and swaps the
 two risk-dominance regions. -/
-theorem reflect_pre (hsym : ν.map Neg.neg = ν) {S : Set (Fin 4 → ℝ)} (hS : MeasurableSet S) :
+theorem reflect_pre (s : ℝ) (hsym : ν.map (fun t => s - t) = ν) {S : Set (Fin 4 → ℝ)} (hS : MeasurableSet S) :
     (μ) ((fun x => x ∘ flipP) ⁻¹'
-      ((fun x : Fin 4 → ℝ => fun i => -x i) ⁻¹' S)) = (μ) S := by
-  have hneg : MeasurePreserving (fun x : Fin 4 → ℝ => fun i => -x i) (μ) (μ) :=
-    measurePreserving_pi _ _ (fun _ => ⟨measurable_neg, hsym⟩)
+      ((fun x : Fin 4 → ℝ => fun i => s - x i) ⁻¹' S)) = (μ) S := by
+  have hneg : MeasurePreserving (fun x : Fin 4 → ℝ => fun i => s - x i) (μ) (μ) :=
+    measurePreserving_pi _ _ (fun _ => ⟨measurable_const.sub measurable_id, hsym⟩)
   rw [perm_pre ν _ (hneg.measurable hS), hneg.measure_preimage hS.nullMeasurableSet]
 
-theorem half (hsym : ν.map Neg.neg = ν) {O : Set (Fin 4 → ℝ)} (hO : MeasurableSet O)
+theorem half (s : ℝ) (hsym : ν.map (fun t => s - t) = ν) {O : Set (Fin 4 → ℝ)} (hO : MeasurableSet O)
     (hflip : (fun x => x ∘ flipP) ⁻¹'
-      ((fun x : Fin 4 → ℝ => fun i => -x i) ⁻¹' (O ∩ L)) = O ∩ R) :
+      ((fun x : Fin 4 → ℝ => fun i => s - x i) ⁻¹' (O ∩ L)) = O ∩ R) :
     (μ) (O ∩ L) + (μ) (O ∩ L) = (μ) O := by
-  have hR : (μ) (O ∩ R) = (μ) (O ∩ L) := by rw [← hflip, reflect_pre ν hsym (hO.inter ms_L)]
+  have hR : (μ) (O ∩ R) = (μ) (O ∩ L) := by rw [← hflip, reflect_pre ν s hsym (hO.inter ms_L)]
   have hunion : (μ) ((O ∩ L) ∪ (O ∩ R)) = (μ) (O ∩ L) + (μ) (O ∩ L) := by
     rw [measure_union (L_R_disjoint O) (hO.inter ms_R), hR]
   rw [← hunion]
@@ -279,10 +278,10 @@ theorem half (hsym : ν.map Neg.neg = ν) {O : Set (Fin 4 → ℝ)} (hO : Measur
 /-! ### The probability of agreement -/
 
 /-- PROVED (not checked against the literature). For
-i.i.d. payoffs from a law with no point masses and symmetric about `0`, the payoff-dominant
+i.i.d. payoffs from a law with no point masses and symmetric about a centre, the payoff-dominant
 equilibrium of a symmetric `2 × 2` coordination game is also risk dominant with probability
 exactly `2/3` of the probability of a coordination game. -/
-theorem agree_ratio (hsym : ν.map Neg.neg = ν) :
+theorem agree_ratio (s : ℝ) (hsym : ν.map (fun t => s - t) = ν) :
     3 * (μ) (CoordGame ∩ Agree) = 2 * (μ) CoordGame := by
   have hO1 : MeasurableSet O1 := ms3 2 1 1 3 3 0
   have hO2 : MeasurableSet O2 := ms3 1 2 2 3 3 0
@@ -338,7 +337,7 @@ theorem agree_ratio (hsym : ν.map Neg.neg = ν) :
       · exact ⟨hsubH (Or.inr h), hL⟩
   -- on the other two orderings, the reflection halves the probability
   have f2 : (fun x => x ∘ flipP) ⁻¹'
-      ((fun x : Fin 4 → ℝ => fun i => -x i) ⁻¹' (O2 ∩ L)) = O2 ∩ R := by
+      ((fun x : Fin 4 → ℝ => fun i => s - x i) ⁻¹' (O2 ∩ L)) = O2 ∩ R := by
     ext x
     simp only [O2, L, R, Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq,
       Function.comp_apply, flipP_0, flipP_1, flipP_2, flipP_3]
@@ -346,15 +345,15 @@ theorem agree_ratio (hsym : ν.map Neg.neg = ν) :
     · rintro ⟨⟨h1, h2, h3⟩, h4⟩; exact ⟨⟨by linarith, by linarith, by linarith⟩, by linarith⟩
     · rintro ⟨⟨h1, h2, h3⟩, h4⟩; exact ⟨⟨by linarith, by linarith, by linarith⟩, by linarith⟩
   have f3 : (fun x => x ∘ flipP) ⁻¹'
-      ((fun x : Fin 4 → ℝ => fun i => -x i) ⁻¹' (O3 ∩ L)) = O3 ∩ R := by
+      ((fun x : Fin 4 → ℝ => fun i => s - x i) ⁻¹' (O3 ∩ L)) = O3 ∩ R := by
     ext x
     simp only [O3, L, R, Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq,
       Function.comp_apply, flipP_0, flipP_1, flipP_2, flipP_3]
     constructor
     · rintro ⟨⟨h1, h2, h3⟩, h4⟩; exact ⟨⟨by linarith, by linarith, by linarith⟩, by linarith⟩
     · rintro ⟨⟨h1, h2, h3⟩, h4⟩; exact ⟨⟨by linarith, by linarith, by linarith⟩, by linarith⟩
-  have q2 := half ν hsym hO2 f2
-  have q3 := half ν hsym hO3 f3
+  have q2 := half ν s hsym hO2 f2
+  have q3 := half ν s hsym hO3 f3
   -- `H'` mirrors `H` under `(a, b, c, d) ↦ (d, c, b, a)`
   have eHH : (fun x => x ∘ mirrorP) ⁻¹' H = H' := by
     ext x; simp [H, H']; tauto
@@ -394,8 +393,8 @@ theorem agree_ratio (hsym : ν.map Neg.neg = ν) :
 
 /-- PROVED. The payoff-dominant equilibrium of a random
 symmetric `2 × 2` coordination game is also risk dominant with probability `1/6` overall. -/
-theorem agree_prob (hsym : ν.map Neg.neg = ν) : (μ) (CoordGame ∩ Agree) = 6⁻¹ := by
-  have h := agree_ratio ν hsym
+theorem agree_prob (s : ℝ) (hsym : ν.map (fun t => s - t) = ν) : (μ) (CoordGame ∩ Agree) = 6⁻¹ := by
+  have h := agree_ratio ν s hsym
   rw [coord_prob ν] at h
   have h6 : 6 * (μ) (CoordGame ∩ Agree) = 1 := by
     calc 6 * (μ) (CoordGame ∩ Agree) = 2 * (3 * (μ) (CoordGame ∩ Agree)) := by ring
@@ -405,9 +404,9 @@ theorem agree_prob (hsym : ν.map Neg.neg = ν) : (μ) (CoordGame ∩ Agree) = 6
 
 /-- PROVED. Conditional on a coordination game, the payoff-dominant equilibrium is risk dominant
 with probability exactly `2/3`. -/
-theorem agree_cond (hsym : ν.map Neg.neg = ν) :
+theorem agree_cond (s : ℝ) (hsym : ν.map (fun t => s - t) = ν) :
     ((μ) (CoordGame ∩ Agree)).toReal / ((μ) CoordGame).toReal = 2 / 3 := by
-  rw [agree_prob ν hsym, coord_prob ν, ENNReal.toReal_inv, ENNReal.toReal_inv]
+  rw [agree_prob ν s hsym, coord_prob ν, ENNReal.toReal_inv, ENNReal.toReal_inv]
   norm_num
 
 end Unification.Signalling.GameTheory.Selection

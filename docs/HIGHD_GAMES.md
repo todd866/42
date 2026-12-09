@@ -179,8 +179,8 @@ a coordination game when `c < a` and `b < d`; `(A, A)` risk-dominates when
 
 In the `N`-action pure coordination game of section 6 (zero off the diagonal) the two criteria
 always agree, so that model cannot show a selection conflict. The conflict appears in the
-general `2 × 2` game. The exact `2/3` below holds for every law symmetric about `0` with no
-point masses (and, not formalised, for its translates). It depends on the law: a simulation
+general `2 × 2` game. The exact `2/3` below holds for every law with no point masses that is
+symmetric about some centre (uniform on an interval, normal). It depends on the law: a simulation
 gives about `5/6` for exponential payoffs and `1/2` for their mirror image (not formalised).
 
 | Declaration | Statement in words | Label |
@@ -190,9 +190,9 @@ gives about `5/6` for exponential payoffs and `1/2` for their mirror image (not 
 | `CoordGame`, `RiskA`, `RiskB`, `Agree` | Coordination game; risk dominance of each equilibrium; the payoff-dominant equilibrium is also risk dominant. | DEFINITION |
 | `example_conflict` | A stag hunt `(10, 0, 9, 5)`: `(A, A)` pays more, `(B, B)` risk-dominates. | ILLUSTRATION |
 | `L`, `R`, `H`, `H'`, `O1`, `O2`, `O3`, `flipP`, `mirrorP` | Linearised risk regions, the two payoff-dominance halves, three orderings, two coordinate permutations. | DEFINITION |
-| `coord_agree_eq`, `le_of_sub_null`, `perm_pre`, measurability lemmas, `ties_null`, `mem_ties`, `bd_null`, `L_R_cover`, `L_R_disjoint`, `reflect_pre`, `half`, permutation values | Set identities, null boundaries, symmetry lemmas. | PROVED |
+| `coord_agree_eq`, `le_of_sub_null`, `perm_pre`, `ms_lt'`, `ms_L`, `ms_R`, `ms2`, `ms3`, `ties_null`, `mem_ties`, `bd_null`, `L_R_cover`, `L_R_disjoint`, `reflect_pre`, `half`, `flipP_0`–`flipP_3`, `mirrorP_0`–`mirrorP_3` | Set identities, null boundaries, symmetry lemmas. | PROVED |
 | `coord_prob` | With i.i.d. payoffs from a law with no point masses, a coordination game arises with probability `1/4`. | BRIDGE |
-| `agree_ratio` | For such a law symmetric about `0`: `3 · P(coordination ∧ agree) = 2 · P(coordination)`. | PROVED |
+| `agree_ratio` | For such a law symmetric about some centre: `3 · P(coordination ∧ agree) = 2 · P(coordination)`. | PROVED |
 | `agree_prob` | `P(coordination ∧ agree) = 1/6`. | PROVED |
 | `agree_cond` | Given a coordination game, the payoff-dominant equilibrium is risk dominant with probability exactly `2/3`. | PROVED |
 | (reading) | Payoffs alone do not settle selection: for symmetric payoff laws, in a third of random coordination games the two standard criteria point to different equilibria, so selection needs a shared code beyond the payoffs. | THESIS |
@@ -218,6 +218,7 @@ coordination `Σ pᵢ² ≥ 1/N`, and a pure strategy gives `1`.
 | `no_code_eq_coordination` | That equals the fraction of matched profiles in `Coordination.coordination_prob`. | PROVED |
 | `focal_invariant` | The point mass on a focal action is invariant. | PROVED |
 | `rule_coordinates` | With exactly one focal action, the rule is invariant, two followers match with probability `1`, and the match is a strict equilibrium. | PROVED |
+| `example_code` | Three actions labelled `0, 1, 1`: exactly one focal action. | ILLUSTRATION |
 | `code_value` | The code raises the best coordination probability of invariant strategies from `1/N` to `1`. | PROVED |
 | `same_strategy_counterexample` | Without invariance, both picking action `0` coordinates with probability `1 > 1/N`. | ILLUSTRATION |
 | (reading) | Codes are what make selection possible in high-dimensional games; the payoffs alone leave the actions interchangeable. | THESIS |

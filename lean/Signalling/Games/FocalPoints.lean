@@ -6,6 +6,8 @@ Released under MIT license as described in the file LICENSE.
 import Signalling.Games.Coordination
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fin.VecNotation
 
 set_option linter.unusedSectionVars false
 
@@ -174,9 +176,12 @@ coordination game. -/
 theorem rule_coordinates (ℓ : Fin N → β) (h : ∃! i, Focal ℓ i) {d : Fin N → ℝ}
     (hdpos : ∀ i, 0 < d i) :
     Invariant ℓ (delta (rule ℓ h)) ∧ coord (delta (rule ℓ h)) (delta (rule ℓ h)) = 1 ∧
-      Coordination.IsPureNE d (rule ℓ h) (rule ℓ h) :=
+      Coordination.IsPureNE d (rule ℓ h) (rule ℓ h) ∧
+      (∀ k, k ≠ rule ℓ h → Coordination.u d k (rule ℓ h) < Coordination.u d (rule ℓ h) (rule ℓ h)) ∧
+      (∀ k, k ≠ rule ℓ h → Coordination.u d (rule ℓ h) k < Coordination.u d (rule ℓ h) (rule ℓ h)) :=
   ⟨focal_invariant (Classical.choose_spec h.exists), coord_delta _,
-    (Coordination.pureNE_iff hdpos _ _).mpr rfl⟩
+    (Coordination.pureNE_iff hdpos _ _).mpr rfl, (Coordination.diag_strict hdpos _).1,
+    (Coordination.diag_strict hdpos _).2⟩
 
 /-- PROVED. The value of the code: with it, an invariant strategy coordinates with probability
 `1`; without it, every invariant strategy coordinates with probability `1/N`. -/
@@ -186,6 +191,18 @@ theorem code_value (ℓ : Fin N → β) (h : ∃! i, Focal ℓ i) :
         coord p q = 1 / N :=
   ⟨⟨_, focal_invariant (Classical.choose_spec h.exists), delta_dist _, coord_delta _⟩,
     fun _ _ hp hpd hqd => no_code_coord hp hpd hqd⟩
+
+/-- ILLUSTRATION. A code with exactly one focal action: of three actions, action `0` is labelled
+`0` and the other two are both labelled `1`. -/
+theorem example_code : ∃! i, Focal (![0, 1, 1] : Fin 3 → ℕ) i := by
+  refine ⟨0, ?_, ?_⟩
+  · intro j hj
+    fin_cases j <;> simp_all
+  · intro y hy
+    fin_cases y
+    · rfl
+    · exact absurd (hy 2 rfl) (by decide)
+    · exact absurd (hy 1 rfl) (by decide)
 
 /-- ILLUSTRATION. Invariance is needed: without it, the same strategy for both (both pick action
 `0`) coordinates with probability `1`, above `1/N` once `N ≥ 2`. -/
@@ -207,4 +224,5 @@ end Unification.Signalling.GameTheory.FocalPoints
 #print axioms Unification.Signalling.GameTheory.FocalPoints.no_code_eq_coordination
 #print axioms Unification.Signalling.GameTheory.FocalPoints.rule_coordinates
 #print axioms Unification.Signalling.GameTheory.FocalPoints.code_value
+#print axioms Unification.Signalling.GameTheory.FocalPoints.example_code
 #print axioms Unification.Signalling.GameTheory.FocalPoints.same_strategy_counterexample
