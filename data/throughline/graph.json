@@ -12,26 +12,26 @@
   "upstream-9/4"
  ],
  "stats": {
-  "modules_42": 406,
-  "modules_42_non_aggregator": 360,
-  "modules_upstream_reached": 28,
-  "declarations_42": 6677,
-  "theorems_42": 3852,
-  "import_edges": 853,
-  "use_edges": 524,
-  "cross_domain_theorem_uses": 2407,
-  "isolated": 208,
-  "isolated_without_throughline": 209,
+  "modules_42": 423,
+  "modules_42_non_aggregator": 374,
+  "modules_upstream_reached": 30,
+  "declarations_42": 6992,
+  "theorems_42": 4056,
+  "import_edges": 899,
+  "use_edges": 558,
+  "cross_domain_theorem_uses": 2492,
+  "isolated": 214,
+  "isolated_without_throughline": 215,
   "spine": {
    "gap": 220,
    "gap-bridged": 1,
-   "import-spine": 29,
-   "theorem-spine": 109
+   "import-spine": 36,
+   "theorem-spine": 116
   },
   "spine_without_throughline": {
    "gap": 220,
-   "import-spine": 29,
-   "theorem-spine": 104
+   "import-spine": 36,
+   "theorem-spine": 111
   }
  },
  "nodes": [
@@ -486,6 +486,56 @@
    "theorems": 14
   },
   {
+   "id": "Anthro.Culture.Stranding",
+   "domain": "anthro",
+   "group": "Anthro.Culture",
+   "path": "lean/Anthro/Culture/Stranding.lean",
+   "upstream": false,
+   "aggregator": true,
+   "declarations": 0,
+   "theorems": 0
+  },
+  {
+   "id": "Anthro.Culture.Stranding.Equilibrium",
+   "domain": "anthro",
+   "group": "Anthro.Culture",
+   "path": "lean/Anthro/Culture/Stranding/Equilibrium.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 17,
+   "theorems": 13
+  },
+  {
+   "id": "Anthro.Culture.Stranding.Network",
+   "domain": "anthro",
+   "group": "Anthro.Culture",
+   "path": "lean/Anthro/Culture/Stranding/Network.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 14,
+   "theorems": 11
+  },
+  {
+   "id": "Anthro.Culture.Stranding.Refugia",
+   "domain": "anthro",
+   "group": "Anthro.Culture",
+   "path": "lean/Anthro/Culture/Stranding/Refugia.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 6,
+   "theorems": 5
+  },
+  {
+   "id": "Anthro.Culture.Stranding.Threshold",
+   "domain": "anthro",
+   "group": "Anthro.Culture",
+   "path": "lean/Anthro/Culture/Stranding/Threshold.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 19,
+   "theorems": 13
+  },
+  {
    "id": "Anthro.Culture.Tasmania",
    "domain": "anthro",
    "group": "Anthro.Culture",
@@ -604,6 +654,76 @@
    "aggregator": false,
    "declarations": 11,
    "theorems": 7
+  },
+  {
+   "id": "Anthro.Ecology.TrophicAnchor",
+   "domain": "anthro",
+   "group": "Anthro.Ecology",
+   "path": "lean/Anthro/Ecology/TrophicAnchor.lean",
+   "upstream": false,
+   "aggregator": true,
+   "declarations": 0,
+   "theorems": 0
+  },
+  {
+   "id": "Anthro.Ecology.TrophicAnchor.AfricaContrast",
+   "domain": "anthro",
+   "group": "Anthro.Ecology",
+   "path": "lean/Anthro/Ecology/TrophicAnchor/AfricaContrast.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 21,
+   "theorems": 12
+  },
+  {
+   "id": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "domain": "anthro",
+   "group": "Anthro.Ecology",
+   "path": "lean/Anthro/Ecology/TrophicAnchor/DryingFeedback.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 40,
+   "theorems": 28
+  },
+  {
+   "id": "Anthro.Ecology.TrophicAnchor.FoodWebIndeterminacy",
+   "domain": "anthro",
+   "group": "Anthro.Ecology",
+   "path": "lean/Anthro/Ecology/TrophicAnchor/FoodWebIndeterminacy.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 26,
+   "theorems": 15
+  },
+  {
+   "id": "Anthro.Ecology.TrophicAnchor.GlacialForcing",
+   "domain": "anthro",
+   "group": "Anthro.Ecology",
+   "path": "lean/Anthro/Ecology/TrophicAnchor/GlacialForcing.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 12,
+   "theorems": 9
+  },
+  {
+   "id": "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
+   "domain": "anthro",
+   "group": "Anthro.Ecology",
+   "path": "lean/Anthro/Ecology/TrophicAnchor/LandscapeOfFear.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 13,
+   "theorems": 7
+  },
+  {
+   "id": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "domain": "anthro",
+   "group": "Anthro.Ecology",
+   "path": "lean/Anthro/Ecology/TrophicAnchor/TrophicChain.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 45,
+   "theorems": 24
   },
   {
    "id": "Anthro.Epidemics",
@@ -2456,6 +2576,56 @@
    "theorems": 20
   },
   {
+   "id": "FortyTwo.Economics.Hardening",
+   "domain": "economics",
+   "group": "FortyTwo.Economics",
+   "path": "lean/FortyTwo/Economics/Hardening.lean",
+   "upstream": false,
+   "aggregator": true,
+   "declarations": 0,
+   "theorems": 0
+  },
+  {
+   "id": "FortyTwo.Economics.Hardening.Complementarity",
+   "domain": "economics",
+   "group": "FortyTwo.Economics",
+   "path": "lean/FortyTwo/Economics/Hardening/Complementarity.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 43,
+   "theorems": 28
+  },
+  {
+   "id": "FortyTwo.Economics.Hardening.Concentration",
+   "domain": "economics",
+   "group": "FortyTwo.Economics",
+   "path": "lean/FortyTwo/Economics/Hardening/Concentration.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 25,
+   "theorems": 14
+  },
+  {
+   "id": "FortyTwo.Economics.Hardening.PublicSignal",
+   "domain": "economics",
+   "group": "FortyTwo.Economics",
+   "path": "lean/FortyTwo/Economics/Hardening/PublicSignal.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 15,
+   "theorems": 10
+  },
+  {
+   "id": "FortyTwo.Economics.Hardening.Saturation",
+   "domain": "economics",
+   "group": "FortyTwo.Economics",
+   "path": "lean/FortyTwo/Economics/Hardening/Saturation.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 19,
+   "theorems": 15
+  },
+  {
    "id": "FortyTwo.Economics.KiyotakiWright",
    "domain": "economics",
    "group": "FortyTwo.Economics",
@@ -4246,6 +4416,16 @@
    "theorems": 42
   },
   {
+   "id": "Unification.MeasurementCentre",
+   "domain": "upstream-9/4",
+   "group": "Unification.MeasurementCentre",
+   "path": "Unification/MeasurementCentre.lean",
+   "upstream": true,
+   "aggregator": false,
+   "declarations": 88,
+   "theorems": 78
+  },
+  {
    "id": "Unification.NeuroMeasure",
    "domain": "upstream-9/4",
    "group": "Unification.NeuroMeasure",
@@ -4346,6 +4526,16 @@
    "theorems": 7
   },
   {
+   "id": "Unification.StateFormation.Yield",
+   "domain": "upstream-9/4",
+   "group": "Unification.StateFormation",
+   "path": "Unification/StateFormation/Yield.lean",
+   "upstream": true,
+   "aggregator": false,
+   "declarations": 31,
+   "theorems": 18
+  },
+  {
    "id": "Unification.TimeFromReversibleWhole",
    "domain": "upstream-9/4",
    "group": "Unification.TimeFromReversibleWhole",
@@ -4430,6 +4620,11 @@
   {
    "source": "Anthro",
    "target": "Anthro.Demography",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro",
+   "target": "Anthro.Ecology.TrophicAnchor",
    "kind": "import"
   },
   {
@@ -4929,6 +5124,11 @@
   },
   {
    "source": "Anthro.Culture",
+   "target": "Anthro.Culture.Stranding",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture",
    "target": "Anthro.Culture.Tasmania",
    "kind": "import"
   },
@@ -4950,6 +5150,76 @@
   {
    "source": "Anthro.Culture.Ratchet",
    "target": "Unification.Spine.AffineRecursion",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding",
+   "target": "Anthro.Culture.Stranding.Equilibrium",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding",
+   "target": "Anthro.Culture.Stranding.Network",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding",
+   "target": "Anthro.Culture.Stranding.Refugia",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding",
+   "target": "Anthro.Culture.Stranding.Threshold",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Equilibrium",
+   "target": "Anthro.Culture.Stranding.Network",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Equilibrium",
+   "target": "Anthro.Culture.Tasmania",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Network",
+   "target": "Anthro.Culture.Ratchet",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Network",
+   "target": "Unification.Anthro.Nested",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Refugia",
+   "target": "Anthro.Culture.Ratchet",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Refugia",
+   "target": "Anthro.Culture.Stranding.Threshold",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Refugia",
+   "target": "Anthro.Foraging.IdealFree",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Threshold",
+   "target": "Anthro.Culture.Ratchet",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Threshold",
+   "target": "Anthro.Culture.Stranding.Equilibrium",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Threshold",
+   "target": "Anthro.Culture.Tasmania",
    "kind": "import"
   },
   {
@@ -5010,6 +5280,86 @@
   {
    "source": "Anthro.Demography.QuantityQuality",
    "target": "Unification.Spine.Concavity",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor",
+   "target": "Anthro.Ecology.TrophicAnchor.AfricaContrast",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor",
+   "target": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor",
+   "target": "Anthro.Ecology.TrophicAnchor.FoodWebIndeterminacy",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor",
+   "target": "Anthro.Ecology.TrophicAnchor.GlacialForcing",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor",
+   "target": "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor",
+   "target": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.AfricaContrast",
+   "target": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.AfricaContrast",
+   "target": "Unification.Anthro.ErrorManagement",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "target": "Anthro.Appetite.SetPoint",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "target": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.FoodWebIndeterminacy",
+   "target": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.GlacialForcing",
+   "target": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
+   "target": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
+   "target": "Anthro.Foraging.IdealFree",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
+   "target": "Anthro.PoliticalEconomy.ChannelSaturation",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "target": "Unification.StateFormation.Yield",
    "kind": "import"
   },
   {
@@ -7009,6 +7359,11 @@
   },
   {
    "source": "FortyTwo.Economics",
+   "target": "FortyTwo.Economics.Hardening",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics",
    "target": "FortyTwo.Economics.KiyotakiWright",
    "kind": "import"
   },
@@ -7085,6 +7440,71 @@
   {
    "source": "FortyTwo.Economics.GibbardSatterthwaite",
    "target": "FortyTwo.Economics.Arrow",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening",
+   "target": "FortyTwo.Economics.Hardening.Complementarity",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening",
+   "target": "FortyTwo.Economics.Hardening.Concentration",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening",
+   "target": "FortyTwo.Economics.Hardening.PublicSignal",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening",
+   "target": "FortyTwo.Economics.Hardening.Saturation",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Complementarity",
+   "target": "FortyTwo.Economics.BankRuns",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Complementarity",
+   "target": "FortyTwo.Economics.Hardening.Saturation",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Concentration",
+   "target": "Anthro.PoliticalEconomy.ChannelSaturation",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Concentration",
+   "target": "FortyTwo.Economics.Hardening.Saturation",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Concentration",
+   "target": "Unification.Landauer",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Concentration",
+   "target": "Unification.MeasurementCentre",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.PublicSignal",
+   "target": "FortyTwo.Economics.Hardening.Complementarity",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.PublicSignal",
+   "target": "Signalling.Games.FocalPoints",
+   "kind": "import"
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Saturation",
+   "target": "Anthro.PoliticalEconomy.ChannelSaturation",
    "kind": "import"
   },
   {
@@ -9019,6 +9439,214 @@
    ]
   },
   {
+   "source": "Anthro.Culture.Stranding.Equilibrium",
+   "target": "Anthro.Culture.Stranding.Network",
+   "kind": "uses",
+   "count": 5,
+   "used": [
+    "Anthro.Culture.Stranding.NetworkLaw",
+    "Anthro.Culture.Stranding.log_card_sub_log_meanLayerSize",
+    "Anthro.Culture.Stranding.severing_upper_layer_lowers_meanLayerSize"
+   ],
+   "used_theorems": [
+    "Anthro.Culture.Stranding.log_card_sub_log_meanLayerSize",
+    "Anthro.Culture.Stranding.severing_upper_layer_lowers_meanLayerSize"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Equilibrium",
+   "target": "Anthro.Culture.Tasmania",
+   "kind": "uses",
+   "count": 5,
+   "used": [
+    "Anthro.Culture.Tasmania.deltaZ",
+    "Anthro.Culture.Tasmania.gumbelMean",
+    "Anthro.Culture.Tasmania.gumbel_mean_eq",
+    "Anthro.Culture.Tasmania.nstar"
+   ],
+   "used_theorems": [
+    "Anthro.Culture.Tasmania.gumbel_mean_eq"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Equilibrium",
+   "target": "Unification.Anthro.Nested",
+   "kind": "uses",
+   "count": 4,
+   "used": [
+    "Unification.Anthro.Nested.MultilevelSociety",
+    "Unification.Anthro.Nested.meanLayerSize",
+    "Unification.Anthro.Nested.meanLayerSize_pos",
+    "Unification.Anthro.Nested.scalingRatio"
+   ],
+   "used_theorems": [
+    "Unification.Anthro.Nested.meanLayerSize_pos"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Network",
+   "target": "Anthro.Culture.Ratchet",
+   "kind": "uses",
+   "count": 3,
+   "used": [
+    "Anthro.Culture.Ratchet.pstar",
+    "Anthro.Culture.Ratchet.repertoire_strictMono",
+    "Anthro.Culture.Ratchet.retention"
+   ],
+   "used_theorems": [
+    "Anthro.Culture.Ratchet.repertoire_strictMono"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Network",
+   "target": "Unification.Anthro.Nested",
+   "kind": "uses",
+   "count": 18,
+   "used": [
+    "Unification.Anthro.Nested.MultilevelSociety",
+    "Unification.Anthro.Nested.meanLayerSize",
+    "Unification.Anthro.Nested.meanLayerSize_pos",
+    "Unification.Anthro.Nested.meanLayerSize_zero",
+    "Unification.Anthro.Nested.prod_scalingRatio_eq_card",
+    "Unification.Anthro.Nested.scalingRatio",
+    "Unification.Anthro.Nested.scalingRatio_ge_one"
+   ],
+   "used_theorems": [
+    "Unification.Anthro.Nested.meanLayerSize_pos",
+    "Unification.Anthro.Nested.meanLayerSize_zero",
+    "Unification.Anthro.Nested.prod_scalingRatio_eq_card",
+    "Unification.Anthro.Nested.scalingRatio_ge_one"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Refugia",
+   "target": "Anthro.Culture.Ratchet",
+   "kind": "uses",
+   "count": 2,
+   "used": [
+    "Anthro.Culture.Ratchet.pstar",
+    "Anthro.Culture.Ratchet.retention"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Refugia",
+   "target": "Anthro.Culture.Stranding.Equilibrium",
+   "kind": "uses",
+   "count": 12,
+   "used": [
+    "Anthro.Culture.Stranding.LearningAbility",
+    "Anthro.Culture.Stranding.equilibriumSkill",
+    "Anthro.Culture.Stranding.equilibriumSkill_falls_with_yield_constant_learningAbility",
+    "Anthro.Culture.Stranding.equilibriumSkill_strictMono",
+    "Anthro.Culture.Stranding.equilibriumSkill_sub_eq_log_ratio",
+    "Anthro.Culture.Stranding.stranding_contraction_constant_learningAbility"
+   ],
+   "used_theorems": [
+    "Anthro.Culture.Stranding.equilibriumSkill_falls_with_yield_constant_learningAbility",
+    "Anthro.Culture.Stranding.equilibriumSkill_strictMono",
+    "Anthro.Culture.Stranding.equilibriumSkill_sub_eq_log_ratio",
+    "Anthro.Culture.Stranding.stranding_contraction_constant_learningAbility"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Refugia",
+   "target": "Anthro.Culture.Stranding.Network",
+   "kind": "uses",
+   "count": 6,
+   "used": [
+    "Anthro.Culture.Stranding.NetworkLaw",
+    "Anthro.Culture.Stranding.effectivePop",
+    "Anthro.Culture.Stranding.effectivePop_pos",
+    "Anthro.Culture.Stranding.multiplicativeNet",
+    "Anthro.Culture.Stranding.ratchet_contraction_constant_fidelity"
+   ],
+   "used_theorems": [
+    "Anthro.Culture.Stranding.effectivePop_pos",
+    "Anthro.Culture.Stranding.ratchet_contraction_constant_fidelity"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Refugia",
+   "target": "Anthro.Culture.Stranding.Threshold",
+   "kind": "uses",
+   "count": 4,
+   "used": [
+    "Anthro.Culture.Stranding.Maintained",
+    "Anthro.Culture.Stranding.maintThreshold",
+    "Anthro.Culture.Stranding.maintained_iff_maintThreshold_le",
+    "Anthro.Culture.Stranding.techStep"
+   ],
+   "used_theorems": [
+    "Anthro.Culture.Stranding.maintained_iff_maintThreshold_le"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Refugia",
+   "target": "Anthro.Foraging.IdealFree",
+   "kind": "uses",
+   "count": 2,
+   "used": [
+    "Anthro.Foraging.IdealFree.inputMatching",
+    "Anthro.Foraging.IdealFree.sum_Q_pos"
+   ],
+   "used_theorems": [
+    "Anthro.Foraging.IdealFree.sum_Q_pos"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Threshold",
+   "target": "Anthro.Culture.Ratchet",
+   "kind": "uses",
+   "count": 3,
+   "used": [
+    "Anthro.Culture.Ratchet.no_invention_collapse",
+    "Anthro.Culture.Ratchet.stepA",
+    "Anthro.Culture.Ratchet.trajA"
+   ],
+   "used_theorems": [
+    "Anthro.Culture.Ratchet.no_invention_collapse"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Threshold",
+   "target": "Anthro.Culture.Stranding.Equilibrium",
+   "kind": "uses",
+   "count": 25,
+   "used": [
+    "Anthro.Culture.Stranding.LearningAbility",
+    "Anthro.Culture.Stranding.equilibriumSkill",
+    "Anthro.Culture.Stranding.shortfallAt"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Threshold",
+   "target": "Anthro.Culture.Stranding.Network",
+   "kind": "uses",
+   "count": 5,
+   "used": [
+    "Anthro.Culture.Stranding.effectivePop",
+    "Anthro.Culture.Stranding.effectivePop_pos"
+   ],
+   "used_theorems": [
+    "Anthro.Culture.Stranding.effectivePop_pos"
+   ]
+  },
+  {
+   "source": "Anthro.Culture.Stranding.Threshold",
+   "target": "Anthro.Culture.Tasmania",
+   "kind": "uses",
+   "count": 5,
+   "used": [
+    "Anthro.Culture.Tasmania.nstar",
+    "Anthro.Culture.Tasmania.nstar_add"
+   ],
+   "used_theorems": [
+    "Anthro.Culture.Tasmania.nstar_add"
+   ]
+  },
+  {
    "source": "Anthro.Culture.Writing",
    "target": "Anthro.Culture.Ratchet",
    "kind": "uses",
@@ -9073,6 +9701,155 @@
    ],
    "used_theorems": [
     "Unification.Spine.Concavity.log_jensen"
+   ]
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.AfricaContrast",
+   "target": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "kind": "uses",
+   "count": 6,
+   "used": [
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params",
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.HmWithPred",
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.PWithPred",
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.VWithPred",
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.grazingRate"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.AfricaContrast",
+   "target": "Unification.Anthro.ErrorManagement",
+   "kind": "uses",
+   "count": 12,
+   "used": [
+    "Unification.Anthro.ErrorManagement.actCost",
+    "Unification.Anthro.ErrorManagement.emtThreshold",
+    "Unification.Anthro.ErrorManagement.emt_act_optimal_iff",
+    "Unification.Anthro.ErrorManagement.emt_act_strict_optimal_iff",
+    "Unification.Anthro.ErrorManagement.noActCost"
+   ],
+   "used_theorems": [
+    "Unification.Anthro.ErrorManagement.emt_act_optimal_iff",
+    "Unification.Anthro.ErrorManagement.emt_act_strict_optimal_iff"
+   ]
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.AfricaContrast",
+   "target": "Unification.StateFormation.Yield",
+   "kind": "uses",
+   "count": 1,
+   "used": [
+    "Unification.StateFormation.Yield.LogisticReservoir.eqReservoir"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "target": "Anthro.Appetite.SetPoint",
+   "kind": "uses",
+   "count": 4,
+   "used": [
+    "Anthro.Appetite.SetPoint.exists_unique_eq",
+    "Anthro.Appetite.SetPoint.stable_sign"
+   ],
+   "used_theorems": [
+    "Anthro.Appetite.SetPoint.exists_unique_eq",
+    "Anthro.Appetite.SetPoint.stable_sign"
+   ]
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "target": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "kind": "uses",
+   "count": 6,
+   "used": [
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params",
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.eqHM",
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.eqHm",
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.grazingRate",
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Regime"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.FoodWebIndeterminacy",
+   "target": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "kind": "uses",
+   "count": 2,
+   "used": [
+    "Anthro.Ecology.TrophicAnchor.TrophicChain.Params"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.GlacialForcing",
+   "target": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "kind": "uses",
+   "count": 3,
+   "used": [
+    "Anthro.Ecology.TrophicAnchor.DryingFeedback.RecyclingParams",
+    "Anthro.Ecology.TrophicAnchor.DryingFeedback.RecyclingParams.vDry",
+    "Anthro.Ecology.TrophicAnchor.DryingFeedback.RecyclingParams.vWet"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
+   "target": "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "kind": "uses",
+   "count": 3,
+   "used": [
+    "Anthro.Ecology.TrophicAnchor.DryingFeedback.RecyclingParams"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
+   "target": "Anthro.Foraging.IdealFree",
+   "kind": "uses",
+   "count": 4,
+   "used": [
+    "Anthro.Foraging.IdealFree.inputMatching",
+    "Anthro.Foraging.IdealFree.inputMatching_sum"
+   ],
+   "used_theorems": [
+    "Anthro.Foraging.IdealFree.inputMatching_sum"
+   ]
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
+   "target": "Anthro.PoliticalEconomy.ChannelSaturation",
+   "kind": "uses",
+   "count": 8,
+   "used": [
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate",
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_sub",
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_zero_of_le"
+   ],
+   "used_theorems": [
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_sub",
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_zero_of_le"
+   ]
+  },
+  {
+   "source": "Anthro.Ecology.TrophicAnchor.TrophicChain",
+   "target": "Unification.StateFormation.Yield",
+   "kind": "uses",
+   "count": 13,
+   "used": [
+    "Unification.StateFormation.Yield.LogisticReservoir",
+    "Unification.StateFormation.Yield.LogisticReservoir.eqReservoir",
+    "Unification.StateFormation.Yield.eqReservoir_pos_iff",
+    "Unification.StateFormation.Yield.eqReservoir_strictAnti",
+    "Unification.StateFormation.Yield.netDrift_eq_factored",
+    "Unification.StateFormation.Yield.netDrift_eq_zero_iff"
+   ],
+   "used_theorems": [
+    "Unification.StateFormation.Yield.eqReservoir_pos_iff",
+    "Unification.StateFormation.Yield.eqReservoir_strictAnti",
+    "Unification.StateFormation.Yield.netDrift_eq_factored",
+    "Unification.StateFormation.Yield.netDrift_eq_zero_iff"
    ]
   },
   {
@@ -13094,6 +13871,149 @@
    ]
   },
   {
+   "source": "FortyTwo.Economics.Hardening.Complementarity",
+   "target": "FortyTwo.Economics.BankRuns",
+   "kind": "uses",
+   "count": 9,
+   "used": [
+    "FortyTwo.Economics.BankRuns.Bank",
+    "FortyTwo.Economics.BankRuns.Bank.early",
+    "FortyTwo.Economics.BankRuns.Bank.late",
+    "FortyTwo.Economics.BankRuns.Bank.lateStar"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Complementarity",
+   "target": "FortyTwo.Economics.Hardening.Saturation",
+   "kind": "uses",
+   "count": 4,
+   "used": [
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall",
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall_pos_of_gt",
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall_zero_of_le"
+   ],
+   "used_theorems": [
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall_pos_of_gt",
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall_zero_of_le"
+   ]
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Concentration",
+   "target": "FortyTwo.Economics.Hardening.Saturation",
+   "kind": "uses",
+   "count": 3,
+   "used": [
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall",
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall_eq_sub_of_ge",
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall_zero_of_le"
+   ],
+   "used_theorems": [
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall_eq_sub_of_ge",
+    "FortyTwo.Economics.Hardening.Saturation.minShortfall_zero_of_le"
+   ]
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Concentration",
+   "target": "Unification.Landauer",
+   "kind": "uses",
+   "count": 19,
+   "used": [
+    "Unification.Landauer.ProbDist",
+    "Unification.Landauer.ProbDist.pi",
+    "Unification.Landauer.ProbDist.pointMass",
+    "Unification.Landauer.shannonEntropy",
+    "Unification.Landauer.shannonEntropy_pi",
+    "Unification.Landauer.shannonEntropy_pointMass"
+   ],
+   "used_theorems": [
+    "Unification.Landauer.shannonEntropy_pi",
+    "Unification.Landauer.shannonEntropy_pointMass"
+   ]
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Concentration",
+   "target": "Unification.MeasurementCentre",
+   "kind": "uses",
+   "count": 3,
+   "used": [
+    "Unification.MeasurementCentre.blockProb",
+    "Unification.MeasurementCentre.innerEntropy",
+    "Unification.MeasurementCentre.shannonEntropy_eq_blockProb_add_inner"
+   ],
+   "used_theorems": [
+    "Unification.MeasurementCentre.shannonEntropy_eq_blockProb_add_inner"
+   ]
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.PublicSignal",
+   "target": "FortyTwo.Economics.Hardening.Complementarity",
+   "kind": "uses",
+   "count": 22,
+   "used": [
+    "FortyTwo.Economics.Hardening.Complementarity.Action",
+    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame",
+    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame.allCredit",
+    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame.allCredit_strictNash",
+    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame.allSpecie",
+    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame.allSpecie_strictNash",
+    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame.tippingFraction"
+   ],
+   "used_theorems": [
+    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame.allCredit_strictNash",
+    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame.allSpecie_strictNash"
+   ]
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.PublicSignal",
+   "target": "Signalling.Games.Coordination",
+   "kind": "uses",
+   "count": 2,
+   "used": [
+    "Unification.Signalling.GameTheory.Coordination.IsPureNE",
+    "Unification.Signalling.GameTheory.Coordination.u"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.PublicSignal",
+   "target": "Signalling.Games.FocalPoints",
+   "kind": "uses",
+   "count": 8,
+   "used": [
+    "Unification.Signalling.GameTheory.FocalPoints.Focal",
+    "Unification.Signalling.GameTheory.FocalPoints.Invariant",
+    "Unification.Signalling.GameTheory.FocalPoints.IsDist",
+    "Unification.Signalling.GameTheory.FocalPoints.code_value",
+    "Unification.Signalling.GameTheory.FocalPoints.coord",
+    "Unification.Signalling.GameTheory.FocalPoints.delta",
+    "Unification.Signalling.GameTheory.FocalPoints.rule",
+    "Unification.Signalling.GameTheory.FocalPoints.rule_coordinates"
+   ],
+   "used_theorems": [
+    "Unification.Signalling.GameTheory.FocalPoints.code_value",
+    "Unification.Signalling.GameTheory.FocalPoints.rule_coordinates"
+   ]
+  },
+  {
+   "source": "FortyTwo.Economics.Hardening.Saturation",
+   "target": "Anthro.PoliticalEconomy.ChannelSaturation",
+   "kind": "uses",
+   "count": 5,
+   "used": [
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.excessRatio",
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.excessRatio_eq_load_sub_one",
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate",
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_sub",
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_zero_of_le"
+   ],
+   "used_theorems": [
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.excessRatio_eq_load_sub_one",
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_sub",
+    "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_zero_of_le"
+   ]
+  },
+  {
    "source": "FortyTwo.Economics.MatchingIncentives",
    "target": "FortyTwo.Economics.Matching",
    "kind": "uses",
@@ -17066,8 +17986,200 @@
    "Unification.Spine.AffineRecursion.affineStep"
   ],
   [
+   "Anthro.Culture.Stranding.log_card_sub_log_meanLayerSize",
+   "Unification.Anthro.Nested.MultilevelSociety"
+  ],
+  [
+   "Anthro.Culture.Stranding.log_card_sub_log_meanLayerSize",
+   "Unification.Anthro.Nested.meanLayerSize"
+  ],
+  [
+   "Anthro.Culture.Stranding.log_card_sub_log_meanLayerSize",
+   "Unification.Anthro.Nested.meanLayerSize_pos"
+  ],
+  [
+   "Anthro.Culture.Stranding.log_card_sub_log_meanLayerSize",
+   "Unification.Anthro.Nested.scalingRatio"
+  ],
+  [
+   "Anthro.Culture.Stranding.meanLayerSize_mul_upper_prod",
+   "Unification.Anthro.Nested.MultilevelSociety"
+  ],
+  [
+   "Anthro.Culture.Stranding.meanLayerSize_mul_upper_prod",
+   "Unification.Anthro.Nested.meanLayerSize"
+  ],
+  [
+   "Anthro.Culture.Stranding.meanLayerSize_mul_upper_prod",
+   "Unification.Anthro.Nested.prod_scalingRatio_eq_card"
+  ],
+  [
+   "Anthro.Culture.Stranding.meanLayerSize_mul_upper_prod",
+   "Unification.Anthro.Nested.scalingRatio"
+  ],
+  [
+   "Anthro.Culture.Stranding.multilevel_severing_lowers_equilibriumSkill_constant_learningAbility",
+   "Unification.Anthro.Nested.MultilevelSociety"
+  ],
+  [
+   "Anthro.Culture.Stranding.multilevel_severing_lowers_equilibriumSkill_constant_learningAbility",
+   "Unification.Anthro.Nested.meanLayerSize"
+  ],
+  [
+   "Anthro.Culture.Stranding.multilevel_severing_lowers_equilibriumSkill_constant_learningAbility",
+   "Unification.Anthro.Nested.meanLayerSize_pos"
+  ],
+  [
+   "Anthro.Culture.Stranding.multilevel_severing_lowers_equilibriumSkill_constant_learningAbility",
+   "Unification.Anthro.Nested.scalingRatio"
+  ],
+  [
+   "Anthro.Culture.Stranding.prod_scalingRatio_range",
+   "Unification.Anthro.Nested.MultilevelSociety"
+  ],
+  [
+   "Anthro.Culture.Stranding.prod_scalingRatio_range",
+   "Unification.Anthro.Nested.meanLayerSize"
+  ],
+  [
+   "Anthro.Culture.Stranding.prod_scalingRatio_range",
+   "Unification.Anthro.Nested.meanLayerSize_pos"
+  ],
+  [
+   "Anthro.Culture.Stranding.prod_scalingRatio_range",
+   "Unification.Anthro.Nested.meanLayerSize_zero"
+  ],
+  [
+   "Anthro.Culture.Stranding.prod_scalingRatio_range",
+   "Unification.Anthro.Nested.scalingRatio"
+  ],
+  [
+   "Anthro.Culture.Stranding.severing_upper_layer_lowers_meanLayerSize",
+   "Unification.Anthro.Nested.MultilevelSociety"
+  ],
+  [
+   "Anthro.Culture.Stranding.severing_upper_layer_lowers_meanLayerSize",
+   "Unification.Anthro.Nested.meanLayerSize"
+  ],
+  [
+   "Anthro.Culture.Stranding.severing_upper_layer_lowers_meanLayerSize",
+   "Unification.Anthro.Nested.meanLayerSize_pos"
+  ],
+  [
+   "Anthro.Culture.Stranding.severing_upper_layer_lowers_meanLayerSize",
+   "Unification.Anthro.Nested.scalingRatio"
+  ],
+  [
+   "Anthro.Culture.Stranding.severing_upper_layer_lowers_meanLayerSize",
+   "Unification.Anthro.Nested.scalingRatio_ge_one"
+  ],
+  [
    "Anthro.Demography.QuantityQuality.log_jensen",
    "Unification.Spine.Concavity.log_jensen"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.TakeoverOptimal",
+   "Unification.Anthro.ErrorManagement.actCost"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.TakeoverOptimal",
+   "Unification.Anthro.ErrorManagement.noActCost"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.TakeoverStrict",
+   "Unification.Anthro.ErrorManagement.actCost"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.TakeoverStrict",
+   "Unification.Anthro.ErrorManagement.noActCost"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.coadaptation_never_crosses",
+   "Unification.Anthro.ErrorManagement.emtThreshold"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.coadaptation_never_crosses",
+   "Unification.Anthro.ErrorManagement.emt_act_optimal_iff"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.sudden_arrival_crosses",
+   "Unification.Anthro.ErrorManagement.emtThreshold"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.sudden_arrival_crosses",
+   "Unification.Anthro.ErrorManagement.emt_act_strict_optimal_iff"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.takeoverStrict_iff_cost_lt_cap",
+   "Unification.Anthro.ErrorManagement.emtThreshold"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.takeoverStrict_iff_cost_lt_cap",
+   "Unification.Anthro.ErrorManagement.emt_act_strict_optimal_iff"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.takeover_iff_cost_le_cap",
+   "Unification.Anthro.ErrorManagement.emtThreshold"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.CoEvoParams.takeover_iff_cost_le_cap",
+   "Unification.Anthro.ErrorManagement.emt_act_optimal_iff"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast.hunting_mortality_extirpates_predator",
+   "Unification.StateFormation.Yield.LogisticReservoir.eqReservoir"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params",
+   "Unification.StateFormation.Yield.LogisticReservoir"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.Hm_release_identity",
+   "Unification.StateFormation.Yield.LogisticReservoir.eqReservoir"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.VNoPred_eq_eqReservoir",
+   "Unification.StateFormation.Yield.LogisticReservoir.eqReservoir"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.V_cascade_drop_identity",
+   "Unification.StateFormation.Yield.LogisticReservoir.eqReservoir"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.V_mega_gain_with_pred",
+   "Unification.StateFormation.Yield.LogisticReservoir.eqReservoir"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.active_pos",
+   "Unification.StateFormation.Yield.eqReservoir_pos_iff"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.eq_is_zero_drift",
+   "Unification.StateFormation.Yield.netDrift_eq_factored"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.intact_eq_unique",
+   "Unification.StateFormation.Yield.netDrift_eq_zero_iff"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.predRemoved_eq_unique",
+   "Unification.StateFormation.Yield.LogisticReservoir.eqReservoir"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.predRemoved_eq_unique",
+   "Unification.StateFormation.Yield.netDrift_eq_zero_iff"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.remove_mega_with_pred_raises_veg",
+   "Unification.StateFormation.Yield.eqReservoir_strictAnti"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.remove_pred_trophic_cascade",
+   "Unification.StateFormation.Yield.eqReservoir_strictAnti"
+  ],
+  [
+   "Anthro.Ecology.TrophicAnchor.TrophicChain.Params.remove_pred_without_mega_cascade",
+   "Unification.StateFormation.Yield.eqReservoir_strictAnti"
   ],
   [
    "Anthro.Epidemics.KinCare.caring_spreads_iff",
@@ -19220,6 +20332,154 @@
   [
    "FortyTwo.Catalogue.WorkEvent",
    "FortyTwo.Primitives.ClaimStatus"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.concentrated_info_failure_removes_all",
+   "Unification.Landauer.ProbDist"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.concentrated_info_failure_removes_all",
+   "Unification.Landauer.ProbDist.pointMass"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.concentrated_info_failure_removes_all",
+   "Unification.Landauer.shannonEntropy"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.concentrated_info_failure_removes_all",
+   "Unification.Landauer.shannonEntropy_pointMass"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.failOneInfoChannel",
+   "Unification.Landauer.ProbDist"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.failOneInfoChannel",
+   "Unification.Landauer.ProbDist.pi"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.failOneInfoChannel",
+   "Unification.Landauer.ProbDist.pointMass"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannelDist",
+   "Unification.Landauer.ProbDist"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannelDist",
+   "Unification.Landauer.ProbDist.pi"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannel_entropy_eq",
+   "Unification.Landauer.ProbDist"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannel_entropy_eq",
+   "Unification.Landauer.shannonEntropy"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannel_entropy_eq",
+   "Unification.Landauer.shannonEntropy_pi"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannel_single_failure_entropy",
+   "Unification.Landauer.ProbDist"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannel_single_failure_entropy",
+   "Unification.Landauer.ProbDist.pointMass"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannel_single_failure_entropy",
+   "Unification.Landauer.shannonEntropy"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannel_single_failure_entropy",
+   "Unification.Landauer.shannonEntropy_pi"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.multiChannel_single_failure_entropy",
+   "Unification.Landauer.shannonEntropy_pointMass"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.readout_entropy_decomposition",
+   "Unification.Landauer.ProbDist"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.readout_entropy_decomposition",
+   "Unification.Landauer.shannonEntropy"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.readout_entropy_decomposition",
+   "Unification.MeasurementCentre.blockProb"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.readout_entropy_decomposition",
+   "Unification.MeasurementCentre.innerEntropy"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Concentration.readout_entropy_decomposition",
+   "Unification.MeasurementCentre.shannonEntropy_eq_blockProb_add_inner"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSignal_selects_focal_convention",
+   "Unification.Signalling.GameTheory.Coordination.IsPureNE"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSignal_selects_focal_convention",
+   "Unification.Signalling.GameTheory.Coordination.u"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSignal_selects_focal_convention",
+   "Unification.Signalling.GameTheory.FocalPoints.Invariant"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSignal_selects_focal_convention",
+   "Unification.Signalling.GameTheory.FocalPoints.IsDist"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSignal_selects_focal_convention",
+   "Unification.Signalling.GameTheory.FocalPoints.code_value"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSignal_selects_focal_convention",
+   "Unification.Signalling.GameTheory.FocalPoints.coord"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSignal_selects_focal_convention",
+   "Unification.Signalling.GameTheory.FocalPoints.delta"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSignal_selects_focal_convention",
+   "Unification.Signalling.GameTheory.FocalPoints.rule"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSignal_selects_focal_convention",
+   "Unification.Signalling.GameTheory.FocalPoints.rule_coordinates"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.PublicSignal.publicSpecieLabel_focal",
+   "Unification.Signalling.GameTheory.FocalPoints.Focal"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Saturation.issuerLoss_ratio_kink",
+   "Unification.Anthro.PoliticalEconomy.ChannelSaturation.excessRatio"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Saturation.issuerLoss_ratio_kink",
+   "Unification.Anthro.PoliticalEconomy.ChannelSaturation.excessRatio_eq_load_sub_one"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Saturation.minShortfall_eq_overflowRate",
+   "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Saturation.minShortfall_pos_of_gt",
+   "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_sub"
+  ],
+  [
+   "FortyTwo.Economics.Hardening.Saturation.minShortfall_zero_of_le",
+   "Unification.Anthro.PoliticalEconomy.ChannelSaturation.overflowRate_eq_zero_of_le"
   ],
   [
    "FortyTwo.GraeberWengrow.AnarchistAnthropology.anarchistAnthroEthnographicStatus",
@@ -26645,18 +27905,18 @@
     "ethics": 0,
     "bridge": 7,
     "core": 19,
-    "upstream-9/4": 124
+    "upstream-9/4": 132
    },
    "economics": {
-    "anthro": 0,
+    "anthro": 3,
     "economics": 0,
     "law": 0,
-    "games": 0,
+    "games": 3,
     "literature": 0,
     "ethics": 0,
     "bridge": 0,
     "core": 2,
-    "upstream-9/4": 2
+    "upstream-9/4": 6
    },
    "law": {
     "anthro": 2,
@@ -26747,18 +28007,18 @@
      "ethics": 0,
      "bridge": 3,
      "core": 9,
-     "upstream-9/4": 48
+     "upstream-9/4": 51
     },
     "economics": {
-     "anthro": 0,
+     "anthro": 2,
      "economics": 0,
      "law": 0,
-     "games": 0,
+     "games": 1,
      "literature": 0,
      "ethics": 0,
      "bridge": 0,
      "core": 1,
-     "upstream-9/4": 1
+     "upstream-9/4": 3
     },
     "law": {
      "anthro": 1,
@@ -26848,18 +28108,18 @@
      "ethics": 0,
      "bridge": 4,
      "core": 10,
-     "upstream-9/4": 76
+     "upstream-9/4": 81
     },
     "economics": {
-     "anthro": 0,
+     "anthro": 1,
      "economics": 0,
      "law": 0,
-     "games": 0,
+     "games": 2,
      "literature": 0,
      "ethics": 0,
      "bridge": 0,
      "core": 1,
-     "upstream-9/4": 1
+     "upstream-9/4": 3
     },
     "law": {
      "anthro": 1,
@@ -26973,12 +28233,18 @@
    "Anthro.Culture.Internalisation",
    "Anthro.Culture.Language",
    "Anthro.Culture.Markers",
+   "Anthro.Culture.Stranding.Refugia",
+   "Anthro.Culture.Stranding.Threshold",
    "Anthro.Culture.Tasmania",
    "Anthro.Culture.Writing",
    "Anthro.Decisions.ScoringGap",
    "Anthro.Decisions.TakeTheBest",
    "Anthro.Decisions.TwoResolutions",
    "Anthro.Demography.TimeBudget",
+   "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "Anthro.Ecology.TrophicAnchor.FoodWebIndeterminacy",
+   "Anthro.Ecology.TrophicAnchor.GlacialForcing",
+   "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
    "Anthro.Epidemics.CommunitySize",
    "Anthro.Epidemics.FinalSize",
    "Anthro.Epidemics.GroupSize",
@@ -27069,6 +28335,7 @@
    "FortyTwo.Economics.Condorcet",
    "FortyTwo.Economics.EfficiencyWage",
    "FortyTwo.Economics.GibbardSatterthwaite",
+   "FortyTwo.Economics.Hardening.Complementarity",
    "FortyTwo.Economics.KiyotakiWright",
    "FortyTwo.Economics.Lemons",
    "FortyTwo.Economics.MatchingIncentives",
@@ -27122,7 +28389,6 @@
    "Signalling.Games.CodeReach",
    "Signalling.Games.Connections",
    "Signalling.Games.Contagion",
-   "Signalling.Games.Coordination",
    "Signalling.Games.CorrelatedEq",
    "Signalling.Games.CostlySignals",
    "Signalling.Games.EmailGame",
@@ -27151,13 +28417,6 @@
    "Signalling.Games.WeakTies"
   ],
   "weakest_pairs": [
-   {
-    "domains": [
-     "economics",
-     "games"
-    ],
-    "links": 0
-   },
    {
     "domains": [
      "economics",
@@ -27209,13 +28468,6 @@
    },
    {
     "domains": [
-     "anthro",
-     "economics"
-    ],
-    "links": 1
-   },
-   {
-    "domains": [
      "ethics",
      "upstream-9/4"
     ],
@@ -27244,13 +28496,6 @@
    },
    {
     "domains": [
-     "economics",
-     "upstream-9/4"
-    ],
-    "links": 2
-   },
-   {
-    "domains": [
      "games",
      "bridge"
     ],
@@ -27265,6 +28510,13 @@
    },
    {
     "domains": [
+     "economics",
+     "games"
+    ],
+    "links": 3
+   },
+   {
+    "domains": [
      "ethics",
      "bridge"
     ],
@@ -27272,10 +28524,24 @@
    },
    {
     "domains": [
+     "anthro",
+     "economics"
+    ],
+    "links": 4
+   },
+   {
+    "domains": [
      "literature",
      "ethics"
     ],
     "links": 4
+   },
+   {
+    "domains": [
+     "economics",
+     "upstream-9/4"
+    ],
+    "links": 6
    },
    {
     "domains": [
@@ -27345,7 +28611,7 @@
      "anthro",
      "upstream-9/4"
     ],
-    "links": 124
+    "links": 132
    }
   ]
  },
@@ -27360,18 +28626,18 @@
     "ethics": 0,
     "bridge": 7,
     "core": 19,
-    "upstream-9/4": 124
+    "upstream-9/4": 132
    },
    "economics": {
-    "anthro": 0,
+    "anthro": 3,
     "economics": 0,
     "law": 0,
-    "games": 0,
+    "games": 3,
     "literature": 0,
     "ethics": 0,
     "bridge": 0,
     "core": 2,
-    "upstream-9/4": 2
+    "upstream-9/4": 6
    },
    "law": {
     "anthro": 2,
@@ -27462,18 +28728,18 @@
      "ethics": 0,
      "bridge": 3,
      "core": 9,
-     "upstream-9/4": 48
+     "upstream-9/4": 51
     },
     "economics": {
-     "anthro": 0,
+     "anthro": 2,
      "economics": 0,
      "law": 0,
-     "games": 0,
+     "games": 1,
      "literature": 0,
      "ethics": 0,
      "bridge": 0,
      "core": 1,
-     "upstream-9/4": 1
+     "upstream-9/4": 3
     },
     "law": {
      "anthro": 1,
@@ -27563,18 +28829,18 @@
      "ethics": 0,
      "bridge": 4,
      "core": 10,
-     "upstream-9/4": 76
+     "upstream-9/4": 81
     },
     "economics": {
-     "anthro": 0,
+     "anthro": 1,
      "economics": 0,
      "law": 0,
-     "games": 0,
+     "games": 2,
      "literature": 0,
      "ethics": 0,
      "bridge": 0,
      "core": 1,
-     "upstream-9/4": 1
+     "upstream-9/4": 3
     },
     "law": {
      "anthro": 1,
@@ -27688,12 +28954,18 @@
    "Anthro.Culture.Internalisation",
    "Anthro.Culture.Language",
    "Anthro.Culture.Markers",
+   "Anthro.Culture.Stranding.Refugia",
+   "Anthro.Culture.Stranding.Threshold",
    "Anthro.Culture.Tasmania",
    "Anthro.Culture.Writing",
    "Anthro.Decisions.ScoringGap",
    "Anthro.Decisions.TakeTheBest",
    "Anthro.Decisions.TwoResolutions",
    "Anthro.Demography.TimeBudget",
+   "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+   "Anthro.Ecology.TrophicAnchor.FoodWebIndeterminacy",
+   "Anthro.Ecology.TrophicAnchor.GlacialForcing",
+   "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
    "Anthro.Epidemics.CommunitySize",
    "Anthro.Epidemics.FinalSize",
    "Anthro.Epidemics.GroupSize",
@@ -27785,6 +29057,7 @@
    "FortyTwo.Economics.Condorcet",
    "FortyTwo.Economics.EfficiencyWage",
    "FortyTwo.Economics.GibbardSatterthwaite",
+   "FortyTwo.Economics.Hardening.Complementarity",
    "FortyTwo.Economics.KiyotakiWright",
    "FortyTwo.Economics.Lemons",
    "FortyTwo.Economics.MatchingIncentives",
@@ -27838,7 +29111,6 @@
    "Signalling.Games.CodeReach",
    "Signalling.Games.Connections",
    "Signalling.Games.Contagion",
-   "Signalling.Games.Coordination",
    "Signalling.Games.CorrelatedEq",
    "Signalling.Games.CostlySignals",
    "Signalling.Games.EmailGame",
@@ -27871,13 +29143,6 @@
     "domains": [
      "bridge",
      "upstream-9/4"
-    ],
-    "links": 0
-   },
-   {
-    "domains": [
-     "economics",
-     "games"
     ],
     "links": 0
    },
@@ -27939,13 +29204,6 @@
    },
    {
     "domains": [
-     "anthro",
-     "economics"
-    ],
-    "links": 1
-   },
-   {
-    "domains": [
      "ethics",
      "upstream-9/4"
     ],
@@ -27974,17 +29232,17 @@
    },
    {
     "domains": [
-     "economics",
-     "upstream-9/4"
+     "law",
+     "games"
     ],
     "links": 2
    },
    {
     "domains": [
-     "law",
+     "economics",
      "games"
     ],
-    "links": 2
+    "links": 3
    },
    {
     "domains": [
@@ -27995,10 +29253,24 @@
    },
    {
     "domains": [
+     "anthro",
+     "economics"
+    ],
+    "links": 4
+   },
+   {
+    "domains": [
      "literature",
      "ethics"
     ],
     "links": 4
+   },
+   {
+    "domains": [
+     "economics",
+     "upstream-9/4"
+    ],
+    "links": 6
    },
    {
     "domains": [
@@ -28061,7 +29333,7 @@
      "anthro",
      "upstream-9/4"
     ],
-    "links": 124
+    "links": 132
    }
   ]
  },
@@ -28069,15 +29341,15 @@
   "counts": {
    "gap": 220,
    "gap-bridged": 1,
-   "import-spine": 29,
-   "theorem-spine": 109
+   "import-spine": 36,
+   "theorem-spine": 116
   },
   "by_domain": {
    "anthro": {
     "gap": 109,
     "gap-bridged": 1,
-    "import-spine": 17,
-    "theorem-spine": 53
+    "import-spine": 21,
+    "theorem-spine": 59
    },
    "bridge": {
     "import-spine": 9,
@@ -28089,7 +29361,8 @@
    },
    "economics": {
     "gap": 24,
-    "theorem-spine": 1
+    "import-spine": 3,
+    "theorem-spine": 2
    },
    "ethics": {
     "gap": 5,
@@ -28413,6 +29686,59 @@
     "status": "theorem-spine",
     "bridged_by": []
    },
+   "Anthro.Culture.Stranding.Equilibrium": {
+    "import_path": [
+     "Anthro.Culture.Stranding.Equilibrium",
+     "Anthro.Culture.Stranding.Network",
+     "Unification.Anthro.Nested"
+    ],
+    "theorem_path": [
+     "Anthro.Culture.Stranding.Equilibrium",
+     "Unification.Anthro.Nested"
+    ],
+    "status": "theorem-spine",
+    "bridged_by": []
+   },
+   "Anthro.Culture.Stranding.Network": {
+    "import_path": [
+     "Anthro.Culture.Stranding.Network",
+     "Unification.Anthro.Nested"
+    ],
+    "theorem_path": [
+     "Anthro.Culture.Stranding.Network",
+     "Unification.Anthro.Nested"
+    ],
+    "status": "theorem-spine",
+    "bridged_by": []
+   },
+   "Anthro.Culture.Stranding.Refugia": {
+    "import_path": [
+     "Anthro.Culture.Stranding.Refugia",
+     "Anthro.Culture.Ratchet",
+     "Unification.Spine.AffineRecursion"
+    ],
+    "theorem_path": [
+     "Anthro.Culture.Stranding.Refugia",
+     "Anthro.Culture.Stranding.Equilibrium",
+     "Unification.Anthro.Nested"
+    ],
+    "status": "theorem-spine",
+    "bridged_by": []
+   },
+   "Anthro.Culture.Stranding.Threshold": {
+    "import_path": [
+     "Anthro.Culture.Stranding.Threshold",
+     "Anthro.Culture.Ratchet",
+     "Unification.Spine.AffineRecursion"
+    ],
+    "theorem_path": [
+     "Anthro.Culture.Stranding.Threshold",
+     "Anthro.Culture.Ratchet",
+     "Unification.Spine.AffineRecursion"
+    ],
+    "status": "theorem-spine",
+    "bridged_by": []
+   },
    "Anthro.Culture.Tasmania": {
     "import_path": null,
     "theorem_path": null,
@@ -28497,6 +29823,71 @@
     "import_path": null,
     "theorem_path": null,
     "status": "gap",
+    "bridged_by": []
+   },
+   "Anthro.Ecology.TrophicAnchor.AfricaContrast": {
+    "import_path": [
+     "Anthro.Ecology.TrophicAnchor.AfricaContrast",
+     "Unification.Anthro.ErrorManagement"
+    ],
+    "theorem_path": [
+     "Anthro.Ecology.TrophicAnchor.AfricaContrast",
+     "Unification.Anthro.ErrorManagement"
+    ],
+    "status": "theorem-spine",
+    "bridged_by": []
+   },
+   "Anthro.Ecology.TrophicAnchor.DryingFeedback": {
+    "import_path": [
+     "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+     "Anthro.Ecology.TrophicAnchor.TrophicChain",
+     "Unification.StateFormation.Yield"
+    ],
+    "theorem_path": null,
+    "status": "import-spine",
+    "bridged_by": []
+   },
+   "Anthro.Ecology.TrophicAnchor.FoodWebIndeterminacy": {
+    "import_path": [
+     "Anthro.Ecology.TrophicAnchor.FoodWebIndeterminacy",
+     "Anthro.Ecology.TrophicAnchor.TrophicChain",
+     "Unification.StateFormation.Yield"
+    ],
+    "theorem_path": null,
+    "status": "import-spine",
+    "bridged_by": []
+   },
+   "Anthro.Ecology.TrophicAnchor.GlacialForcing": {
+    "import_path": [
+     "Anthro.Ecology.TrophicAnchor.GlacialForcing",
+     "Anthro.Ecology.TrophicAnchor.DryingFeedback",
+     "Anthro.Ecology.TrophicAnchor.TrophicChain",
+     "Unification.StateFormation.Yield"
+    ],
+    "theorem_path": null,
+    "status": "import-spine",
+    "bridged_by": []
+   },
+   "Anthro.Ecology.TrophicAnchor.LandscapeOfFear": {
+    "import_path": [
+     "Anthro.Ecology.TrophicAnchor.LandscapeOfFear",
+     "Anthro.PoliticalEconomy.ChannelSaturation",
+     "Unification.Landauer"
+    ],
+    "theorem_path": null,
+    "status": "import-spine",
+    "bridged_by": []
+   },
+   "Anthro.Ecology.TrophicAnchor.TrophicChain": {
+    "import_path": [
+     "Anthro.Ecology.TrophicAnchor.TrophicChain",
+     "Unification.StateFormation.Yield"
+    ],
+    "theorem_path": [
+     "Anthro.Ecology.TrophicAnchor.TrophicChain",
+     "Unification.StateFormation.Yield"
+    ],
+    "status": "theorem-spine",
     "bridged_by": []
    },
    "Anthro.Epidemics.CommunitySize": {
@@ -29813,6 +31204,51 @@
     "import_path": null,
     "theorem_path": null,
     "status": "gap",
+    "bridged_by": []
+   },
+   "FortyTwo.Economics.Hardening.Complementarity": {
+    "import_path": [
+     "FortyTwo.Economics.Hardening.Complementarity",
+     "FortyTwo.Economics.Hardening.Saturation",
+     "Anthro.PoliticalEconomy.ChannelSaturation",
+     "Unification.Landauer"
+    ],
+    "theorem_path": null,
+    "status": "import-spine",
+    "bridged_by": []
+   },
+   "FortyTwo.Economics.Hardening.Concentration": {
+    "import_path": [
+     "FortyTwo.Economics.Hardening.Concentration",
+     "Unification.Landauer"
+    ],
+    "theorem_path": [
+     "FortyTwo.Economics.Hardening.Concentration",
+     "Unification.Landauer"
+    ],
+    "status": "theorem-spine",
+    "bridged_by": []
+   },
+   "FortyTwo.Economics.Hardening.PublicSignal": {
+    "import_path": [
+     "FortyTwo.Economics.Hardening.PublicSignal",
+     "FortyTwo.Economics.Hardening.Complementarity",
+     "FortyTwo.Economics.Hardening.Saturation",
+     "Anthro.PoliticalEconomy.ChannelSaturation",
+     "Unification.Landauer"
+    ],
+    "theorem_path": null,
+    "status": "import-spine",
+    "bridged_by": []
+   },
+   "FortyTwo.Economics.Hardening.Saturation": {
+    "import_path": [
+     "FortyTwo.Economics.Hardening.Saturation",
+     "Anthro.PoliticalEconomy.ChannelSaturation",
+     "Unification.Landauer"
+    ],
+    "theorem_path": null,
+    "status": "import-spine",
     "bridged_by": []
    },
    "FortyTwo.Economics.KiyotakiWright": {
@@ -31197,10 +32633,9 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Anthro.Price",
     "shared_words": [
-     "group",
-     "level"
+     "group"
     ],
-    "score": 5.97,
+    "score": 3.4,
     "rank": 1
    },
    {
@@ -31220,7 +32655,7 @@
      "readout",
      "status"
     ],
-    "score": 27.91,
+    "score": 28.53,
     "rank": 2
    },
    {
@@ -31236,7 +32671,7 @@
      "readout",
      "work"
     ],
-    "score": 14.58,
+    "score": 14.93,
     "rank": 3
    },
    {
@@ -31251,7 +32686,7 @@
      "outside",
      "value"
     ],
-    "score": 13.33,
+    "score": 13.6,
     "rank": 4
    },
    {
@@ -31261,12 +32696,12 @@
     "sibling_on_spine": true,
     "nearest_upstream": "Unification.Spine.RingContagion",
     "shared_words": [
-     "block",
      "pay",
      "reverts",
+     "block",
      "true"
     ],
-    "score": 12.64,
+    "score": 12.22,
     "rank": 5
    },
    {
@@ -31281,7 +32716,7 @@
      "lower",
      "succ"
     ],
-    "score": 12.64,
+    "score": 12.22,
     "rank": 6
    },
    {
@@ -31296,7 +32731,7 @@
      "optimum",
      "under"
     ],
-    "score": 10.56,
+    "score": 10.83,
     "rank": 7
    },
    {
@@ -31310,7 +32745,7 @@
      "separating",
      "spence"
     ],
-    "score": 10.0,
+    "score": 10.2,
     "rank": 8
    },
    {
@@ -31324,7 +32759,7 @@
      "separating",
      "free"
     ],
-    "score": 9.3,
+    "score": 9.51,
     "rank": 9
    },
    {
@@ -31338,7 +32773,7 @@
      "maximiser",
      "readout"
     ],
-    "score": 9.3,
+    "score": 9.51,
     "rank": 10
    },
    {
@@ -31352,7 +32787,7 @@
      "slope",
      "linear"
     ],
-    "score": 9.3,
+    "score": 9.51,
     "rank": 11
    },
    {
@@ -31366,7 +32801,7 @@
      "value",
      "status"
     ],
-    "score": 9.3,
+    "score": 9.51,
     "rank": 12
    },
    {
@@ -31380,7 +32815,7 @@
      "optimum",
      "threshold"
     ],
-    "score": 8.61,
+    "score": 8.82,
     "rank": 13
    },
    {
@@ -31394,7 +32829,7 @@
      "gain",
      "threshold"
     ],
-    "score": 8.61,
+    "score": 8.82,
     "rank": 14
    },
    {
@@ -31408,7 +32843,7 @@
      "abs",
      "ext"
     ],
-    "score": 8.61,
+    "score": 8.82,
     "rank": 15
    },
    {
@@ -31422,7 +32857,7 @@
      "equiv",
      "forall"
     ],
-    "score": 8.61,
+    "score": 8.82,
     "rank": 16
    },
    {
@@ -31436,7 +32871,7 @@
      "dominates",
      "optimum"
     ],
-    "score": 8.61,
+    "score": 8.82,
     "rank": 17
    },
    {
@@ -31450,36 +32885,8 @@
      "regime",
      "status"
     ],
-    "score": 8.61,
+    "score": 8.82,
     "rank": 18
-   },
-   {
-    "module": "FortyTwo.Literature.MelianDialogue",
-    "domain": "literature",
-    "bridged_by": [],
-    "sibling_on_spine": true,
-    "nearest_upstream": "Unification.NeuroMeasure",
-    "shared_words": [
-     "can",
-     "share",
-     "split"
-    ],
-    "score": 8.61,
-    "rank": 19
-   },
-   {
-    "module": "Signalling.Games.GroupSelection",
-    "domain": "games",
-    "bridged_by": [],
-    "sibling_on_spine": true,
-    "nearest_upstream": "Unification.Anthro.Price",
-    "shared_words": [
-     "group",
-     "price",
-     "within"
-    ],
-    "score": 8.61,
-    "rank": 20
    },
    {
     "module": "Signalling.Games.OneShot",
@@ -31492,8 +32899,8 @@
      "succ",
      "update"
     ],
-    "score": 8.61,
-    "rank": 21
+    "score": 8.82,
+    "rank": 19
    },
    {
     "module": "Anthro.SocialBrain.Extrapolation",
@@ -31506,22 +32913,8 @@
      "linear",
      "weighted"
     ],
-    "score": 7.92,
-    "rank": 22
-   },
-   {
-    "module": "Signalling.Games.IndependentReplies",
-    "domain": "games",
-    "bridged_by": [],
-    "sibling_on_spine": true,
-    "nearest_upstream": "Unification.FeedbackBound",
-    "shared_words": [
-     "fst",
-     "marginal",
-     "snd"
-    ],
-    "score": 7.92,
-    "rank": 23
+    "score": 8.12,
+    "rank": 20
    },
    {
     "module": "Anthro.Mind.Variance",
@@ -31533,8 +32926,8 @@
      "concave",
      "jensen"
     ],
-    "score": 6.66,
-    "rank": 24
+    "score": 6.8,
+    "rank": 21
    },
    {
     "module": "Ethics.GewirthPGC",
@@ -31546,8 +32939,8 @@
      "mod",
      "non"
     ],
-    "score": 6.66,
-    "rank": 25
+    "score": 6.8,
+    "rank": 22
    },
    {
     "module": "FortyTwo.GraeberWengrow.Debt",
@@ -31559,8 +32952,8 @@
      "fold",
      "merges"
     ],
-    "score": 6.66,
-    "rank": 26
+    "score": 6.8,
+    "rank": 23
    },
    {
     "module": "FortyTwo.Literature.KingLear",
@@ -31572,8 +32965,21 @@
      "bias",
      "more"
     ],
-    "score": 6.66,
-    "rank": 27
+    "score": 6.8,
+    "rank": 24
+   },
+   {
+    "module": "FortyTwo.Literature.MelianDialogue",
+    "domain": "literature",
+    "bridged_by": [],
+    "sibling_on_spine": true,
+    "nearest_upstream": "Unification.Anthro.Price",
+    "shared_words": [
+     "rises",
+     "without"
+    ],
+    "score": 6.8,
+    "rank": 25
    },
    {
     "module": "FortyTwo.Literature.Othello",
@@ -31585,8 +32991,8 @@
      "informative",
      "sender"
     ],
-    "score": 6.66,
-    "rank": 28
+    "score": 6.8,
+    "rank": 26
    },
    {
     "module": "Signalling.Games.CrawfordSobel",
@@ -31598,8 +33004,8 @@
      "informative",
      "receiver"
     ],
-    "score": 6.66,
-    "rank": 29
+    "score": 6.8,
+    "rank": 27
    },
    {
     "module": "Signalling.Games.FocalPoints",
@@ -31611,8 +33017,8 @@
      "code",
      "delta"
     ],
-    "score": 6.66,
-    "rank": 30
+    "score": 6.8,
+    "rank": 28
    },
    {
     "module": "Signalling.Games.OutsideOption",
@@ -31624,8 +33030,8 @@
      "option",
      "outside"
     ],
-    "score": 6.66,
-    "rank": 31
+    "score": 6.8,
+    "rank": 29
    },
    {
     "module": "Anthro.Commons.Tragedy",
@@ -31637,8 +33043,8 @@
      "exceeds",
      "optimum"
     ],
-    "score": 5.97,
-    "rank": 32
+    "score": 6.11,
+    "rank": 30
    },
    {
     "module": "Anthro.LifeHistory.SmithFretwell",
@@ -31650,8 +33056,8 @@
      "parent",
      "optimum"
     ],
-    "score": 5.97,
-    "rank": 33
+    "score": 6.11,
+    "rank": 31
    },
    {
     "module": "Anthro.Mind.LowMood",
@@ -31663,8 +33069,8 @@
      "optimal",
      "threshold"
     ],
-    "score": 5.97,
-    "rank": 34
+    "score": 6.11,
+    "rank": 32
    },
    {
     "module": "Anthro.Mind.SocialRank",
@@ -31676,8 +33082,8 @@
      "pays",
      "cheap"
     ],
-    "score": 5.97,
-    "rank": 35
+    "score": 6.11,
+    "rank": 33
    },
    {
     "module": "Anthro.Multilevel.BachelorThreat",
@@ -31689,8 +33095,8 @@
      "optimal",
      "gain"
     ],
-    "score": 5.97,
-    "rank": 36
+    "score": 6.11,
+    "rank": 34
    },
    {
     "module": "Anthro.Multilevel.Socioecology",
@@ -31702,8 +33108,8 @@
      "contest",
      "share"
     ],
-    "score": 5.97,
-    "rank": 37
+    "score": 6.11,
+    "rank": 35
    },
    {
     "module": "Anthro.SocialStructure.StructuralDemographic",
@@ -31715,8 +33121,8 @@
      "orbit",
      "periodic"
     ],
-    "score": 5.97,
-    "rank": 38
+    "score": 6.11,
+    "rank": 36
    },
    {
     "module": "Anthro.States.Circumscription",
@@ -31728,8 +33134,8 @@
      "valid",
      "after"
     ],
-    "score": 5.97,
-    "rank": 39
+    "score": 6.11,
+    "rank": 37
    },
    {
     "module": "FortyTwo.GraeberWengrow.BullshitJobs",
@@ -31741,8 +33147,8 @@
      "surplus",
      "status"
     ],
-    "score": 5.97,
-    "rank": 40
+    "score": 6.11,
+    "rank": 38
    },
    {
     "module": "FortyTwo.GraeberWengrow.WengrowMonsters",
@@ -31754,8 +33160,8 @@
      "wengrow",
      "status"
     ],
-    "score": 5.97,
-    "rank": 41
+    "score": 6.11,
+    "rank": 39
    },
    {
     "module": "Signalling.Games.ChainStore",
@@ -31767,34 +33173,21 @@
      "outcome",
      "chain"
     ],
-    "score": 5.97,
-    "rank": 42
+    "score": 6.11,
+    "rank": 40
    },
    {
-    "module": "Signalling.Games.Contagion",
+    "module": "Signalling.Games.GroupSelection",
     "domain": "games",
     "bridged_by": [],
     "sibling_on_spine": true,
-    "nearest_upstream": "Unification.Anthro.Nested",
+    "nearest_upstream": "Unification.Anthro.Price",
     "shared_words": [
-     "tree",
-     "count"
+     "group",
+     "price"
     ],
-    "score": 5.97,
-    "rank": 43
-   },
-   {
-    "module": "Signalling.Games.FudenbergLevine",
-    "domain": "games",
-    "bridged_by": [],
-    "sibling_on_spine": true,
-    "nearest_upstream": "Unification.TimeFromReversibleWhole",
-    "shared_words": [
-     "post",
-     "count"
-    ],
-    "score": 5.97,
-    "rank": 44
+    "score": 6.11,
+    "rank": 41
    },
    {
     "module": "Signalling.Games.KrepsWilsonEq",
@@ -31806,8 +33199,8 @@
      "post",
      "succ"
     ],
-    "score": 5.97,
-    "rank": 45
+    "score": 6.11,
+    "rank": 42
    },
    {
     "module": "Signalling.Games.PublicGoods",
@@ -31819,8 +33212,8 @@
      "beats",
      "free"
     ],
-    "score": 5.97,
-    "rank": 46
+    "score": 6.11,
+    "rank": 43
    },
    {
     "module": "Anthro.Cities.Schelling",
@@ -31832,21 +33225,21 @@
      "same",
      "succ"
     ],
-    "score": 5.28,
-    "rank": 47
+    "score": 5.42,
+    "rank": 44
    },
    {
-    "module": "Anthro.Power.Lanchester",
-    "domain": "anthro",
+    "module": "Signalling.Games.IndependentReplies",
+    "domain": "games",
     "bridged_by": [],
     "sibling_on_spine": true,
-    "nearest_upstream": "Unification.NeuroMeasure",
+    "nearest_upstream": "Unification.FeedbackBound",
     "shared_words": [
-     "equal",
-     "invariant"
+     "marginal",
+     "snd"
     ],
-    "score": 5.28,
-    "rank": 48
+    "score": 5.42,
+    "rank": 45
    },
    {
     "module": "Anthro.Ageing.Soma",
@@ -31857,8 +33250,8 @@
     "shared_words": [
      "optimal"
     ],
-    "score": 3.33,
-    "rank": 49
+    "score": 3.4,
+    "rank": 46
    },
    {
     "module": "Anthro.Behaviour.EmbodiedCapital",
@@ -31869,8 +33262,8 @@
     "shared_words": [
      "optimal"
     ],
-    "score": 3.33,
-    "rank": 50
+    "score": 3.4,
+    "rank": 47
    },
    {
     "module": "Anthro.Behaviour.RiskSensitive",
@@ -31881,8 +33274,8 @@
     "shared_words": [
      "tie"
     ],
-    "score": 3.33,
-    "rank": 51
+    "score": 3.4,
+    "rank": 48
    },
    {
     "module": "Anthro.Cities.Scaling",
@@ -31893,8 +33286,8 @@
     "shared_words": [
      "per"
     ],
-    "score": 3.33,
-    "rank": 52
+    "score": 3.4,
+    "rank": 49
    },
    {
     "module": "Anthro.Culture.Tasmania",
@@ -31905,8 +33298,8 @@
     "shared_words": [
      "delta"
     ],
-    "score": 3.33,
-    "rank": 53
+    "score": 3.4,
+    "rank": 50
    },
    {
     "module": "Anthro.Decisions.TakeTheBest",
@@ -31917,8 +33310,8 @@
     "shared_words": [
      "first"
     ],
-    "score": 3.33,
-    "rank": 54
+    "score": 3.4,
+    "rank": 51
    },
    {
     "module": "Anthro.Decisions.TwoResolutions",
@@ -31929,8 +33322,8 @@
     "shared_words": [
      "bayes"
     ],
-    "score": 3.33,
-    "rank": 55
+    "score": 3.4,
+    "rank": 52
    },
    {
     "module": "Anthro.Demography.MarriagePayments",
@@ -31941,8 +33334,8 @@
     "shared_words": [
      "stable"
     ],
-    "score": 3.33,
-    "rank": 56
+    "score": 3.4,
+    "rank": 53
    },
    {
     "module": "Anthro.Demography.TimeBudget",
@@ -31953,8 +33346,8 @@
     "shared_words": [
      "feasible"
     ],
-    "score": 3.33,
-    "rank": 57
+    "score": 3.4,
+    "rank": 54
    },
    {
     "module": "Anthro.Epidemics.FinalSize",
@@ -31965,8 +33358,8 @@
     "shared_words": [
      "size"
     ],
-    "score": 3.33,
-    "rank": 58
+    "score": 3.4,
+    "rank": 55
    },
    {
     "module": "Anthro.Family.OperationalSexRatio",
@@ -31977,8 +33370,8 @@
     "shared_words": [
      "more"
     ],
-    "score": 3.33,
-    "rank": 59
+    "score": 3.4,
+    "rank": 56
    },
    {
     "module": "Anthro.LifeHistory.SexRatio",
@@ -31989,8 +33382,8 @@
     "shared_words": [
      "fraction"
     ],
-    "score": 3.33,
-    "rank": 60
+    "score": 3.4,
+    "rank": 57
    },
    {
     "module": "Anthro.Medicine.Mismatch",
@@ -32001,8 +33394,20 @@
     "shared_words": [
      "exceeds"
     ],
-    "score": 3.33,
-    "rank": 61
+    "score": 3.4,
+    "rank": 58
+   },
+   {
+    "module": "Anthro.Power.Lanchester",
+    "domain": "anthro",
+    "bridged_by": [],
+    "sibling_on_spine": true,
+    "nearest_upstream": "Unification.Anthro.Nested",
+    "shared_words": [
+     "size"
+    ],
+    "score": 3.4,
+    "rank": 59
    },
    {
     "module": "Anthro.Power.ReverseDominance",
@@ -32013,8 +33418,8 @@
     "shared_words": [
      "stable"
     ],
-    "score": 3.33,
-    "rank": 62
+    "score": 3.4,
+    "rank": 60
    },
    {
     "module": "Anthro.Rearing.Charnov",
@@ -32025,8 +33430,8 @@
     "shared_words": [
      "general"
     ],
-    "score": 3.33,
-    "rank": 63
+    "score": 3.4,
+    "rank": 61
    },
    {
     "module": "Anthro.Rearing.SecretaryDerived",
@@ -32037,8 +33442,20 @@
     "shared_words": [
      "optimal"
     ],
-    "score": 3.33,
-    "rank": 64
+    "score": 3.4,
+    "rank": 62
+   },
+   {
+    "module": "Anthro.Rearing.Weaning",
+    "domain": "anthro",
+    "bridged_by": [],
+    "sibling_on_spine": true,
+    "nearest_upstream": "Unification.MeasurementCentre",
+    "shared_words": [
+     "key"
+    ],
+    "score": 3.4,
+    "rank": 63
    },
    {
     "module": "Anthro.SocialStructure.SecularCycles",
@@ -32049,8 +33466,8 @@
     "shared_words": [
      "minus"
     ],
-    "score": 3.33,
-    "rank": 65
+    "score": 3.4,
+    "rank": 64
    },
    {
     "module": "Anthro.States.FlatPower",
@@ -32061,8 +33478,8 @@
     "shared_words": [
      "stable"
     ],
-    "score": 3.33,
-    "rank": 66
+    "score": 3.4,
+    "rank": 65
    },
    {
     "module": "Anthro.States.Olson",
@@ -32073,8 +33490,8 @@
     "shared_words": [
      "optimal"
     ],
-    "score": 3.33,
-    "rank": 67
+    "score": 3.4,
+    "rank": 66
    },
    {
     "module": "Ethics.InputOutput",
@@ -32085,8 +33502,8 @@
     "shared_words": [
      "out"
     ],
-    "score": 3.33,
-    "rank": 68
+    "score": 3.4,
+    "rank": 67
    },
    {
     "module": "FortyTwo.Literature.GreatExpectations",
@@ -32097,8 +33514,8 @@
     "shared_words": [
      "conjecture"
     ],
-    "score": 3.33,
-    "rank": 69
+    "score": 3.4,
+    "rank": 68
    },
    {
     "module": "FortyTwo.Literature.JuliusCaesar",
@@ -32109,8 +33526,8 @@
     "shared_words": [
      "stable"
     ],
-    "score": 3.33,
-    "rank": 70
+    "score": 3.4,
+    "rank": 69
    },
    {
     "module": "FortyTwo.Literature.Middlemarch",
@@ -32121,8 +33538,8 @@
     "shared_words": [
      "conjecture"
     ],
-    "score": 3.33,
-    "rank": 71
+    "score": 3.4,
+    "rank": 70
    },
    {
     "module": "FortyTwo.Literature.PrideAndPrejudice",
@@ -32133,8 +33550,8 @@
     "shared_words": [
      "stable"
     ],
-    "score": 3.33,
-    "rank": 72
+    "score": 3.4,
+    "rank": 71
    },
    {
     "module": "Signalling.Games.AgreeToDisagree",
@@ -32145,8 +33562,8 @@
     "shared_words": [
      "post"
     ],
-    "score": 3.33,
-    "rank": 73
+    "score": 3.4,
+    "rank": 72
    },
    {
     "module": "Signalling.Games.ArgmaxUniform",
@@ -32157,8 +33574,8 @@
     "shared_words": [
      "argmax"
     ],
-    "score": 3.33,
-    "rank": 74
+    "score": 3.4,
+    "rank": 73
    },
    {
     "module": "Signalling.Games.CodeReach",
@@ -32169,8 +33586,8 @@
     "shared_words": [
      "coord"
     ],
-    "score": 3.33,
-    "rank": 75
+    "score": 3.4,
+    "rank": 74
    },
    {
     "module": "Signalling.Games.Connections",
@@ -32181,7 +33598,19 @@
     "shared_words": [
      "stable"
     ],
-    "score": 3.33,
+    "score": 3.4,
+    "rank": 75
+   },
+   {
+    "module": "Signalling.Games.Contagion",
+    "domain": "games",
+    "bridged_by": [],
+    "sibling_on_spine": true,
+    "nearest_upstream": "Unification.Anthro.Nested",
+    "shared_words": [
+     "tree"
+    ],
+    "score": 3.4,
     "rank": 76
    },
    {
@@ -32193,7 +33622,7 @@
     "shared_words": [
      "coordination"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 77
    },
    {
@@ -32205,7 +33634,7 @@
     "shared_words": [
      "mix"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 78
    },
    {
@@ -32217,7 +33646,7 @@
     "shared_words": [
      "prefers"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 79
    },
    {
@@ -32229,8 +33658,20 @@
     "shared_words": [
      "pay"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 80
+   },
+   {
+    "module": "Signalling.Games.FudenbergLevine",
+    "domain": "games",
+    "bridged_by": [],
+    "sibling_on_spine": true,
+    "nearest_upstream": "Unification.FeedbackBound",
+    "shared_words": [
+     "delta"
+    ],
+    "score": 3.4,
+    "rank": 81
    },
    {
     "module": "Signalling.Games.ImperfectMonitoring",
@@ -32241,8 +33682,8 @@
     "shared_words": [
      "post"
     ],
-    "score": 3.33,
-    "rank": 81
+    "score": 3.4,
+    "rank": 82
    },
    {
     "module": "Signalling.Games.IndirectReciprocity",
@@ -32253,8 +33694,8 @@
     "shared_words": [
      "disc"
     ],
-    "score": 3.33,
-    "rank": 82
+    "score": 3.4,
+    "rank": 83
    },
    {
     "module": "Signalling.Games.KeyPlayer",
@@ -32265,8 +33706,8 @@
     "shared_words": [
      "effort"
     ],
-    "score": 3.33,
-    "rank": 83
+    "score": 3.4,
+    "rank": 84
    },
    {
     "module": "Signalling.Games.KrepsWilson",
@@ -32277,8 +33718,8 @@
     "shared_words": [
      "posterior"
     ],
-    "score": 3.33,
-    "rank": 84
+    "score": 3.4,
+    "rank": 85
    },
    {
     "module": "Signalling.Games.Lewis",
@@ -32289,8 +33730,8 @@
     "shared_words": [
      "pooling"
     ],
-    "score": 3.33,
-    "rank": 85
+    "score": 3.4,
+    "rank": 86
    },
    {
     "module": "Signalling.Games.ManyPlayerReplies",
@@ -32301,8 +33742,8 @@
     "shared_words": [
      "act"
     ],
-    "score": 3.33,
-    "rank": 86
+    "score": 3.4,
+    "rank": 87
    },
    {
     "module": "Signalling.Games.MultiSelection",
@@ -32313,8 +33754,8 @@
     "shared_words": [
      "coord"
     ],
-    "score": 3.33,
-    "rank": 87
+    "score": 3.4,
+    "rank": 88
    },
    {
     "module": "Signalling.Games.RandomGames",
@@ -32325,8 +33766,8 @@
     "shared_words": [
      "fraction"
     ],
-    "score": 3.33,
-    "rank": 88
+    "score": 3.4,
+    "rank": 89
    },
    {
     "module": "Signalling.Games.Rubinstein",
@@ -32337,8 +33778,8 @@
     "shared_words": [
      "beats"
     ],
-    "score": 3.33,
-    "rank": 89
+    "score": 3.4,
+    "rank": 90
    },
    {
     "module": "Signalling.Games.Selection",
@@ -32349,8 +33790,8 @@
     "shared_words": [
      "coord"
     ],
-    "score": 3.33,
-    "rank": 90
+    "score": 3.4,
+    "rank": 91
    },
    {
     "module": "Signalling.Games.StackelbergReply",
@@ -32361,8 +33802,8 @@
     "shared_words": [
      "reply"
     ],
-    "score": 3.33,
-    "rank": 91
+    "score": 3.4,
+    "rank": 92
    },
    {
     "module": "Signalling.Games.WarOfAttrition",
@@ -32373,8 +33814,8 @@
     "shared_words": [
      "beats"
     ],
-    "score": 3.33,
-    "rank": 92
+    "score": 3.4,
+    "rank": 93
    },
    {
     "module": "Signalling.Games.WeakTies",
@@ -32385,8 +33826,8 @@
     "shared_words": [
      "weak"
     ],
-    "score": 3.33,
-    "rank": 93
+    "score": 3.4,
+    "rank": 94
    },
    {
     "module": "Anthro.Commons.Ostrom",
@@ -32397,8 +33838,8 @@
     "shared_words": [
      "gain"
     ],
-    "score": 2.64,
-    "rank": 94
+    "score": 2.71,
+    "rank": 95
    },
    {
     "module": "Anthro.Culture.Internalisation",
@@ -32409,8 +33850,8 @@
     "shared_words": [
      "regime"
     ],
-    "score": 2.64,
-    "rank": 95
+    "score": 2.71,
+    "rank": 96
    },
    {
     "module": "Anthro.Epidemics.CommunitySize",
@@ -32421,8 +33862,8 @@
     "shared_words": [
      "antitone"
     ],
-    "score": 2.64,
-    "rank": 96
+    "score": 2.71,
+    "rank": 97
    },
    {
     "module": "Anthro.Epidemics.GroupSize",
@@ -32433,8 +33874,8 @@
     "shared_words": [
      "optimum"
     ],
-    "score": 2.64,
-    "rank": 97
+    "score": 2.71,
+    "rank": 98
    },
    {
     "module": "Anthro.Family.PolygynyThreshold",
@@ -32445,8 +33886,8 @@
     "shared_words": [
      "share"
     ],
-    "score": 2.64,
-    "rank": 98
+    "score": 2.71,
+    "rank": 99
    },
    {
     "module": "Anthro.Medicine.Fever",
@@ -32457,19 +33898,7 @@
     "shared_words": [
      "optimum"
     ],
-    "score": 2.64,
-    "rank": 99
-   },
-   {
-    "module": "Anthro.Rearing.Weaning",
-    "domain": "anthro",
-    "bridged_by": [],
-    "sibling_on_spine": true,
-    "nearest_upstream": "Unification.Anthro.ErrorManagement",
-    "shared_words": [
-     "optimum"
-    ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 100
    },
    {
@@ -32481,7 +33910,7 @@
     "shared_words": [
      "update"
     ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 101
    },
    {
@@ -32526,22 +33955,8 @@
      "injective",
      "succ"
     ],
-    "score": 11.25,
+    "score": 11.53,
     "rank": 105
-   },
-   {
-    "module": "Anthro.Codes.CodeSubstitution",
-    "domain": "anthro",
-    "bridged_by": [],
-    "sibling_on_spine": false,
-    "nearest_upstream": "Unification.FeedbackBound",
-    "shared_words": [
-     "beats",
-     "code",
-     "swap"
-    ],
-    "score": 10.0,
-    "rank": 106
    },
    {
     "module": "Anthro.Honour.HostMeal",
@@ -32554,8 +33969,8 @@
      "pools",
      "separating"
     ],
-    "score": 10.0,
-    "rank": 107
+    "score": 10.2,
+    "rank": 106
    },
    {
     "module": "FortyTwo.Economics.PropertyRights",
@@ -32568,7 +33983,21 @@
      "surplus",
      "value"
     ],
-    "score": 10.0,
+    "score": 10.2,
+    "rank": 107
+   },
+   {
+    "module": "Anthro.Codes.CodeSubstitution",
+    "domain": "anthro",
+    "bridged_by": [],
+    "sibling_on_spine": false,
+    "nearest_upstream": "Unification.FeedbackBound",
+    "shared_words": [
+     "beats",
+     "code",
+     "swap"
+    ],
+    "score": 9.51,
     "rank": 108
    },
    {
@@ -32582,7 +34011,7 @@
      "tree",
      "hierarchy"
     ],
-    "score": 9.3,
+    "score": 9.51,
     "rank": 109
    },
    {
@@ -32596,7 +34025,7 @@
      "complete",
      "dominates"
     ],
-    "score": 9.3,
+    "score": 9.51,
     "rank": 110
    },
    {
@@ -32610,7 +34039,7 @@
      "outside",
      "does"
     ],
-    "score": 9.3,
+    "score": 9.51,
     "rank": 111
    },
    {
@@ -32624,22 +34053,8 @@
      "gain",
      "trajectory"
     ],
-    "score": 8.61,
+    "score": 8.82,
     "rank": 112
-   },
-   {
-    "module": "Anthro.Foraging.FoodSharing",
-    "domain": "anthro",
-    "bridged_by": [],
-    "sibling_on_spine": false,
-    "nearest_upstream": "Unification.NeuroMeasure",
-    "shared_words": [
-     "shared",
-     "share",
-     "split"
-    ],
-    "score": 8.61,
-    "rank": 113
    },
    {
     "module": "Anthro.Foraging.PreyChoice",
@@ -32652,8 +34067,8 @@
      "gain",
      "threshold"
     ],
-    "score": 8.61,
-    "rank": 114
+    "score": 8.82,
+    "rank": 113
    },
    {
     "module": "FortyTwo.Law.Enforcement.Holdup",
@@ -32666,8 +34081,8 @@
      "dominates",
      "threshold"
     ],
-    "score": 8.61,
-    "rank": 115
+    "score": 8.82,
+    "rank": 114
    },
    {
     "module": "Anthro.Assemblies.Sortition",
@@ -32679,21 +34094,21 @@
      "four",
      "size"
     ],
-    "score": 6.66,
-    "rank": 116
+    "score": 6.8,
+    "rank": 115
    },
    {
-    "module": "Anthro.Gifts.Potlatch",
+    "module": "Anthro.KinshipAlgebra.Weil",
     "domain": "anthro",
     "bridged_by": [],
     "sibling_on_spine": false,
-    "nearest_upstream": "Unification.TimeFromReversibleWhole",
+    "nearest_upstream": "Unification.MeasurementCentre",
     "shared_words": [
-     "above",
-     "rich"
+     "commute",
+     "involution"
     ],
-    "score": 6.66,
-    "rank": 117
+    "score": 6.8,
+    "rank": 116
    },
    {
     "module": "Anthro.Legibility.ExitVoice",
@@ -32705,8 +34120,8 @@
      "exit",
      "stay"
     ],
-    "score": 6.66,
-    "rank": 118
+    "score": 6.8,
+    "rank": 117
    },
    {
     "module": "Anthro.Legibility.TaxCode",
@@ -32718,8 +34133,8 @@
      "coordinate",
      "kept"
     ],
-    "score": 6.66,
-    "rank": 119
+    "score": 6.8,
+    "rank": 118
    },
    {
     "module": "Anthro.Ritual.BelievedMonitoring",
@@ -32731,8 +34146,8 @@
      "belief",
      "paid"
     ],
-    "score": 6.66,
-    "rank": 120
+    "score": 6.8,
+    "rank": 119
    },
    {
     "module": "Anthro.Ritual.CRED",
@@ -32744,8 +34159,8 @@
      "invasion",
      "replicator"
     ],
-    "score": 6.66,
-    "rank": 121
+    "score": 6.8,
+    "rank": 120
    },
    {
     "module": "Anthro.Ritual.RitualReach",
@@ -32757,8 +34172,8 @@
      "feasible",
      "reach"
     ],
-    "score": 6.66,
-    "rank": 122
+    "score": 6.8,
+    "rank": 121
    },
    {
     "module": "FortyTwo.Law.Enforcement.Displacement",
@@ -32770,8 +34185,8 @@
      "less",
      "more"
     ],
-    "score": 6.66,
-    "rank": 123
+    "score": 6.8,
+    "rank": 122
    },
    {
     "module": "FortyTwo.Law.Enforcement.Lockin",
@@ -32783,8 +34198,8 @@
      "switch",
      "value"
     ],
-    "score": 6.66,
-    "rank": 124
+    "score": 6.8,
+    "rank": 123
    },
    {
     "module": "FortyTwo.Law.Enforcement.Plea",
@@ -32796,8 +34211,8 @@
      "pooling",
      "separating"
     ],
-    "score": 6.66,
-    "rank": 125
+    "score": 6.8,
+    "rank": 124
    },
    {
     "module": "FortyTwo.Law.Enforcement.Reputation",
@@ -32809,8 +34224,8 @@
      "always",
      "value"
     ],
-    "score": 6.66,
-    "rank": 126
+    "score": 6.8,
+    "rank": 125
    },
    {
     "module": "FortyTwo.Law.Medicolegal.ConsentCode",
@@ -32822,8 +34237,8 @@
      "code",
      "outcome"
     ],
-    "score": 6.66,
-    "rank": 127
+    "score": 6.8,
+    "rank": 126
    },
    {
     "module": "FortyTwo.Law.War.Threats",
@@ -32835,8 +34250,8 @@
      "pays",
      "separating"
     ],
-    "score": 6.66,
-    "rank": 128
+    "score": 6.8,
+    "rank": 127
    },
    {
     "module": "Anthro.Assemblies.MedianVoter",
@@ -32848,8 +34263,8 @@
      "beats",
      "abs"
     ],
-    "score": 5.97,
-    "rank": 129
+    "score": 6.11,
+    "rank": 128
    },
    {
     "module": "Anthro.Codes.HierarchyCodes",
@@ -32861,21 +34276,21 @@
      "size",
      "hierarchy"
     ],
-    "score": 5.97,
-    "rank": 130
+    "score": 6.11,
+    "rank": 129
    },
    {
     "module": "Anthro.Codes.Landau",
     "domain": "anthro",
     "bridged_by": [],
     "sibling_on_spine": false,
-    "nearest_upstream": "Unification.Anthro.Nested",
+    "nearest_upstream": "Unification.FeedbackBound",
     "shared_words": [
-     "three",
-     "count"
+     "beats",
+     "ext"
     ],
-    "score": 5.97,
-    "rank": 131
+    "score": 6.11,
+    "rank": 130
    },
    {
     "module": "Anthro.Codes.MeasuredFlatness",
@@ -32887,8 +34302,34 @@
      "lift",
      "chain"
     ],
-    "score": 5.97,
+    "score": 6.11,
+    "rank": 131
+   },
+   {
+    "module": "Anthro.Foraging.FoodSharing",
+    "domain": "anthro",
+    "bridged_by": [],
+    "sibling_on_spine": false,
+    "nearest_upstream": "Unification.FeedbackBound",
+    "shared_words": [
+     "pointwise",
+     "marginal"
+    ],
+    "score": 6.11,
     "rank": 132
+   },
+   {
+    "module": "Anthro.Gifts.Potlatch",
+    "domain": "anthro",
+    "bridged_by": [],
+    "sibling_on_spine": false,
+    "nearest_upstream": "Unification.TimeFromReversibleWhole",
+    "shared_words": [
+     "rich",
+     "above"
+    ],
+    "score": 6.11,
+    "rank": 133
    },
    {
     "module": "Anthro.Legibility.BigMan",
@@ -32900,20 +34341,7 @@
      "pooling",
      "free"
     ],
-    "score": 5.97,
-    "rank": 133
-   },
-   {
-    "module": "Anthro.Property.Inheritance",
-    "domain": "anthro",
-    "bridged_by": [],
-    "sibling_on_spine": false,
-    "nearest_upstream": "Unification.Anthro.Nested",
-    "shared_words": [
-     "size",
-     "count"
-    ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 134
    },
    {
@@ -32926,7 +34354,7 @@
      "optimal",
      "gain"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 135
    },
    {
@@ -32939,7 +34367,7 @@
      "optimal",
      "threshold"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 136
    },
    {
@@ -32952,7 +34380,7 @@
      "beats",
      "weighted"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 137
    },
    {
@@ -32965,7 +34393,7 @@
      "value",
      "regime"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 138
    },
    {
@@ -32978,7 +34406,7 @@
      "code",
      "ext"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 139
    },
    {
@@ -32991,7 +34419,7 @@
      "surplus",
      "dominates"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 140
    },
    {
@@ -33004,7 +34432,7 @@
      "comm",
      "linear"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 141
    },
    {
@@ -33017,7 +34445,7 @@
      "posterior",
      "threshold"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 142
    },
    {
@@ -33030,7 +34458,7 @@
      "valid",
      "succ"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 143
    },
    {
@@ -33043,7 +34471,7 @@
      "sided",
      "succ"
     ],
-    "score": 5.97,
+    "score": 6.11,
     "rank": 144
    },
    {
@@ -33056,7 +34484,7 @@
      "antitone",
      "subset"
     ],
-    "score": 5.28,
+    "score": 5.42,
     "rank": 145
    },
    {
@@ -33069,34 +34497,21 @@
      "from",
      "gain"
     ],
-    "score": 5.28,
+    "score": 5.42,
     "rank": 146
    },
    {
-    "module": "Anthro.Property.Bourgeois",
-    "domain": "anthro",
-    "bridged_by": [],
-    "sibling_on_spine": false,
-    "nearest_upstream": "Games.Replicator",
-    "shared_words": [
-     "ess",
-     "pure"
-    ],
-    "score": 5.28,
-    "rank": 147
-   },
-   {
-    "module": "Anthro.Selectorate.Survival",
+    "module": "Anthro.Property.Inheritance",
     "domain": "anthro",
     "bridged_by": [],
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.NeuroMeasure",
     "shared_words": [
-     "bounds",
+     "equal",
      "share"
     ],
-    "score": 5.28,
-    "rank": 148
+    "score": 5.42,
+    "rank": 147
    },
    {
     "module": "FortyTwo.Law.Enforcement.Record",
@@ -33108,8 +34523,8 @@
      "optimum",
      "threshold"
     ],
-    "score": 5.28,
-    "rank": 149
+    "score": 5.42,
+    "rank": 148
    },
    {
     "module": "FortyTwo.Law.War.Conflict",
@@ -33121,33 +34536,20 @@
      "gain",
      "threshold"
     ],
-    "score": 5.28,
-    "rank": 150
+    "score": 5.42,
+    "rank": 149
    },
    {
-    "module": "FortyTwo.Law.War.Triangle",
-    "domain": "law",
-    "bridged_by": [],
-    "sibling_on_spine": false,
-    "nearest_upstream": "Unification.NeuroMeasure",
-    "shared_words": [
-     "share",
-     "split"
-    ],
-    "score": 5.28,
-    "rank": 151
-   },
-   {
-    "module": "Anthro.Appetite.Ratchet",
+    "module": "Anthro.Appetite.Rebound",
     "domain": "anthro",
     "bridged_by": [],
     "sibling_on_spine": false,
-    "nearest_upstream": "Unification.TwoOscillatorLock",
+    "nearest_upstream": "Unification.MeasurementCentre",
     "shared_words": [
-     "drift"
+     "return"
     ],
-    "score": 3.33,
-    "rank": 152
+    "score": 3.4,
+    "rank": 150
    },
    {
     "module": "Anthro.Assemblies.Insurance",
@@ -33158,8 +34560,8 @@
     "shared_words": [
      "size"
     ],
-    "score": 3.33,
-    "rank": 153
+    "score": 3.4,
+    "rank": 151
    },
    {
     "module": "Anthro.Codes.Prestige",
@@ -33170,8 +34572,8 @@
     "shared_words": [
      "stable"
     ],
-    "score": 3.33,
-    "rank": 154
+    "score": 3.4,
+    "rank": 152
    },
    {
     "module": "Anthro.Codes.WinnerLoser",
@@ -33182,8 +34584,8 @@
     "shared_words": [
      "rank"
     ],
-    "score": 3.33,
-    "rank": 155
+    "score": 3.4,
+    "rank": 153
    },
    {
     "module": "Anthro.Codes.WinnerLoserRandom",
@@ -33194,8 +34596,8 @@
     "shared_words": [
      "first"
     ],
-    "score": 3.33,
-    "rank": 156
+    "score": 3.4,
+    "rank": 154
    },
    {
     "module": "Anthro.Foraging.MarginalValue",
@@ -33206,8 +34608,8 @@
     "shared_words": [
      "first"
     ],
-    "score": 3.33,
-    "rank": 157
+    "score": 3.4,
+    "rank": 155
    },
    {
     "module": "Anthro.Gifts.GiftExchange",
@@ -33218,8 +34620,8 @@
     "shared_words": [
      "value"
     ],
-    "score": 3.33,
-    "rank": 158
+    "score": 3.4,
+    "rank": 156
    },
    {
     "module": "Anthro.Gifts.Kula",
@@ -33230,8 +34632,8 @@
     "shared_words": [
      "reaches"
     ],
-    "score": 3.33,
-    "rank": 159
+    "score": 3.4,
+    "rank": 157
    },
    {
     "module": "Anthro.Gifts.Reciprocity",
@@ -33242,8 +34644,8 @@
     "shared_words": [
      "group"
     ],
-    "score": 3.33,
-    "rank": 160
+    "score": 3.4,
+    "rank": 158
    },
    {
     "module": "Anthro.Honour.Deterrence",
@@ -33254,8 +34656,8 @@
     "shared_words": [
      "value"
     ],
-    "score": 3.33,
-    "rank": 161
+    "score": 3.4,
+    "rank": 159
    },
    {
     "module": "Anthro.Honour.FeudScale",
@@ -33266,8 +34668,8 @@
     "shared_words": [
      "binary"
     ],
-    "score": 3.33,
-    "rank": 162
+    "score": 3.4,
+    "rank": 160
    },
    {
     "module": "Anthro.KinshipAlgebra.Sections",
@@ -33278,20 +34680,8 @@
     "shared_words": [
      "first"
     ],
-    "score": 3.33,
-    "rank": 163
-   },
-   {
-    "module": "Anthro.KinshipAlgebra.Weil",
-    "domain": "anthro",
-    "bridged_by": [],
-    "sibling_on_spine": false,
-    "nearest_upstream": "Games.Replicator",
-    "shared_words": [
-     "orbit"
-    ],
-    "score": 3.33,
-    "rank": 164
+    "score": 3.4,
+    "rank": 161
    },
    {
     "module": "Anthro.Mating.Assortative",
@@ -33302,8 +34692,8 @@
     "shared_words": [
      "stationary"
     ],
-    "score": 3.33,
-    "rank": 165
+    "score": 3.4,
+    "rank": 162
    },
    {
     "module": "Anthro.Mating.Bateman",
@@ -33314,8 +34704,20 @@
     "shared_words": [
      "decomp"
     ],
-    "score": 3.33,
-    "rank": 166
+    "score": 3.4,
+    "rank": 163
+   },
+   {
+    "module": "Anthro.Property.Bourgeois",
+    "domain": "anthro",
+    "bridged_by": [],
+    "sibling_on_spine": false,
+    "nearest_upstream": "Unification.TimeFromReversibleWhole",
+    "shared_words": [
+     "valid"
+    ],
+    "score": 3.4,
+    "rank": 164
    },
    {
     "module": "Anthro.Property.MarriageRights",
@@ -33326,8 +34728,8 @@
     "shared_words": [
      "floor"
     ],
-    "score": 3.33,
-    "rank": 167
+    "score": 3.4,
+    "rank": 165
    },
    {
     "module": "Anthro.Regimes.Democratisation",
@@ -33338,8 +34740,8 @@
     "shared_words": [
      "value"
     ],
-    "score": 3.33,
-    "rank": 168
+    "score": 3.4,
+    "rank": 166
    },
    {
     "module": "Anthro.Regimes.Tipping",
@@ -33350,8 +34752,8 @@
     "shared_words": [
      "stable"
     ],
-    "score": 3.33,
-    "rank": 169
+    "score": 3.4,
+    "rank": 167
    },
    {
     "module": "Anthro.Ritual.CostlyRitual",
@@ -33362,8 +34764,8 @@
     "shared_words": [
      "stays"
     ],
-    "score": 3.33,
-    "rank": 170
+    "score": 3.4,
+    "rank": 168
    },
    {
     "module": "Anthro.Scaling.Codes",
@@ -33374,8 +34776,8 @@
     "shared_words": [
      "feasible"
     ],
-    "score": 3.33,
-    "rank": 171
+    "score": 3.4,
+    "rank": 169
    },
    {
     "module": "Anthro.Scaling.Layers",
@@ -33386,8 +34788,8 @@
     "shared_words": [
      "layer"
     ],
-    "score": 3.33,
-    "rank": 172
+    "score": 3.4,
+    "rank": 170
    },
    {
     "module": "Anthro.Scaling.MeasuredFlat",
@@ -33398,8 +34800,8 @@
     "shared_words": [
      "sample"
     ],
-    "score": 3.33,
-    "rank": 173
+    "score": 3.4,
+    "rank": 171
    },
    {
     "module": "Anthro.Selectorate.Handbook",
@@ -33410,8 +34812,20 @@
     "shared_words": [
      "take"
     ],
-    "score": 3.33,
-    "rank": 174
+    "score": 3.4,
+    "rank": 172
+   },
+   {
+    "module": "Anthro.Selectorate.Survival",
+    "domain": "anthro",
+    "bridged_by": [],
+    "sibling_on_spine": false,
+    "nearest_upstream": "Unification.Engine.PublicPrediction",
+    "shared_words": [
+     "private"
+    ],
+    "score": 3.4,
+    "rank": 173
    },
    {
     "module": "FortyTwo.Economics.Auctions",
@@ -33422,7 +34836,19 @@
     "shared_words": [
      "second"
     ],
-    "score": 3.33,
+    "score": 3.4,
+    "rank": 174
+   },
+   {
+    "module": "FortyTwo.Economics.BankRuns",
+    "domain": "economics",
+    "bridged_by": [],
+    "sibling_on_spine": false,
+    "nearest_upstream": "Unification.StateFormation.Yield",
+    "shared_words": [
+     "run"
+    ],
+    "score": 3.4,
     "rank": 175
    },
    {
@@ -33434,7 +34860,7 @@
     "shared_words": [
      "strategy"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 176
    },
    {
@@ -33446,7 +34872,7 @@
     "shared_words": [
      "weights"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 177
    },
    {
@@ -33458,7 +34884,7 @@
     "shared_words": [
      "accuracy"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 178
    },
    {
@@ -33470,7 +34896,7 @@
     "shared_words": [
      "value"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 179
    },
    {
@@ -33482,7 +34908,7 @@
     "shared_words": [
      "response"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 180
    },
    {
@@ -33494,7 +34920,7 @@
     "shared_words": [
      "value"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 181
    },
    {
@@ -33506,7 +34932,7 @@
     "shared_words": [
      "reach"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 182
    },
    {
@@ -33518,7 +34944,7 @@
     "shared_words": [
      "more"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 183
    },
    {
@@ -33530,7 +34956,7 @@
     "shared_words": [
      "effort"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 184
    },
    {
@@ -33542,7 +34968,7 @@
     "shared_words": [
      "feasible"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 185
    },
    {
@@ -33554,7 +34980,7 @@
     "shared_words": [
      "first"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 186
    },
    {
@@ -33566,7 +34992,7 @@
     "shared_words": [
      "feasible"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 187
    },
    {
@@ -33578,7 +35004,7 @@
     "shared_words": [
      "value"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 188
    },
    {
@@ -33590,7 +35016,7 @@
     "shared_words": [
      "spread"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 189
    },
    {
@@ -33602,7 +35028,7 @@
     "shared_words": [
      "first"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 190
    },
    {
@@ -33614,7 +35040,7 @@
     "shared_words": [
      "feasible"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 191
    },
    {
@@ -33626,7 +35052,7 @@
     "shared_words": [
      "value"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 192
    },
    {
@@ -33638,7 +35064,7 @@
     "shared_words": [
      "floor"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 193
    },
    {
@@ -33650,7 +35076,7 @@
     "shared_words": [
      "pays"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 194
    },
    {
@@ -33662,7 +35088,7 @@
     "shared_words": [
      "value"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 195
    },
    {
@@ -33674,7 +35100,7 @@
     "shared_words": [
      "wage"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 196
    },
    {
@@ -33686,7 +35112,7 @@
     "shared_words": [
      "optimal"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 197
    },
    {
@@ -33698,7 +35124,7 @@
     "shared_words": [
      "needs"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 198
    },
    {
@@ -33710,7 +35136,7 @@
     "shared_words": [
      "independent"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 199
    },
    {
@@ -33722,7 +35148,7 @@
     "shared_words": [
      "value"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 200
    },
    {
@@ -33734,7 +35160,7 @@
     "shared_words": [
      "side"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 201
    },
    {
@@ -33746,7 +35172,7 @@
     "shared_words": [
      "effort"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 202
    },
    {
@@ -33758,7 +35184,7 @@
     "shared_words": [
      "stable"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 203
    },
    {
@@ -33770,7 +35196,7 @@
     "shared_words": [
      "fails"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 204
    },
    {
@@ -33782,7 +35208,7 @@
     "shared_words": [
      "negative"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 205
    },
    {
@@ -33794,7 +35220,7 @@
     "shared_words": [
      "prefers"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 206
    },
    {
@@ -33806,19 +35232,19 @@
     "shared_words": [
      "optimal"
     ],
-    "score": 3.33,
+    "score": 3.4,
     "rank": 207
    },
    {
-    "module": "Anthro.Appetite.Rebound",
+    "module": "Anthro.Appetite.Ratchet",
     "domain": "anthro",
     "bridged_by": [],
     "sibling_on_spine": false,
-    "nearest_upstream": "Unification.AlignmentArrow",
+    "nearest_upstream": "Unification.Spine.LeslieMatrix",
     "shared_words": [
-     "time"
+     "succ"
     ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 208
    },
    {
@@ -33830,7 +35256,7 @@
     "shared_words": [
      "cont"
     ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 209
    },
    {
@@ -33842,7 +35268,7 @@
     "shared_words": [
      "order"
     ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 210
    },
    {
@@ -33854,7 +35280,7 @@
     "shared_words": [
      "trajectory"
     ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 211
    },
    {
@@ -33862,11 +35288,11 @@
     "domain": "anthro",
     "bridged_by": [],
     "sibling_on_spine": false,
-    "nearest_upstream": "Unification.Anthro.Price",
+    "nearest_upstream": "Unification.Spine.LeslieMatrix",
     "shared_words": [
-     "bounds"
+     "succ"
     ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 212
    },
    {
@@ -33874,11 +35300,11 @@
     "domain": "anthro",
     "bridged_by": [],
     "sibling_on_spine": false,
-    "nearest_upstream": "Games.Core",
+    "nearest_upstream": "Unification.Anthro.ErrorManagement",
     "shared_words": [
-     "split"
+     "threshold"
     ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 213
    },
    {
@@ -33890,7 +35316,7 @@
     "shared_words": [
      "gain"
     ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 214
    },
    {
@@ -33902,8 +35328,20 @@
     "shared_words": [
      "equal"
     ],
-    "score": 2.64,
+    "score": 2.71,
     "rank": 215
+   },
+   {
+    "module": "FortyTwo.Law.War.Triangle",
+    "domain": "law",
+    "bridged_by": [],
+    "sibling_on_spine": false,
+    "nearest_upstream": "Games.Contest",
+    "shared_words": [
+     "share"
+    ],
+    "score": 2.71,
+    "rank": 216
    },
    {
     "module": "Anthro.Appetite.BingeCycle",
@@ -33913,21 +35351,11 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 216
+    "rank": 217
    },
    {
     "module": "Anthro.Honour.Compensation",
     "domain": "anthro",
-    "bridged_by": [],
-    "sibling_on_spine": false,
-    "nearest_upstream": null,
-    "shared_words": [],
-    "score": 0.0,
-    "rank": 217
-   },
-   {
-    "module": "FortyTwo.Economics.BankRuns",
-    "domain": "economics",
     "bridged_by": [],
     "sibling_on_spine": false,
     "nearest_upstream": null,
@@ -33960,14 +35388,14 @@
  "spine_without_throughline": {
   "counts": {
    "gap": 220,
-   "import-spine": 29,
-   "theorem-spine": 104
+   "import-spine": 36,
+   "theorem-spine": 111
   },
   "by_domain": {
    "anthro": {
     "gap": 109,
-    "import-spine": 17,
-    "theorem-spine": 53
+    "import-spine": 21,
+    "theorem-spine": 59
    },
    "bridge": {
     "import-spine": 9,
@@ -33979,7 +35407,8 @@
    },
    "economics": {
     "gap": 24,
-    "theorem-spine": 1
+    "import-spine": 3,
+    "theorem-spine": 2
    },
    "ethics": {
     "gap": 5,
