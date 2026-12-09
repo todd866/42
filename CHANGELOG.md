@@ -4,7 +4,7 @@ All notable changes to `42` are recorded here.
 
 ## Unreleased
 
-- **Multilevel societies (`Anthro.Multilevel.*`, `docs/MULTILEVEL.md`)**: seven modules stating the field's central hypotheses about primate multilevel societies (bachelor threat, infanticide avoidance and the bodyguard hypothesis, the socioecological model, aggregation under predation and cold, fission–fusion, Chapais's deep structure, and three reused results on flat versus tiered societies) as models whose conclusions are proved under named premises; each module imports and uses at least one module from another layer.
+- **Multilevel societies (`Anthro.Multilevel.*`, `docs/MULTILEVEL.md`)**: seven modules stating the field's central hypotheses about multilevel societies (bachelor threat, infanticide avoidance and the bodyguard hypothesis, the socioecological model, aggregation under predation and cold, fission–fusion, Chapais's deep structure, and three reused results on flat versus tiered societies) as models whose conclusions are proved under named premises; each module imports and uses at least one module from another layer.
 
 ## 0.4.0 — 2026-12-08
 

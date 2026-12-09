@@ -11,7 +11,8 @@ import Anthro.SocialStructure.FissionFusion
 
 The hypothesis (sources in `docs/MULTILEVEL.md`): bands form because large aggregations dilute
 predation risk and, in cold or highly seasonal habitats, let individuals conserve heat; the
-price is foraging competition. Every actor is an individual; a band is a set of individuals.
+price is foraging competition. Every actor is an individual person; a band is a set of individuals.
+Whether its premises hold for any human society is THESIS.
 
 ## Model (DEFINITION, a stated model)
 

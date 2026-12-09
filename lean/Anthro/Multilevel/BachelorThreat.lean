@@ -9,10 +9,12 @@ import Mathlib.Tactic
 /-!
 # The bachelor-threat hypothesis: one-male units aggregate into bands
 
-The hypothesis (see `docs/MULTILEVEL.md` for sources): leader males of one-male units (OMUs)
-gain by forming a band because leaders defend one another's units against all-male bachelor
-groups; the price is feeding competition among the aggregated units. Every actor below is an
-individual leader male; a band is a set of units, not an agent.
+The hypothesis (see `docs/MULTILEVEL.md` for sources): the heads of one-male units (OMUs)
+gain by forming a band because they defend one another's units against groups of unattached
+men (bachelor groups); the price is feeding competition among the aggregated units. Every actor
+below is an individual person, a unit head; a band is a set of units, not an agent. The
+hypothesis comes from studies of non-human primates; its premises are not shown to hold for any
+human society (THESIS).
 
 ## Model A: diluted takeover risk (DEFINITION, a stated model)
 
