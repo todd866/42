@@ -172,6 +172,7 @@ run_cmd do
     `FortyTwo.Law.Enforcement.Lockin,
     `FortyTwo.Law.Enforcement.Protection,
     `FortyTwo.Law.Enforcement.Reputation,
+    `FortyTwo.Law.Enforcement.Trust,
     `FortyTwo.Law.GuardrailBridge,
     `FortyTwo.Law.Medicolegal.Causation,
     `FortyTwo.Law.Medicolegal.Consent,
