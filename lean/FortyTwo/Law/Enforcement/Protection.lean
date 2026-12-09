@@ -70,7 +70,7 @@ theorem uniform_demand {θ θ' p Λ φ : ℝ} (hΛ : 0 < Λ) (hk : 0 < (θ - θ'
   · field_simp
   · rw [sub_nonneg, div_le_iff₀ hk]; linarith
 
-/-- The protector's profit at price `φ` facing demand `1 - φ/a`, with cost `c` per client. -/
+/-- **DEFINITION.** The protector's profit at price `φ` facing demand `1 - φ/a`, with cost `c` per client. -/
 noncomputable def profit (a c φ : ℝ) : ℝ := (φ - c) * (1 - φ / a)
 
 /-- **PROVED. The optimal price.** For `a > 0`, the profit at `φ* = (a + c)/2` exceeds the
@@ -89,6 +89,7 @@ theorem optimal_price_mem {a c : ℝ} (hc0 : 0 ≤ c) (hca : c ≤ a) :
     0 ≤ (a + c) / 2 ∧ (a + c) / 2 ≤ a := by
   constructor <;> linarith
 
+/-- **PROVED.** Helper: `d/dq [k(1 - q)] = -k`. -/
 lemma lin_deriv (k p : ℝ) : HasDerivAt (fun q => k * (1 - q)) (-k) p := by
   have := ((hasDerivAt_id p).const_sub 1).const_mul k
   simpa using this
@@ -105,7 +106,7 @@ theorem demand_deriv_p {k φ p : ℝ} (hk : k ≠ 0) (hp : p ≠ 1) :
   · ext q; simp [div_eq_mul_inv]
   · field_simp
 
-/-- The protector's optimal profit as a function of the state's detection rate `p`, with
+/-- **DEFINITION.** The protector's optimal profit as a function of the state's detection rate `p`, with
 `a(p) = k(1 - p)`. -/
 noncomputable def bestProfit (k c p : ℝ) : ℝ := (k * (1 - p) - c) ^ 2 / (4 * (k * (1 - p)))
 

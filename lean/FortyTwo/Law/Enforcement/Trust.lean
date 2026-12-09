@@ -16,17 +16,20 @@ the people who observe the acts; it is not a property of an institution.
 * `undo_iff`, `undo_count` (PROVED): after one bad act, `m` good acts restore the original
   standing iff `m·ρR ≥ ρL`; the least such whole number is `⌈ρL/ρR⌉`, and the exact real ratio is
   `ρL/ρR`.
-* `expected_undo_iff` (PROVED): if each later act is good with probability `π`, expected standing
-  after one bad act and `m` further acts is back at the original level iff
-  `m·(πρR - (1 - π)ρL) ≥ ρL`; at `π = 1` this is the deterministic count.
+* `expected_undo_iff` (ILLUSTRATION, unfolding): if each later act is good with probability `π`,
+  expected standing after one bad act and `m` further acts is back at the original level iff
+  `m·(πρR - (1 - π)ρL) ≥ ρL`. Linearity of expectation is built into the definition
+  `expectedStanding`; nothing about the random walk's hitting time is proved.
 * `breakeven_share` (PROVED): expected standing does not fall iff the share of good acts is at
   least `π* = ρL/(ρL + ρR)`, which exceeds `1/2` iff `ρL > ρR` (`breakeven_gt_half_iff`).
-* `hysteresis_band`, `hysteresis_width` (PROVED): in the reputation lock-in model
+* `hysteresis_band` (ILLUSTRATION, a restatement of `Lockin.two_regimes_iff_rate` as an interval),
+  `hysteresis_width` (PROVED): in the reputation lock-in model
   (`FortyTwo.Law.Enforcement.Lockin`), with per-period reach `ρL` for losing a fair name and `ρR`
-  for shedding a fighter's name, both regimes are stable exactly for discounts `D` in
+  for shedding a fighter's name (NAMED PREMISE: these belief-updating rates are identified with
+  the per-act trust increments above), both regimes are stable exactly for discounts `D` in
   `[δρR·G/(1 - δ), δρL·G/(1 - δ)]`, an interval of length `δ(ρL - ρR)G/(1 - δ)`, which equals
-  `δρR·G·(ρL/ρR - 1)/(1 - δ)`: the width of the hysteresis band is proportional to the undo ratio
-  minus one, and vanishes when trust is lost and regained at the same rate.
+  `δρR·G·(ρL/ρR - 1)/(1 - δ)`: at fixed `ρR`, the width of the hysteresis band is proportional to
+  the undo ratio minus one, and vanishes when trust is lost and regained at the same rate.
 
 Reading (THESIS): asymmetry in how fast trust is lost and regained is enough on its own to make a
 bad reputation sticky; no change in the person's later conduct is needed to explain why it lasts.
@@ -61,18 +64,18 @@ theorem undo_needs_two {ρL ρR : ℝ} (hR : 0 < ρR) (h : ρR < ρL) : 2 ≤ �
   omega
 
 /-- **DEFINITION. Expected standing** after one bad act and `m` further acts, each good with
-probability `π` (by linearity of expectation, the order and correlation of the acts do not
-matter). -/
+probability `π`. The formula builds in linearity of expectation (the order and correlation of the
+acts do not matter); it is the definition, not a theorem about a random process. -/
 def expectedStanding (τ₀ ρL ρR π : ℝ) (m : ℕ) : ℝ :=
   τ₀ - ρL + m * (π * ρR - (1 - π) * ρL)
 
-/-- **PROVED. Expected recovery.** Expected standing is back at `τ₀` iff
+/-- **ILLUSTRATION (unfolding). Expected recovery.** Expected standing is back at `τ₀` iff
 `ρL ≤ m·(πρR - (1 - π)ρL)`. At `π = 1` this is `ρL ≤ m·ρR`. -/
 theorem expected_undo_iff {τ₀ ρL ρR π : ℝ} (m : ℕ) :
     τ₀ ≤ expectedStanding τ₀ ρL ρR π m ↔ ρL ≤ m * (π * ρR - (1 - π) * ρL) := by
   unfold expectedStanding; constructor <;> intro h <;> linarith
 
-/-- **PROVED. Agreement with the deterministic count at `π = 1`.** -/
+/-- **ILLUSTRATION (algebra). Agreement with the deterministic count at `π = 1`.** -/
 theorem expected_undo_certain {τ₀ ρL ρR : ℝ} (m : ℕ) :
     expectedStanding τ₀ ρL ρR 1 m = standing τ₀ ρL ρR 1 m := by
   unfold expectedStanding standing; push_cast; ring
@@ -90,7 +93,7 @@ theorem breakeven_gt_half_iff {ρL ρR : ℝ} (hL : 0 < ρL) (hR : 0 < ρR) :
   rw [lt_div_iff₀ (by linarith)]; constructor <;> intro h <;> linarith
 
 open FortyTwo.Law.Enforcement.Lockin in
-/-- **PROVED. The hysteresis band.** In the reputation lock-in model with gross advantage
+/-- **ILLUSTRATION (restates `Lockin.two_regimes_iff_rate`). The hysteresis band.** In the reputation lock-in model with gross advantage
 `G = πN - πF`, rates `ρL, ρR ∈ [0, 1]` and `0 ≤ δ < 1`, both the fair and the fighter regime are
 stable iff `δρR·G/(1 - δ) ≤ D ≤ δρL·G/(1 - δ)`. -/
 theorem hysteresis_band {πN πF D ρL ρR δ : ℝ} (hL0 : 0 ≤ ρL) (hL1 : ρL ≤ 1) (hR0 : 0 ≤ ρR)
@@ -117,7 +120,7 @@ theorem hysteresis_width {G ρL ρR δ : ℝ} (hG : 0 ≤ G) (hRL : ρR ≤ ρL)
     rw [this]
     exact mul_nonneg (mul_nonneg hδ0 (by linarith)) hG
 
-/-- **PROVED. The width in terms of the undo ratio.** With `ρR > 0`,
+/-- **ILLUSTRATION (algebra). The width in terms of the undo ratio.** With `ρR > 0`,
 `δ(ρL - ρR)G/(1 - δ) = δρR·G·(ρL/ρR - 1)/(1 - δ)`. -/
 theorem width_undo_ratio {G ρL ρR δ : ℝ} (hR : 0 < ρR) :
     δ * (ρL - ρR) * G / (1 - δ) = δ * ρR * G * (ρL / ρR - 1) / (1 - δ) := by

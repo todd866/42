@@ -142,14 +142,14 @@ period.
 
 **Kandori.** M. Kandori (1992), "Social Norms and Community Enforcement", *Review of Economic
 Studies* 59(1), 63–80 [verify]: contagion sustains cooperation in a finite randomly matched
-population for patient players. That theorem is a BRIDGE, not proved.
+population for patient players. This section is a four-person witness; the general case is §8.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `dval`, `contagion4` | Discounted value; the expected payoffs of a person who defects once then follows contagion among four people matched in pairs | DEFINITION |
 | `contagion4_value` | That deviation is worth `(b+g)(3+δ)/(3-δ)` | PROVED |
 | `coop_value` | Cooperation forever is worth `b/(1-δ)` | PROVED |
-| `contagion4_unprofitable_iff` | The deviation does not pay iff `(b+g)(3+δ)(1-δ) ≤ b(3-δ)` | PROVED-WEAKER (on-path witness only) |
+| `contagion4_unprofitable_iff` | The deviation does not pay iff `(b+g)(3+δ)(1-δ) ≤ b(3-δ)` | PROVED (one deviation, four people; the general case is §8) |
 | `contagion4_patient` | This holds for all `δ ≥ 1 - b/(2(b+g))` | PROVED |
 
 The four-person result checks the on-path calculation against one deviation only. The
@@ -254,7 +254,7 @@ that a reputation for fighting, once established, is in general a stable locked-
 
 ## 8. Contagion in a population of `N` (`Contagion`)
 
-Kandori (1992) [verify], general form. `N` people matched in pairs at random each period; stage
+Kandori (1992) [verify], general form. `N` people (`N` even) matched in pairs at random each period; stage
 payoffs `b` (both cooperate), `b+g` (defect on a cooperator), `0` (both defect), `-l` (sucker).
 `k_t` is the number of infected people (those who have seen a defection). Its law in each period
 is given by any kernel that never lowers `k` and, from `k < N`, raises it with probability at least
@@ -274,15 +274,21 @@ incomplete.
 | `exposure_value` | A stream with `-l ≤ x_t ≤ (b+g)P(k_t<N)` is worth at most `(b+g)(N-1)(N-2)` for every `δ < 1` | PROVED |
 | `contagion_nash` | A first defection followed by any behaviour is worth at most `b/(1-δ)` whenever `(b+g)(1+δ(N-1)(N-2))(1-δ) ≤ b` | PROVED |
 | `contagion_nash_threshold` | That holds for every `δ ≥ 1 - b/((b+g)(1+(N-1)(N-2)))` (sufficient; for `N = 4` it gives `1 - b/(7(b+g))` against the exact `1 - b/(2(b+g))` of §4) | PROVED |
-| `infected_defect` | An infected person who puts probability `π ≥ 1/(N-1)` on their partner being infected does better defecting now and for ever than by any plan that cooperates now, whenever `l ≥ (b+g)(N-1)²(N-2)`, for every `δ < 1` | PROVED under a NAMED PREMISE (the belief bound) |
+| `infected_defect` | An infected person who puts probability `π ≥ 1/(N-1)` on their partner being infected (NAMED PREMISE) does better defecting now and for ever than by any plan that cooperates now, whenever `l ≥ (b+g)(N-1)²(N-2)`, for every `δ < 1` | PROVED |
+| `contagion_sequential` | Both incentive constraints together, for `l ≥ (b+g)(N-1)²(N-2)` and `δ ≥ 1 - b/((b+g)(1+(N-1)(N-2)))` | CONDITIONAL |
 
-Status of Kandori's theorem: **PROVED-WEAKER, upgraded.** On-path incentives are proved for every
-`N ≥ 2` with an explicit patience threshold, against every behaviour of the first defector after
-the defection (including cooperating to slow contagion). The infected people's incentive is proved
-in the form of Kandori's condition that `l` be large relative to `g` and `N`; turning it into
-optimality of contagion for infected people uses the one-shot deviation principle (BRIDGE,
-standard, not formalised). Still missing for a sequential equilibrium: the incentive of an
-uninfected person off the path, who may believe contagion has begun.
+Status of Kandori's theorem: **upgraded from PROVED-WEAKER to CONDITIONAL.** Contagion has two
+incentive constraints. An uninfected person has seen only mutual cooperation, a history reached
+with probability one, so Bayes' rule fixes the belief that nobody is infected and the constraint
+is the on-path one (`contagion_nash`, every behaviour of the first defector, including cooperating
+to slow contagion). Every infected person's history contains a match that was not mutual
+cooperation, so somebody else is infected (`infected_defect`). The premises of
+`contagion_sequential`: the matching step (NAMED PREMISE), the payoff bound (BRIDGE), the belief
+bound for the infected (NAMED PREMISE) and the one-shot deviation principle (BRIDGE, standard,
+not formalised). Divergence from the request: the result needs the sucker's loss `l` large
+relative to `g` and `N`, as in Kandori's Theorem 1, not only `δ` close to `1`. Cooperation for all
+payoffs with `δ` near `1` is Ellison (1994) [verify], which uses public randomisation; not
+formalised.
 
 ## 9. Private protection (`Protection`)
 
@@ -294,12 +300,15 @@ catch and restore with probability `p`; a protector (a person) lowers the theft 
 
 | Declaration | Statement in words | Label |
 |---|---|---|
-| `Buys`, `buys_iff` | A trader buys iff `φ ≤ (θ-θ')(1-p)L`, the protected reduction in expected loss | DEFINITION, PROVED |
+| `Buys` | A trader buys iff the protected expected loss plus the price is at most the unprotected loss | DEFINITION |
+| `buys_iff` | Equivalently iff `φ ≤ (θ-θ')(1-p)L`, the protected reduction in expected loss | PROVED |
 | `uniform_demand` | The share of traders who buy at `φ ∈ [0, a]` is `1 - φ/a` | PROVED |
-| `profit`, `optimal_price` | Profit `(φ-c)(1-φ/a)`; it falls short of the profit at `φ* = (a+c)/2` by exactly `(φ-φ*)²/a` | DEFINITION, PROVED |
+| `profit` | Profit `(φ-c)(1-φ/a)` | DEFINITION |
+| `optimal_price` | Profit falls short of the profit at `φ* = (a+c)/2` by exactly `(φ-φ*)²/a` | PROVED |
 | `optimal_profit`, `optimal_price_mem` | The maximum is `(a-c)²/(4a)`; `φ* ∈ [0, a]` when `0 ≤ c ≤ a` | PROVED |
 | `demand_deriv_p` | At a fixed price, `∂demand/∂p = -φ/(k(1-p)²)` | PROVED |
-| `bestProfit`, `profit_deriv_p` | The protector's optimal profit has derivative `-k(a²-c²)/(4a²)` in `p` | PROVED |
+| `bestProfit` | The optimal profit `(a-c)²/(4a)` as a function of `p` | DEFINITION |
+| `profit_deriv_p` | Its derivative in `p` is `-k(a²-c²)/(4a²)` | PROVED |
 | `profit_deriv_neg`, `profit_strictAnti_p` | Negative while `0 ≤ c < a`; optimal profit strictly falls as `p` rises | PROVED |
 | `price_deriv_p` | The optimal price falls at rate `k/2` | PROVED |
 
@@ -323,12 +332,14 @@ the shared engine (§0) with break payoff `w + G + δqs/(1-δ)` and continuation
 | `no_check_abuse_pays` | With no check (`q = 0`) abuse pays for every `G > 0` | PROVED |
 | `no_premium_no_discipline` | If office carries no premium (`w ≤ s`) deposal deters nothing | PROVED |
 | `restraint_needs_check_and_premium` | If `G > 0` and the captain keeps faith, then `q > 0` and `s < w` | PROVED |
-| `VoteCredible`, `vote_credible_iff` | A hand votes iff `κ(1-δ)n ≤ δG` | DEFINITION, PROVED |
-| `deposal`, `constitution_band` | With voting costs the captain is restrained iff `G ≤ 0`, or `κ(1-δ)n ≤ δG` and `(1-δ)G ≤ δd(w-s)` | DEFINITION, PROVED |
+| `VoteCredible` | A hand votes iff the saving from deposal covers his voting cost (NAMED PREMISE: he treats his vote as decisive) | DEFINITION |
+| `vote_credible_iff` | Equivalently iff `κ(1-δ)n ≤ δG` | PROVED |
+| `deposal` | Deposal probability `d` if the vote is credible, else `0` | DEFINITION |
+| `constitution_band` | With voting costs and `s ≤ w` the captain is restrained iff `G ≤ 0`, or `κ(1-δ)n ≤ δG` and `(1-δ)G ≤ δd(w-s)` | PROVED |
 
 The band: abuse too petty to be worth a vote goes unchecked, and abuse too large for the premium
-of office goes unchecked. NAMED PREMISE: a symmetric crew votes together, so a credible vote is a
-majority. THESIS: where formal law is absent, persons who must cooperate write their own checks on
+of office goes unchecked. NAMED PREMISES: a symmetric crew votes together, so a credible vote is a
+majority; each hand treats his vote as decisive (free-riding among voters is not modelled). THESIS: where formal law is absent, persons who must cooperate write their own checks on
 the powers they delegate, and those checks work only within the band set by the premium of office,
 the chance abuse is detected and the cost of acting on it.
 
@@ -342,29 +353,36 @@ Linear model: standing falls by `ρL` after a bad act and rises by `ρR` after a
 | `standing` | Standing after `bad` bad and `good` good acts | DEFINITION |
 | `undo_iff`, `undo_count` | After one bad act, `m` good acts restore standing iff `m ≥ ρL/ρR`; the least whole number is `⌈ρL/ρR⌉` | PROVED |
 | `undo_needs_two` | With `ρR < ρL`, one good act never undoes one bad act | PROVED |
-| `expectedStanding`, `expected_undo_iff` | If each later act is good with probability `π`, expected standing recovers after `m` acts iff `ρL ≤ m(πρR - (1-π)ρL)` | DEFINITION, PROVED |
-| `expected_undo_certain` | At `π = 1` this is the deterministic count | PROVED |
+| `expectedStanding` | Expected standing after one bad act and `m` acts each good with probability `π` (linearity of expectation is built into the definition) | DEFINITION |
+| `expected_undo_iff` | Expected standing recovers iff `ρL ≤ m(πρR - (1-π)ρL)` | ILLUSTRATION (unfolding) |
+| `expected_undo_certain` | At `π = 1` this is the deterministic count | ILLUSTRATION (algebra) |
 | `breakeven_share`, `breakeven_gt_half_iff` | Expected standing does not fall iff the share of good acts is at least `ρL/(ρL+ρR)`, which exceeds `1/2` iff `ρL > ρR` | PROVED |
-| `hysteresis_band` | In the lock-in model of §7, both regimes are stable iff `D ∈ [δρR·G/(1-δ), δρL·G/(1-δ)]` | PROVED |
-| `hysteresis_width`, `width_undo_ratio` | The band has length `δ(ρL-ρR)G/(1-δ) = δρR·G·(ρL/ρR - 1)/(1-δ)` | PROVED |
+| `hysteresis_band` | In the lock-in model of §7, both regimes are stable iff `D ∈ [δρR·G/(1-δ), δρL·G/(1-δ)]` | ILLUSTRATION (restates `two_regimes_iff_rate`) |
+| `hysteresis_width` | The band has length `δ(ρL-ρR)G/(1-δ)` | PROVED |
+| `width_undo_ratio` | Which equals `δρR·G·(ρL/ρR - 1)/(1-δ)` | ILLUSTRATION (algebra) |
 | `width_pos_iff` | The width is positive iff `ρR < ρL` | PROVED |
 
-So the width of the hysteresis band is proportional to the undo ratio minus one. THESIS: asymmetry
+NAMED PREMISE: the belief-updating rates of §7 are identified with the per-act trust increments.
+At fixed `ρR` the width of the hysteresis band is proportional to the undo ratio minus one. THESIS: asymmetry
 in how fast trust is lost and regained is enough on its own to make a bad reputation sticky.
 
 ---
 
 ## Failures and limits
 
-- Kandori (§8): the uninfected person's off-path incentive is not proved, so the sequential
-  equilibrium remains PROVED-WEAKER; the uniform-matching probability bound is a NAMED PREMISE and
-  the one-shot deviation principle a BRIDGE. The patience threshold is sufficient, not sharp.
+- Kandori (§8): CONDITIONAL on the uniform-matching probability bound and the belief bound (NAMED
+  PREMISES), the payoff bound and the one-shot deviation principle (BRIDGES). It needs `l` large;
+  the all-payoffs version (Ellison 1994, public randomisation) is not formalised. The patience
+  threshold is sufficient, not sharp.
 - One-shot deviation principle with random waiting times: not formalised (§0).
 - Two regimes (§7): with symmetric belief updating the model has no hysteresis
   (`symmetric_no_hysteresis`); lock-in needs asymmetric updating. Only permanent switches of
   policy are considered as deviations, not intermittent ones.
 - Hold-up reach threshold (§6): the requested one-shot threshold is proved
   (`once_then_fair_pays_iff`) but is not the binding one in this model.
-- Trust (§11): the expected-recovery result uses expected standing (linearity), not the expected
-  hitting time of the random walk.
+- Trust (§11): "the expected number of good acts to undo a bad act" is delivered as the
+  deterministic count `⌈ρL/ρR⌉` plus a condition on expected standing; the expected hitting time of
+  the random walk is not proved.
+- Constitution (§10): voters are pivotal by premise; free-riding and the majority rule are not
+  modelled.
 - Citations marked `[verify]` have not been checked against the primary source.

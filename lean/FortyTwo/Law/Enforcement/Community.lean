@@ -39,8 +39,8 @@ Plans are indexed by hiring spells (see `Reputation`).
 M. Kandori (1992), "Social Norms and Community Enforcement", *Review of Economic Studies* 59(1),
 63–80 [verify], shows that in a finite population randomly matched to play the prisoner's
 dilemma, *contagion* (defect forever once anyone has defected against you) sustains cooperation for
-patient enough players, under conditions on the stage payoffs. That theorem is a BRIDGE, not
-proved here.
+patient enough players, under conditions on the stage payoffs. This section proves only a
+four-person witness; the general case is in `FortyTwo.Law.Enforcement.Contagion`.
 
 What is proved is the exact computation for four people matched in pairs uniformly at random
 (three possible pairings, so a given pair meets with probability `1/3`), stage payoffs

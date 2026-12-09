@@ -28,7 +28,8 @@ Results, on the shared keep-or-break engine `FortyTwo.Law.Enforcement.Reputation
 * `no_premium_no_discipline` (PROVED): if office carries no premium (`w ≤ s`) deposal deters
   nothing.
 * `vote_credible_iff` (PROVED): each crew member votes to depose iff
-  `κ·(1 - δ)·n ≤ δ·G`.
+  `κ·(1 - δ)·n ≤ δ·G` (NAMED PREMISE: each voter treats his vote as decisive; free-riding and the
+  majority rule are not modelled).
 * `constitution_band` (PROVED): with voting costs, the constitution restrains the captain iff
   `G ≤ 0` or `κ(1 - δ)n ≤ δG` and `(1 - δ)G ≤ δd(w - s)`. Abuse too petty to be worth a vote
   goes unchecked; abuse too large for the office premium goes unchecked; the constitution works
@@ -53,6 +54,7 @@ choice again (continuation weight `δ(1 - q)`). -/
 noncomputable def captain (w s G δ q : ℝ) : Problem :=
   ⟨w, δ, w + G + δ * q * s / (1 - δ), δ * (1 - q)⟩
 
+/-- **PROVED.** Helper: the captain's problem satisfies the engine's standing assumptions. -/
 lemma captain_valid {w s G δ q : ℝ} (hw : 0 ≤ w) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (hq0 : 0 ≤ q)
     (hq1 : q ≤ 1) : (captain w s G δ q).Valid :=
   ⟨hw, hδ0, hδ1, mul_nonneg hδ0 (by linarith),
@@ -103,7 +105,9 @@ theorem no_premium_no_discipline {w s G δ q : ℝ} (hw : 0 ≤ w) (hδ0 : 0 ≤
   linarith
 
 /-- **DEFINITION. A credible vote.** A crew member bears cost `κ` to vote. Deposal ends the
-abuse from the next period, saving him `δ·(G/n)/(1 - δ)`. He votes iff that saving covers `κ`. -/
+abuse from the next period, saving him `δ·(G/n)/(1 - δ)`. He votes iff that saving covers `κ`.
+NAMED PREMISE (pivotality): each hand counts the whole saving as the return to his own vote, as
+if it were decisive; free-riding among voters and the majority rule itself are not modelled. -/
 def VoteCredible (n κ δ G : ℝ) : Prop := κ ≤ δ * (G / n) / (1 - δ)
 
 /-- **PROVED. When the crew votes.** With `n > 0` crew members, the vote is credible iff

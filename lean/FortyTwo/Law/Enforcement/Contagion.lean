@@ -11,7 +11,7 @@ import Mathlib.Analysis.SpecificLimits.Normed
 # Contagion in a population of `N` (after Kandori 1992)
 
 M. Kandori (1992), "Social Norms and Community Enforcement", *Review of Economic Studies* 59(1),
-63–80 [verify]. `N` people are matched in pairs at random each period to play the prisoner's
+63–80 [verify]. `N` people (`N` even) are matched in pairs at random each period to play the prisoner's
 dilemma with stage payoffs `b` (both cooperate), `b + g` (defect on a cooperator), `0` (both
 defect) and `-l` (cooperate against a defector), `b > 0`, `g, l ≥ 0`. Nobody sees anything but
 their own matches. *Contagion*: cooperate until you have seen a defection, then defect for ever.
@@ -53,7 +53,7 @@ defection is the same as at time `0`; the result therefore covers a first defect
 
 ## Off the path, infected people (PROVED under a belief premise)
 
-* `infected_defect`: an infected person who believes their current partner is infected with
+* `infected_defect` (PROVED; its belief bound is a NAMED PREMISE): an infected person who believes their current partner is infected with
   probability `π ≥ 1/(N - 1)` (NAMED PREMISE: at least one other person, the one seen defecting,
   is infected, and partners are uniform) does better by defecting now and for ever than by any
   plan that cooperates now, whenever `l ≥ (b + g)(N - 1)²(N - 2)`, for every `δ < 1`. This is the
@@ -61,13 +61,19 @@ defection is the same as at time `0`; the result therefore covers a first defect
   one-shot deviation principle for discounted games with bounded payoffs (BRIDGE, standard, not
   formalised) it makes contagion optimal for infected people.
 
-## What remains PROVED-WEAKER
+## Sequential equilibrium (CONDITIONAL)
 
-Sequential equilibrium also needs the incentive of an *uninfected* person off the path (who has
-seen only cooperation but may believe contagion has begun) to keep cooperating. That incentive
-depends on beliefs after unexpected histories and is not proved here. The full statement of
-Kandori's theorem therefore remains PROVED-WEAKER: on-path incentives for every `N` and the
-infected people's incentives are PROVED; the uninfected off-path incentive is open.
+Contagion has two incentive constraints: cooperate while uninfected, defect once infected. An
+uninfected person has seen only mutual cooperation, a history reached with probability one when
+everyone follows contagion, so Bayes' rule fixes the belief that nobody is infected and the
+constraint is the on-path one. Every infected person's history contains a match that was not
+mutual cooperation, so somebody else is infected. `contagion_sequential` assembles the two
+constraints: for `l ≥ (b + g)(N - 1)²(N - 2)` and `δ ≥ 1 - b/((b + g)(1 + (N - 1)(N - 2)))`.
+It is CONDITIONAL on the named premises (the matching step, the payoff bound, the belief bound)
+and on the one-shot deviation principle (BRIDGE). As in Kandori's Theorem 1, the sucker's loss
+`l` must be large relative to `g` and `N`; patience alone is not enough here. Cooperation for all
+payoffs with `δ` near `1` is the different result of Ellison (1994) [verify], which uses public
+randomisation and is not formalised.
 -/
 
 namespace FortyTwo.Law.Enforcement.Contagion
@@ -165,6 +171,7 @@ theorem dist_drift {N : ℕ} {p : ℝ} {K : ℕ → ℕ → ℝ} (hp : 0 < p) (h
   rw [← mul_sub]
   exact mul_le_mul_of_nonneg_left (kernel_drift hp hK hk) (hμ k)
 
+/-- **PROVED.** Helper: the potential is nonnegative on `{0, …, N}`. -/
 lemma pot_nonneg {N : ℕ} {p : ℝ} (hp : 0 < p) {k : ℕ} (hk : k ∈ range (N + 1)) :
     0 ≤ pot N p k := by
   unfold pot
@@ -336,7 +343,8 @@ theorem contagion_nash_threshold {N : ℕ} (hN : 2 ≤ N) {b g δ : ℝ} (hb : 0
 
 /-! ## Off the path: infected people -/
 
-/-- **PROVED (under the belief premise). Infected people defect.** An infected person believes
+/-- **PROVED. Infected people defect.** (The hypothesis `π ≥ 1/(N - 1)` is the NAMED PREMISE on
+beliefs stated in the module docstring.) An infected person believes
 their current partner is infected with probability `π ∈ [1/(N - 1), 1]`. Cooperating now pays
 `b` against an uninfected partner and `-l` against an infected one, and is followed by a stream
 `x` satisfying the exposure conditions (another infected person, the one seen defecting, keeps
@@ -379,5 +387,42 @@ theorem infected_defect {N : ℕ} (hN : 2 ≤ N) {b g l δ π : ℝ} (hg : 0 ≤
     linarith
   have hgπ : 0 ≤ (1 - π) * g := mul_nonneg (by linarith) hg
   nlinarith [mul_nonneg hδ0 hzv]
+
+/-! ## Both constraints together -/
+
+/-- **CONDITIONAL. Contagion as a sequential equilibrium (both incentive constraints).** Under
+the premises of `contagion_nash` (for the uninfected, whose belief is the on-path one) and of
+`infected_defect` (for the infected), with `b > 0`, `g ≥ 0`,
+`δ ≥ 1 - b/((b + g)(1 + (N - 1)(N - 2)))` and `l ≥ (b + g)(N - 1)²(N - 2)`: a first defection is
+worth no more than cooperating for ever, and an infected person does at least as well defecting
+now and for ever as by any plan that cooperates now. Premises: the matching step and payoff bound
+(NAMED PREMISE / BRIDGE, see the module docstring), the belief bound for the infected, and the
+one-shot deviation principle (BRIDGE) to pass from these one-step comparisons to optimality. -/
+theorem contagion_sequential {N : ℕ} (hN : 2 ≤ N) {b g l δ π x₀ : ℝ} (hb : 0 < b) (hg : 0 ≤ g)
+    (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
+    (hδ : 1 - b / ((b + g) * (1 + ((N : ℝ) - 1) * ((N : ℝ) - 2))) ≤ δ)
+    (hl : (b + g) * (((N : ℝ) - 1) ^ 2 * ((N : ℝ) - 2)) ≤ l)
+    {K : ℕ → ℕ → ℕ → ℝ} (hK : ∀ t, Kernel N (1 / ((N : ℝ) - 1)) (K t))
+    -- after a first defection (on the path)
+    {μ : ℕ → ℕ → ℝ} (h0 : ∀ k, 0 ≤ μ 0 k) (hsupp : ∀ k, k < 2 → μ 0 k = 0)
+    (hsum : ∑ k ∈ range (N + 1), μ 0 k = 1)
+    (hstep : ∀ t k', μ (t + 1) k' = ∑ k ∈ range (N + 1), μ t k * K t k k')
+    {x : ℕ → ℝ} (hlo : ∀ t, -l ≤ x t) (hhi : ∀ t, x t ≤ (b + g) * incomplete N (μ t))
+    (hx₀ : x₀ ≤ b + g)
+    -- at an infected person's history
+    (hπ : 1 / ((N : ℝ) - 1) ≤ π) (hπ1 : π ≤ 1)
+    {K' : ℕ → ℕ → ℕ → ℝ} (hK' : ∀ t, Kernel N (1 / ((N : ℝ) - 1)) (K' t))
+    {ν : ℕ → ℕ → ℝ} (h0' : ∀ k, 0 ≤ ν 0 k) (hsupp' : ∀ k, k < 2 → ν 0 k = 0)
+    (hsum' : ∑ k ∈ range (N + 1), ν 0 k = 1)
+    (hstep' : ∀ t k', ν (t + 1) k' = ∑ k ∈ range (N + 1), ν t k * K' t k k')
+    {y z : ℕ → ℝ} (hylo : ∀ t, -l ≤ y t) (hyhi : ∀ t, y t ≤ (b + g) * incomplete N (ν t))
+    (hz : ∀ t, 0 ≤ z t) :
+    x₀ + δ * ∑' t, δ ^ t * x t ≤ b / (1 - δ) ∧
+      (1 - π) * b + π * (-l) + δ * ∑' t, δ ^ t * y t ≤
+        (1 - π) * (b + g) + π * 0 + δ * ∑' t, δ ^ t * z t := by
+  have hbg : 0 ≤ b + g := by linarith
+  exact ⟨contagion_nash hN hbg hδ0 hδ1 hK h0 hsupp hsum hstep hlo hhi hx₀
+      (contagion_nash_threshold hN hb hg hδ1 hδ),
+    infected_defect hN hg hbg hδ0 hδ1 hπ hπ1 hl hK' h0' hsupp' hsum' hstep' hylo hyhi hz⟩
 
 end FortyTwo.Law.Enforcement.Contagion
