@@ -14,17 +14,18 @@ the share `x ∈ [0, 1]` and leader 2 the share `1 - x`. If they fight, leader 1
 probability `p ∈ [0, 1]`; the expected war payoffs are `p - c₁` and `1 - p - c₂` with costs
 `c₁, c₂ ≥ 0` borne by each side (DEFINITION). Both are risk-neutral (NAMED PREMISE).
 
-* `PeaceIn`, `peace_iff` (PROVED): both weakly prefer the split `x` to war iff
-  `p - c₁ ≤ x ≤ p + c₂`.
-* `bargaining_range_nonempty` (BRIDGE, Fearon's central observation, proved here): with positive
-  costs there is a split in `[0, 1]` that both leaders strictly prefer to war.
+* `PeaceIn` (DEFINITION), `peace_iff` (DEFINITION, unfolding): both weakly prefer the split `x` to
+  war iff `p - c₁ ≤ x ≤ p + c₂`.
+* `bargaining_range_nonempty` (PROVED, cf. Fearon 1995; the risk-neutral, linear case of his
+  result): with `p ∈ [0, 1]` and positive costs there is a split in `[0, 1]` that both leaders
+  strictly prefer to war.
 
 ## Indivisibility
 
 If the good can only go whole to one side (`x ∈ {0, 1}`):
 
-* `indivisible_empty_iff` (PROVED): no allocation is weakly preferred by both iff
-  `c₁ < p < 1 - c₂`; `indivisible_can_fail` (PROVED): this happens with positive costs (for
+* `indivisible_empty_iff` (PROVED): with `p ∈ [0, 1]` and `c₁, c₂ ≥ 0`, no allocation is weakly
+  preferred to war by both iff `c₁ < p < 1 - c₂`; `indivisible_can_fail` (PROVED): this happens with positive costs (for
   example `p = 1/2`, `c₁ = c₂ = 1/10`).
 * `lottery_restores` (PROVED): a lottery that gives the good to leader 1 with probability `p` is
   strictly preferred to war by both whenever costs are positive.
@@ -40,11 +41,12 @@ namespace FortyTwo.Law.War.Bargaining
 /-- **DEFINITION. Both leaders weakly prefer the split `x` to war.** -/
 def PeaceIn (p c₁ c₂ x : ℝ) : Prop := p - c₁ ≤ x ∧ 1 - p - c₂ ≤ 1 - x
 
-/-- **PROVED. The bargaining range** is `[p - c₁, p + c₂]`. -/
+/-- **DEFINITION (unfolding). The bargaining range** is `[p - c₁, p + c₂]`. -/
 theorem peace_iff {p c₁ c₂ x : ℝ} : PeaceIn p c₁ c₂ x ↔ p - c₁ ≤ x ∧ x ≤ p + c₂ := by
   unfold PeaceIn; constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨h1, by linarith⟩
 
-/-- **BRIDGE (Fearon 1995; proved here). A split both strictly prefer to war exists.** With
+/-- **PROVED, cf. Fearon 1995 (the risk-neutral, linear case). A split both strictly prefer to war
+exists.** With
 `p ∈ [0, 1]` and `c₁, c₂ > 0`, the split `x = p` lies in `[0, 1]` and gives each leader strictly
 more than their expected war payoff. -/
 theorem bargaining_range_nonempty {p c₁ c₂ : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hc₁ : 0 < c₁)

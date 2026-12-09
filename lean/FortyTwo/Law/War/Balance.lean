@@ -10,20 +10,23 @@ import Anthro.Power.ReverseDominance
 
 A stylised version of the balance-of-power idea discussed in H. Kissinger, *A World Restored*
 (1957), *Diplomacy* (1994) and *World Order* (2014) [verify]; the model is not his. `n` powers,
-each led by a person, have capabilities `x i ≥ 0`.
+each led by a person, have capabilities `x i ≥ 0`. The index `i` labels a capability; the persons
+who decide are the leaders.
 
-* `Attacks` (DEFINITION): power `i` attacks iff its capability exceeds the sum of all the others,
-  the largest coalition they can form against it. NAMED PREMISE (coordination): the others do form
-  that coalition when attacked, as in the coordination premise of
+* `Attacks` (DEFINITION): the leader of power `i` attacks iff `i`'s capability exceeds the sum of
+  all the others, the largest coalition they can form against it. NAMED PREMISE (coordination): the
+  other leaders do form that coalition when attacked, as in the coordination premise of
   `Anthro.Power.ReverseDominance` (whose `stable_winning_iff` gives the conditions under which such
   a coalition is stable when joining is costly).
 * `Balanced` (DEFINITION): no power exceeds the sum of the rest.
-* `balanced_iff_deters` (PROVED): a configuration is balanced iff it deters every single aggressor.
+* `balanced_iff_deters` (DEFINITION, unfolding): `Balanced x ↔ ∀ i, ¬ Attacks x i`. Reading this
+  as deterrence rests on the coordination premise, not on the theorem.
 * `balanced_iff_half` (PROVED): balanced iff no power holds more than half of the total.
 * `pairs_not_deterred` (PROVED): balance against single aggressors does not deter coalitions:
-  among three equal powers, any two outweigh the third.
+  three powers of capability `1` are balanced, yet for distinct `i, j, k`, `x i + x j > x k`.
 * `equal_defenders_winning` (PROVED): if the others all have capability `e`, a defending coalition
-  that wins in the sense of `ReverseDominance.Winning` (strength `x i < (n - 1)·e`) deters `i`.
+  that wins in the sense of `ReverseDominance.Winning` (strength `x i < (n - 1)·e`) means the
+  leader of `i` does not attack.
 -/
 
 namespace FortyTwo.Law.War.Balance
@@ -35,13 +38,15 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → ℝ)
 /-- **DEFINITION.** The combined capability of every power other than `i`. -/
 def others (i : ι) : ℝ := ∑ j ∈ univ.erase i, x j
 
-/-- **DEFINITION. Power `i` attacks** iff it outweighs the coalition of all the others. -/
+/-- **DEFINITION. The leader of power `i` attacks** iff `i` outweighs the coalition of all the
+others. -/
 def Attacks (i : ι) : Prop := others x i < x i
 
 /-- **DEFINITION. A balanced configuration**: no power exceeds the sum of the rest. -/
 def Balanced : Prop := ∀ i, x i ≤ others x i
 
-/-- **PROVED. Balance deters every single aggressor, and only balance does.** -/
+/-- **DEFINITION (unfolding).** `Balanced x ↔ ∀ i, ¬ Attacks x i`. Reading this as deterrence uses
+the coordination premise. -/
 theorem balanced_iff_deters : Balanced x ↔ ∀ i, ¬ Attacks x i := by
   unfold Balanced Attacks; simp only [not_lt]
 
@@ -53,10 +58,13 @@ theorem balanced_iff_half : Balanced x ↔ ∀ i, 2 * x i ≤ ∑ j, x j := by
   constructor <;> intro h <;> linarith
 
 /-- **PROVED. Balance does not deter pairs.** Three powers of capability `1` are balanced, yet
-powers `0` and `1` together outweigh power `2`. -/
+any two distinct powers together outweigh the third. -/
 theorem pairs_not_deterred :
-    Balanced (fun _ : Fin 3 => (1 : ℝ)) ∧ (1 : ℝ) + 1 > 1 := by
-  refine ⟨fun i => ?_, by norm_num⟩
+    Balanced (fun _ : Fin 3 => (1 : ℝ)) ∧
+      ∀ i j k : Fin 3, i ≠ j → k ≠ i → k ≠ j →
+        (fun _ : Fin 3 => (1 : ℝ)) k <
+          (fun _ : Fin 3 => (1 : ℝ)) i + (fun _ : Fin 3 => (1 : ℝ)) j := by
+  refine ⟨fun i => ?_, fun _ _ _ _ _ _ => by norm_num⟩
   unfold others
   rw [sum_const, card_erase_of_mem (mem_univ i)]
   simp
@@ -64,7 +72,7 @@ theorem pairs_not_deterred :
 open Unification.Anthro.Power.ReverseDominance in
 /-- **PROVED. Link to reverse dominance.** If every power other than `i` has capability `e`, and
 those `n - 1` powers form a winning coalition against `i` in the sense of `Winning`
-(`x i < (n - 1)·e`), then `i` does not attack. -/
+(`x i < (n - 1)·e`), then the leader of `i` does not attack. -/
 theorem equal_defenders_winning (i : ι) {e : ℝ} (he : ∀ j, j ≠ i → x j = e)
     (hw : Winning (x i) e (Fintype.card ι - 1)) : ¬ Attacks x i := by
   unfold Attacks others Winning at *

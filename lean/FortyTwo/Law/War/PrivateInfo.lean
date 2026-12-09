@@ -22,11 +22,12 @@ with probability `1 - q`, `0 ≤ c_L < c_H`, `0 < q < 1` (DEFINITION). Leader 2 
 * `risky_better_iff` (PROVED): the risky demand is strictly better iff
   `q(c_H - c_L) > (1 - q)(c_L + c₁)`: the gain on the high-cost type against the expected loss
   of fighting the low-cost one.
-* `optimal_war_iff` (PROVED): every optimal demand carries a positive probability of war
-  (`1 - q`) iff that condition holds; otherwise the safe demand is optimal and war has
-  probability `0`.
-* `bluff_pays` (ILLUSTRATION): a high-cost leader 2 strictly gains if believed to be low-cost; this
-  is the incentive to misrepresent that makes the claim not credible.
+* `optimal_war_iff` (PROVED): with `0 < q < 1`, `c₁, c_L ≥ 0`, `c_L < c_H`, every optimal demand
+  carries a positive probability of war iff that condition holds. (The value of that probability
+  is not part of the statement.)
+* `bluff_pays` (ILLUSTRATION, algebra): `1 - (p + c_H) < 1 - (p + c_L)` when `c_L < c_H`. Reading
+  (THESIS): this is the incentive to misrepresent that makes a claim of low cost not credible;
+  beliefs are not in the statement.
 -/
 
 namespace FortyTwo.Law.War.PrivateInfo
@@ -114,8 +115,9 @@ theorem optimal_war_iff {p c₁ cL cH q : ℝ} (hc₁ : 0 ≤ c₁) (hcL : 0 ≤
     simp only [hgt, ite_false]
     split_ifs <;> nlinarith
 
-/-- **ILLUSTRATION (algebra). The incentive to misrepresent.** A high-cost leader 2 offered the
-low-cost terms `1 - (p + c_L)` gets strictly more than under the high-cost terms. -/
+/-- **ILLUSTRATION (algebra).** `1 - (p + c_H) < 1 - (p + c_L)` when `c_L < c_H`: the low-cost
+terms are worth more to leader 2 than the high-cost terms. Reading it as the incentive to
+misrepresent is THESIS; beliefs are not modelled. -/
 theorem bluff_pays {p cL cH : ℝ} (h : cL < cH) : 1 - (p + cH) < 1 - (p + cL) := by linarith
 
 end FortyTwo.Law.War.PrivateInfo

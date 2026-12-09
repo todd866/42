@@ -28,7 +28,8 @@ Results.
 * `preventive_war_iff` (PROVED): war is strictly better for the declining leader than the most
   the rising leader can offer (the whole good today, his war value afterwards) iff
   `δ(p - p') > (1 - δ)(1 - p + c₁)`. This is the exact preventive-war condition of this model.
-* `no_shift_no_war` (PROVED): with no shift (`p' = p`), peace is always possible.
+* `no_shift_no_war` (PROVED): with no shift (`p' = p ≤ 1`), `c₁ ≥ 0` and `δ < 1`, the inequality
+  in `peace_iff` holds (so, under that theorem's hypotheses, peace is possible).
 
 Divergence from the requested form `p - p' > (c₁ + c₂)(1 - δ)/δ`: in this model `c₂` does not
 appear. The constraint that binds is that the rising leader cannot transfer more than the whole
@@ -97,8 +98,8 @@ theorem preventive_war_iff {p p' c₁ δ : ℝ} (hδ1 : δ < 1) :
   rw [e, div_lt_div_iff_of_pos_right h1]
   constructor <;> intro h <;> nlinarith
 
-/-- **PROVED. No shift, no preventive war.** With `p' = p ≤ 1`, `c₁ ≥ 0`, `0 ≤ δ < 1`, the
-peace condition holds. -/
+/-- **PROVED. No shift, no preventive war.** With `p' = p ≤ 1`, `c₁ ≥ 0` and `δ < 1`, the
+inequality in `peace_iff` holds. -/
 theorem no_shift_no_war {p c₁ δ : ℝ} (hp1 : p ≤ 1) (hc₁ : 0 ≤ c₁) (hδ1 : δ < 1) :
     δ * (p - p) ≤ (1 - δ) * (1 - p + c₁) := by
   rw [sub_self, mul_zero]

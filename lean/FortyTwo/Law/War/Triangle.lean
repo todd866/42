@@ -10,7 +10,8 @@ import Mathlib.Tactic
 
 A stylised version of triangular diplomacy as discussed in H. Kissinger, *Diplomacy* (1994) and
 *World Order* (2014) [verify]; the model is not his. Three powers, each led by a person: a pivot
-`P` and two others `A` and `B`.
+`P` and two others `A` and `B`. The bargains are struck by their leaders; the letters label
+payoffs.
 
 Model (DEFINITION, stated here: an outside-option model). Each pair has a relationship worth
 `r_PA`, `r_PB`, `r_AB ≥ 0` to each member of the pair. When `P` and `A` bargain over a joint
