@@ -41,6 +41,7 @@ run_cmd do
     `Anthro.SocialStructure.StructuralDemographic,
     `Anthro.States,
     `Anthro.States.Olson,
+    `Anthro.States.Circumscription,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,

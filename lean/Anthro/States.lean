@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Anthro.States.Olson
+import Anthro.States.Circumscription
 
 /-!
 # Political anthropology: rulers, elites and producers
