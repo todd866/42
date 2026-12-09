@@ -33,9 +33,11 @@ linear response `ε = 1`,
 
 * `δ ≤ 1/2`: `t* = 1`, the ruler takes everything (a **roving bandit**; `δ = 0` is the extreme).
 * `δ > 1/2`: `t* = 1/(2δ) < 1`, the unique maximiser.
-* So `t*(δ) = min(1, 1/(2δ))` for `δ > 0`, and for `1/2 ≤ δ₁ < δ₂`, `t*(δ₂) < t*(δ₁)`. With the
-  linear response, future output is `A·(1 - t*)`, so it is strictly higher; this second conjunct
-  of `horizon_comparative_static` is the tax inequality restated.
+* So `t*(δ) = min(1, 1/(2δ))` for `δ > 0`, and for `1/2 ≤ δ₁ < δ₂`, `t*(δ₂) < t*(δ₁)`
+  (`horizon_comparative_static`; its second conjunct restates this for the untaxed share
+  `1 - t*`). Reading (not part of the statement): with the linear response, future output is
+  `A·(1 - t*)`, so it is higher.
+* `roving_bandit`: at `δ = 0`, `t = 1` is the unique maximiser of `J` on `[0, 1]`.
 
 The horizon model is a stylised reading of Olson's argument, not his equations.
 -/
@@ -168,8 +170,9 @@ theorem horizon_tax {δ : ℝ} (hδ0 : 0 ≤ δ) :
     have := pow_eq_zero_iff (n := 2) two_ne_zero |>.1 h0
     linarith
 
-/-- **Longer horizon, lower tax, more output.** For `1/2 ≤ δ₁ < δ₂`:
-`optimalTax δ₂ < optimalTax δ₁` and `1 - optimalTax δ₁ < 1 - optimalTax δ₂`. -/
+/-- **Longer horizon, lower tax.** For `1/2 ≤ δ₁ < δ₂`: `optimalTax δ₂ < optimalTax δ₁`, and
+the same fact for the untaxed share, `1 - optimalTax δ₁ < 1 - optimalTax δ₂`. Output is not
+mentioned. -/
 theorem horizon_comparative_static {δ₁ δ₂ : ℝ} (h1 : 1 / 2 ≤ δ₁) (h12 : δ₁ < δ₂) :
     optimalTax δ₂ < optimalTax δ₁ ∧ 1 - optimalTax δ₁ < 1 - optimalTax δ₂ := by
   have hpos1 : 0 < δ₁ := by linarith
@@ -185,12 +188,14 @@ theorem horizon_comparative_static {δ₁ δ₂ : ℝ} (h1 : 1 / 2 ≤ δ₁) (h
     exact ⟨hlt, by linarith⟩
 
 /-- **The roving bandit takes everything.** With no weight on the future (`δ = 0`) the optimal
-tax is `1`, and `t = 1` is the unique maximiser on `[0, 1]`. -/
-theorem roving_bandit (t : ℝ) (ht1 : t ≤ 1) :
-    optimalTax 0 = 1 ∧ horizonObjective 0 t ≤ horizonObjective 0 1 ∧
-      (horizonObjective 0 t = horizonObjective 0 1 → t = 1) := by
-  refine ⟨optimalTax_of_le (by norm_num), ?_, fun h => ?_⟩ <;>
-    unfold horizonObjective at * <;> linarith
+tax is `1`, and `t = 1` is the unique maximiser of the objective on `[0, 1]`: every `t` in
+`[0, 1]` does no better, and any `t` in `[0, 1]` that does as well is `1`. -/
+theorem roving_bandit :
+    optimalTax 0 = 1 ∧ 1 ∈ Set.Icc (0 : ℝ) 1 ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, horizonObjective 0 t ≤ horizonObjective 0 1) ∧
+      (∀ t ∈ Set.Icc (0 : ℝ) 1, horizonObjective 0 t = horizonObjective 0 1 → t = 1) := by
+  refine ⟨optimalTax_of_le (by norm_num), ⟨by norm_num, le_rfl⟩, fun t ht => ?_,
+    fun t ht h => ?_⟩ <;> obtain ⟨-, ht1⟩ := ht <;> unfold horizonObjective at * <;> linarith
 
 end
 

@@ -26,15 +26,17 @@ does not exceed anyone's display. Measured displays are `min (d i) c` if it form
 * `displays_flat_iff_responds`: if displays are not already all equal, measured displays are flat
   iff the coalition responds.
 * `displays_flat_iff_stable`: under the coordination premise, measured displays are flat iff
-  `kmin ≤ n` and `c ≤ g`, the exact condition for a stable suppressing coalition.
+  `kmin ≤ n` and `p.c ≤ p.g` (the coalition's cost against its gain, not the display cap `c`),
+  the exact condition for a stable suppressing coalition.
 * The influence coordinate is never touched by the coalition, so its order is the same whether
   or not the coalition forms. This holds **by construction** (`shown` reads only `d`): it is the
   model's NAMED PREMISE that the coalition caps one coordinate only, not a result.
-* `influence_order_not_identifiable`: among societies whose displays track influence (`Tracks`),
-  when the coalition responds **no** rule that reads the measured displays can recover the
+* `influence_order_not_identifiable`: among societies whose displays track influence (`Tracks`)
+  and all lie at or above the cap (`∀ i, c ≤ d i`), when the coalition responds **no** rule that reads the measured displays can recover the
   influence order between two people: two such societies with opposite influence orders produce
   identical measurements.
-* `influence_order_identifiable_iff`: for the same societies, a rule recovering the order from
+* `influence_order_identifiable_iff`: for the same societies (displays tracking influence, every
+  display `≥ c`), a rule recovering the order from
   measured displays exists iff the coalition does not respond (without it, comparing displays
   works). So it is the coalition, not the absence of an influence order, that makes the measure
   flat. `flat_over_strict_order` gives a concrete flat-display society with a strict influence

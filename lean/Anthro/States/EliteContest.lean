@@ -23,15 +23,15 @@ doi 10.1007/978-1-4757-5055-3_2 [verify original pagination]).
 
 * `tullock_nash`: with `n ≥ 2` and `V > 0`, effort `x* = (n-1)·V/n²` each is a symmetric Nash
   equilibrium (BRIDGE).
-* `total_expenditure`: total expenditure is exactly `(n-1)/n · V`.
-* `total_expenditure_strictMono`: it rises strictly with `n`; `total_expenditure_tendsto`: it
-  tends to the whole prize.
-* `nash_unique`: it is the only symmetric equilibrium, so "exactly `(n-1)/n`" is unambiguous.
-* `waste_per_position`: expenditure per position is `(n-1)/n · v`, rising with `n` (the number of
-  positions `K` cancels).
-* `nash_rent`: each aspirant's equilibrium net rent is `V/n² = K·v/n²`; for fixed `K` it falls
-  as aspirants multiply, so the gap between aspirants and positions shows up in each aspirant's
-  rent, while total waste stays near the whole prize.
+* `nash_unique`: it is the only symmetric equilibrium (BRIDGE).
+* `total_expenditure`, `total_expenditure_strictMono`, `total_expenditure_tendsto`,
+  `waste_per_position` (DEFINITION: arithmetic of `nashEffort`, the Nash property is not used):
+  `n · nashEffort = (n-1)/n · V`, which rises strictly with `n` and tends to `V`; per position
+  `(n-1)/n · v` (`K` cancels). With `tullock_nash` and `nash_unique` this is total expenditure
+  at the symmetric equilibrium.
+* `nash_rent`: each aspirant's payoff at the symmetric equilibrium is `V/n²` (BRIDGE).
+  Reading (a substitution, not a lemma): with `V = K·v` this is `K·v/n²`, which for fixed `K`
+  falls as aspirants multiply, while total waste stays near the whole prize.
 -/
 
 namespace Unification.Anthro.States.EliteContest
@@ -110,7 +110,7 @@ theorem nash_unique {V : ℝ} (hV : 0 < V) {n : ℕ} (hn : 2 ≤ n) {e : ℝ} (h
     have := mul_left_cancel₀ hpos.ne' this
     linarith
 
-/-- **Each aspirant's equilibrium rent is `V/n²`.** -/
+/-- BRIDGE. **Each aspirant's payoff at the symmetric equilibrium is `V/n²`.** -/
 theorem nash_rent (V : ℝ) {n : ℕ} (hn : 2 ≤ n) (hV : 0 < V) :
     payoff V (nashEffort V n) ((n - 1 : ℝ) * nashEffort V n) = V / n ^ 2 := by
   have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
@@ -129,14 +129,14 @@ theorem nash_rent (V : ℝ) {n : ℕ} (hn : 2 ≤ n) (hV : 0 < V) :
   field_simp
   ring
 
-/-- **Total expenditure is `(n-1)/n` of the prize.** -/
+/-- DEFINITION (arithmetic of `nashEffort`; the Nash property is not used).
+`n · nashEffort V n = (n-1)/n · V`. -/
 theorem total_expenditure (V : ℝ) {n : ℕ} (hn : 1 ≤ n) :
     n * nashEffort V n = (n - 1) / n * V := by
   have : (0 : ℝ) < n := by exact_mod_cast hn
   unfold nashEffort; field_simp
 
-/-- **More aspirants, more expenditure.** For `V > 0`, `(n-1)/n · V` is strictly increasing in
-`n ≥ 1`. -/
+/-- DEFINITION (arithmetic). For `V > 0`, `(n-1)/n · V` is strictly increasing in `n ≥ 1`. -/
 theorem total_expenditure_strictMono {V : ℝ} (hV : 0 < V) {n m : ℕ} (hn : 1 ≤ n) (hnm : n < m) :
     ((n : ℝ) - 1) / n * V < ((m : ℝ) - 1) / m * V := by
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -146,7 +146,7 @@ theorem total_expenditure_strictMono {V : ℝ} (hV : 0 < V) {n m : ℕ} (hn : 1 
   rw [div_lt_div_iff₀ (by linarith) hm0]
   nlinarith
 
-/-- **Full dissipation in the limit.** Total expenditure tends to the whole prize as `n → ∞`. -/
+/-- DEFINITION (arithmetic). `(n-1)/n · V` tends to `V` as `n → ∞`. -/
 theorem total_expenditure_tendsto (V : ℝ) :
     Tendsto (fun n : ℕ => ((n : ℝ) - 1) / n * V) atTop (𝓝 V) := by
   have h : Tendsto (fun n : ℕ => (1 : ℝ) - 1 / ((n : ℝ) + 1)) atTop (𝓝 (1 - 0)) :=
@@ -159,8 +159,9 @@ theorem total_expenditure_tendsto (V : ℝ) :
     simpa using h.mul_const V
   exact (tendsto_add_atTop_iff_nat 1).1 h'
 
-/-- **Waste per position.** With `K ≥ 1` positions of value `v` (`V = K·v`), expenditure per
-position is `(n-1)/n · v`, and for `v > 0` it rises strictly as aspirants increase. -/
+/-- DEFINITION (arithmetic of `nashEffort`). With `K ≥ 1` positions of value `v` (`V = K·v`),
+`n · nashEffort (K·v) n / K = (n-1)/n · v`, and for `v > 0`, `(n-1)/n · v` rises strictly with
+`n`. -/
 theorem waste_per_position {K : ℕ} (hK : 1 ≤ K) (v : ℝ) {n : ℕ} (hn : 1 ≤ n) :
     n * nashEffort (K * v) n / K = (n - 1) / n * v ∧
       (0 < v → ∀ m, n < m → ((n : ℝ) - 1) / n * v < ((m : ℝ) - 1) / m * v) := by
