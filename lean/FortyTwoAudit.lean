@@ -61,6 +61,7 @@ run_cmd do
     `Anthro.Honour.Compensation,
     `Anthro.Honour.FeudScale,
     `Anthro.Honour.HostMeal,
+    `Anthro.Gifts.GiftExchange,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
