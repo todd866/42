@@ -20,8 +20,9 @@ Standards 72B (1968), 93–101 [verify].
 
 Model: a draw assigns every player a best reply to every profile of the others, all draws
 equally likely. This is what i.i.d. continuous payoffs induce (unique, uniform, independent
-best replies); that reduction is not formalised. The probability of no pure equilibrium (limit
-`1/e` for two players) is not formalised.
+best replies). Section 4 proves the uniformity for each best reply; independence across
+profiles and players is not formalised. Section 5 proves the `1/e` limit for the probability of
+no pure equilibrium.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
