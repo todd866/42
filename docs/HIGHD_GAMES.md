@@ -169,3 +169,30 @@ column and the column player's row by row; this only relabels the entries.
 | `IsPureNE`, `NESet`, `numPureNE` | Pure Nash equilibrium with weak inequalities; its event; the number of them. | DEFINITION |
 | `ne_prob` | Each profile is a pure Nash equilibrium with probability exactly `1/(m n)` (weak and strict equilibria differ only on ties, which have probability `0`). | BRIDGE |
 | `expected_numPureNE` | The expected number of pure Nash equilibria is exactly `1`. | BRIDGE |
+
+## 9. Payoff dominance against risk dominance (`Signalling.Games.Selection`)
+
+Source: J. C. Harsanyi & R. Selten, *A General Theory of Equilibrium Selection in Games*, MIT
+Press (1988). Symmetric `2 × 2` game: `a = u(A,A)`, `b = u(A,B)`, `c = u(B,A)`, `d = u(B,B)`;
+a coordination game when `c < a` and `b < d`; `(A, A)` risk-dominates when
+`(a − c)² > (d − b)²`.
+
+In the `N`-action pure coordination game of section 6 (zero off the diagonal) the two criteria
+always agree, so that model cannot show a selection conflict. The conflict appears in the
+general `2 × 2` game. The exact `2/3` below holds for every law symmetric about `0` with no
+point masses (and, not formalised, for its translates). It depends on the law: a simulation
+gives about `5/6` for exponential payoffs and `1/2` for their mirror image (not formalised).
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `RiskDom2` | Risk dominance in the `2 × 2` restriction to two actions (product of deviation losses). | DEFINITION |
+| `riskDom_iff_payoff` | In pure coordination, `(i, i)` risk-dominates `(j, j)` iff `d j < d i`: the criteria always agree. | PROVED |
+| `CoordGame`, `RiskA`, `RiskB`, `Agree` | Coordination game; risk dominance of each equilibrium; the payoff-dominant equilibrium is also risk dominant. | DEFINITION |
+| `example_conflict` | A stag hunt `(10, 0, 9, 5)`: `(A, A)` pays more, `(B, B)` risk-dominates. | ILLUSTRATION |
+| `L`, `R`, `H`, `H'`, `O1`, `O2`, `O3`, `flipP`, `mirrorP` | Linearised risk regions, the two payoff-dominance halves, three orderings, two coordinate permutations. | DEFINITION |
+| `coord_agree_eq`, `le_of_sub_null`, `perm_pre`, measurability lemmas, `ties_null`, `mem_ties`, `bd_null`, `L_R_cover`, `L_R_disjoint`, `reflect_pre`, `half`, permutation values | Set identities, null boundaries, symmetry lemmas. | PROVED |
+| `coord_prob` | With i.i.d. payoffs from a law with no point masses, a coordination game arises with probability `1/4`. | BRIDGE |
+| `agree_ratio` | For such a law symmetric about `0`: `3 · P(coordination ∧ agree) = 2 · P(coordination)`. | PROVED |
+| `agree_prob` | `P(coordination ∧ agree) = 1/6`. | PROVED |
+| `agree_cond` | Given a coordination game, the payoff-dominant equilibrium is risk dominant with probability exactly `2/3`. | PROVED |
+| (reading) | Payoffs alone do not settle selection: in a third of random coordination games the two standard criteria point to different equilibria, so selection needs a shared code beyond the payoffs. | THESIS |

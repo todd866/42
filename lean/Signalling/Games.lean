@@ -26,6 +26,7 @@ import Signalling.Games.Coordination
 import Signalling.Games.OpaqueCommitment
 import Signalling.Games.ArgmaxUniform
 import Signalling.Games.IndependentReplies
+import Signalling.Games.Selection
 
 /-!
 # Game theory of signalling and stability
