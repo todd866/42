@@ -46,6 +46,7 @@ run_cmd do
     `Anthro.States.FlatPower,
     `Anthro.Legibility.TaxCode,
     `Anthro.Legibility.Segmentary,
+    `Anthro.Legibility.ExitVoice,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
