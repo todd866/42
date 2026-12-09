@@ -290,6 +290,17 @@ exact theorem below covers the special case in which matched payoffs are equal, 
 select nothing, and off-diagonal payoffs are i.i.d. below them from a law with no point masses;
 there risk dominance is a uniformly random tournament.
 
+Why the general case is not pinned down exactly here (neither option of the brief was achieved).
+For `N = 3` and uniform payoffs the agreement probability should be a rational number (not
+formalised): the agreement event, given a coordination game, is
+cut out of the unit cube in `ℝ⁹` by linear inequalities among sums of payoffs, so the
+probability is a polytope volume (a sum over which action is payoff dominant and over the
+orderings that fix it). It is not ordinal: risk dominance compares sums, so it cannot be
+reduced to counting orderings as in sections 4 and 9. Computing it needs an exact polytope
+volume in nine dimensions, and proving it in Lean needs iterated integrals over that
+polytope; neither is attempted. `winner_prob_strictAnti` is monotone in `N`, but it holds for
+every law, so it does not settle a tail direction.
+
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `IsCoord`, `RD`, `PayoffDom`, `RDWinner` | Coordination game; pairwise risk dominance (deviation-loss products); strict payoff dominance; risk-dominating every other action. | DEFINITION |
@@ -303,4 +314,58 @@ there risk dominance is a uniformly random tournament.
 | `box_prob` | For a law with no point masses, the box of a given action (it wins every pairwise off-diagonal comparison) has probability `(1/2)^(N−1)`. Under `LawBelow` the box is, up to a null set, the event that the action risk-dominates all others (`winner_iff_box`, `below_ae`). | PROVED (cf. Moon 1968) |
 | `winner_prob` | With equal matched payoffs `c` and off-diagonal payoffs i.i.d. below `c` from a law with no point masses, a pairwise risk-dominant action exists with probability exactly `N / 2^(N−1)`. | PROVED (cf. Moon 1968) |
 | `winner_prob_tendsto` | `N / 2^(N−1) → 0`. | PROVED |
+| `winner_prob_strictAnti` | `N / 2^(N−1)` strictly decreases from `N = 2` on. | PROVED |
 | (reading) | The selection problem grows with dimension. Carried here only when payoffs select nothing (equal matched payoffs) and, in simulation, for light-tailed payoff laws; it fails in simulation for heavy-tailed laws. | THESIS |
+
+## 14. Stochastic stability selects risk dominance (`Signalling.Games.StochasticStability`)
+
+Related sources: M. Kandori, G. J. Mailath & R. Rob, Econometrica 61 (1993), 29–56; H. P. Young,
+Econometrica 61 (1993), 57–84. Model: `N` individuals play the symmetric `2 × 2` coordination
+game against the population; each period each mutates (switches action) independently with
+probability `ε`, then all revise simultaneously to the strict best reply. Observed at
+conventions, the process is a two-state chain; its transition probabilities are binomial tail
+sums. A mutant count at which the two actions tie is in neither sum, so it does not tip;
+`NoTie` is not a hypothesis of the limit theorems. The limit is proved directly for this chain,
+so no Freidlin–Wentzell premise is needed. This mutate-then-best-reply chain and its gap
+condition are not claimed to be the theorems of those papers. The selection theorem below
+needs the gap condition, not only strict risk dominance: with `N = 3`, `a − c = 3`, `d − b = 2`, `A` is risk dominant but both resistances
+are `2`, `qBA = qAB`, and the weight of all-`A` is `1/2` for every `0 < ε < 1`.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `ToA`, `ToB`, `NoTie`, `binTerm`, `qBA`, `qAB`, `piA`, `piB`, `resB`, `resA`, `Gap` | Tipping conditions; no tie state; mutation probabilities; transition probabilities between conventions; stationary weights; resistances (least number of mutations that tips each convention); basins differing by a whole individual. | DEFINITION |
+| `stationary_unique` | If `qBA + qAB > 0`, `(πA, πB)` is the unique stationary distribution of the two-state chain. | PROVED |
+| `noTie_dichotomy` | Without ties, at every state exactly one action is the strict best reply. | PROVED |
+| `gap_iff_res` | The gap is exactly `resB < resA`. | PROVED |
+| `gap_riskDominant` | The gap forces `A` to be risk dominant. | PROVED |
+| `toA_N`, `toB_N`, `toA_mono`, `toB_mono`, `toB_imp_toA`, `binTerm_nonneg`, `qBA_ge`, `qAB_le`, `piB_nonneg` | Tipping is monotone in the number of mutants; if `A` is risk dominant, whatever tips all-`A` tips all-`B`; binomial bounds. | PROVED |
+| `res_le` | If `A` is risk dominant, leaving all-`B` needs no more mutations than leaving all-`A`. | PROVED |
+| `res_lt` | Strictly fewer, given the gap. | PROVED |
+| `gap_of_large` | The gap holds once `N((a − c) − (d − b)) > (a − c) + (d − b)`. | PROVED |
+| `piB_le` | If `b < d`, `c < a` and `Gap`, then for `0 < ε ≤ 1/2`, `πB ≤ 4^N ε`. | PROVED |
+| `piB_tendsto`, `piA_tendsto` | If `b < d`, `c < a` and `Gap`, as `ε → 0` the stationary distribution of this chain concentrates on all-`A`. | PROVED (cf. Kandori–Mailath–Rob 1993; Young 1993) |
+| `selects_riskDominant` | If `c < a`, `b < d` and `N((a − c) − (d − b)) > (a − c) + (d − b)` (which makes `A` risk dominant), the weight of all-`A` in this chain tends to `1`. | PROVED (cf. Kandori–Mailath–Rob 1993; Young 1993) |
+| (reading) | Dynamics act as a selection code: where payoffs leave two conventions, the rare-mutation dynamics select the one that is harder to leave. | THESIS |
+
+## 15. Conventions on a cycle (`Signalling.Games.LocalConventions`)
+
+Source: G. Ellison, *Learning, local interaction, and coordination*, Econometrica 61 (1993),
+1047–1071. The lemmas here are deterministic contagion without mutation and are not claimed to
+be that paper's theorems. `N ≥ 3` individuals on a cycle, each playing the
+`2 × 2` coordination game with its two neighbours; simultaneous best-reply revision. With two
+neighbours, if `A` is risk dominant, one neighbour playing `A` already makes `A` the best reply
+(`step_eq`; the converse is not proved). Under simultaneous revision `2` is the smallest
+contiguous block that persists and grows; a single seed reverts itself, and on a cycle of `3`
+the seed at `0` still takes over. The single-seed orbit on longer cycles is not formalised.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `pay`, `step`, `Block` | Payoff against one neighbour; simultaneous best reply (ties keep `B`); a contiguous block playing `A`. | DEFINITION |
+| `step_eq` | If `A` is risk dominant, an individual plays `A` next iff a neighbour plays `A`. | PROVED |
+| `block_spread`, `block_iterate` | If `A` is risk dominant, a block of at least two `A`s grows by one at each end every period. | PROVED (cf. Ellison 1993) |
+| `block_all` | A block of length at least `N` is the whole cycle. | PROVED |
+| `spread_all` | If `A` is risk dominant, from a block of at least two `A`s everyone plays `A` after `N` periods. | PROVED (cf. Ellison 1993) |
+| `allA_fixed` | All-`A` is absorbing. | PROVED |
+| `single_seed_reverts` | A single `A` among `B`s plays `B` next period: `2` is the smallest persisting block. | PROVED |
+| `three_cycle_takeover` | On a cycle of `3`, a single seed at `0` takes over within four periods. | ILLUSTRATION |
+| (reading) | Local contact lets the risk-dominant convention spread from a seed of two, so the selection runs fast on a network. | THESIS |
