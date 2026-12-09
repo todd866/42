@@ -28,7 +28,10 @@ each kind.
   hence a relabelling of the ring, is not proved here (see the docs).
 * `two_way_on_each_edge`: along each edge `{i, i+1}` necklaces go one way and armshells the
   other: obligations run both ways. `partners_card`: for `n ≥ 3` each partner has exactly two
-  partners. `ring_connected`: every partner is linked to every other by a chain of edges.
+  partners.
+* `twoPairs_counterexample`: on four partners, two pairs exchanging only with each other form a
+  bijection (no accumulation) that is not a ring, so "must pass on" plus no accumulation does not
+  by itself force the ring.
 
 Readings (that the ring binds island communities through partnership rather than trade) are
 THESIS.
@@ -148,9 +151,22 @@ theorem partners_card (hn : 3 ≤ n) (i : ZMod n) : #({i + 1, i - 1} : Finset (Z
   have := Nat.le_of_dvd (by norm_num) h2
   omega
 
-/-- **The ring links everyone**: from any partner, a chain of `+1` edges reaches any other. -/
-theorem ring_connected (i j : ZMod n) : ∃ t : ℕ, j + t = i :=
-  ⟨(i - j).val, by rw [ZMod.natCast_zmod_val]; ring⟩
+/-- Two pairs who only exchange with each other: a passing rule on four partners. -/
+def twoPairs : Fin 4 → Fin 4 := ![1, 0, 3, 2]
+
+/-- **No accumulation does not force a ring**: `twoPairs` is a bijection (so nobody accumulates)
+but the valuable starting at partner `0` never reaches partner `2`. -/
+theorem twoPairs_counterexample :
+    Function.Bijective twoPairs ∧ ∀ t : ℕ, twoPairs^[t] 0 ≠ 2 := by
+  refine ⟨by decide, fun t => ?_⟩
+  have : ∀ t : ℕ, twoPairs^[t] 0 = 0 ∨ twoPairs^[t] 0 = 1 := by
+    intro t
+    induction t with
+    | zero => left; rfl
+    | succ t ih =>
+      rw [Function.iterate_succ_apply']
+      rcases ih with h | h <;> rw [h] <;> decide
+  rcases this t with h | h <;> rw [h] <;> decide
 
 end Unification.Anthro.Gifts.Kula
 

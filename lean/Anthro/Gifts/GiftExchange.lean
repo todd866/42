@@ -23,19 +23,21 @@ per period.
   `-c` now, `g` next period, and so on, worth exactly `(δ·g - c)/(1 - δ²)`.
 * `reciprocity_sustained_iff`: honouring the obligation (rather than walking away with `0`) is
   optimal iff `δ·g ≥ c`; strictly iff `δ·g > c`.
-* `gift_balance_ne_zero`: under alternating gifts of value `g ≠ 0`, after every gift someone owes
-  someone: the running balance is `±g`, never `0`. `market_balance_zero`: with immediate
-  equivalent return the balance is `0` after every exchange.
-* `stake_ne_zero_iff`: a creditor's stake in a particular partner, `δ·B` for open balance `B`,
-  is nonzero iff the account is open. `gift_stake_open`: under gift exchange it is nonzero after
-  every gift; `market_no_stake`: under market exchange it is always `0`.
-* `gift_stake`: in gift exchange the person who is owed values the next period's return at
-  `δ·g`, and the debtor's stake in the relationship is `(δ·g - c)/(1 - δ²)`; both vanish only if
-  the debt is cleared.
+* `balance`: running balance owed to person 1, the sum of net transfers.
+* `escalating_open`, `escalating_ne_zero`: if each gift is positive and exceeds the one before
+  (each return is larger than what was received), the balance is nonzero after every gift, its
+  sign alternating: someone always owes someone.
+* `equal_returns_close`: if every return equals the gift, the account closes every second period.
+* `market_balance_zero`: with immediate equivalent return in every period the balance is always
+  `0`.
+* `stake_ne_zero_iff`: a creditor's stake in a particular partner, `δ·|B|` for balance `B`, is
+  nonzero iff the account is open; `gift_stake_open` (escalating gifts: nonzero after every gift),
+  `market_no_stake` (market exchange: always `0`).
 
 The reading that "a gift is a debt that keeps the relationship alive" is THESIS; the precise
-sense proved here: an open balance exists after every gift exchange and never after a market
-exchange, and only an open balance gives the parties a stake in meeting again.
+sense proved here: with escalating returns an open balance exists after every gift, with equal
+returns it closes every second period, under market exchange it never opens, and only an open
+balance gives a stake in meeting that particular partner again.
 -/
 
 namespace Unification.Anthro.Gifts.GiftExchange
@@ -75,23 +77,65 @@ theorem reciprocity_strict_iff {δ c g : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) :
   have : 0 < 1 - δ ^ 2 := by nlinarith
   rw [div_pos_iff_of_pos_right this, sub_pos]
 
-/-- Running balance (what person 2 owes person 1) after `n` alternating gifts of value `g`,
-person 1 giving first. -/
-def giftBalance (g : ℝ) (n : ℕ) : ℝ := if n % 2 = 1 then g else if n = 0 then 0 else -g
+/-- Running balance owed to person 1 after `n` periods, when person 1 gives `x k` and person 2
+gives `y k` in period `k`. -/
+def balance (x y : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, (x k - y k)
 
-/-- **After every gift someone owes someone.** -/
-theorem gift_balance_ne_zero {g : ℝ} (hg : g ≠ 0) {n : ℕ} (hn : 1 ≤ n) : giftBalance g n ≠ 0 := by
-  unfold giftBalance
-  split_ifs with h1 h2
-  · exact hg
-  · omega
-  · exact neg_ne_zero.2 hg
+/-- Alternating gifts: the `k`-th gift is worth `v k`, person 1 giving in even periods. -/
+def alt1 (v : ℕ → ℝ) (k : ℕ) : ℝ := if k % 2 = 0 then v k else 0
 
-/-- Balance after `n` market exchanges (each an immediate equivalent return). -/
-def marketBalance (_g : ℝ) (_n : ℕ) : ℝ := 0
+/-- Person 2 gives in odd periods. -/
+def alt2 (v : ℕ → ℝ) (k : ℕ) : ℝ := if k % 2 = 0 then 0 else v k
 
-/-- **Market exchange closes every account.** -/
-theorem market_balance_zero (g : ℝ) (n : ℕ) : marketBalance g n = 0 := rfl
+theorem alt_step (v : ℕ → ℝ) (k : ℕ) : alt1 v k - alt2 v k = (-1) ^ k * v k := by
+  unfold alt1 alt2
+  rcases Nat.even_or_odd k with h | h
+  · simp only [h.neg_one_pow, Nat.even_iff.1 h, ↓reduceIte]; ring
+  · have h' : ¬ k % 2 = 0 := by have := Nat.odd_iff.1 h; omega
+    simp only [h.neg_one_pow, h', ↓reduceIte]; ring
+
+/-- **Escalating returns keep the account open.** If every gift is positive and each exceeds the
+one before (each person returns more than they received), then after every gift the balance is
+nonzero, with sign alternating: `(-1)^m · balance (m+1)` lies in `(0, v m]`. -/
+theorem escalating_open {v : ℕ → ℝ} (hpos : ∀ k, 0 < v k) (hmono : StrictMono v) (m : ℕ) :
+    0 < (-1) ^ m * balance (alt1 v) (alt2 v) (m + 1) ∧
+      (-1) ^ m * balance (alt1 v) (alt2 v) (m + 1) ≤ v m := by
+  induction m with
+  | zero => simp [balance, alt_step, hpos 0]
+  | succ m ih =>
+    have hsq : ((-1 : ℝ) ^ (m + 1)) * (-1) ^ (m + 1) = 1 := by
+      rw [← pow_add, ← two_mul, pow_mul]; norm_num
+    have e : (-1 : ℝ) ^ (m + 1) * balance (alt1 v) (alt2 v) (m + 1 + 1) =
+        -((-1) ^ m * balance (alt1 v) (alt2 v) (m + 1)) + v (m + 1) := by
+      rw [balance, Finset.sum_range_succ, ← balance, alt_step, pow_succ]
+      rw [pow_succ] at hsq
+      linear_combination (v (m + 1)) * hsq
+    have hlt := hmono (Nat.lt_succ_self m)
+    rw [e]
+    constructor <;> linarith [ih.1, ih.2]
+
+theorem escalating_ne_zero {v : ℕ → ℝ} (hpos : ∀ k, 0 < v k) (hmono : StrictMono v) {n : ℕ}
+    (hn : 1 ≤ n) : balance (alt1 v) (alt2 v) n ≠ 0 := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  intro h
+  have := (escalating_open hpos hmono m).1
+  rw [h, mul_zero] at this
+  exact lt_irrefl 0 this
+
+/-- **Equal returns close the account every second period.** -/
+theorem equal_returns_close (a : ℝ) (m : ℕ) :
+    balance (alt1 fun _ => a) (alt2 fun _ => a) (2 * m) = 0 := by
+  induction m with
+  | zero => simp [balance]
+  | succ m ih =>
+    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by ring, balance, Finset.sum_range_succ,
+      Finset.sum_range_succ, ← balance, ih, alt_step, alt_step, pow_succ, pow_mul]
+    norm_num
+
+/-- **Immediate equivalent return (market exchange) closes every account**: if in every period
+each person's transfer is matched by an equal one, the balance is always `0`. -/
+theorem market_balance_zero {x y : ℕ → ℝ} (h : ∀ k, x k = y k) (n : ℕ) : balance x y n = 0 :=
+  Finset.sum_eq_zero fun k _ => by rw [h k, sub_self]
 
 /-- What a creditor holding balance `B` expects from this partner next period. -/
 def creditorStake (δ B : ℝ) : ℝ := δ * B
@@ -101,20 +145,16 @@ theorem stake_ne_zero_iff {δ B : ℝ} (hδ : 0 < δ) : creditorStake δ B ≠ 0
   unfold creditorStake
   exact ⟨fun h hB => h (by rw [hB, mul_zero]), fun h => mul_ne_zero hδ.ne' h⟩
 
-/-- **Gift exchange: after every gift someone has a stake in the partner.** -/
-theorem gift_stake_open {δ g : ℝ} (hδ : 0 < δ) (hg : g ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
-    creditorStake δ |giftBalance g n| ≠ 0 :=
-  (stake_ne_zero_iff hδ).2 (abs_ne_zero.2 (gift_balance_ne_zero hg hn))
+/-- **Escalating gift exchange: after every gift someone has a stake in the partner.** -/
+theorem gift_stake_open {δ : ℝ} {v : ℕ → ℝ} (hδ : 0 < δ) (hpos : ∀ k, 0 < v k)
+    (hmono : StrictMono v) {n : ℕ} (hn : 1 ≤ n) :
+    creditorStake δ |balance (alt1 v) (alt2 v) n| ≠ 0 :=
+  (stake_ne_zero_iff hδ).2 (abs_ne_zero.2 (escalating_ne_zero hpos hmono hn))
 
 /-- **Market exchange: no one ever has a stake in the particular partner.** -/
-theorem market_no_stake (δ g : ℝ) (n : ℕ) : creditorStake δ (marketBalance g n) = 0 := by
-  simp [creditorStake, marketBalance]
-
-/-- **The stakes in an open account**: the creditor expects `δ·g` next period; the debtor's
-stake is `honourValue`, positive iff `δ·g > c`. -/
-theorem gift_stake {δ c g : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) (hg : 0 < g) (hδ : 0 < δ) :
-    0 < δ * g ∧ (0 < honourValue δ c g ↔ c < δ * g) :=
-  ⟨mul_pos hδ hg, reciprocity_strict_iff h0 h1⟩
+theorem market_no_stake (δ : ℝ) {x y : ℕ → ℝ} (h : ∀ k, x k = y k) (n : ℕ) :
+    creditorStake δ |balance x y n| = 0 := by
+  rw [market_balance_zero h, abs_zero, creditorStake, mul_zero]
 
 end
 

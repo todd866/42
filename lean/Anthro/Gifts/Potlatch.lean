@@ -30,7 +30,7 @@ maximal payoff (NAMED PREMISE: the standard indifference characterisation of mix
 
 ## A wealth cap
 
-The poorer rival can give at most `W`, with `0 < W < V`; ties at the cap go to the richer rival
+The poorer rival can give at most `W`, with `0 < W < V`; all ties go to the richer rival
 (NAMED PREMISE). Candidate equilibrium: the richer rival bids uniformly with density `1/V` on
 `[0, W)` and puts the remaining mass `1 - W/V` on `W`; the poorer rival bids `0` with probability
 `1 - W/V` and with density `1/V` on `(0, W]`.
@@ -39,7 +39,9 @@ The poorer rival can give at most `W`, with `0 < W < V`; ties at the cap go to t
 * `cap_rich_indifferent`, `cap_rich_no_better`: every bid in `[0, W]` earns the richer rival
   `V - W`, and no bid earns more.
 * `cap_poor_win_prob`: the poorer rival wins with probability exactly `W²/(2V²)`, so the richer
-  wins with probability `1 - W²/(2V²)`.
+  wins with probability `1 - W²/(2V²)` (not `1 - W/(2V)`; `naive_poor_win` shows the latter is what
+  uniform bids on `[0, W]` against uniform bids on `[0, V]` would give, which is not an
+  equilibrium).
 * `cap_expected_gifts`: expected gifts `W - W²/(2V)` (richer) and `W²/(2V)` (poorer); total
   expected giving is `W`, a fraction `W/V` of the prize.
 
@@ -93,7 +95,7 @@ theorem sym_full_dissipation {V : ℝ} (hV : 0 < V) :
 
 open Classical in
 /-- Distribution function of the richer rival's bid, evaluated just below `b` (what the poorer
-rival must beat; ties at the cap go to the richer rival). -/
+rival must beat; all ties go to the richer rival). -/
 def richCDFbelow (V W b : ℝ) : ℝ := if b ≤ 0 then 0 else if b ≤ W then b / V else 1
 
 open Classical in
@@ -127,11 +129,6 @@ theorem cap_rich_no_better {V W b : ℝ} (hV : 0 < V) (hb0 : 0 ≤ b) :
     simp only [h1, hbW, ↓reduceIte]
     linarith
 
-/-- Probability that the poorer rival wins: the richer rival's density `1/V` on `[0, W)` times
-the chance `(W - b)/V` that the poorer rival bids above `b`; the richer rival's atom at `W` is
-never beaten. -/
-def poorWinProb (V W : ℝ) : ℝ := ∫ b in (0 : ℝ)..W, 1 / V * ((W - b) / V)
-
 /-- The integrand's second factor is the chance that the poorer rival bids above `b`. -/
 theorem poor_above {V W b : ℝ} (hV : 0 < V) (hb0 : 0 ≤ b) (hbW : b ≤ W) :
     1 - poorCDF V W b = (W - b) / V := by
@@ -140,12 +137,23 @@ theorem poor_above {V W b : ℝ} (hV : 0 < V) (hb0 : 0 ≤ b) (hbW : b ≤ W) :
   field_simp
   ring
 
+/-- Probability that the poorer rival wins: the richer rival's density `1/V` on `[0, W)` times
+the chance `1 - poorCDF V W b` that the poorer rival bids above `b`; the richer rival's atom at `W` is
+never beaten. -/
+def poorWinProb (V W : ℝ) : ℝ := ∫ b in (0 : ℝ)..W, 1 / V * (1 - poorCDF V W b)
+
 /-- **The poorer rival wins with probability exactly `W²/(2V²)`.** -/
-theorem cap_poor_win_prob {V W : ℝ} (hV : 0 < V) : poorWinProb V W = W ^ 2 / (2 * V ^ 2) := by
+theorem cap_poor_win_prob {V W : ℝ} (hV : 0 < V) (hW : 0 ≤ W) :
+    poorWinProb V W = W ^ 2 / (2 * V ^ 2) := by
   unfold poorWinProb
-  have e : (fun b : ℝ => 1 / V * ((W - b) / V)) = fun b => (W - b) * (1 / V ^ 2) := by
-    funext b; field_simp
-  rw [e, intervalIntegral.integral_mul_const, intervalIntegral.integral_sub
+  have e : Set.EqOn (fun b : ℝ => 1 / V * (1 - poorCDF V W b))
+      (fun b => (W - b) * (1 / V ^ 2)) (Set.uIcc 0 W) := by
+    intro b hb
+    rw [Set.uIcc_of_le hW] at hb
+    simp only
+    rw [poor_above hV hb.1 hb.2]
+    field_simp
+  rw [intervalIntegral.integral_congr e, intervalIntegral.integral_mul_const, intervalIntegral.integral_sub
     intervalIntegrable_const intervalIntegral.intervalIntegrable_id, integral_const, integral_id]
   simp only [sub_zero, smul_eq_mul]
   field_simp
@@ -156,20 +164,30 @@ theorem cap_poor_win_prob {V W : ℝ} (hV : 0 < V) : poorWinProb V W = W ^ 2 / (
 theorem cap_expected_gifts {V W : ℝ} (hV : 0 < V) :
     (∫ b in (0 : ℝ)..W, b * (1 / V)) + W * (1 - W / V) = W - W ^ 2 / (2 * V) ∧
       (∫ b in (0 : ℝ)..W, b * (1 / V)) = W ^ 2 / (2 * V) ∧
-      (W - W ^ 2 / (2 * V)) + W ^ 2 / (2 * V) = W := by
+      ((∫ b in (0 : ℝ)..W, b * (1 / V)) + W * (1 - W / V)) +
+        (∫ b in (0 : ℝ)..W, b * (1 / V)) = W := by
   have hI : (∫ b in (0 : ℝ)..W, b * (1 / V)) = W ^ 2 / (2 * V) := by
     rw [intervalIntegral.integral_mul_const, integral_id]
     field_simp
     ring
-  refine ⟨?_, hI, by ring⟩
-  rw [hI]
-  field_simp
-  ring
+  refine ⟨?_, hI, ?_⟩ <;> rw [hI] <;> field_simp <;> ring
 
 /-- The cap formula reduces to the symmetric one at `W = V`: each wins with probability `1/2`. -/
 theorem cap_symmetric_limit {V : ℝ} (hV : 0 < V) : poorWinProb V V = 1 / 2 := by
-  rw [cap_poor_win_prob hV]
+  rw [cap_poor_win_prob hV hV.le]
   field_simp
+
+/-- **Where `1 - W/(2V)` comes from** (not an equilibrium): if the poorer rival bid uniformly on
+`[0, W]` and the richer uniformly on `[0, V]`, the poorer would win with probability `W/(2V)`.
+Against such a poorer rival every bid `b ∈ (W, V]` earns the richer `V - b < V - W`, the payoff of
+bidding `W`, so the richer would not spread bids over `(W, V]`. -/
+theorem naive_poor_win {V W : ℝ} (hV : 0 < V) (hW : 0 < W) :
+    ∫ b in (0 : ℝ)..W, 1 / W * (b / V) = W / (2 * V) := by
+  have e : (fun b : ℝ => 1 / W * (b / V)) = fun b => b * (1 / (W * V)) := by
+    funext b; field_simp
+  rw [e, intervalIntegral.integral_mul_const, integral_id]
+  field_simp
+  ring
 
 end
 
