@@ -28,17 +28,16 @@ more; `k` converts that pressure into the holder's cost). So the holder's net pa
 keeping `x` is `V x - k (W X - W (X - x))`.
 
 * `theft_optimal` (BRIDGE): if `V'(x*) = k W'(X - x*)` (the holder's marginal value equals
-  the claimant's cost-adjusted marginal value), keeping `x*` is optimal. Every unit beyond
-  `x*` is worth less to the holder than it costs to defend.
+  the claimant's cost-adjusted marginal value), keeping `x*` is optimal.
 * `theft_first_order` (BRIDGE): at an interior optimal keep, `V'(x*) = k W'(X - x*)`.
-* `log_split` (ILLUSTRATION): with `V = a log` and `W = b log`, the holder keeps exactly
-  `a X / (a + k b)`; the share not worth defending is `k b X / (a + k b)`
-  (`asymmetric_undefended_share`). `asymmetric_defend_iff`: for `0 < x < X`, the holder's
+* `log_split` (ILLUSTRATION): with `V = a log` and `W = b log`, an optimal keep is
+  `a X / (a + k b)`; its complement is `k b X / (a + k b)` (`asymmetric_undefended_share`,
+  ILLUSTRATION: algebra only). `asymmetric_defend_iff`: for `0 < x < X`, the holder's
   marginal value is at least the claimant's cost-adjusted one iff `x ≤ a X / (a + k b)`.
 * Special case of a claimant with constant marginal value `c` (`net`,
   `theft_optimal_of_marginal`, `windfall_shared`, `log_keep_exact`): the keep solves
-  `V'(x*) = c` and does not depend on `X`, so the undefended share `X - x*` rises
-  one-for-one with `X`. That independence is an artefact of the constant claimant value.
+  `V'(x*) = c` and does not depend on `X` (for `X ≥ x*`). That independence is an artefact
+  of the constant claimant value.
 
 ## Risk pooling
 
@@ -111,7 +110,7 @@ theorem theft_first_order {V W : ℝ → ℝ} {k X x₀ v w : ℝ} (hx₀ : x₀
   linarith
 
 /-- ILLUSTRATION. Logarithmic values `V = a log`, `W = b log` (`a, b, k > 0`, `X > 0`): the
-holder keeps exactly `x* = a X / (a + k b)`, optimal over all keeps in `(0, X)`. -/
+keep `x* = a X / (a + k b)` is optimal over all keeps in `(0, X)` (uniqueness is not stated). -/
 theorem log_split {a b k X : ℝ} (ha : 0 < a) (hb : 0 < b) (hk : 0 < k) (hX : 0 < X) :
     a * X / (a + k * b) ∈ Ioo 0 X ∧
     ∀ x ∈ Ioo 0 X, holderNet (fun x => a * Real.log x) (fun y => b * Real.log y) k X x ≤
@@ -146,7 +145,7 @@ theorem asymmetric_defend_iff {a b k X x : ℝ} (ha : 0 < a) (hb : 0 < b) (hk : 
   rw [div_le_div_iff₀ h1 hx, le_div_iff₀ h2]
   constructor <;> intro h <;> nlinarith
 
-/-- PROVED. The share not worth defending in the logarithmic case: `k b X / (a + k b)`. -/
+/-- ILLUSTRATION (algebra). The complement of `a X / (a + k b)` in `X` is `k b X / (a + k b)`. -/
 theorem asymmetric_undefended_share {a b k X : ℝ} (ha : 0 < a) (hb : 0 < b) (hk : 0 < k) :
     X - a * X / (a + k * b) = k * b * X / (a + k * b) := by
   have h2 : 0 < a + k * b := by positivity
@@ -156,7 +155,7 @@ theorem asymmetric_undefended_share {a b k X : ℝ} (ha : 0 < a) (hb : 0 < b) (h
 /-! ### Special case: a claimant with constant marginal value -/
 
 /-- DEFINITION. Holder's net payoff when each defended unit costs a constant `c`. This is
-`holderNet V W c X` with `W` the identity, up to a constant. -/
+equal to `holderNet V id c X`. -/
 def net (V : ℝ → ℝ) (c x : ℝ) : ℝ := V x - c * x
 
 /-- PROVED. Constant claimant value: if `V` is concave on a convex set `s` of keeps and
@@ -169,16 +168,17 @@ theorem theft_optimal_of_marginal {V : ℝ → ℝ} {s : Set ℝ} {c x₀ : ℝ}
   unfold net
   linarith
 
-/-- PROVED. Constant claimant value: with `V` concave on `[0, ∞)` and `V'(x*) = c`, the keep
-`x*` is optimal over `[0, X]` for every acquisition `X ≥ x*`. The keep does not depend on
-`X`; the undefended share `X - x*` rises one-for-one with it. -/
+/-- PROVED. Constant claimant value: with `V` concave on `[0, ∞)` and `V'(x*) = c`, for every
+acquisition `X ≥ x*` the keep `x*` is feasible and optimal over `[0, X]`. The keep does not
+depend on `X`. -/
 theorem windfall_shared {V : ℝ → ℝ} {c x₀ X : ℝ} (hconc : ConcaveOn ℝ (Ici 0) V)
-    (hx₀ : 0 ≤ x₀) (hd : HasDerivAt V c x₀) :
-    ∀ x ∈ Icc 0 X, net V c x ≤ net V c x₀ := fun x hx =>
-  theft_optimal_of_marginal hconc (mem_Ici.mpr hx₀) hd x (mem_Ici.mpr hx.1)
+    (hx₀ : 0 ≤ x₀) (hX : x₀ ≤ X) (hd : HasDerivAt V c x₀) :
+    x₀ ∈ Icc 0 X ∧ ∀ x ∈ Icc 0 X, net V c x ≤ net V c x₀ :=
+  ⟨⟨hx₀, hX⟩, fun x hx =>
+    theft_optimal_of_marginal hconc (mem_Ici.mpr hx₀) hd x (mem_Ici.mpr hx.1)⟩
 
 /-- ILLUSTRATION. Constant claimant value with `V = a log x` (`a > 0`): the holder keeps
-exactly `a / c`, optimal over all positive keeps. -/
+`a / c` as an optimal keep over all positive keeps (uniqueness is not stated). -/
 theorem log_keep_exact {a c : ℝ} (ha : 0 < a) (hc : 0 < c) :
     ∀ x ∈ Ioi (0 : ℝ), net (fun x => a * Real.log x) c x ≤
       net (fun x => a * Real.log x) c (a / c) := by
@@ -226,8 +226,8 @@ theorem pooled_variance {n : ℕ} (hn : 0 < n) {X : Fin n → Ω → ℝ} {σ2 :
   have : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
   field_simp
 
-/-- PROVED. With at least two foragers and positive variance, pooling strictly reduces the
-variance of intake. -/
+/-- PROVED (arithmetic). With `n ≥ 2` and `σ² > 0`, `σ²/n < σ²`. Combined with
+`pooled_variance`, under its hypotheses the pooled share has strictly smaller variance. -/
 theorem pooled_variance_lt {n : ℕ} (hn : 2 ≤ n) {σ2 : ℝ} (hσ : 0 < σ2) : σ2 / n < σ2 := by
   have : (1 : ℝ) < n := by exact_mod_cast hn
   exact div_lt_self hσ this

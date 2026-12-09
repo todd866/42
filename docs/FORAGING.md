@@ -27,7 +27,7 @@ encounters are sequential with known values.
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `gain`, `time`, `rate`, `rateP` | `∑ λ e`, `1 + ∑ λ h`, their ratio; the partial-preference rate | DEFINITION | MacArthur & Pianka 1966, Am. Nat. 100, 603–609 [verify]; Charnov 1976, Am. Nat. 110, 141–151 [verify] |
-| `include_iff` | Adding type `k ∉ S` strictly raises the rate iff `e k / h k > R(S)`. With `S` the better-ranked types, this is the inclusion rule | BRIDGE | Charnov 1976 [verify]; Stephens & Krebs 1986, *Foraging Theory*, ch. 2 [verify] |
+| `include_iff` | Adding type `k ∉ S` strictly raises the rate iff `e k / h k > R(S)` | BRIDGE | Charnov 1976 [verify]; Stephens & Krebs 1986, *Foraging Theory*, ch. 2 [verify] |
 | `include_le_iff` | Weak form: adding `k` does not lower the rate iff `e k / h k ≥ R(S)` | PROVED | — |
 | `include_indep_encounter` | Whether `k` should be added does not depend on `λ k`: any two positive values give the same answer | PROVED | Stephens & Krebs 1986 [verify] |
 | `optimal_diet_ranked` | In a rate-maximising diet, every included type is at least as profitable as every excluded type | BRIDGE | Stephens & Krebs 1986 [verify] |
@@ -89,15 +89,15 @@ the claimant's value of that unit: the claimant presses harder for units it valu
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `holderNet` | `V x − k (W X − W (X − x))` | DEFINITION | Blurton Jones 1984, *A selfish origin for human food sharing: tolerated theft*, Ethol. Sociobiol. 5, 1–3 [verify]; Winterhalder 1996, *A marginal model of tolerated theft*, Ethol. Sociobiol. 17, 37–53 [verify] |
-| `theft_optimal` | `V`, `W` concave, `k ≥ 0`. If at `x*` the holder's marginal value equals the claimant's cost-adjusted marginal value, `V'(x*) = k W'(X − x*)`, keeping `x*` is optimal: every further unit is worth less to the holder than it costs to defend | BRIDGE | Blurton Jones 1984 [verify]; Winterhalder 1996 [verify] |
+| `theft_optimal` | `V`, `W` concave, `k ≥ 0`. If at `x*` the holder's marginal value equals the claimant's cost-adjusted marginal value, `V'(x*) = k W'(X − x*)`, keeping `x*` is optimal | BRIDGE | Blurton Jones 1984 [verify]; Winterhalder 1996 [verify] |
 | `theft_first_order` | At an interior optimal keep in `(0, X)`, `V'(x*) = k W'(X − x*)` | BRIDGE | Winterhalder 1996 [verify] |
-| `log_split` | `V = a log`, `W = b log`: the holder keeps exactly `a X/(a + k b)`, optimal over `(0, X)` | ILLUSTRATION | — |
+| `log_split` | `V = a log`, `W = b log`: an optimal keep over `(0, X)` is `a X/(a + k b)` (uniqueness not stated) | ILLUSTRATION | — |
 | `asymmetric_defend_iff` | Same values, `0 < x < X`: the holder's marginal value `a/x` is at least the claimant's adjusted marginal value `k b/(X − x)` iff `x ≤ a X/(a + k b)` | PROVED | — |
-| `asymmetric_undefended_share` | The share not worth defending is `k b X/(a + k b)` | PROVED | — |
+| `asymmetric_undefended_share` | The complement of `a X/(a + k b)` in `X` is `k b X/(a + k b)` (algebra) | ILLUSTRATION | — |
 | `net` | Special case of a claimant with constant marginal value `c`: `V x − c x` | DEFINITION | — |
 | `theft_optimal_of_marginal` | Constant claimant value: `V'(x*) = c` makes `x*` optimal | PROVED | — |
-| `windfall_shared` | Constant claimant value: `x*` is optimal over `[0, X]` for every `X ≥ x*`, so the undefended share `X − x*` rises one-for-one with `X` | PROVED | — |
-| `log_keep_exact` | Constant claimant value, `V = a log`: the holder keeps exactly `a / c` | ILLUSTRATION | — |
+| `windfall_shared` | Constant claimant value: for every `X ≥ x*`, `x*` is feasible and optimal over `[0, X]` | PROVED | — |
+| `log_keep_exact` | Constant claimant value, `V = a log`: an optimal keep over positive keeps is `a / c` (uniqueness not stated) | ILLUSTRATION | — |
 
 The keep's independence of `X` in `windfall_shared` is an artefact of the constant claimant
 value. When the claimant's marginal value also diminishes, the keep grows with `X` (in the
@@ -166,7 +166,7 @@ territorial defence or social restriction.
 | `FoodSharing` | 15 | 3 |
 | `IdealFree` | 5 | 2 |
 
-Labels on the rows of this document: BRIDGE 14, PROVED 16, ILLUSTRATION 2, DEFINITION 6.
+Labels on the rows of this document: BRIDGE 14, PROVED 15, ILLUSTRATION 3, DEFINITION 6.
 Four THESIS statements are in prose. Helper lemmas not listed in the tables: `time_pos`,
 `rate_insert_le_of`, `sum_update` (`PreyChoice`), `tangent_le` (`FoodSharing`), `sum_Q_pos`
 (`IdealFree`).
