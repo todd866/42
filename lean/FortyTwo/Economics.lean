@@ -11,6 +11,7 @@ import FortyTwo.Economics.Bondareva
 import FortyTwo.Economics.Coase
 import FortyTwo.Economics.Condorcet
 import FortyTwo.Economics.GibbardSatterthwaite
+import FortyTwo.Economics.Hardening
 import FortyTwo.Economics.KiyotakiWright
 import FortyTwo.Economics.Lemons
 import FortyTwo.Economics.Matching
