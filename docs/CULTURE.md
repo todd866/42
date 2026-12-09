@@ -222,4 +222,4 @@ THESIS (not proved): that writing broke the population bound on codes.
 | `Writing` | 12 | 2 |
 
 Theorem counts include helper lemmas. Labels on the rows of this document: PROVED 36,
-BRIDGE 5, ILLUSTRATION 9, DEFINITION 6, plus five THESIS paragraphs.
+BRIDGE 2, ILLUSTRATION 9, DEFINITION 6, plus five THESIS paragraphs.
