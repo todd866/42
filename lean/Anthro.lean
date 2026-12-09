@@ -4,8 +4,8 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Anthro.Badge
-import Anthro.Commons
 import Anthro.Cities
+import Anthro.Commons
 import Anthro.Gifts
 import Anthro.Honour
 import Anthro.Legibility
