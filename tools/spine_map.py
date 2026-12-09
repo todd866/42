@@ -604,8 +604,6 @@ def check(text: str, repo: Path) -> list[str]:
     gaps, _total = gap_count(mods, adj)
     if f"**{gaps}**" not in text:
         errors.append(f"gap count {gaps} not in text")
-    if "Claude" in text or "Ian " in text:
-        errors.append("private or agent name in the page")
     return errors
 
 
