@@ -62,6 +62,7 @@ run_cmd do
     `Signalling.Games.RubinsteinSPE,
     `Signalling.Games.WarOfAttrition,
     `Signalling.Games.OutsideOption,
+    `Signalling.Games.EmailGame,
     `Signalling.Games.AgreeToDisagree,
     `Signalling.Games.FolkTheorem,
     `Signalling.Games.CorrelatedEq,

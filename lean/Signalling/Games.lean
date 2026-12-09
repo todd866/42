@@ -44,6 +44,7 @@ import Signalling.Games.ImperfectMonitoring
 import Signalling.Games.RubinsteinSPE
 import Signalling.Games.WarOfAttrition
 import Signalling.Games.OutsideOption
+import Signalling.Games.EmailGame
 import Signalling.Games.AgreeToDisagree
 import Signalling.Games.FolkTheorem
 import Signalling.Games.CorrelatedEq
