@@ -79,7 +79,7 @@ theorem payoff_against_interior_nash [DecidableEq A] {G : SymmetricGame A} (hG :
   rw [bilinearPayoff_eq_sum_rowPayoff]
   simp [hrow]
 
-/-- PROVED. In a zero-sum symmetric game with an interior symmetric Nash equilibrium `x*`,
+/-- BRIDGE. In a zero-sum symmetric game with an interior symmetric Nash equilibrium `x*`,
 `D(x* ‖ x(t))` is constant along every interior replicator trajectory. -/
 theorem klDiv_conserved [DecidableEq A] {G : SymmetricGame A} (hG : IsZeroSum G)
     {xStar : MixedStrategy A} (hint : xStar.IsInterior) (hN : G.IsSymmetricNash xStar)
@@ -94,8 +94,9 @@ theorem klDiv_conserved [DecidableEq A] {G : SymmetricGame A} (hG : IsZeroSum G)
   exact is_const_of_deriv_eq_zero (fun s => (hzero s).differentiableAt)
     (fun s => (hzero s).deriv) t 0
 
-/-- PROVED. If the trajectory does not start at `x*`, the conserved value is strictly
-positive, so `D(x* ‖ x(t))` is bounded away from `0` for all time. -/
+/-- PROVED. In a zero-sum symmetric game with an interior symmetric Nash equilibrium `x*`, if
+an interior replicator trajectory does not start at `x*`, then `D(x* ‖ x(t)) > 0` at every
+time `t`. (By `klDiv_conserved` the value is in fact constant, equal to `D(x* ‖ x(0))`.) -/
 theorem klDiv_stays_positive [DecidableEq A] {G : SymmetricGame A} (hG : IsZeroSum G)
     {xStar : MixedStrategy A} (hint : xStar.IsInterior) (hN : G.IsSymmetricNash xStar)
     (traj : ReplicatorTrajectory G) (hne : traj.x 0 ≠ xStar) (t : ℝ) :
@@ -107,7 +108,7 @@ theorem klDiv_stays_positive [DecidableEq A] {G : SymmetricGame A} (hG : IsZeroS
   · exact hpos
   · exact absurd ((klDiv_eq_zero_iff habs).mp h0.symm).symm hne
 
-/-- PROVED. In a zero-sum symmetric game with an interior symmetric Nash equilibrium `x*`,
+/-- BRIDGE. In a zero-sum symmetric game with an interior symmetric Nash equilibrium `x*`,
 an interior replicator trajectory that does not start at `x*` does not converge to `x*`. -/
 theorem no_convergence [DecidableEq A] {G : SymmetricGame A} (hG : IsZeroSum G)
     {xStar : MixedStrategy A} (hint : xStar.IsInterior) (hN : G.IsSymmetricNash xStar)
@@ -145,8 +146,8 @@ theorem rpsCenter_isSymmetricNash : zeroSumRPS.IsSymmetricNash rpsCenter :=
   cyclicRPS_center_isSymmetricNash 0 1 1
 
 /-- PROVED. In zero-sum rock–paper–scissors, every interior replicator trajectory that does
-not start at `(1/3, 1/3, 1/3)` keeps a constant positive relative entropy from it and does not
-converge to it. -/
+not start at `(1/3, 1/3, 1/3)` has positive relative entropy `D(center ‖ x(t))` at every time
+and does not converge to it coordinatewise. (Constancy of that value is `klDiv_conserved`.) -/
 theorem rps_no_convergence (traj : ReplicatorTrajectory zeroSumRPS) (hne : traj.x 0 ≠ rpsCenter) :
     (∀ t, 0 < klDiv rpsCenter (traj.x t)) ∧
       ¬ ∀ i, Tendsto (fun t => (traj.x t).prob i) atTop (𝓝 (rpsCenter.prob i)) :=

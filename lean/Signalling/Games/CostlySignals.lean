@@ -19,7 +19,7 @@ set_option linter.unusedSectionVars false
 
 ## Spence, two types
 A worker of low or high productivity `y_L < y_H` chooses education `e ≥ 0` at cost `c_t · e`
-(marginal cost `c_L` or `c_H`, both positive). Employers pay a wage `w(e)` between `y_L` and
+(marginal cost `c_L` or `c_H`, both positive). The wage schedule `w(e)` lies between `y_L` and
 `y_H` (the expected productivity under some belief). A separating equilibrium
 (`IsSeparatingEq`) is a pair of education levels and a wage schedule with on-path wages
 `w(e_L) = y_L`, `w(e_H) = y_H`, such that neither type gains by any education level.
@@ -70,7 +70,7 @@ def IsSeparatingEq (yL yH cL cH eL eH : ℝ) (w : ℝ → ℝ) : Prop :=
     (∀ e, 0 ≤ e → w e - cL * e ≤ yL - cL * eL) ∧
     (∀ e, 0 ≤ e → w e - cH * e ≤ yH - cH * eH)
 
-/-- PROVED. In every separating equilibrium the low type gets no education. -/
+/-- BRIDGE. In every separating equilibrium the low type gets no education. -/
 theorem separating_low_zero {yL yH cL cH eL eH : ℝ} {w : ℝ → ℝ} (hcL : 0 < cL)
     (h : IsSeparatingEq yL yH cL cH eL eH w) : eL = 0 := by
   obtain ⟨heL, -, hrange, -, -, hICL, -⟩ := h
@@ -78,7 +78,7 @@ theorem separating_low_zero {yL yH cL cH eL eH : ℝ} {w : ℝ → ℝ} (hcL : 0
   have := (hrange 0).1
   nlinarith
 
-/-- PROVED. With `y_L < y_H` and positive marginal costs, a separating equilibrium with high
+/-- BRIDGE. With `y_L < y_H` and positive marginal costs, a separating equilibrium with high
 education `e_H` exists iff `(y_H - y_L)/c_L ≤ e_H ≤ (y_H - y_L)/c_H`. -/
 theorem spence_separating_iff {yL yH cL cH : ℝ} (hy : yL < yH) (hcL : 0 < cL) (hcH : 0 < cH)
     (eH : ℝ) :
@@ -119,7 +119,7 @@ theorem spence_separating_iff {yL yH cL cH : ℝ} (hy : yL < yH) (hcL : 0 < cL) 
       · subst h; linarith
       · nlinarith
 
-/-- PROVED. Some separating equilibrium exists iff `c_H ≤ c_L`. -/
+/-- BRIDGE. Some separating equilibrium exists iff `c_H ≤ c_L`. -/
 theorem spence_exists_iff {yL yH cL cH : ℝ} (hy : yL < yH) (hcL : 0 < cL) (hcH : 0 < cH) :
     (∃ eL eH w, IsSeparatingEq yL yH cL cH eL eH w) ↔ cH ≤ cL := by
   constructor
@@ -133,7 +133,7 @@ theorem spence_exists_iff {yL yH cL cH : ℝ} (hy : yL < yH) (hcL : 0 < cL) (hcH
       div_le_div_of_nonneg_left (by linarith) hcH hc⟩
     exact ⟨eL, _, w, h⟩
 
-/-- PROVED. The least-cost (Riley) separating equilibrium: every separating equilibrium has
+/-- BRIDGE. The least-cost (Riley) separating equilibrium: every separating equilibrium has
 `e_H ≥ (y_H - y_L)/c_L`, the bound is attained when `c_H ≤ c_L`, and the high type's payoff
 `y_H - c_H e_H` is highest there. -/
 theorem riley_least_cost {yL yH cL cH : ℝ} (hy : yL < yH) (hcL : 0 < cL) (hcH : 0 < cH)
@@ -182,14 +182,17 @@ def idx (k m : ℕ) : Fin (k + 1) := ⟨min m k, by omega⟩
 def S (w c : Fin (k + 1) → ℝ) (m : ℕ) : ℝ :=
   ∑ l ∈ range m, (w (idx k (l + 1)) - w (idx k l)) / c (idx k l)
 
+/-- ILLUSTRATION (unpacks `idx`). Clamping is monotone. -/
 theorem idx_mono {m m' : ℕ} (h : m ≤ m') : idx k m ≤ idx k m' := by
   simp only [idx, Fin.mk_le_mk]; omega
 
+/-- ILLUSTRATION (unpacks `idx`). Clamping is the identity below `k`. -/
 theorem idx_val {m : ℕ} (h : m ≤ k) : idx k m = ⟨m, by omega⟩ := by
   simp [idx, min_eq_left h]
 
-/-- The two bounds on the cumulative signal that make every local and global incentive
-constraint hold: for `i ≤ j`, `C i (S j - S i) ≥ W j - W i` and `C j (S j - S i) ≤ W j - W i`. -/
+/-- PROVED. With `w` monotone, `c > 0` and `c` antitone, the two bounds on the cumulative
+signal (at clamped indices `idx k ·`) that make every local and global incentive constraint
+hold: for `i ≤ j`, `C i (S j - S i) ≥ W j - W i` and `C j (S j - S i) ≤ W j - W i`. -/
 theorem S_bounds {w c : Fin (k + 1) → ℝ} (hw : Monotone w) (hc : ∀ q, 0 < c q)
     (hanti : Antitone c) (i : ℕ) :
     ∀ j, i ≤ j →

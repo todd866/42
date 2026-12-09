@@ -55,7 +55,7 @@ noncomputable section
 
 /-! ### The log-sum inequality -/
 
-/-- PROVED (BRIDGE). Log-sum inequality: for nonnegative `x, y` with `y i = 0 → x i = 0`,
+/-- BRIDGE. Log-sum inequality: for nonnegative `x, y` with `y i = 0 → x i = 0`,
 `(∑ x) log((∑ x)/(∑ y)) ≤ ∑ xᵢ log(xᵢ / yᵢ)`. -/
 theorem log_sum_le {ι : Type*} [Fintype ι] (x y : ι → ℝ) (hx : ∀ i, 0 ≤ x i)
     (hy : ∀ i, 0 ≤ y i) (hxy : ∀ i, y i = 0 → x i = 0) :
@@ -131,7 +131,7 @@ theorem sndMarginal_compose (J : ProbDist (A × ι)) (μ : ι → ProbDist M) (m
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_mul]
 
-/-- PROVED (BRIDGE: data-processing inequality). If the message is drawn from a kernel that
+/-- BRIDGE (data-processing inequality). If the message is drawn from a kernel that
 reads only the forecast, the message carries no more information about the future type than
 the forecast does: `I(A; M) ≤ I(A; ι)`. -/
 theorem cheapTalk_le_forecast (J : ProbDist (A × ι)) (μ : ι → ProbDist M) :

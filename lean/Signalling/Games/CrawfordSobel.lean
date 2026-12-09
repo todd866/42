@@ -85,7 +85,7 @@ theorem integral_sq_loss (y l r : ℝ) :
   · ring
   · exact (Continuous.intervalIntegrable (by continuity) _ _)
 
-/-- PROVED. On an interval `[l, r]` with `l < r`, the receiver's integrated loss
+/-- BRIDGE. On an interval `[l, r]` with `l < r`, the receiver's integrated loss
 `∫ (y - θ)² dθ` equals the loss at the midpoint plus `(r - l)(y - m)²`; so the midpoint is
 the unique minimiser. -/
 theorem receiver_midpoint_optimal {l r : ℝ} (hlr : l < r) (y : ℝ) :
@@ -107,7 +107,7 @@ theorem receiver_midpoint_optimal {l r : ℝ} (hlr : l < r) (y : ℝ) :
 
 /-! ### Necessity: boundary arbitrage and the recurrence -/
 
-/-- PROVED. In a partition equilibrium the type at an interior boundary `a (k+1)` is
+/-- BRIDGE. In a partition equilibrium the type at an interior boundary `a (k+1)` is
 indifferent, so `a (k+2) - a (k+1) = a (k+1) - a k + 4b`. -/
 theorem boundary_arbitrage {b : ℝ} {N : ℕ} {a : ℕ → ℝ} (h : IsPartitionEq b N a)
     {k : ℕ} (hk : k + 2 ≤ N) : a (k + 2) = 2 * a (k + 1) - a k + 4 * b := by
@@ -133,7 +133,7 @@ theorem boundary_arbitrage {b : ℝ} {N : ℕ} {a : ℕ → ℝ} (h : IsPartitio
   have : a (k + 1 + 1) = a (k + 2) := rfl
   linarith
 
-/-- PROVED. The boundaries of a partition equilibrium follow
+/-- BRIDGE. The boundaries of a partition equilibrium follow
 `a k = k a₁ + 2 k (k - 1) b` for `k ≤ N`. -/
 theorem boundary_closed_form {b : ℝ} {N : ℕ} {a : ℕ → ℝ} (h : IsPartitionEq b N a) :
     ∀ k, k ≤ N → a k = k * a 1 + 2 * k * (k - 1) * b := by
@@ -159,7 +159,7 @@ theorem boundary_closed_form {b : ℝ} {N : ℕ} {a : ℕ → ℝ} (h : IsPartit
   · obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
     exact (key j hk).2
 
-/-- PROVED. A partition equilibrium with `N ≥ 1` intervals forces `2 N (N - 1) b < 1`. -/
+/-- BRIDGE. A partition equilibrium with `N ≥ 1` intervals forces `2 N (N - 1) b < 1`. -/
 theorem partitionEq_condition {b : ℝ} {N : ℕ} (hN : 1 ≤ N) {a : ℕ → ℝ}
     (h : IsPartitionEq b N a) : 2 * N * (N - 1) * b < 1 := by
   have hcf := boundary_closed_form h N le_rfl
@@ -195,7 +195,7 @@ theorem bounds_arbitrage (b : ℝ) (N k : ℕ) :
     mid (bounds b N) k + mid (bounds b N) (k + 1) = 2 * (bounds b N (k + 1) + b) := by
   unfold mid bounds; push_cast; ring
 
-/-- PROVED. If `2 N (N - 1) b < 1` with `N ≥ 1` and `b > 0`, the candidate boundaries form a
+/-- BRIDGE. If `2 N (N - 1) b < 1` with `N ≥ 1` and `b > 0`, the candidate boundaries form a
 partition equilibrium with `N` intervals. -/
 theorem bounds_isPartitionEq {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N)
     (hcond : 2 * N * (N - 1) * b < 1) : IsPartitionEq b N (bounds b N) := by
@@ -233,7 +233,7 @@ theorem bounds_isPartitionEq {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N)
       have h4 : 0 ≤ m j + m i - 2 * t := by simp only [m, t] at *; linarith
       nlinarith
 
-/-- PROVED. With bias `b > 0` and `N ≥ 1`, a partition equilibrium with exactly `N`
+/-- BRIDGE. With bias `b > 0` and `N ≥ 1`, a partition equilibrium with exactly `N`
 intervals exists iff `2 N (N - 1) b < 1`. -/
 theorem partitionEq_exists_iff {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N) :
     (∃ a, IsPartitionEq b N a) ↔ 2 * N * (N - 1) * b < 1 :=

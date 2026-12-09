@@ -263,7 +263,7 @@ theorem grim_value (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (T R P S : ℝ) (h : Hist) 
 
 theorem act_eq_D {a : Act} (h : a ≠ C) : a = D := by cases a <;> simp_all
 
-/-- PROVED. If `T - R ≤ δ (T - P)` and `S ≤ P`, then after every history no strategy of
+/-- BRIDGE. If `T - R ≤ δ (T - P)` and `S ≤ P`, then after every history no strategy of
 individual 0 earns more against grim trigger than grim trigger does. -/
 theorem no_profitable_deviation₀ (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) {T R P S : ℝ} (hSP : S ≤ P)
     (hcond : T - R ≤ δ * (T - P)) (σ : Strat) (h : Hist) :
@@ -386,7 +386,7 @@ theorem grim_comp_swapH : grim ∘ swapH = grim := funext grim_swapH
 
 /-! ### The theorem -/
 
-/-- PROVED. In the infinitely repeated prisoner's dilemma with `S < P < R < T` and
+/-- BRIDGE. In the infinitely repeated prisoner's dilemma with `S < P < R < T` and
 discount factor `0 ≤ δ < 1`, the profile in which both individuals play grim trigger is a
 subgame-perfect equilibrium iff `δ ≥ (T - R) / (T - P)`. -/
 theorem grim_isSPE_iff (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) {T R P S : ℝ}

@@ -95,7 +95,7 @@ theorem payoff_lt_total {p : Fin n → ℝ} (hp : ∀ s, 0 < p s) (f g : Fin n �
   apply Finset.sum_lt_sum (fun s _ => term_le hp g f s)
   exact ⟨s₀, Finset.mem_univ _, by simp [hs₀, hp s₀]⟩
 
-/-- PROVED. With a full-support prior, a pure profile of the `n`-state, `n`-signal,
+/-- BRIDGE. With a full-support prior, a pure profile of the `n`-state, `n`-signal,
 `n`-act Lewis game is a strict Nash equilibrium iff it is a signalling system. -/
 theorem isStrictNash_iff_isSignallingSystem {p : Fin n → ℝ} (hp : ∀ s, 0 < p s)
     (f g : Fin n → Fin n) : IsStrictNash p f g ↔ IsSignallingSystem f g := by
