@@ -236,7 +236,7 @@ theorem min_loyalty_cost {p W S R : ℝ} (hp : 0 < p) (hW : 0 < W) (hWS : W ≤ 
   · rintro c ⟨gI, xI, hg, hx, hl, rfl⟩
     exact hlb ⟨gI, xI, hg, hx, (key gI xI).1 hl, rfl⟩
 
-/-- Slack is never negative when `W ≤ S`, and never exceeds `R`. -/
+/-- For `0 < p`, `0 < W ≤ S` and `R ≥ 0`, slack is never negative and never exceeds `R`. -/
 theorem slack_bounds {p W S R : ℝ} (hp : 0 < p) (hW : 0 < W) (hWS : W ≤ S) (hR : 0 ≤ R) :
     0 ≤ slack p W S R ∧ slack p W S R ≤ R := by
   have hS : 0 < S := hW.trans_le hWS

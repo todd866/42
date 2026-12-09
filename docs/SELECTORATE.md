@@ -90,11 +90,11 @@ gives the weak monotonicity for every value function.
 | **Incumbent's least cost** of welfare `V ≥ 0` per member: `min p W · V` | `incumbent_min_cost` | PROVED |
 | Least loyalty cost `min p W · R / min S p`; slack `R - loyaltyCost` | `loyaltyCost`, `slack` | DEFINITION |
 | **Least cost of loyalty**: the least spending that keeps every member loyal against every affordable promise of a challenger with the same `R` is `loyaltyCost p W S R` | `min_loyalty_cost` | PROVED |
-| `0 ≤ slack ≤ R` when `0 < W ≤ S` | `slack_bounds` | PROVED |
+| `0 ≤ slack ≤ R` when `0 < p`, `0 < W ≤ S`, `0 ≤ R` | `slack_bounds` | PROVED |
 | Private-goods regime `W ≤ S ≤ p`: loyalty cost `R·(W/S)`, slack `R·(1 - W/S)` | `slack_private_regime` | PROVED |
 | **Slack strictly decreasing in `W/S`** (same `R > 0`, both leaders in the private-goods regime) | `slack_strictAnti_ratio` | PROVED |
-| In any regime slack weakly falls with `W` and weakly rises with `S` | `slack_anti_W`, `slack_mono_S` | PROVED |
-| Slack is not a function of `W/S` alone: with `p = 10`, `(1, 2)` and `(10, 20)` give slack `1/2` and `0` | `slack_not_ratio_function` | ILLUSTRATION |
+| In any regime, for `0 < p` and `0 ≤ R` (and positivity of `S`, `W`, `S₁` as the statements require), slack weakly falls with `W` and weakly rises with `S` | `slack_anti_W`, `slack_mono_S` | PROVED |
+| Slack is not a function of `W/S` alone: with `p = 10`, `R = 1`, `(W, S) = (1, 2)` and `(10, 20)` give slack `1/2` and `0` | `slack_not_ratio_function` | ILLUSTRATION |
 
 NAMED PREMISE (one-shot loyalty): the member compares one incumbent offer with one challenger
 promise. In the book the `W/S` inclusion chance weights the continuation of an infinite-horizon
@@ -121,7 +121,8 @@ Without the shock the model gives no survival difference: by `slack_bounds` ever
 | Claim | Declaration | Status |
 |---|---|---|
 | Cost share, survival event, survival probability (Lebesgue measure of the event), expected tenure (mean of the geometric law) | `costShare`, `survivalEvent`, `survivalProb`, `expectedTenure` | DEFINITION |
-| `loyaltyCost = R · costShare`; `0 ≤ costShare ≤ 1`; event is `[costShare, 1]` | `loyaltyCost_eq_mul`, `costShare_bounds`, `survivalEvent_eq` | PROVED |
+| `loyaltyCost = R · costShare` (algebra) | `loyaltyCost_eq_mul` | DEFINITION (unfolds and rearranges) |
+| `0 ≤ costShare ≤ 1`; event is `[costShare, 1]` | `costShare_bounds`, `survivalEvent_eq` | PROVED |
 | **Survival probability** `= 1 - min p W / min S p` = slack per unit of revenue | `survivalProb_eq` | CONDITIONAL (challenger's promise, revenue shock) |
 | Mean of the geometric law: `expectedTenure q = 1/(1 - q)` for `0 ≤ q < 1` | `expectedTenure_eq` | BRIDGE (mean of a geometric distribution) |
 | Private-goods regime `0 < W ≤ S ≤ p`: survival probability `1 - W/S`, expected tenure exactly `S/W` periods | `survival_private_regime` | CONDITIONAL (all three premises) |
@@ -143,8 +144,10 @@ Without the shock the model gives no survival difference: by `slack_bounds` ever
 | The rules describe how leaders do or should behave | — | THESIS |
 
 Correction to rule 3: in this combination there is no trade-off between extraction and
-coalition size in the tax rate. Slack is a fixed share of revenue, so the leader taxes at Olson's
-revenue-maximising rate whatever `W` and `S` are; coalition size changes only the split.
+coalition size in the tax rate. Slack is a nonnegative multiple of revenue, so it is maximised
+at the revenue-maximising rate `1/(1 + ε)`; if that multiple is 0 (for instance `0 < p ≤ W ≤ S`,
+`large_coalition_no_survival`), every tax rate gives slack 0. The theorem says slack at `t` is at
+most slack at `1/(1 + ε)`; it does not say the leader chooses that rate.
 
 ## 5. Forecasting: the weighted median (`Forecast.lean`)
 
@@ -162,3 +165,30 @@ closer to `y` back it with weight `c i · s i`; equidistant actors abstain.
 
 No median voter theorem exists elsewhere in this library at the time of writing, so there is no
 link to make; `median_unbeaten` is the first.
+
+---
+
+## Where this runs counter to the program's ontology
+
+What the source gets right: leaders are kept in office by a few people and the price of that
+loyalty depends on how many must be satisfied against how many might replace them. The
+`W/S` ratio, the private-goods versus public-goods split, and the survival results follow
+cleanly from that, and the Lean statements reproduce them under stated premises. Treating
+leaders and challengers as persons, with "the state" as no agent, is the right level.
+
+Where it runs counter. (i) `W` and `S` are two counts. Who is in the coalition, how the
+members are tied to each other and to the leader, and how those ties change are collapsed
+into a ratio; `slack_not_ratio_function` already shows that the ratio does not determine
+slack. A coalition is a high-dimensional network of persons, and the counts are a
+low-dimensional proxy for it. (ii) Loyalty is a one-shot comparison between one incumbent
+offer and one challenger promise; the book's dynamic game is not formalised, and the
+`W/S` inclusion chance enters only as a named premise. Real tenure unfolds as continuing
+interaction, not discrete rounds. (iii) The challenger's promise is fixed by a budget `R` and
+a revenue shock; natural variation in revenue and in members' circumstances is reduced to one
+number. (iv) Members' preferences are taken as given and fixed, with payoffs summed over
+goods; shifts in what members expect of each other are outside the model. (v) The
+forecasting section assumes distance preferences on a single policy line, a low-dimensional
+reading of positions that in practice have many dimensions; only the starting point of the
+forecasting model is formalised.
+
+None of this makes the theorems false; it limits what they show about real polities.
