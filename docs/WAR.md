@@ -189,10 +189,10 @@ bargaining solution with disagreement payoffs `d₁, d₂`; a credible threat re
 | `detach_ally_shift` | Removing ally `j` from the coalition against `i` lowers the opposing total by exactly `x j` | PROVED |
 | `detach_flips_iff` | A power deterred by the full coalition attacks once `j` is detached iff `others i - x j < x i ≤ others i` (link to §4a) | PROVED |
 | `Separating` | A show of strength separates the types | DEFINITION |
-| `deception_pays_iff` | Feigning strength pays the weak type iff the concession exceeds its cost | PROVED |
-| `separating_iff` | When the strong type signals, the profile separates iff deception does not pay: deception pays only where signals fail to separate | PROVED |
+| `deception_pays_iff` | Feigning strength pays the weak type iff the concession exceeds its cost | ILLUSTRATION (algebra) |
+| `separating_iff` | When the strong type signals, the profile separates iff deception does not pay: deception pays only where signals fail to separate | ILLUSTRATION (unfolding) |
 
-## 6. Escalation and the political object (`Clausewitz`)
+## 6. Escalation and the political object (`Escalation`)
 
 C. von Clausewitz, *On War*, trans. J. J. Graham (1873) [verify], book I (the tendency to the
 extreme; war as the continuation of policy) and book VII (the culminating point of the attack).
@@ -225,7 +225,7 @@ War, where mobilisation schedules and public guarantees locked their makers in.
 | `preempt_dominant_iff` | Striking first is strictly dominant iff `0 < f` and `P - w < f` (Schelling 1960, ch. 9 [verify]) | PROVED |
 | `preempt_trap` | If also `w < P`, both strike and each gets `w < P` | PROVED |
 
-## 8. The rising and the ruling power (`Thucydides`)
+## 8. The rising and the ruling power (`PowerTransition`)
 
 Thucydides 1.23, trans. R. Crawley (1874) [verify]; the name "Thucydides trap" is from G. Allison,
 *Destined for War* (2017) [verify]. Extends §3. The ruler's power `p_t` falls by `Δ` a period;
@@ -243,7 +243,7 @@ period. THESIS (not encoded): Allison's count that most historical cases of this
 | `exists_slow_enough` | If `(1 - δ)b < (1 - δ)(1 - p + c₁)`, `δ > 0` and `κ ≥ 0`, some `T` keeps the peace throughout | PROVED |
 | `escape_iff` | With `δ > 0`, a promise device keeps the peace iff `κ ≥ Δ - ((1 - δ)(1 - p_t + c₁) - (1 - δ)b)/δ` | PROVED |
 
-## 9. The strategy of conflict (`Schelling`)
+## 9. The strategy of conflict (`Conflict`)
 
 T. C. Schelling, *The Strategy of Conflict* (1960) [verify].
 
@@ -251,15 +251,16 @@ T. C. Schelling, *The Strategy of Conflict* (1960) [verify].
 |---|---|---|
 | `certain_threat_incredible` | Once defied, fighting at cost `K > 0` is worse than not fighting | ILLUSTRATION |
 | `Concedes` | The opponent concedes iff `-C ≥ -π·Lw` | DEFINITION |
-| `concedes_iff` | Iff `C ≤ π·Lw` | PROVED |
+| `concedes_iff` | Iff `C ≤ π·Lw` | DEFINITION (unfolding) |
 | `minimal_risk` | The least sufficient risk is `π* = C/Lw`, and `π* < 1` iff `C < Lw`: a threat that leaves something to chance works where a certain one is not credible | PROVED |
-| `burn_bridges_gain` | Removing one's own option to yield turns `L` into `W` (§7a) | PROVED |
-| `both_burn` | If both remove it, each gets `X`, the worst outcome | PROVED |
+| `burn_bridges_gain` | Removing one's own option to yield turns `L` into `W` (§7a; the one-sided commitment of `one_sided_wins`, §7b, is the same device). Payoff comparisons only; the removal is not modelled as a game | ILLUSTRATION |
+| `both_burn` | If both remove it, each gets `X`, the worst outcome (restates `crash_worst`) | ILLUSTRATION |
 | `concede_to_reputation_iff` | Facing a committed type with probability `ρ`, the opponent concedes iff `ρ ≥ (G + C)/(G + Lw)` | PROVED |
 | `reputation_threshold_lt_one` | That threshold is below `1` iff `C < Lw` | PROVED |
 | `hostage` | Keep-or-break problem on `Enforcement.Reputation`: keep `c`, or break once for `c + g - h` | DEFINITION |
 | `hostage_iff` | Cooperation is optimal over every plan iff `(1 - δ)(g - h) ≤ δc` | PROVED |
 | `hostage_one_shot` | One-shot (`δ = 0`): iff `g ≤ h` | PROVED |
+| `mutual_hostages_iff` | Hostages on both sides: both keep iff both conditions hold. Honour-culture analogue: `honour_equilibrium_exists_iff` (`Anthro.PoliticalEconomy.HonourCulture`, not imported) | PROVED |
 | `tacit_gain` | Using `Signalling.Games.FocalPoints.code_value`: a shared salient division agrees with probability `1`; without one, `1/N`; the gain is exactly `1 - 1/N` | PROVED |
 
 ---
@@ -282,4 +283,7 @@ T. C. Schelling, *The Strategy of Conflict* (1960) [verify].
   historical case count is THESIS and is not encoded.
 - Schelling (§9c): the committed type is stated directly. The sequential-equilibrium construction
   of Kreps and Wilson (1982) [verify] is not on this branch, so the threshold is not derived from it.
+- Burning bridges (§9b): the removal of an option is not modelled as a game; only the payoff
+  comparisons are proved.
+- Mutual hostages (§9d): the link to the honour-culture module is by cross-reference, not import.
 - Citations marked `[verify]` have not been checked against the primary source.

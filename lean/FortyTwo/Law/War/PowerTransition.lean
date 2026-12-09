@@ -35,7 +35,7 @@ in the period it does so (its backing-down cost).
   (for `δ > 0`).
 -/
 
-namespace FortyTwo.Law.War.Thucydides
+namespace FortyTwo.Law.War.PowerTransition
 
 /-- **DEFINITION. The ruler prefers war** in a period with power `pt`, per-period shift `Δ`,
 promise strength `κ` and backing-down cost `b`. -/
@@ -103,4 +103,4 @@ theorem escape_iff {pt Δ κ b c₁ δ : ℝ} (hδ : 0 < δ) :
     rw [le_div_iff₀ hδ] at this
     nlinarith
 
-end FortyTwo.Law.War.Thucydides
+end FortyTwo.Law.War.PowerTransition

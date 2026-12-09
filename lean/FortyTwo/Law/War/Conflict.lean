@@ -50,6 +50,7 @@ relationship.
 
 * `hostage_iff` (PROVED): cooperation is optimal over every plan iff `(1 - δ)(g - h) ≤ δc`.
 * `hostage_one_shot` (PROVED): in a one-shot exchange (`δ = 0`), iff `g ≤ h`.
+* `mutual_hostages_iff` (PROVED): with hostages on both sides, both keep iff both conditions hold.
 
 ## (e) Tacit bargaining
 
@@ -60,7 +61,7 @@ agrees with probability `1`; without a code every symmetric strategy agrees with
 `1/N`. `tacit_gain` (PROVED): the gain is exactly `1 - 1/N`.
 -/
 
-namespace FortyTwo.Law.War.Schelling
+namespace FortyTwo.Law.War.Conflict
 
 /-! ## (a) Brinkmanship -/
 
@@ -72,7 +73,7 @@ theorem certain_threat_incredible {K : ℝ} (hK : 0 < K) : -K < 0 := by linarith
 from resisting. -/
 def Concedes (π C Lw : ℝ) : Prop := -C ≥ -(π * Lw)
 
-/-- **PROVED.** -/
+/-- **DEFINITION (unfolding).** -/
 theorem concedes_iff {π C Lw : ℝ} : Concedes π C Lw ↔ C ≤ π * Lw := by
   unfold Concedes; constructor <;> intro h <;> linarith
 
@@ -87,7 +88,8 @@ theorem minimal_risk {π C Lw : ℝ} (hL : 0 < Lw) :
 
 open FortyTwo.Law.War.Trap
 
-/-- **PROVED. Limiting one's own choices helps.** Leader 2 moves first. If leader 1 can still
+/-- **ILLUSTRATION. Limiting one's own choices helps.** The three payoff comparisons only; the
+removal of the option to yield is not itself modelled as a game. Leader 2 moves first. If leader 1 can still
 yield, leader 2 commits and leader 1 (yielding rather than crashing) gets `L`. If leader 1 has
 removed the option to yield, leader 2 yields (`L > X` for leader 2 too) and leader 1 gets `W`.
 The gain is `W - L > 0`. -/
@@ -101,7 +103,7 @@ theorem burn_bridges_gain {W T L X : ℝ} (hWT : T < W) (hTL : L < T) (hLX : X <
   simp only [u₁, u₂]
   exact ⟨hLX, hLX, by linarith⟩
 
-/-- **PROVED. The same move by both is the trap.** If both have removed the option to yield, each
+/-- **ILLUSTRATION (restates `Trap.crash_worst`). The same move by both is the trap.** If both have removed the option to yield, each
 gets `X`, less than every other outcome. -/
 theorem both_burn {W T L X : ℝ} (hWT : T < W) (hTL : L < T) (hLX : X < L) (a b : Bool)
     (hab : ¬ (a = true ∧ b = true)) :
@@ -145,6 +147,17 @@ theorem hostage_one_shot {c g h : ℝ} (hc : 0 ≤ c) :
   rw [hostage_iff hc le_rfl zero_lt_one]
   constructor <;> intro h' <;> linarith
 
+/-- **PROVED. Mutual hostages.** Two leaders each hold a hostage from the other, with the same
+`δ`. Both keep their side optimally iff each one's hostage covers his net gain from defecting.
+The honour-culture analogue, where a visible yield forfeits standing, is
+`honour_equilibrium_exists_iff` in `Anthro.PoliticalEconomy.HonourCulture` (not imported). -/
+theorem mutual_hostages_iff {c₁ g₁ h₁ c₂ g₂ h₂ δ : ℝ} (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) (hδ0 : 0 ≤ δ)
+    (hδ1 : δ < 1) :
+    ((∀ plan, (hostage c₁ g₁ h₁ δ).value plan ≤ (hostage c₁ g₁ h₁ δ).value Problem.keepAlways) ∧
+      ∀ plan, (hostage c₂ g₂ h₂ δ).value plan ≤ (hostage c₂ g₂ h₂ δ).value Problem.keepAlways) ↔
+      (1 - δ) * (g₁ - h₁) ≤ δ * c₁ ∧ (1 - δ) * (g₂ - h₂) ≤ δ * c₂ := by
+  rw [hostage_iff hc₁ hδ0 hδ1, hostage_iff hc₂ hδ0 hδ1]
+
 /-! ## (e) Tacit bargaining -/
 
 open Unification.Signalling.GameTheory.FocalPoints
@@ -160,4 +173,4 @@ theorem tacit_gain {N : ℕ} {β : Type*} [DecidableEq β] (ℓ : Fin N → β) 
   obtain ⟨h1, h2⟩ := code_value ℓ h
   exact ⟨h1, fun p q hp hpd hqd => by rw [h2 p q hp hpd hqd]⟩
 
-end FortyTwo.Law.War.Schelling
+end FortyTwo.Law.War.Conflict

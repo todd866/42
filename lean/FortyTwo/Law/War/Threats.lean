@@ -34,7 +34,7 @@ with the war payoffs `(p - c₁, 1 - p - c₂)` (DEFINITION).
 * `detach_ally_shift`, `detach_flips_iff` (PROVED): detaching power `j` from the coalition against
   power `i` (in `Balance`) lowers the opposing total by exactly `x j`; it turns a deterred `i`
   into an attacker iff `others i - x j < x i ≤ others i`.
-* `deception_pays_iff`, `separating_iff` (PROVED): in a costly-signal model, a weak leader gains by
+* `deception_pays_iff`, `separating_iff` (ILLUSTRATION): in a costly-signal model, a weak leader gains by
   posing as strong iff the concession to the strong exceeds the weak's signalling cost, which is
   exactly when separation fails: deception pays only in a pooling world.
 -/
@@ -102,11 +102,11 @@ theorem detach_flips_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → 
 concession `R`; showing strength costs the strong type `sS` and the weak type `sW`. -/
 def Separating (R sS sW : ℝ) : Prop := sS ≤ R ∧ R ≤ sW
 
-/-- **PROVED. Deception pays iff the concession exceeds the weak type's cost.** -/
+/-- **ILLUSTRATION (algebra). Deception pays iff the concession exceeds the weak type's cost.** -/
 theorem deception_pays_iff {R sW : ℝ} : 0 < R - sW ↔ sW < R := by
   constructor <;> intro h <;> linarith
 
-/-- **PROVED. Deception pays only where separation fails.** If the strong type is willing to
+/-- **ILLUSTRATION (unfolding). Deception pays only where separation fails.** If the strong type is willing to
 signal (`sS ≤ R`), the profile is separating iff misrepresentation by the weak does not pay. -/
 theorem separating_iff {R sS sW : ℝ} (hS : sS ≤ R) : Separating R sS sW ↔ ¬ (0 < R - sW) := by
   unfold Separating

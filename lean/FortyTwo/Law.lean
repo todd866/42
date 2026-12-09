@@ -22,15 +22,15 @@ import FortyTwo.Law.Enforcement.Trust
 import FortyTwo.Law.War.Ambiguity
 import FortyTwo.Law.War.Balance
 import FortyTwo.Law.War.Bargaining
-import FortyTwo.Law.War.Clausewitz
+import FortyTwo.Law.War.Escalation
 import FortyTwo.Law.War.Commitment
 import FortyTwo.Law.War.Legitimacy
 import FortyTwo.Law.War.Linkage
 import FortyTwo.Law.War.NegativeSum
 import FortyTwo.Law.War.PrivateInfo
-import FortyTwo.Law.War.Schelling
+import FortyTwo.Law.War.Conflict
 import FortyTwo.Law.War.Threats
-import FortyTwo.Law.War.Thucydides
+import FortyTwo.Law.War.PowerTransition
 import FortyTwo.Law.War.Trap
 import FortyTwo.Law.War.Triangle
 

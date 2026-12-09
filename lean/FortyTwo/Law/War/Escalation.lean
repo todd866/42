@@ -25,7 +25,7 @@ the culminating point of the attack. Stylised; the commanders are persons.
   advance lowers it (`advance_beyond_lowers`).
 -/
 
-namespace FortyTwo.Law.War.Clausewitz
+namespace FortyTwo.Law.War.Escalation
 
 /-- **PROVED. No finite equilibrium of escalation.** If best responses are `e₁ = e₂ + m` and
 `e₂ = e₁ + m` with `m > 0`, there is no solution. -/
@@ -75,4 +75,4 @@ theorem advance_beyond_lowers {s₀ σ a d d' : ℝ} (ha : 0 < a) (hd : (s₀ - 
   have := mul_pos (sub_pos.mpr hdd) h2
   linarith
 
-end FortyTwo.Law.War.Clausewitz
+end FortyTwo.Law.War.Escalation
