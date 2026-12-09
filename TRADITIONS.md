@@ -22,7 +22,7 @@ All sources were checked and recorded in `data/licences.json` **before** ingesti
 | **Roman Law (Twelve Tables)** | 18 | *The Laws of the Twelve Tables* (trans. Samuel Parsons Scott, *The Civil Law* Vol. I, 1932; Scott d. 1929, PD worldwide) paired with Bruns/Schoell Latin reconstruction (The Latin Library, PD) | Yale Avalon's 1961 Pharr/Coleman-Norton translation is copyrighted and was intentionally excluded. |
 | **Christian Monastic Rule** | 20 | *The Rule of St. Benedict* (c. 516 CE, trans. Ernest Flagg Henderson, *Select Historical Documents of the Middle Ages*, 1892, d. 1928, English Wikisource, PD worldwide) | Project Gutenberg #50040 (Leonard Doyle, 1948, d. 1986) was intentionally skipped in favour of Henderson (1892, >95 yrs p.m.a.) for unambiguous worldwide PD. |
 
-**Unified Corpus Totals:** `421` passages (`125` pilot + `154` literature + `142` Traditions Batch 2), deduplicating into `175` canonical formal representations (`dedup_ratio = 2.41`, **`46` cross-tradition representations**).
+**Unified Corpus Totals:** `491` passages (`125` pilot + `224` literature + `142` Traditions Batch 2), deduplicating into `212` canonical formal representations (`dedup_ratio = 2.32`, **`53` cross-tradition representations**).
 
 ---
 
