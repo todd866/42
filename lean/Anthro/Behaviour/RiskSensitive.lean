@@ -30,7 +30,8 @@ probability of meeting the requirement.
   return meets the requirement, and a bad draw does not.
 * Otherwise the two are tied (`tie_iff`).
 * `locationScale_rule` (BRIDGE): for any return `m + σ Z` with `Z` having a strictly increasing
-  distribution function `F` (the normal case included), success probability `1 - F((R - m)/σ)`
+  distribution function `F`, the upper-tail value `1 - F((R - m)/σ)` (the success probability
+  when `F` is continuous)
   strictly rises with `σ` when `m < R` and strictly falls when `m > R`.
 -/
 
