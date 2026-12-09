@@ -287,6 +287,8 @@ run_cmd do
     `Anthro.Ecology.TrophicAnchor.DryingFeedback,
     `Anthro.Ecology.TrophicAnchor.GlacialForcing,
     `Anthro.Ecology.TrophicAnchor.AfricaContrast,
+    `Anthro.Ecology.TrophicAnchor.FoodWebIndeterminacy,
+    `Anthro.Ecology.TrophicAnchor.LandscapeOfFear,
     `Ethics.DyadicDeontic,
     `Ethics.FortyTwoBridge,
     `Ethics.GewirthPGC,

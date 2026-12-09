@@ -56,6 +56,12 @@ takeover cost):
 * `fast_capability_can_cross` (ILLUSTRATION, numeric witness): exhibits one valid parameter
   tuple with `α < β` and `h₀ < c_naive < h_cap < c_max` whose trajectory crosses the takeover
   threshold at `t = 1`.
+* `takeover_only_if_slow_learning`, `takeover_at_one_iff`, `jump_scare_crosses_of_slow_learning`
+  (PROVED): when avoidance learning scales with cognitive capacity and prior exposure
+  (`α = avoidanceRate κ cap exp = min 1 (κ * cap * exp)`), the takeover threshold can be crossed
+  at some `t : ℕ` ONLY when `α < β` and `κ * cap * exp < β` (slow learning relative to package
+  arrival); conversely, under jump-scare arrival (`β = 1`), any `κ * cap * exp < (h_cap - c_naive) / (c_max - c_naive)`
+  strictly crosses the threshold at `t = 1`.
 * `hunting_mortality_extirpates_predator` (PROVED): coupling to `TrophicChain`, when human
   takeover adds predator mortality `m_H` exceeding the predator's replacement margin in the
   intact chain, the intact predator equilibrium drops to `≤ 0` (violating `Viable`), triggering
@@ -265,6 +271,77 @@ theorem fast_capability_can_cross :
   rw [q.takeoverStrict_iff_cost_lt_cap (q.coadaptCap_pos 1) (q.coadaptCost_pos 1)]
   dsimp only [CoEvoParams.coadaptCap, CoEvoParams.coadaptCost, q]
   norm_num
+
+/-! ### Avoidance-learning rate scaling with cognitive capacity and prior exposure -/
+
+/-- DEFINITION. Predator avoidance-learning rate scaling with cognitive capacity `cap`
+(e.g. relative brain size) and prior exposure `exp` at proportionality `κ`, capped at `1`:
+`avoidanceRate κ cap exp = min 1 (κ * cap * exp)`. -/
+def avoidanceRate (κ cap exp : ℝ) : ℝ := min 1 (κ * cap * exp)
+
+/-- PROVED. `avoidanceRate` is monotone in cognitive capacity and prior exposure on nonnegative
+inputs when `0 ≤ κ`. -/
+theorem avoidanceRate_mono {κ cap₁ cap₂ exp₁ exp₂ : ℝ}
+    (hκ : 0 ≤ κ) (hc1 : 0 ≤ cap₁) (he1 : 0 ≤ exp₁)
+    (hcap : cap₁ ≤ cap₂) (hexp : exp₁ ≤ exp₂) :
+    avoidanceRate κ cap₁ exp₁ ≤ avoidanceRate κ cap₂ exp₂ := by
+  unfold avoidanceRate
+  have hc2 : 0 ≤ cap₂ := le_trans hc1 hcap
+  have hmul : κ * cap₁ * exp₁ ≤ κ * cap₂ * exp₂ := by
+    have h1 : κ * cap₁ ≤ κ * cap₂ := mul_le_mul_of_nonneg_left hcap hκ
+    have h2 : 0 ≤ κ * cap₁ := mul_nonneg hκ hc1
+    have h3 : 0 ≤ κ * cap₂ := mul_nonneg hκ hc2
+    nlinarith
+  exact min_le_min le_rfl hmul
+
+/-- PROVED. **Takeover occurs only when avoidance learning is slow relative to package arrival:**
+if `q.α = avoidanceRate κ cap exp` and the takeover threshold is crossed at SOME period `t : ℕ`
+(`TakeoverOptimal (coadaptCap t) (coadaptCost t)`), then strictly `q.α < q.β` and
+`κ * cap * exp < q.β`. Equivalently, whenever cognitive capacity and prior exposure satisfy
+`q.β ≤ κ * cap * exp`, the takeover threshold is never crossed. -/
+theorem takeover_only_if_slow_learning (q : CoEvoParams) {κ cap exp : ℝ}
+    (hα : q.α = avoidanceRate κ cap exp)
+    (hcross : ∃ t : ℕ, q.TakeoverOptimal (q.coadaptCap t) (q.coadaptCost t)) :
+    q.α < q.β ∧ κ * cap * exp < q.β := by
+  obtain ⟨t, ht⟩ := hcross
+  have hlt : q.α < q.β := by
+    by_contra hle
+    push Not at hle
+    exact (q.coadaptation_never_crosses hle t).2.2 ht
+  have hprod : κ * cap * exp < q.β := by
+    rw [hα] at hlt
+    unfold avoidanceRate at hlt
+    rcases min_lt_iff.mp hlt with h1 | h2
+    · linarith [q.hβ1]
+    · exact h2
+  exact ⟨hlt, hprod⟩
+
+/-- PROVED. Exact one-step crossing criterion: `TakeoverStrict (coadaptCap 1) (coadaptCost 1)`
+holds iff `α * (c_max - c_naive) + (1 - β) * (h_cap - h₀) < h_cap - c_naive`. -/
+theorem takeover_at_one_iff (q : CoEvoParams) :
+    q.TakeoverStrict (q.coadaptCap 1) (q.coadaptCost 1) ↔
+      q.α * (q.c_max - q.c_naive) + (1 - q.β) * (q.h_cap - q.h₀) < q.h_cap - q.c_naive := by
+  rw [q.takeoverStrict_iff_cost_lt_cap (q.coadaptCap_pos 1) (q.coadaptCost_pos 1)]
+  unfold CoEvoParams.coadaptCap CoEvoParams.coadaptCost
+  simp only [pow_one]
+  constructor <;> intro h <;> linarith
+
+/-- PROVED. **Jump-scare arrival against slow-learning fauna:** when the mature human package
+arrives in a single step (`β = 1`) and predator avoidance learning scales as
+`q.α = avoidanceRate κ cap exp` with `κ * cap * exp < (h_cap - c_naive) / (c_max - c_naive)`,
+the takeover threshold is strictly crossed at `t = 1`. -/
+theorem jump_scare_crosses_of_slow_learning (q : CoEvoParams) {κ cap exp : ℝ}
+    (hβ : q.β = 1) (hα : q.α = avoidanceRate κ cap exp)
+    (hslow : κ * cap * exp < (q.h_cap - q.c_naive) / (q.c_max - q.c_naive)) :
+    q.TakeoverStrict (q.coadaptCap 1) (q.coadaptCost 1) := by
+  rw [takeover_at_one_iff, hβ]
+  have hgap : 0 < q.c_max - q.c_naive := by
+    linarith [q.h_mature_above_naive, q.h_wary_above_mature]
+  have hαle : q.α ≤ κ * cap * exp := by
+    rw [hα]; exact min_le_right 1 _
+  have hmul : κ * cap * exp * (q.c_max - q.c_naive) < q.h_cap - q.c_naive :=
+    (lt_div_iff₀ hgap).mp hslow
+  nlinarith
 
 /-! ### Coupling to `TrophicChain`: hunting mortality beyond replacement margin extirpates `P` -/
 
