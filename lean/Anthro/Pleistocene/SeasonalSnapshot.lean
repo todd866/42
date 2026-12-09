@@ -41,13 +41,16 @@ An observer conducts a single-season census by drawing one season `s : Season` w
   `distinguishProb_switching_vs_fixedHierarchical` (`PROVED`): exact specialisation to
   `GameChoice.switchingRegime` versus `fixedEgalitarianRegime` (`w .aggregation`) and
   `fixedHierarchicalRegime` (`w .dispersal`).
-* `repeated_census_strictly_improves_but_never_certain` (`PROVED`): under `k ≥ 1` independent
-  single-season draws, the detection probability `1 - (matchProb)^k` equals `distinguishProb` at
-  `k = 1`, strictly increases with `k`, and remains strictly below `1` whenever `0 < w s₁`.
+* `repeated_census_strictly_improves_but_never_certain` (`PROVED`): under `SeasonWeight w`,
+  `s₁ ≠ s₂`, alternating `R_alt` (`R_alt.policy s₁ ≠ R_alt.policy s₂`), `R_fix` fixed at
+  `R_alt.policy s₁`, `0 < w s₁`, and `0 < w s₂`, the `k`-draw detection probability
+  `1 - (matchProb)^k` equals `distinguishProb` at `k = 1`, remains strictly below `1` for every
+  `k : ℕ`, and strictly increases with `k : ℕ`.
 * `seasonal_census_reads_as_flat_over_strict_chain` & `seasonal_census_merges_flat_and_chain`
   (`PROVED`, via `Anthro.Codes.MeasuredFlatness`): a dispersal-season readout ignores
-  aggregation-season status, so a population of `n ≥ 2` persons forming a strict linear order
-  across seasons gives identical dispersal-season readings and Landau index `h = 0`.
+  aggregation-season status, so for `n ≥ 2` persons there is a strict cross-seasonal linear order
+  whose dispersal-season readings are all equal and whose dispersal-season reading scores have
+  Landau index `h = 0`.
 * `graeber_wengrow_seasonal_nonabsorbing_and_snapshot_aliased` (`PROVED`, via
   `FortyTwo.GraeberWengrow.DawnOfEverything` & `Unification.Engine.GameChoice`): links
   non-absorbing seasonal switching to single-season archive underdetermination and two-season
@@ -163,11 +166,14 @@ def repeatedDistinguishProb (w : Unification.Engine.GameChoice.Season → ℝ)
     (R₁ R₂ : Unification.Engine.GameChoice.InstitutionalRegime) (k : ℕ) : ℝ :=
   1 - (matchProb w R₁ R₂) ^ k
 
-/-- **PROVED.** Under `k` independent seasonal censuses with `0 < w s₁` and `0 < w s₂`:
+/-- **PROVED.** Under `SeasonWeight w`, `s₁ ≠ s₂`, alternating `R_alt`
+(`R_alt.policy s₁ ≠ R_alt.policy s₂`), `R_fix` fixed at `R_alt.policy s₁`, `0 < w s₁`, and
+`0 < w s₂`:
 1. At `k = 1`, `repeatedDistinguishProb` coincides with `distinguishProb`.
-2. For every `k`, the detection probability remains strictly below `1` (the aliasing event
+2. For every `k : ℕ`, the detection probability remains strictly below `1` (the aliasing event
    occurs with positive probability `(w s₁)^k`).
-3. Each additional independent seasonal census strictly increases detection probability. -/
+3. For every `k : ℕ`, each additional independent seasonal census strictly increases detection
+   probability. -/
 theorem repeated_census_strictly_improves_but_never_certain
     {w : Unification.Engine.GameChoice.Season → ℝ} (hw : SeasonWeight w)
     (R_alt R_fix : Unification.Engine.GameChoice.InstitutionalRegime)
@@ -223,7 +229,8 @@ theorem dispersalSeasonReadout_ignores_aggregation :
 /-- **PROVED (Tie to `Anthro.Codes.MeasuredFlatness`).** For any `n ≥ 2` persons, baseline status
 `v₀`, and one-point-per-contest scoring rule `o`, there exists a cross-seasonal status profile
 `x : Fin n → (Fin 2 → ℝ)` that is a strict linear order (`StrictMono x`), yet yields identical
-dispersal-season census readings for every pair of persons and Landau hierarchy index `h = 0`. -/
+dispersal-season census readings for every pair of persons so that the dispersal-season reading
+scores `readingScore o (dispersalSeasonReadout ∘ x)` have Landau hierarchy index `h = 0`. -/
 theorem seasonal_census_reads_as_flat_over_strict_chain
     (v₀ : Fin 2 → ℝ) {n : ℕ} (hn : 2 ≤ n)
     {o : ℝ → ℝ → ℝ} (ho : ∀ a b, o a b + o b a = 1) :

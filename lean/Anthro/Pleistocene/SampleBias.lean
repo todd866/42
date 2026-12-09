@@ -79,8 +79,9 @@ theorem selection_bias_eq_cov_div_mean (s : Finset H) {q ret : H → ℝ}
   rw [transmissionTerm_faithful, zero_div, add_zero] at h
   exact h
 
-/-- **PROVED.** If form `f` has constant conditional prevalence `c` across all habitats in the
-support of `q`, selection bias vanishes identically. -/
+/-- **PROVED.** In any finite habitat mixture `s` with `∑ h ∈ s, q h = 1` and
+`wMean s q ret ≠ 0`, if form `f` has constant conditional prevalence `c` across all habitats in
+the support of `q`, selection bias vanishes identically. -/
 theorem selection_bias_zero_of_habitat_independent (s : Finset H) {q ret : H → ℝ}
     (hq : ∑ h ∈ s, q h = 1) (hret : wMean s q ret ≠ 0) (prob : H → F → ℝ) (f : F) (c : ℝ)
     (hind : ∀ h ∈ s, q h ≠ 0 → prob h f = c) :

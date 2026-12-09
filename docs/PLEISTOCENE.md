@@ -71,17 +71,16 @@ formed by individual participation choices.
   non-random survival filtering (`PreservationOperator`, `drowned_coast_preservation_bias`,
   `archive_bias_invariant_under_sampling_effort`).
 
-### Referenced by concept (not on `origin/main` in this checkout)
+### Referenced by concept
 
-* **`Anthro.Scaling.MeasuredFlat`** (wave 6, not yet present on `origin/main`): this library
-  imports and uses [`Anthro.Codes.MeasuredFlatness`](../lean/Anthro/Codes/MeasuredFlatness.lean)
-  directly on `origin/main` to prove that a single-season sampled census reads as flat (`h = 0`)
-  over a strict cross-seasonal order, matching the measured-flatness concept.
-* **Multilevel aggregation threshold (`P·m ≤ h·c₀`, `multilevel` branch)**: on the `multilevel`
-  branch (not on `origin/main`), optimum group size rises with seasonality only when `P·m ≤ h·c₀`.
-  That group-size threshold complements `EcologicalForms.seasonalAggregation_strictlyOptimal_iff`
-  (`aggCost < predictability * seasonalPulse`), which captures when predictable seasonal pulses
-  make seasonal aggregation strictly preferable to permanent dispersal for each person.
+* **Measured flatness (`Anthro.Codes.MeasuredFlatness`)**: this library imports and uses
+  [`Anthro.Codes.MeasuredFlatness`](../lean/Anthro/Codes/MeasuredFlatness.lean) directly to prove
+  that a single-season sampled census yields equal dispersal-season readings whose reading scores
+  have Landau index `h = 0` over a strict cross-seasonal order.
+* **Multilevel aggregation group-size threshold**: the group-size seasonality threshold is not in
+  this revision. `EcologicalForms.seasonalAggregation_strictlyOptimal_iff`
+  (`aggCost < predictability * seasonalPulse`) captures when predictable seasonal pulses make
+  seasonal aggregation strictly preferable to permanent dispersal for each person.
 
 ---
 
@@ -97,7 +96,7 @@ storage-sedentism threshold, bridged to `Unification.Engine.GameChoice`.
 | Declaration | Statement in words | Label | Source / Note |
 |---|---|---|---|
 | `SocialForm`, `EcoParams`, `ValidEco`, `territorialNet`, `EconomicallyDefendable`, `storageNet`, `StoragePays`, `StrictlyOptimal` | Three social forms (`mobileBand`, `seasonalAggregation`, `sedentaryStorage`), ecological parameters `(density, predictability, defenseCost, seasonalPulse, aggCost, storageFactor, sedentaryCost, mobileReturn)`, economic-defendability predicate `defenseCost < density * predictability`, and storage predicate `sedentaryCost < storageFactor * (density * predictability)` | `DEFINITION` | Stylised model; cf. Dyson-Hudson & Smith (1978); Singh & Glowacki (2022) |
-| `personPayoff` | Per-person net return for each of the three social forms as a function of `EcoParams` | `NAMED PREMISE` | Our additive per-person payoff model |
+| `personPayoff` | Per-person net return for each of the three social forms as a function of `EcoParams` | `DEFINITION` | Our additive per-person payoff model |
 | `not_defendable_and_no_storage_blocks_sedentism` | When `0 < mobileReturn`, `¬ EconomicallyDefendable e`, and `¬ StoragePays e`, sedentary storage yields strictly less than mobile foraging | `PROVED` | Follows from `personPayoff` |
 | `mobileBand_strictlyOptimal_iff` | `StrictlyOptimal e .mobileBand` iff `predictability * seasonalPulse < aggCost` and `territorialNet e + storageNet e < mobileReturn` | `PROVED` | Exact region characterisation |
 | `seasonalAggregation_strictlyOptimal_iff` | `StrictlyOptimal e .seasonalAggregation` iff `aggCost < predictability * seasonalPulse` and `territorialNet e + storageNet e < mobileReturn + (predictability * seasonalPulse - aggCost)` | `PROVED` | Exact region characterisation |
@@ -108,8 +107,8 @@ storage-sedentism threshold, bridged to `Unification.Engine.GameChoice`.
 | `no_single_optimal_form` | No single `f : SocialForm` maximises `personPayoff e` over all `ValidEco e` | `PROVED` | Consequence of `each_form_strictly_optimal_region` |
 | `ecoSeasonalGame` | Two-season `GameChoice.SeasonalGameFamily` induced by `EcoParams` | `DEFINITION` | Bridge to `Unification.Engine.GameChoice` |
 | `seasonal_pulse_beats_mobile_iff_gameChoice_switching` | For any person `i`, seasonal switching in `ecoSeasonalGame` at cost `aggCost` strictly beats permanent egalitarianism iff `personPayoff e .mobileBand < personPayoff e .seasonalAggregation` | `PROVED` | Uses `GameChoice.SeasonalGameFamily.switching_dominates_with_cost_iff` |
-| `sedentary_enclosure_raises_extraction` | Lowering non-leaders' exit outside options raises the leader role's attainable extraction by exactly `lostOutsideValue` (strictly when at least one non-leader's outside option strictly falls) | `BRIDGE` | Uses `GameChoice.enclosure_raises_extraction_exact`, `enclosure_strictly_raises_extraction` |
-| Late Pleistocene human populations actually occupied ecological regimes spanning all three optimal regions (mobile bands, seasonal aggregation, sedentary storage with inequality) | Archaeological and palaeoecological claim | `THESIS` | Singh & Glowacki (2022), empirical synthesis |
+| `enclosure_raises_extraction` | Lowering non-leaders' exit outside options (`outside' i ≤ outside i` for all `i ≠ leader`, strictly for some `i₀ ≠ leader`) raises the leader role's attainable extraction strictly and by exactly `lostOutsideValue` | `BRIDGE` | Uses `GameChoice.enclosure_raises_extraction_exact`, `enclosure_strictly_raises_extraction` |
+| Late Pleistocene human populations were not universally nomadic-egalitarian; productive habitats favoured territoriality, storage, sedentism, and inequality | Archaeological and palaeoecological claim | `THESIS` | Singh & Glowacki (2022) |
 
 ---
 
@@ -126,13 +125,13 @@ Graeber 2015, doi `10.1111/1467-9655.12247`; Graeber & Wengrow 2021; Singh & Glo
 | `distinguishProb_alternating_vs_constant` | If `R_alt` alternates (`R_alt.policy s₁ ≠ R_alt.policy s₂` for `s₁ ≠ s₂`) and `R_fix` stays constant at `R_alt.policy s₁`, a single-season census distinguishes them with probability **exactly `w s₂`** (the weight of the other season) and matches with probability `w s₁` | `PROVED` | Exact single-season census lemma |
 | `distinguishProb_switching_vs_fixedEgalitarian` | Single-season census distinguishes `switchingRegime` from `fixedEgalitarianRegime` with probability `w .aggregation` and misreads it as fixed egalitarian with probability `w .dispersal` | `PROVED` | Specialisation of `distinguishProb_alternating_vs_constant` |
 | `distinguishProb_switching_vs_fixedHierarchical` | Single-season census distinguishes `switchingRegime` from `fixedHierarchicalRegime` with probability `w .dispersal` and misreads it as fixed hierarchical with probability `w .aggregation` | `PROVED` | Specialisation of `distinguishProb_alternating_vs_constant` |
-| `repeated_census_strictly_improves_but_never_certain` | Under `k` independent single-season draws with `0 < w s₁` and `0 < w s₂`, `repeatedDistinguishProb` equals `distinguishProb` at `k = 1`, stays strictly `< 1` for all `k`, and strictly rises in `k` | `PROVED` | Exact geometric detection bound |
+| `repeated_census_strictly_improves_but_never_certain` | Under `SeasonWeight w`, `s₁ ≠ s₂`, alternating `R_alt` (`R_alt.policy s₁ ≠ R_alt.policy s₂`), `R_fix` fixed at `R_alt.policy s₁`, `0 < w s₁`, and `0 < w s₂`, `repeatedDistinguishProb` equals `distinguishProb` at `k = 1`, stays strictly `< 1` for every `k : ℕ`, and strictly rises in `k : ℕ` | `PROVED` | Exact geometric detection bound |
 | `dispersalSeasonReadout` | Projection of two-season status vector `v : Fin 2 → ℝ` onto dispersal-season status `v 0` | `DEFINITION` | Connects to `Anthro.Codes.MeasuredFlatness` |
 | `dispersalSeasonReadout_ignores_aggregation` | `dispersalSeasonReadout` satisfies `MeasuredFlatness.Ignores · 1` | `PROVED` | Projection omits coordinate `1` |
-| `seasonal_census_reads_as_flat_over_strict_chain` | For every `n ≥ 2` and one-point-per-contest rule `o`, there is a strict linear order `x : Fin n → (Fin 2 → ℝ)` whose dispersal-season census readings are all equal and whose Landau index is `h = 0` | `PROVED` | Uses `MeasuredFlatness.hidden_chain`, `draw_score_landau_zero` |
+| `seasonal_census_reads_as_flat_over_strict_chain` | For every `n ≥ 2`, baseline `v₀`, and one-point-per-contest rule `o`, there is a strict linear order `x : Fin n → (Fin 2 → ℝ)` whose dispersal-season census readings are all equal, so those reading scores have Landau index `h = 0` | `PROVED` | Uses `MeasuredFlatness.hidden_chain`, `draw_score_landau_zero` |
 | `seasonal_census_merges_flat_and_chain` | A completely flat group and a strictly ranked cross-seasonal group of size `n` produce identical dispersal-season census readings | `PROVED` | Uses `MeasuredFlatness.flat_vs_chain` |
 | `graeber_wengrow_seasonal_nonabsorbing_and_snapshot_aliased` | Neither `.egalitarian` nor `.hierarchical` is absorbing under `DawnOfEverything.seasonalStep`; each single-season cut aliases `switchingRegime` to the matching fixed regime despite distinct menus; observing both seasons certifies `2 ≤ switchingRegime.menu.card` | `PROVED` | Uses `DawnOfEverything.switching_excludes_absorbing`, `GameChoice.single_season_record_underdetermines_menu`, `two_season_switch_identifies_multiplicity` |
-| Specific Late Pleistocene archaeological sites represent seasonal aggregation phases of alternating societies | Archaeological interpretation | `THESIS` | Singh & Glowacki (2022); Wengrow & Graeber (2015) |
+| Specific Late Pleistocene archaeological sites represent seasonal aggregation phases of alternating societies | Archaeological interpretation | `THESIS` | Wengrow & Graeber (2015); Graeber & Wengrow (2021) |
 
 ---
 
@@ -146,7 +145,7 @@ Glowacki (2022)'s critique of using recent foragers as a Late Pleistocene templa
 |---|---|---|---|
 | `uncondFormProb`, `sampledFormProb`, `selectionBias`, `subsetCondMean`, `twoStratumUncond`, `twoStratumSampled`, `marginalPreservationOp` | Unconditional and retention-weighted form prevalences, exact selection bias, subset conditional mean, two-stratum (marginal vs. productive) mixture formulas, and `PreservationOperator` instantiation | `DEFINITION` | Mixture sampling model |
 | `selection_bias_eq_cov_div_mean` | In any finite habitat mixture with `∑ q = 1` and `wMean s q ret ≠ 0`, `selectionBias s q ret prob f = wCov s q ret (fun h => prob h f) / wMean s q ret` | `PROVED` | Via `Unification.Anthro.Price.price_equation_div` + `transmissionTerm_faithful` |
-| `selection_bias_zero_of_habitat_independent` | If `prob h f` is constant on the support of `q`, `selectionBias s q ret prob f = 0` | `PROVED` | Via `wCov_zero_of_eq_on_support` |
+| `selection_bias_zero_of_habitat_independent` | In any finite habitat mixture with `∑ q = 1` and `wMean s q ret ≠ 0`, if `prob h f` is constant on the support of `q`, `selectionBias s q ret prob f = 0` | `PROVED` | Via `wCov_zero_of_eq_on_support` |
 | `subset_conditioning_bias_eq` | For any marginal subset `M ⊆ s` with `0 < W_M < 1`, `P(f \| M) - P(f) = (1 - W_M) * (P(f \| M) - P(f \| s \ M))` | `PROVED` | Exact finite-mixture conditioning identity |
 | `subset_conditioning_bias_zero_iff` | Under `0 < W_M < 1`, `P(f \| M) - P(f) = 0` iff `P(f \| M) = P(f \| s \ M)` | `PROVED` | Exact vanishing condition |
 | `twoStratum_selection_bias_eq` | With prior marginal share `qM` and retention rates `sM, sR` (`qM * sM + (1 - qM) * sR ≠ 0`), `sampled - uncond = (qM * (1 - qM) * (sM - sR) / (qM * sM + (1 - qM) * sR)) * (pM f - pR f)` | `PROVED` | Exact disproportionate-sampling bias |
@@ -176,10 +175,10 @@ Egalitarian Behavior*, Harvard University Press, doi `10.4159/9780674028449`), b
 | `coexistence_of_params` | Whenever `2 ≤ kmin E e ≤ n` and `c ≤ g` (`E ≥ 0`, `e, c, G, P > 0`), egalitarian `(false, kmin)` and hierarchical `(true, 0)` equilibria coexist for the exact same parameters | `PROVED` | Combines `egalitarian_eq_iff` and `hierarchical_eq_zero_of_kmin_ge_two` |
 | `coexistence_witness` | For `coexistenceParams` (`E = 2, e = 1, n = 5, c = 1, g = 3`, `G = 2, P = 4`), `kmin = 3` and both `(false, 3)` and `(true, 0)` are sequential equilibria | `ILLUSTRATION` | Concrete instantiation of `coexistence_of_params` |
 | `coexistence_iff_of_strict_gain` | When `c < g` (`E ≥ 0`, `e, c, G, P > 0`), egalitarian and hierarchical equilibria coexist iff `2 ≤ kmin E e ≤ n` | `PROVED` | Exact necessary and sufficient coexistence condition |
-| `hierarchy_only_when_sanction_costly` | When `g < c`, no egalitarian equilibrium exists while `(true, 0)` remains a hierarchical equilibrium | `PROVED` | Breakdown of maintained egalitarianism under high sanctioning cost |
+| `hierarchy_only_when_sanction_costly` | With `E ≥ 0` and `e, c, G, P > 0`, when `g < c`, no egalitarian equilibrium exists while `(true, 0)` remains a hierarchical equilibrium | `PROVED` | Breakdown of maintained egalitarianism under high sanctioning cost |
 | `coexisting_equilibria_split_display_flatness` | In the coexistence region, for the same underlying display profile `d` (`∀ i, cap ≤ d i`, not already constant), measured displays are flat under the egalitarian equilibrium and non-flat under the coexisting hierarchical equilibrium | `PROVED` | Uses `Anthro.States.FlatPower.displays_flat_iff_responds` |
-| `hierarchical_extraction_bounded_by_exit` | Even in the hierarchical equilibrium `(true, 0)`, non-leaders' exit options `outside` cap the leader role's take at `attainableExtraction leader S outside` | `PROVED` | Uses `Unification.Engine.GameChoice.exit_caps_leader_take` |
-| Egalitarianism in historical forager societies was actively sustained by levelling norms rather than being a baseline state prior to institutional evolution | Comparative anthropological claim | `THESIS` | Boehm (1999); Singh & Glowacki (2022) |
+| `hierarchical_extraction_bounded_by_exit` | With `E ≥ 0`, `e > 0`, `c ≥ 0`, `G > 0`, `2 ≤ kmin E e`, `∑ i, payoff i ≤ S`, and `∀ i ≠ leader, outside i ≤ payoff i`, `(true, 0)` is a hierarchical equilibrium and the leader role's take is capped at `attainableExtraction leader S outside` | `PROVED` | Uses `Unification.Engine.GameChoice.exit_caps_leader_take` |
+| Egalitarianism in historical forager societies was actively sustained by levelling norms (Boehm) rather than being a universal ancestral baseline (Singh & Glowacki) | Comparative anthropological claim | `THESIS` | Boehm (1999) (levelling norms); Singh & Glowacki (2022) (non-universality) |
 
 ---
 
@@ -210,9 +209,8 @@ ontology in four concrete ways:
    atomic natural unit of human sociality misses both the individual-agency level and nested
    multilevel organisation (`Unification.Anthro.Nested`, `Anthro.SocialStructure.FissionFusion`).
    Persons are the actors; group size is an outcome of ecological pulses, time budgets, storage,
-   and coordination constraints (cf. the `multilevel`-branch result that optimum group size rises
-   with seasonality only when `P·m ≤ h·c₀`). Reifying "the band" as a uniform ancestral actor
-   violates person-level ontology.
+   and coordination constraints (the group-size seasonality threshold is not in this revision).
+   Reifying "the band" as a uniform ancestral actor violates person-level ontology.
 4. **A biased ethnographic slice projected onto the whole.** Extrapolating from recent foragers —
    who survived predominantly in habitats unfavourable to agriculture — to all Late Pleistocene
    populations commits a non-random selection error whose exact magnitude is
@@ -235,14 +233,14 @@ formalisation confirms:
    `mobileBand_strictlyOptimal_iff`).
 2. **Reverse-dominance egalitarianism is a real, self-enforcing equilibrium.** When a coalition
    of `kmin ≤ n` subordinates can suppress an aspiring dominant at joining cost `c ≤ g`,
-   deterring dominance is a genuine sequential equilibrium (`EgalitarianEquilibrium.egalitarian_eq_iff`,
-   `Anthro.Power.ReverseDominance.egalitarian_iff`) — not merely an ethnographic artefact.
+   deterring dominance is a genuine sequential equilibrium (`EgalitarianEquilibrium.egalitarian_eq_iff`)
+   — not merely an ethnographic artefact.
 3. **Mobility and exit options genuinely constrain extraction.** Even without a suppressing
    coalition, high non-leader outside options cap what any aspiring leader can extract
    (`Unification.Engine.GameChoice.exit_caps_leader_take`,
-   `EgalitarianEquilibrium.hierarchical_extraction_bounded_by_exit`). Conversely, sedentism and
-   storage-based enclosure raise attainable extraction precisely by lowering exit options
-   (`EcologicalForms.sedentary_enclosure_raises_extraction`).
+   `EgalitarianEquilibrium.hierarchical_extraction_bounded_by_exit`), and lowering non-leaders'
+   exit outside options raises attainable extraction by `lostOutsideValue`
+   (`EcologicalForms.enclosure_raises_extraction`).
 
 The error of the nomadic-egalitarian model is therefore scope overgeneralisation — elevating one
 ecologically contingent equilibrium and one biased ethnographic slice into a universal template

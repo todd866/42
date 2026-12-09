@@ -31,20 +31,21 @@ suppressing coalition of size `k ≤ n`).
   maintained minimal winning coalition `k = kmin` (never `k = 0`).
 * `hierarchical_eq_zero_of_kmin_ge_two` (`PROVED`): whenever `kmin ≥ 2`, the unopposed
   hierarchical profile `(tryDom = true, k = 0)` is also a sequential equilibrium.
-* `coexistence_of_params` & `coexistence_witness` (`PROVED`): egalitarianism and hierarchy
-  coexist as sequential equilibria for the exact same person-level game parameters whenever
-  `2 ≤ kmin ≤ n` and `c ≤ g`.
+* `coexistence_of_params` (`PROVED`) & `coexistence_witness` (`ILLUSTRATION`): egalitarianism and
+  hierarchy coexist as sequential equilibria for the exact same person-level game parameters
+  whenever `2 ≤ kmin ≤ n` and `c ≤ g` (illustrated by `coexistenceParams` with `kmin = 3`).
 * `coexistence_iff_of_strict_gain` (`PROVED`): when preventing domination strictly beats joining
   cost (`c < g`), egalitarian and hierarchical equilibria coexist iff `2 ≤ kmin ≤ n`.
-* `hierarchy_only_when_sanction_costly` (`PROVED`): when `g < c` (sanctioning costs exceed the
-  loss from being dominated), no egalitarian equilibrium exists while `(true, 0)` remains a
-  hierarchical equilibrium.
+* `hierarchy_only_when_sanction_costly` (`PROVED`): with `E ≥ 0` and `e, c, G, P > 0`, when
+  `g < c` (sanctioning costs exceed the loss from being dominated), no egalitarian equilibrium
+  exists while `(true, 0)` remains a hierarchical equilibrium.
 * `coexisting_equilibria_split_display_flatness` (`PROVED`, via `Anthro.States.FlatPower`): for
   the same parameters and display profile `d`, measured displays read as flat in the egalitarian
   equilibrium and non-flat in the coexisting hierarchical equilibrium.
 * `hierarchical_extraction_bounded_by_exit` (`PROVED`, via `Unification.Engine.GameChoice`):
-  even in the hierarchical equilibrium, exit options bound the leader's realized take by
-  `attainableExtraction leader S outside`.
+  with `E ≥ 0`, `e > 0`, `c ≥ 0`, `G > 0`, `2 ≤ kmin E e`, `∑ i, payoff i ≤ S`, and
+  `∀ i ≠ leader, outside i ≤ payoff i`, `(true, 0)` is a hierarchical equilibrium and the leader's
+  realized take is bounded above by `attainableExtraction leader S outside`.
 -/
 
 namespace Anthro.Pleistocene.EgalitarianEquilibrium
@@ -150,9 +151,9 @@ def coexistenceParams : Params where
   c := 1
   g := 3
 
-/-- **PROVED (Explicit coexistence witness).** For `coexistenceParams` with `G = 2, P = 4`, the
-minimal coalition size is `kmin = 3`, and both the egalitarian equilibrium `(false, 3)` and the
-hierarchical equilibrium `(true, 0)` coexist. -/
+/-- **ILLUSTRATION (Explicit coexistence witness).** For `coexistenceParams` with `G = 2, P = 4`,
+the minimal coalition size is `kmin = 3`, and both the egalitarian equilibrium `(false, 3)` and
+the hierarchical equilibrium `(true, 0)` coexist. -/
 theorem coexistence_witness :
     kmin coexistenceParams.E coexistenceParams.e = 3 ∧
     IsEgalitarianEq coexistenceParams 2 4 3 ∧
@@ -204,9 +205,9 @@ theorem coexistence_iff_of_strict_gain (p : Params) {G P : ℝ}
     exact ⟨⟨kmin p.E p.e, hco.1⟩, ⟨0, hco.2⟩⟩
 
 /-- **PROVED (Egalitarianism disappears when sanctioning is too costly).**
-When `p.g < p.c` (each subordinate's cost of joining exceeds their loss from domination), no
-egalitarian equilibrium exists, whereas the unopposed hierarchical equilibrium `(true, 0)` still
-exists (regardless of `kmin` or `n`). -/
+With `E ≥ 0` and `e, c, G, P > 0`, when `p.g < p.c` (each subordinate's cost of joining exceeds
+their loss from domination), no egalitarian equilibrium exists, whereas the unopposed hierarchical
+equilibrium `(true, 0)` still exists (regardless of `kmin` or `n`). -/
 theorem hierarchy_only_when_sanction_costly (p : Params) {G P : ℝ}
     (hE : 0 ≤ p.E) (he : 0 < p.e) (hc : 0 < p.c) (hgc : p.g < p.c)
     (hG : 0 < G) (hP : 0 < P) :
@@ -251,10 +252,10 @@ theorem coexisting_equilibria_split_display_flatness {ι : Type*}
   · intro hflat
     exact hnw0 ((displays_flat_iff_responds hcap hvar).mp hflat)
 
-/-- **PROVED (Spine bridge to `Unification.Engine.GameChoice`).** Even when subordinates sit in
-the hierarchical equilibrium `(true, 0)`, if non-leaders retain outside options `outside : ι → ℝ`
-and participate voluntarily (`∀ i ≠ leader, outside i ≤ payoff i`) within total surplus `S`, the
-leader's realized take is bounded above by `attainableExtraction leader S outside`. -/
+/-- **PROVED (Spine bridge to `Unification.Engine.GameChoice`).** With `E ≥ 0`, `e > 0`, `c ≥ 0`,
+`G > 0`, `2 ≤ kmin E e`, budget constraint `∑ i, payoff i ≤ S`, and voluntary participation
+`∀ i ≠ leader, outside i ≤ payoff i`, `(true, 0)` is a hierarchical equilibrium and the leader's
+realized take is bounded above by `attainableExtraction leader S outside`. -/
 theorem hierarchical_extraction_bounded_by_exit {ι : Type*} [Fintype ι] [DecidableEq ι]
     (p : Params) {G P S : ℝ} (leader : ι) (payoff outside : ι → ℝ)
     (hE : 0 ≤ p.E) (he : 0 < p.e) (hc : 0 ≤ p.c) (hG : 0 < G)

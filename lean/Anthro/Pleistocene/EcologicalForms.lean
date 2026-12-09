@@ -39,9 +39,9 @@ options `outside : ι → ℝ` for persons `i : ι`.
   all valid ecological environments.
 * `seasonal_pulse_beats_mobile_iff_gameChoice_switching` (`PROVED`): bridges the seasonal-pulse
   condition to `Unification.Engine.GameChoice.SeasonalGameFamily.switching_dominates_with_cost_iff`.
-* `sedentary_enclosure_raises_extraction` (`PROVED`): bridges sedentism/storage-induced exit
-  reduction to `Unification.Engine.GameChoice.enclosure_raises_extraction_exact` and
-  `enclosure_strictly_raises_extraction`.
+* `enclosure_raises_extraction` (`BRIDGE`): pairs
+  `Unification.Engine.GameChoice.enclosure_raises_extraction_exact` and
+  `enclosure_strictly_raises_extraction` for lowered individual outside options.
 -/
 
 namespace Anthro.Pleistocene.EcologicalForms
@@ -108,7 +108,7 @@ def StoragePays (e : EcoParams) : Prop :=
   e.sedentaryCost < e.storageFactor * (e.density * e.predictability)
 
 /-- Per-person net return under each of the three social forms in environment `e`.
-DEFINITION / NAMED PREMISE (our stylised payoff model). -/
+DEFINITION (our stylised payoff model). -/
 def personPayoff (e : EcoParams) : SocialForm → ℝ
   | .mobileBand => e.mobileReturn
   | .seasonalAggregation => e.mobileReturn + (e.predictability * e.seasonalPulse - e.aggCost)
@@ -353,12 +353,11 @@ theorem seasonal_pulse_beats_mobile_iff_gameChoice_switching {ι : Type*}
   simp only [ecoSeasonalGame, personPayoff, sub_zero]
   constructor <;> intro h <;> linarith
 
-/-- **PROVED (Spine bridge to `Unification.Engine.GameChoice`: sedentism, exit options, and
-attainable inequality).** When sedentism and dependence on stored resources lower non-leaders'
-exit outside options from `outside` to `outside'` (`outside' i ≤ outside i` for all `i ≠ leader`,
-strictly for at least one non-leader `i₀`), the leader role's attainable extraction strictly rises
-by exactly `lostOutsideValue leader outside outside'`. -/
-theorem sedentary_enclosure_raises_extraction {ι : Type*} [Fintype ι] [DecidableEq ι]
+/-- **BRIDGE (to `Unification.Engine.GameChoice`).** When non-leaders' exit outside options fall
+from `outside` to `outside'` (`outside' i ≤ outside i` for all `i ≠ leader`, strictly for at least
+one non-leader `i₀`), the leader role's attainable extraction strictly rises by exactly
+`lostOutsideValue leader outside outside'`. -/
+theorem enclosure_raises_extraction {ι : Type*} [Fintype ι] [DecidableEq ι]
     (leader : ι) (S : ℝ) (outside outside' : ι → ℝ)
     (hle : ∀ i, i ≠ leader → outside' i ≤ outside i)
     (hlt : ∃ i₀, i₀ ≠ leader ∧ outside' i₀ < outside i₀) :
