@@ -6,6 +6,7 @@ Released under MIT license as described in the file LICENSE.
 import Anthro.Badge
 import Anthro.Family
 import Anthro.Decisions
+import Anthro.Foraging
 import Anthro.LifeHistory
 import Anthro.Commons
 import Anthro.PoliticalEconomy.AuthorityGradient
