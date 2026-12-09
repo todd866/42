@@ -17,10 +17,8 @@ where `forcedLoad` is the overflow forced by `Unification.Saturation`. Below cap
 one more coordinator raises that payoff one-for-one. At and above capacity the
 marginal payoff is zero, and the payoff is not differentiable at `C`.
 
-The hardening game's tipping fraction is that capacity. A person hardens exactly when
-the fraction of others who harden has reached saturation. Under the hypothesis that
-the tipping cut and the saturation cut agree on every participation level, the tipping
-fraction equals the capacity.
+Under the hypothesis that the tipping cut and the saturation cut agree on every
+participation level, the tipping fraction equals the capacity.
 
 ## Spine
 
@@ -28,8 +26,8 @@ fraction equals the capacity.
   `forcedLoad_eq_sub_of_ge`, `forcedLoad_slope_above`, `forcedLoad_hasDerivAt_lt`,
   `forcedLoad_hasDerivAt_gt`, and `forcedLoad_not_differentiableAt` by name.
 * Uses `Signalling.Games.Coordination` (`u`, `pureNE_iff`) for the matched payoff.
-  A matched profile stays a pure equilibrium when the diagonal payoff is this
-  saturated payoff and is positive.
+  Saturation is used only to obtain a positive diagonal; any positive diagonal
+  is a pure equilibrium on the matched profile.
 * Uses `FortyTwo.Economics.Hardening.Complementarity.HardeningGame` (`tippingFraction`,
   `otherHardenFrac`, `personPayoff`, `specie_bestResponse_iff`). No second copy of
   the tipping fraction.
@@ -42,10 +40,6 @@ payoff and the best response in the game.
 
 ## References
 
-* M. Granovetter, *Threshold models of collective behavior*, American Journal of
-  Sociology 83 (1978), 1420–1443. [verify]
-* R. Cooper and A. John, *Coordinating coordination failures in Keynesian models*,
-  Quarterly Journal of Economics 103 (1988), 441–463 (strategic complementarity). [verify]
 * T. C. Schelling, *The Strategy of Conflict*, Harvard University Press (1960),
   for the pure coordination game reused from `Signalling.Games.Coordination`.
 -/
@@ -181,7 +175,7 @@ theorem marginalPayoff_kink {C N₁ N₂ : ℝ} (hlt : N₁ < N₂) :
     unfold marginalPayoff
     rw [marginal_zero_above h₁ h₂, zero_div]
 
-/-- PROVED. The capacity is a saturation point, and it is the only one. -/
+/-- PROVED. A saturation point equals the capacity. -/
 theorem saturationPoint_unique {C p : ℝ} (h : IsSaturationPoint C p) : p = C := by
   rcases h with ⟨hlo, hhi⟩
   by_contra hne
@@ -197,8 +191,7 @@ theorem saturationPoint_unique {C p : ℝ} (h : IsSaturationPoint C p) : p = C :
     have h0 := saturatedCoordPayoff_hasDerivAt_gt hmid_gt
     exact absurd (h1.unique h0) one_ne_zero
 
-/-- PROVED. The set of saturated participation levels is the ray at and above capacity,
-so its infimum, the saturation point, equals the capacity. -/
+/-- PROVED. The infimum of `{x | AtSaturation C x}` equals `C`. -/
 theorem saturationPoint_eq_capacity (C : ℝ) :
     sInf {x : ℝ | AtSaturation C x} = C := by
   have hset : {x : ℝ | AtSaturation C x} = Ici C := by
@@ -209,23 +202,22 @@ theorem saturationPoint_eq_capacity (C : ℝ) :
 
 /-! ### 3. Matched coordination -/
 
-/-- PROVED. On a matched profile whose diagonal payoff is the saturated coordination
-payoff, the payoff equals participation while participation is at or below capacity. -/
+/-- ILLUSTRATION. Unfolds `Coordination.u` (the diagonal entry `d i`) and applies
+`saturatedCoordPayoff_below`. -/
 theorem matchedPayoff_below {N : ℕ} {d : Fin N → ℝ} {C n : ℝ} {i : Fin N}
     (hd : d i = saturatedCoordPayoff C n) (hn : n ≤ C) :
     Unification.Signalling.GameTheory.Coordination.u d i i = n := by
   simp [Unification.Signalling.GameTheory.Coordination.u, hd, saturatedCoordPayoff_below hn]
 
-/-- PROVED. On a matched profile whose diagonal payoff is the saturated coordination
-payoff, the payoff equals capacity once participation is at or above capacity. -/
+/-- ILLUSTRATION. Unfolds `Coordination.u` (the diagonal entry `d i`) and applies
+`saturatedCoordPayoff_above`. -/
 theorem matchedPayoff_above {N : ℕ} {d : Fin N → ℝ} {C n : ℝ} {i : Fin N}
     (hd : d i = saturatedCoordPayoff C n) (hn : C ≤ n) :
     Unification.Signalling.GameTheory.Coordination.u d i i = C := by
   simp [Unification.Signalling.GameTheory.Coordination.u, hd, saturatedCoordPayoff_above hn]
 
-/-- PROVED (uses `Coordination.pureNE_iff`). If every diagonal payoff is the saturated
-coordination payoff of a positive level at or below capacity, every matched profile
-is a pure Nash equilibrium. -/
+/-- ILLUSTRATION. Saturation is used only to obtain a positive diagonal (`0 < d j`).
+`pureNE_iff` then gives the matched profile, as for any positive diagonal. -/
 theorem saturatedMatch_pureNE {N : ℕ} {d : Fin N → ℝ} {C : ℝ} {level : Fin N → ℝ}
     (hd : ∀ i, d i = saturatedCoordPayoff C (level i))
     (hpos : ∀ i, 0 < level i) (hbelow : ∀ i, level i ≤ C) (i : Fin N) :
@@ -236,19 +228,18 @@ theorem saturatedMatch_pureNE {N : ℕ} {d : Fin N → ℝ} {C : ℝ} {level : F
     exact hpos j
   exact (Unification.Signalling.GameTheory.Coordination.pureNE_iff hpay i i).mpr rfl
 
-/-! ### 4. The tipping fraction is the saturation point -/
+/-! ### 4. The kink at an arbitrary capacity -/
 
-/-- PROVED (uses `HardeningGame.specie_bestResponse_iff`). In the hardening game, specie
-is a weak best response for person `i` iff the fraction of other persons who harden
-has saturated the coordination payoff at capacity `G.tippingFraction`. -/
+/-- ILLUSTRATION. Renames `specie_bestResponse_iff` via `atSaturation_iff`. This does not
+identify `personPayoff` with `saturatedCoordPayoff`. -/
 theorem specie_iff_atSaturation (G : HardeningGame) (s : Fin G.n → Action) (i : Fin G.n) :
     G.personPayoff (Function.update s i .credit) i ≤
       G.personPayoff (Function.update s i .specie) i ↔
       AtSaturation G.tippingFraction (G.otherHardenFrac s i) := by
   rw [G.specie_bestResponse_iff, atSaturation_iff]
 
-/-- PROVED. If a person tips at exactly the participation levels where the coordination
-payoff has reached capacity `C`, then the tipping fraction equals that capacity. -/
+/-- PROVED. If `G.tippingFraction ≤ x` agrees with `AtSaturation C x` for every real `x`,
+then the two reals are equal. -/
 theorem tipping_eq_saturation_of_threshold (G : HardeningGame) {C : ℝ}
     (h : ∀ x : ℝ, G.tippingFraction ≤ x ↔ AtSaturation C x) :
     G.tippingFraction = C := by
@@ -263,15 +254,14 @@ theorem threshold_holds_at_tippingFraction (G : HardeningGame) (x : ℝ) :
     G.tippingFraction ≤ x ↔ AtSaturation G.tippingFraction x :=
   atSaturation_iff.symm
 
-/-- PROVED. The saturation point of the coordination payoff at capacity
-`G.tippingFraction` — the infimum of participation levels that have saturated —
-equals the hardening game's tipping fraction. -/
+/-- ILLUSTRATION. Instantiates `saturationPoint_eq_capacity` at the arbitrary capacity
+`G.tippingFraction`. This does not derive the tipping fraction. -/
 theorem tippingFraction_eq_saturationPoint (G : HardeningGame) :
     sInf {x : ℝ | AtSaturation G.tippingFraction x} = G.tippingFraction :=
   saturationPoint_eq_capacity G.tippingFraction
 
-/-- PROVED. The hardening game's tipping fraction is a saturation point of the
-coordination payoff, and the payoff is not differentiable there. -/
+/-- ILLUSTRATION. Instantiates the kink at the arbitrary capacity `G.tippingFraction`.
+The same kink holds for every real. This does not derive the tipping fraction. -/
 theorem tippingFraction_is_saturationPoint (G : HardeningGame) :
     IsSaturationPoint G.tippingFraction G.tippingFraction ∧
       ¬ DifferentiableAt ℝ (saturatedCoordPayoff G.tippingFraction) G.tippingFraction := by
