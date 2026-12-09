@@ -33,6 +33,7 @@ run_cmd do
     `Anthro.Decisions.TakeTheBest,
     `Anthro.Decisions.TwoResolutions,
     `Anthro.LifeHistory,
+    `Anthro.LifeHistory.DualInheritance,
     `Anthro.LifeHistory.EulerLotka,
     `Anthro.LifeHistory.Grandmother,
     `Anthro.LifeHistory.Hamilton,
