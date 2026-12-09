@@ -34,11 +34,12 @@ iff `v_C·x̄ + V ≥ v_C·X` and the exploitative type iff `v_E·X ≥ v_E·x̄
 
 ## 2. Order as a function of rank
 
-Guests of rank `k` (the payer is rank `0` here, guests `1, 2, …` below) have continuation values
-`V k`. NAMED PREMISE (deference): a guest further below the payer depends more on her favour, so
+Guests are indexed by `k : ℕ`, a larger `k` lying further below the payer (the payer is not an
+index); guest `k` has continuation value `V k`. NAMED PREMISE (deference): a guest further below the payer depends more on her favour, so
 `V` is monotone in rank. Then `xbarStar` is antitone in rank (`order_antitone_rank`), and
-strictly so if `V` is strictly monotone, in which case rank can be read off the orders
-(`rank_legible`). Compare `Anthro/Legibility/TaxCode.lean`, where a code makes some coordinates
+strictly so if `V` is strictly monotone, in which case distinct ranks have distinct thresholds
+(`rank_legible`). Reading rank off actual orders further needs `V k ∈ [0, v_E·X)` and considerate
+guests ordering `x̄*`; that reading is THESIS. Compare `Anthro/Legibility/TaxCode.lean`, where a code makes some coordinates
 visible: here the menu makes the hierarchy visible.
 
 ## 3. The excluded party
@@ -57,7 +58,7 @@ need-based code rewarding giving to the poorest) at `-b·ν·m` (`a, b > 0`). Wi
 
 * `complaint_scores`: the changes are exactly `+a·m` under A and `-b·ν·m` under B.
 * `complaint_net_negative_iff`: the weighted net effect is negative iff `w_B·b·ν > w_A·a`, i.e.
-  (for `w_A > 0`, `ν > 0`) iff `w_B/w_A > a/(b·ν)`.
+  (for `w_A > 0`, `b·ν > 0`) iff `w_B/w_A > a/(b·ν)` (`complaint_net_negative_iff_ratio`).
 
 The generic reading, that one act can be scored by colliding codes, is THESIS.
 -/
@@ -75,7 +76,8 @@ do not. -/
 def SeparatesAt (vC vE V X xbar : ℝ) : Prop :=
   vC * X ≤ vC * xbar + V ∧ vE * xbar + V ≤ vE * X
 
-/-- **Separation in the costly-signal form**, via `CostlyRitual.separation_iff`. -/
+/-- DEFINITION (rearranged). **Separation in the costly-signal form**, via
+`CostlyRitual.separation_iff`. -/
 theorem separates_iff (vC vE V X xbar : ℝ) :
     SeparatesAt vC vE V X xbar ↔ vC * (X - xbar) ≤ V ∧ V ≤ vE * (X - xbar) := by
   rw [← CostlyRitual.separation_iff, CostlyRitual.Separates, SeparatesAt]
@@ -198,8 +200,8 @@ theorem order_antitone_rank {vE X : ℝ} (hE : 0 < vE) {V : ℕ → ℝ} (hV : M
   have := div_le_div_of_nonneg_right (hV hkl) hE.le
   linarith
 
-/-- The threshold stays on the menu while `0 ≤ V ≤ v_E·X`; beyond that the guest pools at the
-cheapest item and the order no longer reveals rank. -/
+/-- The threshold stays on the menu: `0 ≤ x̄* ≤ X` when `v_E > 0` and `0 ≤ V ≤ v_E·X`. Pooling at
+the cheapest item is `pooling_at_cheapest_iff` (`V ≥ v_E·X`). -/
 theorem xbarStar_on_menu {vE V X : ℝ} (hE : 0 < vE) (hV : 0 ≤ V) (hVX : V ≤ vE * X) :
     0 ≤ xbarStar vE V X ∧ xbarStar vE V X ≤ X := by
   unfold xbarStar
@@ -207,7 +209,7 @@ theorem xbarStar_on_menu {vE V X : ℝ} (hE : 0 < vE) (hV : 0 ≤ V) (hVX : V �
   rw [sub_nonneg, div_le_iff₀ hE]; linarith
 
 /-- **The menu makes rank legible**: with `V` strictly monotone, distinct ranks give distinct
-orders. -/
+thresholds `x̄*(V k)`. -/
 theorem rank_legible {vE X : ℝ} (hE : 0 < vE) {V : ℕ → ℝ} (hV : StrictMono V) :
     Function.Injective fun k => xbarStar vE (V k) X := by
   intro k l h

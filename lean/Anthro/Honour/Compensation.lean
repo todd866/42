@@ -24,7 +24,8 @@ is `R = v - c_V·ℓ`, and the offender's kin's expected feud cost is `F = c_O·
   offender's kin iff `R ≤ t ≤ F`.
 * `window_nonempty_iff`: some tariff settles iff `v ≤ (c_V + c_O)·ℓ`: the total expected feud
   cost to both sides is at least the value of retaliation.
-* `window_nonempty_iff_rho`: the same with `ℓ = 1/(1-ρ)`; `window_grows`: a larger answering
+* `window_nonempty_iff_rho`: the same with `ℓ = 1/(1-ρ)`, `ρ < 1` (on the probability reading
+  also `0 ≤ ρ`); `window_grows`: a larger answering
   probability `ρ` can only open the window.
 * `common_tariff_iff`: one tariff settles every dispute in a finite nonempty set iff every
   dispute's `R` is at most every dispute's `F`; `max_tariff_settles`: then `max R` works.

@@ -85,7 +85,7 @@ expected feud cost `F = c_O·ℓ`.
 | Payoffs: the victim's kin get `t` by accepting, `R` by retaliating; the offender's kin get `-t` by paying, `-F` by refusing; settlement at `t` is an equilibrium if neither side gains by deviating | `victimPayoff`, `offenderPayoff`, `Settles` | DEFINITION |
 | Settlement is an equilibrium iff `R ≤ t ≤ F` | `settles_iff` | DEFINITION (unfolding of the payoffs) |
 | **The window is nonempty iff `v ≤ (c_V + c_O)·ℓ`**: total expected feud cost covers the value of retaliation | `window_nonempty_iff` | PROVED |
-| With `ℓ = 1/(1-ρ)`: nonempty iff `v(1-ρ) ≤ c_V + c_O` | `window_nonempty_iff_rho` | PROVED |
+| With `ℓ = 1/(1-ρ)` and `ρ < 1` (on the probability reading also `0 ≤ ρ`): nonempty iff `v(1-ρ) ≤ c_V + c_O` | `window_nonempty_iff_rho` | PROVED |
 | A feud more likely to be answered can only open the window (`v ≥ 0`) | `window_grows` | PROVED |
 | **One tariff for many disputes**: a single payment settles every dispute in a finite set iff every `R i ≤ F j` | `common_tariff_iff` | PROVED |
 | ... and then the largest `R` is such a tariff | `max_tariff_settles` | PROVED |
@@ -119,7 +119,7 @@ orders `X`.
 | The host treats a guest as considerate iff the order is at most `x̄`; guests value spending and later favour linearly | `payoff` | NAMED PREMISE |
 | Guest payoff `v·x + (V if x ≤ x̄)`; equilibrium: `x̄` is the considerate guest's best order on `[0, X]` and `X` the exploitative guest's | `payoff`, `Equilibrium` | DEFINITION |
 | **The separation inequalities are exactly the equilibrium conditions** (`0 ≤ x̄ < X`) | `equilibrium_iff` | PROVED |
-| **Separation in the costly-signal form** `v_C(X - x̄) ≤ V ≤ v_E(X - x̄)`, via `CostlyRitual.separation_iff` | `separates_iff` | BRIDGE (`separation_iff` in `Anthro/Ritual/CostlyRitual.lean`) |
+| Separation in the costly-signal form `v_C(X - x̄) ≤ V ≤ v_E(X - x̄)`, via `CostlyRitual.separation_iff` | `separates_iff` | DEFINITION (rearranged, through `separation_iff` in `Anthro/Ritual/CostlyRitual.lean`) |
 | **The separating thresholds**: `X - V/v_C ≤ x̄ ≤ X - V/v_E` | `separates_iff_threshold` | PROVED |
 | Most generous separating threshold `x̄* = X - V/v_E` | `xbarStar` | DEFINITION |
 | **Existence**: some `x̄ ∈ [0, X)` separates (the two types order differently) iff `0 < V ≤ v_E X` and `v_C ≤ v_E` (single crossing) | `separating_exists_iff` | PROVED |
@@ -127,20 +127,21 @@ orders `X`.
 | **"Order the cheapest" is the limit case**: `x̄* = 0` iff `V = v_E X` | `cheapest_norm_iff` | PROVED |
 | Pooling at the cheapest item: ordering `0` is a best order for both types | `PoolsAtCheapest` | DEFINITION |
 | **When the norm arises**: both types pool at the cheapest item iff `V ≥ v_E X` (`0 < v_C ≤ v_E`, `X, V ≥ 0`); this meets the separating range at `V = v_E X` | `pooling_at_cheapest_iff` | PROVED |
-| Rank convention: guests are indexed by `k : ℕ`, a larger `k` lying further below the payer (the payer, rank 1 in the brief, is outside the index). Deference: a guest further below the payer depends more on her favour, so `V` is monotone in `k` | `order_antitone_rank` | NAMED PREMISE |
+| Rank convention: guests are indexed by `k : ℕ`, a larger `k` lying further below the payer; the payer is not an index. Deference: a guest further below the payer depends more on her favour, so `V` is monotone in `k` | `order_antitone_rank` | NAMED PREMISE |
 | **Lower rank, lower order**: `x̄*` is antitone in rank | `order_antitone_rank` | CONDITIONAL (on deference) |
-| `x̄*` stays on the menu while `0 ≤ V ≤ v_E X`; beyond that guests pool at the cheapest item | `xbarStar_on_menu` | PROVED |
-| **The menu makes rank legible**: with `V` strictly monotone, distinct ranks have distinct thresholds, so considerate guests' orders reveal rank (exploitative guests all order `X`; compare `Anthro/Legibility/TaxCode.lean`, link in prose) | `rank_legible` | CONDITIONAL (on deference) |
+| `x̄*` stays on the menu: `0 ≤ x̄* ≤ X` when `v_E > 0` and `0 ≤ V ≤ v_E X` (pooling at the cheapest item is `pooling_at_cheapest_iff`, for `V ≥ v_E X`) | `xbarStar_on_menu` | PROVED |
+| **The menu makes rank legible**: with `V` strictly monotone (`v_E > 0`), distinct ranks have distinct thresholds `x̄*(V k)` | `rank_legible` | CONDITIONAL (on deference) |
+| Reading: considerate guests' orders reveal rank. This needs, beyond `rank_legible`, `V k ∈ [0, v_E X)` and considerate guests ordering `x̄*`; compare `Anthro/Legibility/TaxCode.lean`, link in prose | none | THESIS |
 | **No stake, no restraint**: with `V = 0` the only separating threshold in `[0, X]` is `X` | `no_stake_no_restraint` | PROVED |
 | **With no stake, ordering `X` is optimal whatever the type and whatever threshold the host uses** | `no_stake_best_order` | PROVED |
 | Scoring is linear: audience A adds `a` per unit complained about, audience B subtracts `b·ν` per unit | `scoreA`, `scoreB` | NAMED PREMISE |
 | Scores of a public complaint about `m` spent by a guest of need `ν`: `+a m` under the restraint code, `-b ν m` under the need code | `scoreA`, `scoreB` | DEFINITION |
 | The score changes are positive under A and negative under B (`a, b, ν, m > 0`) | `complaint_scores` | DEFINITION (signs of the scores) |
-| **Net effect negative iff `w_B b ν > w_A a`**; equivalently `w_B/w_A > a/(bν)` | `complaint_net_negative_iff`, `complaint_net_negative_iff_ratio` | PROVED |
+| **Net effect negative iff `w_B b ν > w_A a`** (`m > 0`); for `w_A > 0` and `b·ν > 0`, equivalently `w_B/w_A > a/(bν)` | `complaint_net_negative_iff`, `complaint_net_negative_iff_ratio` | PROVED |
 | Reading: one act can be scored by colliding codes, so the same complaint raises a person's standing with one audience and lowers it with another | none | THESIS |
 
 ---
 
 ## Label counts
 
-PROVED 25 · PROVED-WEAKER 1 · BRIDGE 5 · CONDITIONAL 2 · NAMED PREMISE 5 · DEFINITION 14 · ILLUSTRATION 1 · THESIS 4 (rows, not declarations).
+PROVED 25 · PROVED-WEAKER 1 · BRIDGE 4 · CONDITIONAL 2 · NAMED PREMISE 5 · DEFINITION 15 · ILLUSTRATION 1 · THESIS 5 (rows, not declarations).
