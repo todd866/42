@@ -61,6 +61,7 @@ run_cmd do
     `Signalling.Games.ImperfectMonitoring,
     `Signalling.Games.RubinsteinSPE,
     `Signalling.Games.WarOfAttrition,
+    `Signalling.Games.OutsideOption,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
