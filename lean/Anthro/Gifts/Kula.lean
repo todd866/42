@@ -25,7 +25,7 @@ each kind.
   `f i`), starting from one each, nobody gains or loses valuables after a step iff `f` is a
   bijection. The cycle is such a bijection that also reaches everyone
   (`necklace_reaches_all`). That every bijection reaching everyone is a single `n`-cycle, and
-  hence a relabelling of the ring, is not proved here (see the docs).
+  hence a relabelling of the ring, is `Anthro/Cities/KulaCycle.lean` (`ring_relabelling`).
 * `two_way_on_each_edge`: along each edge `{i, i+1}` necklaces go one way and armshells the
   other: obligations run both ways. `partners_card`: for `n ≥ 3` each partner has exactly two
   partners.

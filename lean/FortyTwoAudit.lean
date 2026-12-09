@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import FortyTwo
+import Throughline
 import Lean
 
 /-!
@@ -20,10 +21,18 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let exportedModules : Array Name := #[
+    `Anthro.Assemblies,
+    `Anthro.Cities,
+    `Throughline,
     `Anthro.Gifts,
     `FortyTwo.Law,
     `Anthro.Honour,
     `Anthro.Ritual,
+    `Throughline.Contest,
+    `Throughline.Hamilton,
+    `Throughline.Luck,
+    `Throughline.Segmentary,
+    `Throughline.Threshold,
     `Anthro.Legibility,
     `Anthro.Property,
     `FortyTwo.Economics,
@@ -129,6 +138,14 @@ run_cmd do
     `Anthro.Gifts.Potlatch,
     `Anthro.Gifts.Kula,
     `Anthro.Gifts.Reciprocity,
+    `Anthro.Cities.Zipf,
+    `Anthro.Cities.Scaling,
+    `Anthro.Cities.Schelling,
+    `Anthro.Cities.KulaCycle,
+    `Anthro.Assemblies.Council,
+    `Anthro.Assemblies.MedianVoter,
+    `Anthro.Assemblies.Sortition,
+    `Anthro.Assemblies.Insurance,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
