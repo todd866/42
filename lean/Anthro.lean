@@ -17,6 +17,7 @@ import Anthro.Family
 import Anthro.Decisions
 import Anthro.Foraging
 import Anthro.LifeHistory
+import Anthro.Cities
 import Anthro.Commons
 import Anthro.Gifts
 import Anthro.Honour
