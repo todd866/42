@@ -18,6 +18,9 @@ import Signalling.Games.NetworkReciprocity
 import Signalling.Games.GroupSelection
 import Signalling.Games.PublicGoods
 import Signalling.Games.IndirectReciprocity
+import Signalling.Games.RandomGames
+import Signalling.Games.Commitment
+import Signalling.Games.PricedRecord
 
 /-!
 # Game theory of signalling and stability
