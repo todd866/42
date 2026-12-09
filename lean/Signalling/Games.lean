@@ -40,6 +40,7 @@ import Signalling.Games.ToughPartners
 import Signalling.Games.OneShot
 import Signalling.Games.StackelbergReply
 import Signalling.Games.KrepsWilsonEq
+import Signalling.Games.ImperfectMonitoring
 
 /-!
 # Game theory of signalling and stability
