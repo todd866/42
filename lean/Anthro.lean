@@ -7,12 +7,15 @@ import Anthro.Badge
 import Anthro.Behaviour
 import Anthro.Codes
 import Anthro.Culture
+import Anthro.Epidemics
+import Anthro.Mating
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Decisions
 import Anthro.Foraging
 import Anthro.LifeHistory
 import Anthro.Commons
+import Anthro.Honour
 import Anthro.Legibility
 import Anthro.PoliticalEconomy.AuthorityGradient
 import Anthro.PoliticalEconomy.ChannelSaturation
@@ -35,6 +38,7 @@ import Anthro.Religion
 import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
 import Anthro.Religion.UndefinedGood
+import Anthro.Ritual
 import Anthro.SocialStructure
 import Anthro.States
 import Anthro.Swarm.CertifiedCompression
