@@ -30,10 +30,11 @@ every profile `x` in the support and every own alternative `a'`,
   `(1 - δ) uᵢ(a', x₋ᵢ) + δ P ≤ (1 - δ) uᵢ(x) + δ vᵢ`.
 
 * `folk` (PROVED-WEAKER, Friedman 1971): if both `vᵢ > P`, the conditions hold for every
-  `δ ∈ [(T - S)/(T - S + m), 1)`, where `m = min(v₁ - P, v₂ - P)`. Every feasible payoff pair
-  strictly above the stage Nash payoff is sustained for patient enough players.
+  `δ ∈ [(T - S)/(T - S + m), 1)`, for any `m > 0` below both `vᵢ - P`. `folk_exists`: every
+  feasible payoff pair strictly above the stage Nash payoff is sustained for all `δ` in some
+  interval `[δ₀, 1)`, with `δ₀ = (T - S)/(T - S + min(v₁ - P, v₂ - P))`.
 * `oneShot_ir`: conversely the conditions force `vᵢ ≥ P` (for `δ > 0`).
-* `grim_threshold` (BRIDGE): for the pure cooperative path, the conditions hold iff
+* `grim_threshold` (PROVED-WEAKER, one-shot conditions only): for the pure cooperative path, the conditions hold iff
   `δ ≥ (T - R)/(T - P)`, the grim-trigger threshold (proved on the full game tree, for all
   history-dependent strategies, in `GrimTrigger.grim_isSPE_iff`).
 * `minmax_eq_P` (PROVED): in the prisoner's dilemma each player's minmax payoff equals the Nash
@@ -113,6 +114,21 @@ theorem folk (hSP : S < P) (hPR : P < R) (hRT : R < T) {p : Bool × Bool → ℝ
     nlinarith
   nlinarith
 
+/-- PROVED-WEAKER (Friedman 1971; one-shot conditions only). Every feasible payoff pair strictly
+above `P` satisfies the one-shot conditions for all `δ ∈ [δ₀, 1)`, for some `δ₀ < 1`. -/
+theorem folk_exists (hSP : S < P) (hPR : P < R) (hRT : R < T) {p : Bool × Bool → ℝ}
+    (hv : ∀ i, P < v T R P S p i) :
+    ∃ δ₀ < 1, ∀ δ, δ₀ ≤ δ → δ < 1 → OneShotOK T R P S δ p := by
+  set m := min (v T R P S p false - P) (v T R P S p true - P)
+  have hm : 0 < m := lt_min (by linarith [hv false]) (by linarith [hv true])
+  have hmi : ∀ i, m ≤ v T R P S p i - P := by
+    intro i; cases i
+    · exact min_le_left _ _
+    · exact min_le_right _ _
+  have hden : 0 < T - S + m := by linarith
+  refine ⟨(T - S) / (T - S + m), ?_, fun δ hδ hδ1 => folk hSP hPR hRT hm hmi hδ hδ1⟩
+  rw [div_lt_one hden]; linarith
+
 /-- PROVED. Auxiliary step: defecting never lowers one's stage payoff. -/
 theorem defect_dominant (hSP : S < P) (hRT : R < T) (i : Bool) (x : Bool × Bool) :
     pay T R P S i x ≤ pay T R P S i (dev i x false) := by
@@ -138,8 +154,9 @@ theorem oneShot_ir (hSP : S < P) (hRT : R < T) {p : Bool × Bool → ℝ} (hp : 
 /-- DEFINITION. Mutual cooperation for sure. -/
 def coop (x : Bool × Bool) : ℝ := if x = (true, true) then 1 else 0
 
-/-- BRIDGE (Friedman 1971; the grim-trigger threshold). For the cooperative path the one-shot
-conditions hold iff `δ ≥ (T - R)/(T - P)`. -/
+/-- PROVED-WEAKER (Friedman 1971; the grim-trigger threshold, one-shot conditions only). For the
+cooperative path the one-shot conditions hold iff `δ ≥ (T - R)/(T - P)`. The full game-tree
+version is `GrimTrigger.grim_isSPE_iff`. -/
 theorem grim_threshold (_hSP : S < P) (hPR : P < R) (hRT : R < T) {δ : ℝ} (hδ0 : 0 ≤ δ)
     (_hδ1 : δ < 1) : OneShotOK T R P S δ coop ↔ (T - R) / (T - P) ≤ δ := by
   have hv : ∀ i, v T R P S coop i = R := by

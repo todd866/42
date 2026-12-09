@@ -24,7 +24,7 @@ same for player 2.
 
 General results:
 
-* `isCE_convex` (BRIDGE, Aumann 1974): the correlated equilibria form a convex set; with
+* `isCE_convex` (PROVED; the fact is in Aumann 1974): the correlated equilibria form a convex set; with
   `isCE_iff_halfspaces` they are the distributions satisfying finitely many weak linear
   inequalities (one per player, recommendation and alternative), a convex polytope inside the
   simplex.
@@ -37,9 +37,11 @@ Chicken (Aumann's example; `C` = yield, `D` = dare; `u(C,C) = (6,6)`, `u(C,D) = 
 * `chicken_nash_iff` (PROVED): the Nash equilibria are exactly `(C,D)`, `(D,C)` and the mixed
   one where each yields with probability `2/3`; `nash_total_le`: every Nash total is at most
   `28/3` (the mixed one; the pure ones give `9`).
-* `public_signal_total_le` (PROVED): a public signal (a traffic light) that picks a Nash
-  equilibrium at random gives a total that is a weighted average of Nash totals, so at most
-  `28/3`: a public signal alone does not beat the best Nash equilibrium.
+* `traffic_light` (PROVED): the traffic light, `(C,D)` and `(D,C)` with probability `1/2`
+  each, is a correlated equilibrium with total `9`.
+* `public_signal_total_le` (PROVED): a public signal that selects a Nash equilibrium at random
+  (modelled as such: the hypothesis is that each signal value leads to a Nash profile) gives a
+  total that is a weighted average of Nash totals, so at most `28/3`.
 * `aumann_device` (BRIDGE, Aumann 1974): the private-recommendation device, uniform on
   `(C,C), (C,D), (D,C)`, is a correlated equilibrium with total `10 > 28/3`.
 * `ce_total_le`, `best_ce` (PROVED): the largest total over all correlated equilibria is
@@ -231,6 +233,19 @@ theorem public_signal_total_le {ι : Type*} (s : Finset ι) (w : ι → ℝ) (xs
   calc ∑ k ∈ s, w k * nashTotal (xs k) (ys k) ≤ ∑ k ∈ s, w k * (28 / 3) :=
         sum_le_sum fun k hk => mul_le_mul_of_nonneg_left (nash_total_le (hN k hk)) (hw0 k hk)
     _ = 28 / 3 := by rw [← sum_mul, hw1, one_mul]
+
+/-- DEFINITION. The traffic light: `(C,D)` and `(D,C)` with probability `1/2` each. -/
+def light (x : Bool × Bool) : ℝ := if x.1 = x.2 then 0 else 1 / 2
+
+/-- PROVED. The traffic light is a correlated equilibrium with total `9`, equal to the pure
+Nash totals and below `28/3`. -/
+theorem traffic_light : IsCE ch₁ ch₂ light ∧ total light = 9 := by
+  refine ⟨⟨⟨fun x => ?_, ?_⟩, ?_, ?_⟩, ?_⟩
+  · unfold light; split_ifs <;> norm_num
+  · simp [light, Fintype.sum_prod_type]; norm_num
+  · simp [light, Bool.forall_bool, ch₁]; norm_num
+  · simp [light, Bool.forall_bool, ch₁, ch₂]; norm_num
+  · simp [light, total, Fintype.sum_prod_type, ch₁, ch₂]; norm_num
 
 /-- DEFINITION. Aumann's device: uniform on `(C,C)`, `(C,D)`, `(D,C)`. -/
 def aumann (x : Bool × Bool) : ℝ := if x = (false, false) then 0 else 1 / 3
