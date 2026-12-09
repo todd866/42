@@ -97,3 +97,27 @@ Sources: R. B. Myerson (1981), "Optimal auction design", *Mathematics of Operati
 381–392; W. Vickrey (1961), "Counterspeculation, auctions, and competitive sealed tenders",
 *Journal of Finance* 16(1), 8–37. Prior art: no Lean formalisation of revenue equivalence was
 found [verify]; Mathlib has none.
+
+## 4. Ricardo's comparative advantage (`FortyTwo.Economics.Ricardo`)
+
+Setting. Two goods, two countries, one factor (labour hours) and linear technology: workers in
+`A` need `a₁`, `a₂` hours per unit of goods 1 and 2 and have `L_A` hours; in `B`, `b₁`, `b₂`,
+`L_B`. `A` has the comparative advantage in good 1 when `a₁/a₂ ≤ b₁/b₂` (stated as
+`a₁ b₂ ≤ a₂ b₁`). Autarky prices of good 1 in units of good 2 are `a₁/a₂` and `b₁/b₂`.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Feasible` | A plan is non-negative and uses at most the available hours. | DEFINITION | |
+| `specialisation_weakly_enlarges` | If `a₁ b₂ ≤ a₂ b₁`, every feasible world output is weakly exceeded in both goods by a feasible one in which `A` makes none of good 2 or `B` makes none of good 1. | BRIDGE | Ricardo (1817) |
+| `specialisation_strictly_enlarges` | If `a₁ b₂ < a₂ b₁`, any feasible plan in which `A` makes some of good 2 and `B` some of good 1 is strictly beaten in both goods by another feasible plan. | BRIDGE | Ricardo (1817) |
+| `value_le_specialised`, `exporter_gains` | At a price above its autarky ratio, a country's best production plan by value is full specialisation; one country's gains from trade. | PROVED (helper) | |
+| `gains_from_trade` | If `a₁/a₂ < p < b₁/b₂`, each country specialising in its comparative-advantage good and trading at `p` can afford every bundle it could make alone, and strictly more of both goods than any autarky bundle containing some of its import good. | BRIDGE | Ricardo (1817) |
+
+Limits. `gains_from_trade` is a per-country statement about budget sets at a given `p`; it does
+not prove that `p` clears world markets (that depends on demand, which the linear model leaves
+open). An autarky bundle with none of the import good cannot be strictly improved in both goods,
+which is why the strict half needs some of that good.
+
+Sources: D. Ricardo (1817), *On the Principles of Political Economy and Taxation*, ch. 7; standard
+textbook treatment, e.g. Krugman, Obstfeld and Melitz, *International Economics* [verify: chapter].
+Prior art: no Lean formalisation found [verify]; the arguments here are elementary linear arithmetic.

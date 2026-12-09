@@ -76,6 +76,7 @@ run_cmd do
     `FortyTwo.Economics.Matching,
     `FortyTwo.Economics.MatchingIncentives,
     `FortyTwo.Economics.RevenueEquivalence,
+    `FortyTwo.Economics.Ricardo,
     `FortyTwo.Economics.May,
     `FortyTwo.Economics.Welfare,
     `FortyTwo.GraeberWengrow.AnarchistAnthropology,
