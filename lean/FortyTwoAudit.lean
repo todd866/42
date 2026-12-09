@@ -67,6 +67,7 @@ run_cmd do
     `Anthro.Gifts.Reciprocity,
     `Anthro.Cities.Zipf,
     `Anthro.Cities.Scaling,
+    `Anthro.Cities.Schelling,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
