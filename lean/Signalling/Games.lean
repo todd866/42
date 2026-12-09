@@ -34,6 +34,7 @@ import Signalling.Games.MultiSelection
 import Signalling.Games.StochasticStability
 import Signalling.Games.LocalConventions
 import Signalling.Games.ChainStore
+import Signalling.Games.KrepsWilson
 
 /-!
 # Game theory of signalling and stability
