@@ -63,6 +63,7 @@ run_cmd do
     `Anthro.Honour.HostMeal,
     `Anthro.Gifts.GiftExchange,
     `Anthro.Gifts.Potlatch,
+    `Anthro.Gifts.Kula,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
