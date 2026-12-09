@@ -29,6 +29,7 @@ import Anthro.PoliticalEconomy.Tiers
 import Anthro.PoliticalEconomy.VoluntarySignal
 import Anthro.PoliticalEconomy.WeaponsBadges
 import Anthro.Power
+import Anthro.Property
 import Anthro.Religion
 import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
