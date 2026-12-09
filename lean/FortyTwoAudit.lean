@@ -82,6 +82,7 @@ run_cmd do
     `FortyTwo.Law.Enforcement.Community,
     `FortyTwo.Law.Enforcement.Compliance,
     `FortyTwo.Law.Enforcement.Dixit,
+    `FortyTwo.Law.Enforcement.Ellickson,
     `FortyTwo.Law.Enforcement.Reputation,
     `FortyTwo.Law.GuardrailBridge,
     `FortyTwo.Law.Medicolegal.Causation,

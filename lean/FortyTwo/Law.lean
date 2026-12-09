@@ -8,6 +8,7 @@ import FortyTwo.Law.Enforcement.Becker
 import FortyTwo.Law.Enforcement.Community
 import FortyTwo.Law.Enforcement.Compliance
 import FortyTwo.Law.Enforcement.Dixit
+import FortyTwo.Law.Enforcement.Ellickson
 
 /-!
 # FortyTwo.Law: crime, enforcement and informal order
