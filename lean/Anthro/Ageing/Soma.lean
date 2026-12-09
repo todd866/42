@@ -35,7 +35,7 @@ A *repair level* `m₀ ∈ (0, 1]` is one at which intrinsic damage vanishes: `d
 * `optimal_lt_one` (PROVED): every optimum has `m* < 1`. This holds even with `μ = 0`, simply
   because full maintenance leaves nothing for reproduction; it is the weak form.
 * `optimal_lt_repair` (PROVED): with extrinsic mortality `μ > 0` and `d` having left
-  derivative `d′` at the repair level, if `−d′(1 − m₀) < μ` then every optimum has `m* < m₀`:
+  derivative `d′` at the repair level, if `−d′ · (1 − m₀) < μ` then every optimum has `m* < m₀`:
   repair stops short of the level that would remove intrinsic damage. Damage may meet zero
   at a kink (`d′ < 0`), and then the condition is a real restriction; when it fades smoothly
   (`d′ = 0`) the condition is exactly `μ > 0`.
@@ -82,7 +82,7 @@ theorem optimal_lt_one {μ : ℝ} {d : ℝ → ℝ} (hpos : 0 < μ + d 0) {m : �
     linarith [one_div_pos.mpr hpos]
 
 /-- PROVED. With extrinsic mortality `μ > 0`, a repair level `m₀ ∈ (0, 1]` (`d = 0` on
-`[m₀, 1]`), `d` with left derivative `d′` at `m₀`, and `−d′(1 − m₀) < μ`, every optimum has
+`[m₀, 1]`), `d` with left derivative `d′` at `m₀`, and `−d′ · (1 − m₀) < μ`, every optimum has
 `m* < m₀`. -/
 theorem optimal_lt_repair {μ : ℝ} {d : ℝ → ℝ} {m₀ d' : ℝ} (hμ : 0 < μ) (hm₀ : 0 < m₀)
     (hm₀1 : m₀ ≤ 1) (hrep : ∀ m, m₀ ≤ m → m ≤ 1 → d m = 0)

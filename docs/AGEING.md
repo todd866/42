@@ -79,8 +79,9 @@ the larger Euler–Lotka root.
 | `late_cost_free` | Survival cut after the last net fecundity: the allele spreads iff `Δ₁ l(a₁) > 0` | PROVED | — |
 
 The condition is exact for finite effects, not a first-order approximation. The late loss is
-weighted by Hamilton's force at `a₂`, the proved sensitivity of `r` to survival there. The
-early gain is weighted by the discounted survivorship `l(a₁) e^{-r(a₁+1)}`.
+weighted by `force(a₂) · T`, Hamilton's force at `a₂` (the proved sensitivity of `r` to
+survival there) times the discounted tail `T`. The early gain is weighted by the discounted
+survivorship `l(a₁) e^{-r(a₁+1)}`.
 
 ---
 
@@ -101,17 +102,18 @@ extrinsic mortality `μ` plus intrinsic damage `d(m)`. Lifetime reproduction is
 | `IsOpt` | `m` maximises `fit` on `[0, 1]` | DEFINITION | — |
 | `exists_optimal` | `d` continuous and `μ + d > 0` on `[0, 1]`: an optimum exists | PROVED | — |
 | `optimal_lt_one` | `μ + d(0) > 0`: every optimum has `m* < 1` | PROVED | — |
-| `optimal_lt_repair` | `μ > 0`, repair level `m₀`, `d` with left derivative `d′` at `m₀` and `−d′(1 − m₀) < μ`: every optimum has `m* < m₀` | PROVED | — |
+| `optimal_lt_repair` | `μ > 0`, repair level `m₀`, `d` with left derivative `d′` at `m₀` and `−d′ · (1 − m₀) < μ`: every optimum has `m* < m₀` | PROVED | — |
 | `optimal_antitone` | `μ_L < μ_H`, `μ_L + d > 0` on `[0, 1]`: every optimum under `μ_H` is at most every optimum under `μ_L` | PROVED | — |
 | `foc` | Interior optimum, `d` differentiable there: `μ + d(m) + (1 − m) d′(m) = 0` | PROVED (helper) | — |
 | `optimal_strictAnti` | In addition the `μ_L` optimum is interior with `d` differentiable there: the `μ_H` optimum is strictly lower | PROVED | — |
 
 `optimal_lt_one` is the weak form. It holds even with no extrinsic mortality, because full
 maintenance leaves nothing for reproduction. Kirkwood's claim is `optimal_lt_repair`: repair
-stops short of the level that would remove intrinsic damage, and it is extrinsic mortality
-`μ > 0` that makes this so. The derivative is taken from the left, so damage may reach zero
-at a kink. With slope `d′ < 0` there the condition `−d′(1 − m₀) < μ` is a real restriction.
-When damage fades smoothly (`d′ = 0`) it is exactly `μ > 0`. `optimal_antitone` is a
+stops short of the level that would remove intrinsic damage, provided extrinsic mortality
+exceeds the product `−d′ · (1 − m₀)` of the left derivative of damage at `m₀` with the
+residual reproduction `1 − m₀`. The derivative is taken from the left, so damage may reach zero
+at a kink. With slope `d′ < 0` there the condition `−d′ · (1 − m₀) < μ` is a real restriction, and `μ > 0`
+alone is not enough. When damage fades smoothly (`d′ = 0`) it reduces to `μ > 0`. `optimal_antitone` is a
 monotone comparative static: investment in repair does not fall as extrinsic mortality
 falls, and it uses only `μ + d > 0`. `optimal_strictAnti` makes it strict at an interior
 optimum: the first-order condition pins `μ` down, so one `m` cannot be optimal for two
@@ -159,6 +161,35 @@ than twice the discounted births it replaces.
 THESIS (not proved): human menopause was favoured because late own births, carrying little
 weight under a declining force and growing risk to mother and child, were worth less than
 the help an older woman gives her daughters' children.
+
+---
+
+## Where this runs counter to the program's ontology
+
+What the source gets right: the force of selection on a trait does fall with age, because
+a deleterious effect late in life is felt by fewer carriers and weighs less in the growth
+rate; Medawar, Williams, Hamilton and Kirkwood all state this, and the Lean statements
+reproduce the exact finite-effect versions. Trade-offs between early and late performance
+are real, and so is the idea that repair costs energy that could have gone to reproduction.
+
+Where it runs counter. (i) The models are built on one scalar, the growth rate `r` of a
+life table, and treat survival, fecundity and repair investment as low-dimensional schedules
+(vectors `p`, `b`, a single fraction `m`). A body is a high-dimensional system whose
+survival is a coarse record of many coupled repair, damage and immune processes; reading
+`d(m)` as one damage function is a low-dimensional proxy. The proved comparative statics
+bind the proxy, and whether they transfer to the high-dimensional system is THESIS.
+(ii) The schedules are indexed by whole years on a clock, in discrete age classes.
+Physiological time is not clocked this way; the discretisation is a modelling choice, not a
+finding. (iii) Mortality is a constant-hazard background plus a damage term; natural
+variation between individuals in damage and repair is averaged away rather than modelled.
+(iv) Selection is read as acting through `r` alone, which assumes a stable age distribution
+at equilibrium growth; frequency dependence and cultural transmission of help are outside
+the model. (v) Menopause is stated as one woman's trade between own births and help to
+grandchildren, with relatedness as fixed weights; the weights are inputs, not derived from
+the structure of kin networks.
+
+None of this makes the theorems false. It limits what they show: exact results for stated
+schedules, not a mechanism of ageing.
 
 ---
 
