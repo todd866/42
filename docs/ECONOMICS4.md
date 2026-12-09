@@ -38,8 +38,8 @@ belong to the owners and the managers they hire.
 |---|---|---|---|
 | `sum_mul_choose` | `∑ k C(n,k) x^k y^(n-k) = n x (x+y)^(n-1)`. | PROVED (helper) | binomial identity |
 | `postMean`, `expMean`, `threshold`, `repairTime`, `recordA`, `recordB` | Posterior mean; its expectation; the repair threshold; first period the expected mean exceeds `m`; prior after a record of length `L`. | DEFINITION | |
-| `expected_posterior_mean` | If reliability is now `θ'`, the expected posterior mean after `n` periods is exactly `(a + θ' n)/(a + b + n)`. | BRIDGE | Beta–Bernoulli conjugacy, standard |
-| `repair_iff` | With prior mean at most `m < θ'`, the expected posterior mean exceeds `m` iff `n ≥ ⌊((a+b)m - a)/(θ'-m)⌋ + 1`. | PROVED | |
+| `expected_posterior_mean` | If reliability is now `θ'`, the expected posterior mean after `n` periods is exactly `(a + θ' n)/(a + b + n)`. | BRIDGE | binomial mean, standard (`postMean` is the Beta–Bernoulli posterior mean by definition) |
+| `repair_iff` | With prior mean at most `m < θ'`, the expected posterior mean exceeds `m` iff `n ≥ ⌊((a+b)m - a)/(θ'-m)⌋ + 1`. | PROVED-WEAKER (asked: expected time until the random posterior mean exceeds `m`; proved: first period the expected posterior mean does) | |
 | `repair_threshold_scales` | With prior mean `μ₀` and strength `s`, the threshold is `s (m - μ₀)/(θ' - m)`: proportional to prior strength. | PROVED | |
 | `threshold_record` | A record of `L` periods with success share `θb` adds `L (m - θb)/(θ' - m)` to the threshold. | PROVED (helper) | |
 | `repairTime_mono_record` | With `θb ≤ m < θ'`, the repair time is monotone in the length of the bad record. | PROVED | |
@@ -51,9 +51,9 @@ belong to the owners and the managers they hire.
 | `manager_never_invests` | If `H ≤ T` the manager declines any investment with `I > 0`. | PROVED | |
 | `horizon_gap` | Owners' value minus the manager's is exactly `δ^{max T H} π/(1-δ)`. | PROVED | |
 | `underinvestment` | If `H ≤ T` and `0 < I < δ^T π/(1-δ)`, the owners gain but the manager declines. | PROVED | |
-| `rename_threshold` | A rename linked with weight `λ` (prior `Beta(λa, λb)`) scales the threshold by `λ`: effective strength `λ(a+b)`. | PROVED (under the NAMED PREMISE below) | |
-| `rename_full_link` | A fully linked rename leaves the posterior and the repair time unchanged. | PROVED | |
-| `rename_mono` | After a bad record, the repair time is monotone in the link weight: a rename helps only as far as the link is broken. | PROVED | |
+| `rename_threshold` | A rename linked with weight `λ` (prior `Beta(λa, λb)`) scales the threshold by `λ`: effective strength `λ(a+b)`. | CONDITIONAL (on the NAMED PREMISE below) | |
+| `rename_full_link` | A fully linked rename leaves the posterior and the repair time unchanged. | ILLUSTRATION (immediate from `1 * a = a`) | |
+| `rename_mono` | After a bad record, the repair time is monotone in the link weight: a rename helps only as far as the link is broken. | CONDITIONAL (on the NAMED PREMISE below) | |
 | (modelling choice) | A partial link is a discounted ("power") prior `Beta(λa, λb)`. A probability-`λ` mixture of the old prior and a fresh one is not a Beta distribution, so this is a premise, not a derivation. | NAMED PREMISE | power priors, Ibrahim and Chen (2000) [verify] |
 | (reading) | Names as tradable reputation assets: when ownership changes are unseen, a good name is worth buying (Tadelis 1999). Not formalised here; the rename theorems are about linking, not about a market in names. | THESIS | Tadelis (1999), AER 89(3) 548–563 |
 
@@ -63,8 +63,11 @@ bad record is entered through its expected success count `θb L` (not a random d
 
 Prior art. Mathlib has the Beta distribution (`Mathlib/Probability/Distributions/Beta.lean`) but
 no conjugate updating, reputation or perpetuity results. Web: Tadelis (1999), doi
-10.1257/aer.89.3.548, confirmed bibliographically (abstract only); no Lean formalisation of
-reputation found.
+10.1257/aer.89.3.548, confirmed bibliographically (abstract only). A web search for Lean
+formalisations of reputation found EconLib4 (edu-ap.github.io/EconLib4), whose mechanism-design
+module has reputation systems with Bayesian updating after Milgrom and Roberts; whether it uses
+Beta–Bernoulli updating was not checked [verify]. Nothing found on repair time, horizons or
+renaming.
 
 ## 3. The Shapley value (`FortyTwo.Economics.Shapley`)
 
@@ -105,10 +108,14 @@ and a 2025 rigorous treatment of Shapley explanations, arXiv 2510.03281.
 Not proved: the converse (balanced implies nonempty core). Mathlib has Farkas' lemma for
 proper, that is closed, cones (`ProperCone.hyperplane_separation` in
 `Mathlib/Analysis/Convex/Cone/Dual.lean`, and an inner-product version in `InnerDual.lean`). It has
-no lemma that a finitely generated cone is closed, and no finite-dimensional LP duality (grep for
-`closed_of_fg`, `IsClosed` with `FG`: no hits). So the LP route was out of reach in this round.
-Prior art: no Mathlib result on cores or balancedness (`grep -ri "Bondareva\|balanced game"`: no
-hits).
+no lemma that a finitely generated cone is closed. `Mathlib/Geometry/Convex/Cone/DualFinite.lean`
+defines dually finitely generated cones but notes that FG = DualFG (Minkowski–Weyl) is not yet
+proved. It also has no finite-dimensional LP duality: grep over `Mathlib/Analysis/Convex/Cone`
+and `Mathlib/Geometry/Convex/Cone` for `isClosed` with `FG`, `closed_of_fg` and `PointedCone`
+closedness gave no hits. So the LP route was out of reach in this round. Prior art: no Mathlib
+result on cores or balancedness (`grep -ri "Bondareva\|balanced game"`: no hits). A web search
+found no proof-assistant formalisation of Bondareva–Shapley. It did turn up EconCSLib (arXiv
+2606.16144), a Lean library; whether it covers cores is unverified.
 
 ## 5. Nash bargaining, two bargainers (`FortyTwo.Economics.NashBargaining`)
 
@@ -125,13 +132,16 @@ hits).
 | `triangle` | The symmetric comparison problem `v₁ + v₂ ≤ 2`, `v ≥ (-C,-C)`, `d = 0`. | DEFINITION | |
 | `nash_characterization` | Any solution satisfying the axioms picks the maximiser of the Nash product in every problem. | BRIDGE | Nash (1950) |
 | `solution_unique` | Any two solutions satisfying the axioms agree everywhere. | BRIDGE | Nash (1950) |
+| `nashSol`, `nashSol_spec` | The Nash solution (the maximiser); it maximises the Nash product. | DEFINITION; PROVED (helper) | |
+| `nashSol_axioms` | The Nash solution satisfies all the axioms, so `Axioms` is satisfiable and the characterization is not vacuous. | BRIDGE | Nash (1950) |
 
-Not proved: that the Nash product maximiser itself satisfies the four axioms (the existence
-half). Only the two-bargainer case is done, as asked.
+Only the two-bargainer case is done, as asked.
 
 Prior art. No bargaining results in Mathlib (`grep -ri "bargain"`: no hits in Mathlib, Archive
 or Counterexamples). The proof follows the textbook route: rescale to `d = 0`, `z = (1,1)`,
-embed in a symmetric problem, then apply symmetry, Pareto and IIA.
+embed in a symmetric problem, then apply symmetry, Pareto and IIA. A web search found no
+proof-assistant formalisation of the Nash bargaining solution, only lecture-note proofs (for
+example eml.berkeley.edu/~kariv/209A_bargaining.pdf).
 
 ## 6. Kiyotaki–Wright: the decision rule from the Bellman equations (`FortyTwo.Economics.KiyotakiWright`, extended)
 
@@ -139,7 +149,7 @@ This closes the gap left in `ECONOMICS3.md` section 4, where the marketability r
 PREMISE. A trader who holds one of two goods `g`, `h` she does not consume, discounts at
 `β ∈ (0,1)`, and swaps `g` for `h` when offered, has values `V_g`, `V_h` solving two Bellman
 equations. They depend on the storage costs, the marketabilities `m_g`, `m_h`, the chance `q`
-of being offered a swap, and her production good.
+of being offered a swap, and her production good (`i + 1` in model A, fixed in `SwapOptimal`).
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
@@ -153,35 +163,43 @@ of being offered a swap, and her production good.
 | `speculative_iff_bellman` | The speculative profile is a Bellman equilibrium iff `c 2 - c 1 < (√2 - 1) β u / 3`. | PROVED | KW (1989) [verify threshold] |
 | `medium_of_exchange_iff_bellman` | Among the two profiles, good `2` is accepted as a medium of exchange in some Bellman equilibrium iff `c 2 - c 1 < (√2 - 1) β u / 3`. | PROVED | |
 
-Relabelled: `BestResponse` is now a DEFINITION (the marketability rule), and `fundamental_iff`,
-`speculative_iff` and `medium_of_exchange_iff` are PROVED statements about that rule, no longer
-CONDITIONAL. Remaining premise: a policy that satisfies the Bellman optimality condition is
+The economics3 results `fundamental_iff`, `speculative_iff` and `medium_of_exchange_iff` stay
+CONDITIONAL. They use the rule at undiscounted utility `u`, which remains a NAMED PREMISE
+(`BestResponse`). The Bellman derivation needs `β < 1`, and it gives the rule at `β u`. The
+`_bellman` theorems are the unconditional versions. Remaining premise: a policy that satisfies the Bellman optimality condition is
 optimal (the one-shot deviation principle for discounted problems). This is standard and is not
 re-proved.
 
-Threshold check. The original paper (JPE 97(4), 927–954) was not accessible: a web search gave
-only secondary descriptions of the fundamental and speculative equilibria. So both thresholds
-stay marked [verify]. The discount factor enters as `β u`; KW state their conditions with a
-discount factor too, but the exact form there is unchecked.
+Threshold check. The original paper (JPE 97(4), 927–954) was not accessible. MIT 14.461 (2009)
+lecture notes, seen only as search-extracted text because the PDF link returned 404, state:
+
+* a speculative equilibrium iff `c13 - c12 < (√2 - 1) β u₁`;
+* a fundamental equilibrium iff `c13 - c12 > 0.5 β u₁`;
+* neither in between;
+* the same steady state `(√2/2, √2 - 1, 1)` as derived here.
+
+Our thresholds carry an extra factor `1/3`. That is the chance of meeting a given type in our
+matching (`mkt` includes it). The notes seem to absorb it into their marketabilities `p_ij`. The
+ratio of the thresholds and the steady states agree. The factor-`1/3` normalisation remains
+[verify] against the original.
 
 ## Label counts (economics4 additions)
 
 | Label | Count |
 |---|---|
-| BRIDGE | 8 (`tax_insurance_eliminates_run`, `expected_posterior_mean`, `pays_iff`, `shapley_axioms`, `value_eq_dividends`, `shapley_unique`, `nash_characterization`, `solution_unique`) |
-| PROVED | 23 headline, plus 4 parts of the Shapley BRIDGE and 17 helpers |
-| PROVED-WEAKER | 1 (`balanced_of_core_nonempty`) |
-| NAMED PREMISE | 1 (in the doc: the discounted-prior model of a partial rename link) |
-| THESIS | 1 (in the doc: names as tradable reputation assets) |
-| DEFINITION | 36 |
-| CONDITIONAL | 0 new; the three earlier KW results relabelled PROVED (for the marketability rule) |
-| ILLUSTRATION | 0 new |
+| BRIDGE | 9 (`tax_insurance_eliminates_run`, `expected_posterior_mean`, `pays_iff`, `shapley_axioms`, `value_eq_dividends`, `shapley_unique`, `nash_characterization`, `solution_unique`, `nashSol_axioms`) |
+| PROVED | 19 headline, plus 4 parts of the Shapley BRIDGE and 18 helpers |
+| PROVED-WEAKER | 2 (`balanced_of_core_nonempty`, `repair_iff`) |
+| CONDITIONAL | 2 new (`rename_threshold`, `rename_mono`, on the power-prior premise); the three economics3 KW results remain CONDITIONAL on the undiscounted rule |
+| ILLUSTRATION | 1 (`rename_full_link`) |
+| NAMED PREMISE | 1 in the doc (the discounted-prior model of a partial rename link); `BestResponse` at undiscounted `u` remains a NAMED PREMISE |
+| THESIS | 1 in the doc (names as tradable reputation assets) |
+| DEFINITION | 37 |
 
 ## Not done
 
 * Bondareva–Shapley converse (balanced implies nonempty core): needs closedness of finitely
   generated cones or LP duality, which this Mathlib lacks.
-* Nash bargaining: the existence half (the Nash product maximiser satisfies the axioms).
 * Reputation: the expected first-passage time of the random posterior. The repair time here is
   the first period at which the expected posterior mean exceeds the target.
 * Kiyotaki–Wright: the paper's thresholds are unchecked against the original. The one-shot

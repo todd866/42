@@ -84,8 +84,9 @@ lemma sum_mul_choose (x y : ℝ) (n : ℕ) :
 /-- DEFINITION. Posterior mean after `n` periods with `k` successes, prior `Beta(a, b)`. -/
 noncomputable def postMean (a b : ℝ) (n k : ℕ) : ℝ := (a + k) / (a + b + n)
 
-/-- BRIDGE (Beta–Bernoulli conjugacy, standard). If reliability is `θ'`, the expected posterior
-mean after `n` periods (over the binomial number of successes) is `(a + θ' n) / (a + b + n)`. -/
+/-- BRIDGE (binomial mean, standard; `postMean` is the Beta–Bernoulli posterior mean by
+definition). If reliability is `θ'`, the expected posterior mean after `n` periods (over the
+binomial number of successes) is `(a + θ' n) / (a + b + n)`. -/
 theorem expected_posterior_mean (a b θ' : ℝ) (n : ℕ) :
     ∑ k ∈ range (n + 1), (n.choose k : ℝ) * θ' ^ k * (1 - θ') ^ (n - k) * postMean a b n k =
       (a + θ' * n) / (a + b + n) := by
@@ -121,8 +122,10 @@ noncomputable def threshold (a b θ' m : ℝ) : ℝ := ((a + b) * m - a) / (θ' 
 `m`. -/
 noncomputable def repairTime (a b θ' m : ℝ) : ℕ := ⌊threshold a b θ' m⌋₊ + 1
 
-/-- PROVED. With prior strength `a + b > 0`, prior mean at most `m`, and `m < θ'`, the expected
-posterior mean exceeds `m` after `n` periods iff `n ≥ repairTime`. -/
+/-- PROVED-WEAKER (the requested quantity is the expected time until the random posterior
+mean exceeds `m`; this is the first period at which the expected posterior mean does). With
+prior strength `a + b > 0`, prior mean at most `m`, and `m < θ'`, the expected posterior mean
+exceeds `m` after `n` periods iff `n ≥ repairTime`. -/
 theorem repair_iff {a b θ' m : ℝ} (hs : 0 < a + b) (hμ : a ≤ (a + b) * m) (hm : m < θ')
     (n : ℕ) : m < expMean a b θ' n ↔ repairTime a b θ' m ≤ n := by
   have hd : 0 < θ' - m := by linarith
@@ -252,23 +255,24 @@ theorem underinvestment {δ π I : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) {T H : ℕ
 
 /-! ### Renaming -/
 
-/-- PROVED. A rename that buyers link to the old record with weight `λ` (prior `Beta(λa, λb)`)
+/-- CONDITIONAL on the discounted-prior model of a partial link. A rename that buyers link to
+the old record with weight `λ` (prior `Beta(λa, λb)`)
 leaves the prior mean unchanged and scales the repair threshold by `λ`: the effective prior
 strength is `λ (a + b)`. -/
 theorem rename_threshold (a b θ' m l : ℝ) :
     threshold (l * a) (l * b) θ' m = l * threshold a b θ' m := by
   unfold threshold; ring
 
-/-- PROVED. A fully linked rename (`λ = 1`) changes nothing: buyers' posterior and the repair
-time are those of the old name. -/
+/-- ILLUSTRATION (immediate from `1 * a = a`). A fully linked rename (`λ = 1`) changes nothing:
+buyers' posterior and the repair time are those of the old name. -/
 theorem rename_full_link (a b θ' m : ℝ) (n k : ℕ) :
     postMean (1 * a) (1 * b) n k = postMean a b n k ∧
       repairTime (1 * a) (1 * b) θ' m = repairTime a b θ' m := by
   simp
 
-/-- PROVED. When the old record is bad (prior mean at most `m < θ'`), the repair time after a
-rename is monotone in the link weight `λ`: a rename helps only to the extent the link is
-broken. -/
+/-- CONDITIONAL on the discounted-prior model of a partial link. When the old record is bad (prior
+mean at most `m < θ'`), the repair time after a rename is monotone in the link weight `λ`: a rename
+helps only to the extent the link is broken. -/
 theorem rename_mono {a b θ' m : ℝ} (hμ : a ≤ (a + b) * m) (hm : m < θ') {l l' : ℝ}
     (hll : l ≤ l') :
     repairTime (l * a) (l * b) θ' m ≤ repairTime (l' * a) (l' * b) θ' m := by

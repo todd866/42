@@ -23,11 +23,8 @@ problem.
   symmetric, invariant under positive affine rescaling of either bargainer's utility, and
   independent of irrelevant alternatives, picks the maximiser of the Nash product.
 * `solution_unique`: hence any two such solutions agree on every problem.
-
-## Not proved
-
-That the Nash solution itself satisfies the four axioms (the existence half) is not formalised
-here.
+* `nashSol_axioms` (BRIDGE, existence): the Nash product maximiser satisfies the axioms, so
+  they are satisfiable and the characterization is not vacuous.
 
 ## References
 
@@ -347,5 +344,72 @@ two-person bargaining problem. -/
 theorem solution_unique {f g : Problem → ℝ × ℝ} (hf : Axioms f) (hg : Axioms g) (P : Problem) :
     f P = g P :=
   nash_unique (nash_characterization hf P) (nash_characterization hg P)
+
+
+/-! ### Existence: the Nash solution satisfies the axioms -/
+
+/-- DEFINITION. The Nash solution: the maximiser of the Nash product. -/
+noncomputable def nashSol (P : Problem) : ℝ × ℝ := Classical.choose P.exists_nash
+
+/-- PROVED (helper). The Nash solution maximises the Nash product. -/
+lemma nashSol_spec (P : Problem) : P.IsNash (nashSol P) := Classical.choose_spec P.exists_nash
+
+/-- BRIDGE (Nash 1950, existence). The Nash solution is feasible, Pareto efficient, symmetric,
+scale invariant and independent of irrelevant alternatives; so `Axioms` is satisfiable and
+`nash_characterization` is not vacuous. -/
+theorem nashSol_axioms : Axioms nashSol where
+  feasible P := (nashSol_spec P).1
+  pareto P u hu h1 h2 := by
+    have hz := nashSol_spec P
+    obtain ⟨hz1, hz2⟩ := nash_pos hz
+    set z := nashSol P
+    have hu1 : P.d.1 ≤ u.1 := by linarith
+    have hu2 : P.d.2 ≤ u.2 := by linarith
+    have hge : P.gain z ≤ P.gain u := by
+      unfold gain
+      exact mul_le_mul (by linarith) (by linarith) (by linarith) (by linarith)
+    have hnu : P.IsNash u := ⟨hu, hu1, hu2, fun w hw hw1 hw2 =>
+      le_trans (hz.2.2.2 w hw hw1 hw2) hge⟩
+    exact nash_unique hnu hz
+  symmetric P hsym hd := by
+    have hz := nashSol_spec P
+    set z := nashSol P
+    have hg : P.gain z.swap = P.gain z := by
+      unfold gain; simp only [Prod.fst_swap, Prod.snd_swap]; rw [hd]; ring
+    have hns : P.IsNash z.swap := ⟨hsym z hz.1, by simp only [Prod.fst_swap]; linarith [hz.2.2.1],
+      by simp only [Prod.snd_swap]; linarith [hz.2.1], fun w hw hw1 hw2 => by
+        rw [hg]; exact hz.2.2.2 w hw hw1 hw2⟩
+    have := congrArg Prod.fst (nash_unique hns hz)
+    simp only [Prod.fst_swap] at this
+    exact this.symm
+  scale P α β hα := by
+    have hz := nashSol_spec P
+    set z := nashSol P
+    have hgain : ∀ u, (P.map α β hα).gain (aff α β u) = α.1 * α.2 * P.gain u := by
+      intro u; simp only [gain, map, aff]; ring
+    have hn : (P.map α β hα).IsNash (aff α β z) := by
+      refine ⟨Set.mem_image_of_mem _ hz.1, ?_, ?_, ?_⟩
+      · show α.1 * P.d.1 + β.1 ≤ α.1 * z.1 + β.1
+        nlinarith [hz.2.1, hα.1]
+      · show α.2 * P.d.2 + β.2 ≤ α.2 * z.2 + β.2
+        nlinarith [hz.2.2.1, hα.2]
+      · rintro _ ⟨u, hu, rfl⟩ h1 h2
+        have h1' : P.d.1 ≤ u.1 := by
+          have : α.1 * P.d.1 + β.1 ≤ α.1 * u.1 + β.1 := h1
+          exact le_of_mul_le_mul_left (by linarith) hα.1
+        have h2' : P.d.2 ≤ u.2 := by
+          have : α.2 * P.d.2 + β.2 ≤ α.2 * u.2 + β.2 := h2
+          exact le_of_mul_le_mul_left (by linarith) hα.2
+        rw [hgain, hgain]
+        exact mul_le_mul_of_nonneg_left (hz.2.2.2 u hu h1' h2') (by nlinarith [hα.1, hα.2])
+    exact nash_unique (nashSol_spec _) hn
+  iia P Q hsub hd hmem := by
+    have hz := nashSol_spec P
+    have hg : ∀ u, Q.gain u = P.gain u := by intro u; simp only [gain, hd]
+    have hn : Q.IsNash (nashSol P) := ⟨hmem, by rw [hd]; exact hz.2.1, by rw [hd]; exact hz.2.2.1,
+      fun w hw hw1 hw2 => by
+        rw [hg, hg]; exact hz.2.2.2 w (hsub hw) (by rw [← hd]; exact hw1)
+          (by rw [← hd]; exact hw2)⟩
+    exact nash_unique (nashSol_spec Q) hn
 
 end FortyTwo.Economics.NashBargaining

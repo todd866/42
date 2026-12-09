@@ -43,8 +43,8 @@ problems) is standard and not re-proved here.
 * `stationary_fund_iff`, `stationary_spec_iff`: the unique steady states. Under fundamental
   strategies, all type-`0` traders hold good `1`, half of type `1` hold good `2`, all type `2`
   hold good `0`. Under speculative strategies, the shares are `√2/2`, `√2 - 1` and `1`.
-* `fundamental_iff`, `speculative_iff`, `medium_of_exchange_iff`: under the marketability rule
-  at utility `u`, the thresholds are `u/6` and `(√2 - 1) u / 3`.
+* `fundamental_iff`, `speculative_iff`, `medium_of_exchange_iff` (CONDITIONAL on the
+  undiscounted marketability rule): the thresholds are `u/6` and `(√2 - 1) u / 3`.
 * `fundamental_iff_bellman`, `speculative_iff_bellman`, `medium_of_exchange_iff_bellman`: with
   decisions derived from the Bellman equations and discount factor `β ∈ (0, 1)`, the
   fundamental profile is an equilibrium iff `c 2 - c 1 > β u / 6`, the speculative one iff
@@ -101,10 +101,11 @@ next period, a holder of good `i` who accepts `j`. -/
 noncomputable def mkt (acc : Profile) (p : Fin 3 → Fin 3 → ℝ) (i j : Fin 3) : ℝ :=
   1 / 3 * ∑ i', p i' i * (if acc i' i j = true then 1 else 0)
 
-/-- DEFINITION (the marketability rule of Kiyotaki and Wright 1989). A profile is a best
-response to the steady state `p` when each trader accepts a good other than her consumption
-good exactly when its extra storage cost is below its marketability gain. At utility `β u` it
-is equivalent to strict Bellman optimality (`bestResponse_iff_bellman`). -/
+/-- NAMED PREMISE at undiscounted utility `u` (the marketability rule of Kiyotaki and Wright
+1989). A profile is a best response to the steady state `p` when each trader accepts a good
+other than her consumption good exactly when its extra storage cost is below its marketability
+gain. At utility `β u` with `β < 1` it is derived: it is equivalent to strict Bellman
+optimality (`bestResponse_iff_bellman`). -/
 def BestResponse (acc : Profile) (p : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (u : ℝ) : Prop :=
   ∀ i j j', j ≠ i → j' ≠ i → j' ≠ j →
     (acc i j j' = true ↔ c j' - c j < (mkt acc p i j' - mkt acc p i j) * u)
@@ -242,9 +243,10 @@ lemma bestResponse_iff (acc : Profile) (p : Fin 3 → Fin 3 → ℝ) (c : Fin 3 
         | exact h (2, 0, 1) (by simp)
         | exact h (2, 1, 0) (by simp)
 
-/-- PROVED for the marketability rule `BestResponse` (Kiyotaki and Wright 1989, model A,
-fundamental equilibrium; the Bellman version is `fundamental_iff_bellman`). With `c 0 < c 1 < c 2` and `u > 0`, the fundamental profile is a
-steady-state equilibrium iff `c 2 - c 1 > u / 6`. -/
+/-- CONDITIONAL on the marketability rule `BestResponse` at utility `u` (Kiyotaki and Wright 1989,
+model A, fundamental equilibrium; the Bellman version is `fundamental_iff_bellman`). With `c 0 < c 1
+< c 2` and `u > 0`, the fundamental profile is a steady-state equilibrium iff `c 2 - c 1 > u / 6`.
+-/
 theorem fundamental_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c 1 < c 2)
     (hu : 0 < u) :
     Equilibrium fund c u ↔ u / 6 < c 2 - c 1 := by
@@ -271,9 +273,10 @@ theorem fundamental_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c
       simp [mk]
       first | linarith | (push Not; linarith) | nlinarith
 
-/-- PROVED for the marketability rule `BestResponse` (Kiyotaki and Wright 1989, model A,
-speculative equilibrium; the Bellman version is `speculative_iff_bellman`). With `c 0 < c 1 < c 2` and `u > 0`, the speculative profile is a
-steady-state equilibrium iff `c 2 - c 1 < (√2 - 1) u / 3`. -/
+/-- CONDITIONAL on the marketability rule `BestResponse` at utility `u` (Kiyotaki and Wright 1989,
+model A, speculative equilibrium; the Bellman version is `speculative_iff_bellman`). With `c 0 < c 1
+< c 2` and `u > 0`, the speculative profile is a steady-state equilibrium iff `c 2 - c 1 < (√2 - 1)
+u / 3`. -/
 theorem speculative_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c 1 < c 2)
     (hu : 0 < u) :
     Equilibrium spec c u ↔ c 2 - c 1 < (Real.sqrt 2 - 1) * u / 3 := by
@@ -305,10 +308,10 @@ theorem speculative_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c
       simp [mk]
       nlinarith
 
-/-- PROVED for the marketability rule `BestResponse`. Among the two profiles studied, an equilibrium in which
-type-`0` traders accept good `2` (which they do not consume, and which is the costliest to
-store) in exchange for good `1` exists iff `c 2 - c 1 < (√2 - 1) u / 3`: good `2` becomes a
-medium of exchange exactly under this storage-cost inequality. -/
+/-- CONDITIONAL on `BestResponse` at utility `u`. Among the two profiles studied, an equilibrium in
+which type-`0` traders accept good `2` (which they do not consume, and which is the costliest to
+store) in exchange for good `1` exists iff `c 2 - c 1 < (√2 - 1) u / 3`: good `2` becomes a medium
+of exchange exactly under this storage-cost inequality. -/
 theorem medium_of_exchange_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c 1 < c 2)
     (hu : 0 < u) :
     (∃ acc, (acc = fund ∨ acc = spec) ∧ acc 0 1 2 = true ∧ Equilibrium acc c u) ↔
@@ -392,13 +395,15 @@ theorem bellman_rule {cg ch mg mh q u β Vg Vh : ℝ} {prodH : Bool} (hβ0 : 0 <
     linarith
 
 /-- DEFINITION. Swapping `j` for `j'` is strictly Bellman-optimal for a trader of type `i`
-facing the steady state `p`: for every chance `q` of the offer and either production good,
-every solution of the Bellman equations (with marketabilities `mkt acc p i ·`) values `j'`
-strictly above `j`. -/
+facing the steady state `p`: for every chance `q` of the offer, every solution of the Bellman
+equations (marketabilities `mkt acc p i ·`; production good `i + 1`, which is `j'` or `j`)
+values `j'` strictly above `j`. The refusing side is the same statement with `j`, `j'`
+exchanged. -/
 def SwapOptimal (acc : Profile) (p : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (u β : ℝ)
     (i j j' : Fin 3) : Prop :=
-  ∀ q Vj Vj', ∀ prodH : Bool, 0 ≤ q → mkt acc p i j + q ≤ 1 →
-    Bellman (c j) (c j') (mkt acc p i j) (mkt acc p i j') q u β prodH Vj Vj' → Vj < Vj'
+  ∀ q Vj Vj', 0 ≤ q → mkt acc p i j + q ≤ 1 →
+    Bellman (c j) (c j') (mkt acc p i j) (mkt acc p i j') q u β (decide (j' = i + 1)) Vj Vj' →
+      Vj < Vj'
 
 /-- PROVED (helper). Marketabilities are probabilities. -/
 lemma mkt_mem {acc : Profile} {p : Fin 3 → Fin 3 → ℝ} (hp : Admissible p) (i j : Fin 3) :
@@ -438,10 +443,10 @@ theorem bestResponse_iff_bellman {acc : Profile} {p : Fin 3 → Fin 3 → ℝ} (
     constructor
     · intro h
       obtain ⟨Vj, Vj', hB⟩ := bellman_exists (cg := c j) (ch := c j') (u := u) hβ0 hβ1 m0
-        le_rfl (by linarith) m0' m1' true
+        le_rfl (by linarith) m0' m1' (decide (j' = i + 1))
       exact (bellman_rule hβ0 hβ1 m0 le_rfl (by linarith) m0' m1' hB).1
-        (h 0 Vj Vj' true le_rfl (by linarith) hB)
-    · intro h q Vj Vj' prodH hq hmq hB
+        (h 0 Vj Vj' le_rfl (by linarith) hB)
+    · intro h q Vj Vj' hq hmq hB
       exact (bellman_rule hβ0 hβ1 m0 hq hmq m0' m1' hB).2 h
   unfold BestResponse
   simp only [key]
