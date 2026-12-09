@@ -111,7 +111,7 @@ theorem contribute_beats_defect_iff {r γ p k : ℝ} (hn : 0 < n) (σ : Fin n �
   have : r * γ / n = r / n * γ := by ring
   constructor <;> intro h <;> nlinarith
 
-/-- PROVED (exact form of the second-order free-rider problem). Switching from punishing to
+/-- BRIDGE (exact form of the second-order free-rider problem). Switching from punishing to
 contributing raises `i`'s payoff by exactly `k · (defectors among the others)`. -/
 theorem secondOrder_freeRider (r γ p k : ℝ) (σ : Fin n → Strat) (i : Fin n) :
     pay r γ p k (Function.update σ i .C) i - pay r γ p k (Function.update σ i .P) i =

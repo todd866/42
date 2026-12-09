@@ -91,7 +91,8 @@ theorem defector_converts_iff {b c : ℚ} {L : ℤ} (hL : 3 ≤ L) :
     · rw [sp1] at h; exact absurd h (by decide)
     · rw [s0] at h; exact absurd h (by decide)
   · intro h
-    rw [if_pos (by linarith), sm1]
+    have hlt : (0 : ℚ) < b - 2 * c := by linarith
+    simp only [hlt, ↓reduceIte, sm1]
 
 /-- PROVED. The cooperator at the edge of the block becomes a defector iff `b < 2c`. -/
 theorem cooperator_reverts_iff {b c : ℚ} {L : ℤ} (hL : 3 ≤ L) :
@@ -121,7 +122,9 @@ theorem cooperator_reverts_iff {b c : ℚ} {L : ℤ} (hL : 3 ≤ L) :
     · linarith
     · rw [sm1] at h; exact absurd h (by decide)
   · intro h
-    rw [if_neg (by linarith), if_pos (by linarith), show L - 1 + 1 = L by ring, s0]
+    have h1 : ¬ (b < 2 * b - 2 * c) := by linarith
+    have h2 : 2 * b - 2 * c < b := by linarith
+    simp only [h1, h2, ↓reduceIte, show L - 1 + 1 = L by ring, s0]
 
 end Unification.Signalling.GameTheory.NetworkReciprocity
 

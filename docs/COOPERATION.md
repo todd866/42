@@ -21,7 +21,7 @@ Source: M. A. Nowak, *Five rules for the evolution of cooperation*, Science 314 
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `kinC`, `kinD` | Payoffs when the partner shares the focal strategy with probability `r` and is otherwise random from a population with cooperator frequency `x`. | DEFINITION |
-| `kin_favoured_iff` | Cooperators earn strictly more than defectors at every frequency iff `r > c/b` (Hamilton's rule, assortment form). | BRIDGE |
+| `kin_favoured_iff` | Cooperators earn strictly more than defectors at every frequency `x ∈ [0, 1]` iff `r > c/b` (Hamilton's rule, assortment form). | BRIDGE |
 | `Move`, `MemOne`, `TFT`, `ALLD`, `play`, `stage`, `V` | Memory-one strategies, the moves they generate, and expected payoff when round `t` is reached with probability `w^t`. | DEFINITION |
 | `play_TFT_TFT`, `play_ALLD_fst`, `play_ALLD_snd`, `play_ALLD_TFT`, `play_TFT_ALLD`, `play_ALLD_ALLD`, `tsum_first` | The generated move sequences; a sum supported on round `0`. | PROVED |
 | `V_TFT_TFT`, `V_ALLD_TFT`, `V_TFT_ALLD`, `V_ALLD_ALLD` | Payoffs `(b − c)/(1 − w)`, `b`, `−c`, `0`. | BRIDGE |
@@ -29,7 +29,7 @@ Source: M. A. Nowak, *Five rules for the evolution of cooperation*, Science 314 
 | `tft_ess_iff` | With `0 ≤ w < 1`, `0 < c`, `0 < b`: tit-for-tat is evolutionarily stable against always-defect iff `w > c/b`. | BRIDGE |
 | `alld_strict` | Always-defect is a strict Nash equilibrium against tit-for-tat for every `w`. | BRIDGE |
 | `discPay`, `alldPay` | Per-round payoffs when discriminators help everyone except defectors whose reputation they know (probability `q`). | DEFINITION |
-| `disc_stable_iff` | A population of discriminators does strictly better than a rare defector iff `q > c/b`. | BRIDGE |
+| `disc_stable_iff` | A population of discriminators does strictly better than a rare defector iff `q > c/b`. The payoffs assume discriminators are always seen as good, so refusing a known defector costs them nothing; that holds under standing-type norms and fails under image scoring (section 5). | BRIDGE |
 
 ## 2. Network reciprocity on a line (`Signalling.Games.NetworkReciprocity`)
 
@@ -46,9 +46,8 @@ strictly higher payoff (a tie keeps the strategy). Start from a block of `L ≥ 
 |---|---|---|
 | `pay`, `update`, `block` | Payoffs, death–birth imitation of the best neighbour, the block configuration. | DEFINITION |
 | `block_true`, `block_false_ge` | Which sites are in the block. | PROVED |
-| `defector_converts_iff` | The defector next to the block becomes a cooperator iff `b/c > 2`. | PROVED |
-| `cooperator_reverts_iff` | The cooperator at the block's edge becomes a defector iff `b/c < 2`. | PROVED |
-| (Nowak's `b/c > k` for general `k`) | Weak-selection pair approximation on degree-`k` graphs. | not formalised |
+| `defector_converts_iff` | The defector next to the block becomes a cooperator iff `b > 2c`. | PROVED |
+| `cooperator_reverts_iff` | The cooperator at the block's edge becomes a defector iff `b < 2c`. | PROVED |
 
 ## 3. Group selection: the exact two-level condition (`Signalling.Games.GroupSelection`)
 
@@ -70,7 +69,7 @@ among the other `n − 1` members of its group; reproduction is proportional to 
 | `coopFit_eq`, `totFit_eq` | Closed forms of the totals. | PROVED |
 | `price_identity` | `Cov(W, z) = (b − c) Var_between(p) − (c + b/(n − 1)) E[p(1 − p)]`. | BRIDGE |
 | `cooperation_increases_iff` | With positive mean fitness, cooperator frequency rises over one generation iff `(c + b/(n − 1)) E[p(1 − p)] < (b − c) Var_between(p)`. | BRIDGE |
-| (Nowak's `b/c > 1 + n/m`) | Weak-selection fixation-probability approximation. | not formalised |
+| `cooperation_increases_witness` | Two groups of two (all-C, all-D), `w₀ = 1`, `b = 2`, `c = 1`: the hypothesis holds and cooperation rises. | PROVED |
 
 ## 4. Public goods with altruistic punishment (`Signalling.Games.PublicGoods`)
 
@@ -104,8 +103,9 @@ Proc. R. Soc. Lond. B 268 (2001), 745–753; H. Ohtsuki & Y. Iwasa, J. Theor. Bi
 | `imageScoring_punishes_justified_refusal` | Under image scoring a discriminator who refuses a bad recipient becomes bad. | BRIDGE |
 | `standing_rewards_justified_refusal` | Under standing it stays good. | BRIDGE |
 | `secondOrder_key_properties_iff` | Of the sixteen second-order norms, exactly standing and stern judging assess helping a good recipient as good, refusing a good recipient as bad, and refusing a bad recipient as good. | PROVED |
-| `imageScoring_allc_beats_disc` | Under image scoring, after a bad recipient, the unconditional helper earns `b − c` and the discriminator `0`. | BRIDGE |
-| `standing_disc_beats_allc` | Under standing, the discriminator earns `b` and the unconditional helper `b − c`. | BRIDGE |
+| `imageScoring_allc_beats_disc` | Under image scoring, after a bad recipient, the unconditional helper earns `b − c` and the discriminator `0`; with `c < b` the helper does strictly better. | BRIDGE |
+| `standing_disc_beats_allc` | Under standing, the discriminator earns `b` and the unconditional helper `b − c`; with `c > 0` the discriminator does strictly better. | BRIDGE |
+| `justified_refusal_disc_ge` | Under any norm that assesses refusing a bad recipient as good (standing, stern judging), the discriminator does at least as well as the unconditional helper against every recipient, and strictly better against a bad one, when `b ≥ 0` and `c > 0`. | PROVED |
 | `good_recipient_tie` | Facing a good recipient the two earn the same under every norm. | PROVED |
 
 ## Reading

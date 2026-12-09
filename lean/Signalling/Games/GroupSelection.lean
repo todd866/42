@@ -4,6 +4,8 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
@@ -161,6 +163,15 @@ theorem cooperation_increases_iff (hn : 2 ≤ n) (hm : 0 < m) (hW : 0 < Wbar n w
     field_simp
   rw [← sub_pos, hnext, div_pos_iff_of_pos_right hW, hid, sub_pos]
 
+/-- PROVED (non-vacuity). Two groups of two, one all-cooperator and one all-defector, with
+`w₀ = 1`, `b = 2`, `c = 1`: mean fitness is positive and cooperator frequency rises. -/
+theorem cooperation_increases_witness :
+    0 < Wbar 2 1 2 1 ![2, 0] ∧ pbar 2 ![2, 0] < pNext 2 1 2 1 ![2, 0] := by
+  have hW : 0 < Wbar 2 1 2 1 ![2, 0] := by
+    simp [Wbar, totFit, WC, WD, Fin.sum_univ_two]; norm_num
+  refine ⟨hW, (cooperation_increases_iff 2 1 2 1 ![2, 0] le_rfl two_pos hW).mpr ?_⟩
+  simp [varW, varB, pbar, p, Fin.sum_univ_two]; norm_num
+
 end
 
 end Unification.Signalling.GameTheory.GroupSelection
@@ -169,3 +180,4 @@ end Unification.Signalling.GameTheory.GroupSelection
 #print axioms Unification.Signalling.GameTheory.GroupSelection.group_mean_fitness
 #print axioms Unification.Signalling.GameTheory.GroupSelection.price_identity
 #print axioms Unification.Signalling.GameTheory.GroupSelection.cooperation_increases_iff
+#print axioms Unification.Signalling.GameTheory.GroupSelection.cooperation_increases_witness

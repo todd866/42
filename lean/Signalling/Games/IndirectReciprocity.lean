@@ -107,16 +107,46 @@ def twoRound (N : Norm) (b c : ℝ) (act : Bool → Act) (g : Bool) : ℝ :=
   (if act g = .C then -c else 0) + (if N (act g) g then b else 0)
 
 /-- BRIDGE (Leimar–Hammerstein). Under image scoring, after meeting a bad recipient the
-unconditional helper earns `b − c` and the discriminator `0`. -/
-theorem imageScoring_allc_beats_disc (b c : ℝ) :
-    twoRound imageScoring b c allc false = b - c ∧ twoRound imageScoring b c disc false = 0 := by
-  simp [twoRound, imageScoring, allc, disc]; ring
+unconditional helper earns `b − c` and the discriminator `0`; so if `c < b` the unconditional
+helper does strictly better. -/
+theorem imageScoring_allc_beats_disc {b c : ℝ} (hcb : c < b) :
+    twoRound imageScoring b c allc false = b - c ∧ twoRound imageScoring b c disc false = 0 ∧
+      twoRound imageScoring b c disc false < twoRound imageScoring b c allc false := by
+  have h1 : twoRound imageScoring b c allc false = b - c := by
+    simp [twoRound, imageScoring, allc]; ring
+  have h2 : twoRound imageScoring b c disc false = 0 := by
+    simp [twoRound, imageScoring, disc]
+  exact ⟨h1, h2, by rw [h1, h2]; linarith⟩
 
 /-- BRIDGE (Leimar–Hammerstein). Under standing, after meeting a bad recipient the
-discriminator earns `b` and the unconditional helper `b − c`. -/
-theorem standing_disc_beats_allc (b c : ℝ) :
-    twoRound standing b c disc false = b ∧ twoRound standing b c allc false = b - c := by
-  simp [twoRound, standing, allc, disc]; ring
+discriminator earns `b` and the unconditional helper `b − c`; so if `c > 0` the discriminator
+does strictly better. -/
+theorem standing_disc_beats_allc {b c : ℝ} (hc : 0 < c) :
+    twoRound standing b c disc false = b ∧ twoRound standing b c allc false = b - c ∧
+      twoRound standing b c allc false < twoRound standing b c disc false := by
+  have h1 : twoRound standing b c disc false = b := by simp [twoRound, standing, disc]
+  have h2 : twoRound standing b c allc false = b - c := by
+    simp [twoRound, standing, allc]; ring
+  exact ⟨h1, h2, by rw [h1, h2]; linarith⟩
+
+/-- PROVED. For any norm that assesses refusing a bad recipient as good (in particular
+standing and stern judging), the discriminator does at least as well as the unconditional
+helper against every recipient, and strictly better against a bad one, when `b ≥ 0` and
+`c > 0`. -/
+theorem justified_refusal_disc_ge {N : Norm} (hN : N .D false = true) {b c : ℝ} (hb : 0 ≤ b)
+    (hc : 0 < c) :
+    (∀ g, twoRound N b c allc g ≤ twoRound N b c disc g) ∧
+      twoRound N b c allc false < twoRound N b c disc false := by
+  have hfalse : twoRound N b c disc false = b := by
+    simp [twoRound, disc, hN]
+  have hallc : twoRound N b c allc false ≤ b - c := by
+    unfold twoRound allc
+    simp only [↓reduceIte]
+    split_ifs <;> linarith
+  refine ⟨fun g => ?_, by rw [hfalse]; linarith⟩
+  cases g
+  · rw [hfalse]; linarith
+  · exact le_of_eq rfl
 
 /-- PROVED. Facing a good recipient, the discriminator and the unconditional helper earn the
 same under every norm. -/
@@ -129,3 +159,4 @@ end Unification.Signalling.GameTheory.IndirectReciprocity
 #print axioms Unification.Signalling.GameTheory.IndirectReciprocity.imageScoring_allc_beats_disc
 #print axioms Unification.Signalling.GameTheory.IndirectReciprocity.standing_disc_beats_allc
 #print axioms Unification.Signalling.GameTheory.IndirectReciprocity.good_recipient_tie
+#print axioms Unification.Signalling.GameTheory.IndirectReciprocity.justified_refusal_disc_ge

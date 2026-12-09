@@ -22,7 +22,7 @@ rather than approximate.
 * Kin selection, `r > c/b` (`kin_favoured_iff`). Model: with probability `r` an individual's
   partner carries the same strategy (identity by descent); otherwise the partner is drawn from
   the population, where cooperators have frequency `x`. Cooperators earn strictly more than
-  defectors at every frequency `x` iff `r b > c`.
+  defectors at every frequency `x ∈ [0, 1]` iff `r b > c`.
 * Direct reciprocity, `w > c/b` (`tft_ess_iff`). Model: a repeated donation game in which
   another round follows with probability `w`; tit-for-tat (cooperate first, then copy the
   partner's last move) against always-defect. Expected payoffs are computed from the moves the
@@ -33,6 +33,9 @@ rather than approximate.
   recipient once per round with random partners; a discriminator helps any recipient except a
   defector whose reputation it knows, which it does with probability `q`; defectors never help.
   A population of discriminators resists invasion by rare defectors iff `q > c/b`.
+  Assumption built into the payoffs: discriminators are always seen as good, so refusing a
+  known defector never costs a discriminator help. That holds under standing-type norms and
+  fails under image scoring (`IndirectReciprocity.imageScoring_punishes_justified_refusal`).
 
 Players are individuals throughout.
 
@@ -61,12 +64,12 @@ def kinD (b r x : ℝ) : ℝ := b * ((1 - r) * x)
 /-- BRIDGE (Hamilton's rule, assortment form). Cooperators earn strictly more than defectors
 at every population frequency iff `r b > c`, that is `r > c / b`. -/
 theorem kin_favoured_iff {b c r : ℝ} (hb : 0 < b) :
-    (∀ x : ℝ, kinD b r x < kinC b c r x) ↔ c / b < r := by
+    (∀ x : ℝ, 0 ≤ x → x ≤ 1 → kinD b r x < kinC b c r x) ↔ c / b < r := by
   rw [div_lt_iff₀ hb]
   unfold kinC kinD
   constructor
-  · intro h; have := h 0; linarith
-  · intro h x; nlinarith
+  · intro h; have := h 0 le_rfl zero_le_one; linarith
+  · intro h x _ _; nlinarith
 
 /-! ### Direct reciprocity -/
 
