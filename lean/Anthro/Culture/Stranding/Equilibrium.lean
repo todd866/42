@@ -25,8 +25,8 @@ solely by ecological yield and network connectivity via `N_eff`.
 * One-generation expected drift in top skill at effective connected population `N_eff > 0`
   is `skillDrift L z N_eff = Tasmania.gumbelMean (-(shortfallAt L z) + β log N_eff) β`,
   which agrees definitionally with `Anthro.Culture.Tasmania.deltaZ` on natural numbers `N`.
-* Setting `skillDrift L z N_eff = 0` yields the unique attracting equilibrium skill:
-  `equilibriumSkill L N_eff = (β (γ + log N_eff) - α₀) / κ`.
+* Setting `skillDrift L z N_eff = 0` yields the unique root
+  `equilibriumSkill L N_eff = (β (γ + log N_eff) - α₀) / κ`, with drift signed toward it.
 
 ## Main results (PROVED unless marked)
 
@@ -35,8 +35,9 @@ solely by ecological yield and network connectivity via `N_eff`.
 * `skillDrift_eq`: closed form via `Anthro.Culture.Tasmania.gumbel_mean_eq`.
 * `skillDrift_eq_zero_iff`, `skillDrift_pos_iff`, `skillDrift_neg_iff`,
   `tasmania_deltaZ_zero_iff_equilibriumSkill`, `skillDrift_pos_iff_nstar`:
-  `equilibriumSkill L N_eff` is the unique attracting fixed point of `skillDrift` (and of
-  `Tasmania.deltaZ` on `ℕ`), and drift is positive iff `Tasmania.nstar < N_eff`.
+  `equilibriumSkill L N_eff` is the unique root of `skillDrift = 0` (and of
+  `Tasmania.deltaZ = 0` on `ℕ`), with drift signed toward it (positive below, negative
+  above), and drift is positive iff `Tasmania.nstar < N_eff`.
 * `equilibriumSkill_strictMono`, `equilibriumSkill_sub_eq_log_ratio`: equilibrium skill
   rises strictly with `N_eff`, with difference `(β / κ) log (N₂ / N₁)` independent of `α₀`.
 * **`equilibriumSkill_falls_with_yield_constant_learningAbility`** (GUARDRAIL THEOREM):
@@ -44,10 +45,13 @@ solely by ecological yield and network connectivity via `N_eff`.
   strictly lowers equilibrium skill.
 * `equilibriumSkill_falls_with_connectivity_constant_learningAbility`,
   `stranding_contraction_constant_learningAbility`: same guardrail under connectivity drop
-  or combined yield-and-connectivity contraction.
+  or when `(y₁, c₁)` is no higher than `(y₂, c₂)` in either coordinate and strictly lower
+  in at least one.
 * `multilevel_severing_lowers_equilibriumSkill_constant_learningAbility`: spine bridge to
-  `Unification.Anthro.Nested` — severing upper layers of a nested coastal society strictly
-  lowers equilibrium skill at constant `LearningAbility`, by `(β / κ) ∑ log (scalingRatio)`.
+  `Unification.Anthro.Nested` — at constant `LearningAbility`,
+  `equilibriumSkill L (meanLayerSize M m)` is strictly below `equilibriumSkill L |s|` with
+  gap `(β / κ) ∑_{l ∈ [m, k)} log (scalingRatio M l)` whenever some upper layer has
+  `1 < scalingRatio M l`.
 -/
 
 namespace Anthro.Culture.Stranding
@@ -185,8 +189,10 @@ theorem equilibriumSkill_falls_with_connectivity_constant_learningAbility
     equilibriumSkill L (net.eval y c₁) < equilibriumSkill L (net.eval y c₂) :=
   equilibriumSkill_strictMono L (net.pos hy hc₁) (net.strictMono_conn hy hc₁ hc)
 
-/-- PROVED (GUARDRAIL). With individual `LearningAbility` `L` held constant, any
-contraction in yield, connectivity, or both strictly lowers equilibrium skill. -/
+/-- PROVED (GUARDRAIL). With individual `LearningAbility` `L` held constant and any
+`NetworkLaw`, if `(y₁, c₁)` is no higher than `(y₂, c₂)` in either coordinate
+(`0 < y₁ ≤ y₂`, `0 < c₁ ≤ c₂`) and strictly lower in at least one (`y₁ < y₂ ∨ c₁ < c₂`),
+then equilibrium skill is strictly lower. -/
 theorem stranding_contraction_constant_learningAbility
     (L : LearningAbility) (net : NetworkLaw) {y₁ y₂ c₁ c₂ : ℝ}
     (hy₁ : 0 < y₁) (hy : y₁ ≤ y₂) (hc₁ : 0 < c₁) (hc : c₁ ≤ c₂)
@@ -199,10 +205,11 @@ section MultilevelBridge
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- PROVED (GUARDRAIL, spine bridge to `Unification.Anthro.Nested`). Severing connectivity
-above layer `m ≤ k` of a nested multilevel society `M : MultilevelSociety s k` (where at
-least one upper layer had `1 < scalingRatio M l`), with individual `LearningAbility` `L`
-held constant, strictly lowers equilibrium skill by
+/-- PROVED (GUARDRAIL, spine bridge to `Unification.Anthro.Nested`). In a nested
+multilevel society `M : MultilevelSociety s k` with `m ≤ k` and at least one upper layer
+`l ∈ [m, k)` satisfying `1 < scalingRatio M l`, with individual `LearningAbility` `L` held
+constant, `equilibriumSkill L (meanLayerSize M m)` is strictly below
+`equilibriumSkill L |s|`, with exact difference
 `(β / κ) ∑_{l = m}^{k - 1} log (scalingRatio M l)`. -/
 theorem multilevel_severing_lowers_equilibriumSkill_constant_learningAbility
     (L : LearningAbility) {s : Finset ι} (hs : s.Nonempty) {k : ℕ}

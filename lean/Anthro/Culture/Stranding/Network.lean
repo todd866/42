@@ -25,27 +25,31 @@ populations and layers enter only as cardinalities and positive reals in equatio
 * `effectivePop y c = y * c`: the canonical multiplicative law (`multiplicativeNet`),
   where local carrying capacity scales with yield `y` and connected reach scales with `c`.
 * **Spine bridge to `Unification.Anthro.Nested`**: in a nested multilevel society
-  `M : MultilevelSociety s k`, severing upper connectivity layers above level `m ≤ k`
-  reduces effective connected size from `|s|` to `meanLayerSize M m`, with exact
-  log-population drop `∑ l ∈ Finset.Ico m k, log (scalingRatio M l)`.
-* **Bridge to `Anthro.Culture.Ratchet`**: contracting the number of teachers per learner
-  from `n₂` to `n₁ < n₂` strictly lowers stationary repertoire at constant transmission
-  fidelity `s` and innovation rate `μ`.
+  `M : MultilevelSociety s k`, `|s| = meanLayerSize M m * ∏ l ∈ Finset.Ico m k, scalingRatio M l`,
+  giving the exact log difference `log |s| - log (meanLayerSize M m) = ∑ l ∈ Finset.Ico m k, log (scalingRatio M l)`
+  and `meanLayerSize M m < |s|` whenever some upper layer has `1 < scalingRatio M l`
+  (identifying post-fragmentation `N_eff` with `meanLayerSize M m` is a modelling step,
+  not an operator defined here).
+* **Bridge to `Anthro.Culture.Ratchet`**: for repertoire scale `K > 0`, constant
+  transmission fidelity `s ∈ (0, 1)`, and innovation rate `μ > 0`, `n₁ < n₂` implies
+  `K * pstar (retention s n₁) μ < K * pstar (retention s n₂) μ`.
 
 ## Main results (PROVED unless marked)
 
 * `effectivePop_pos`: `0 < y → 0 < c → 0 < effectivePop y c`.
 * `effectivePop_strictMono_yield`, `effectivePop_strictMono_conn`: `effectivePop` is
   strictly increasing in yield and in connectivity.
-* `NetworkLaw.stranding_lowers_eval`, `effectivePop_drop_lowers`: any drop in yield,
-  connectivity, or both strictly lowers `N_eff`.
+* `NetworkLaw.stranding_lowers_eval`, `effectivePop_drop_lowers`: when `(y₁, c₁)` is no
+  higher than `(y₂, c₂)` in either coordinate (`0 < y₁ ≤ y₂`, `0 < c₁ ≤ c₂`) and strictly
+  lower in at least one, `N_eff` is strictly lower.
 * `meanLayerSize_mul_upper_prod`, `log_card_sub_log_meanLayerSize`,
-  `severing_upper_layer_lowers_meanLayerSize`: severing non-trivial upper layers of a
-  `MultilevelSociety` strictly reduces connected size and gives the exact logarithmic
-  contraction.
-* `ratchet_contraction_constant_fidelity`: contracting teacher count strictly lowers the
-  stationary repertoire of `Anthro.Culture.Ratchet` with individual transmission fidelity
-  held constant.
+  `severing_upper_layer_lowers_meanLayerSize`: in a `MultilevelSociety s k`, exact
+  factorisation and log difference between `|s|` and `meanLayerSize M m`, and
+  `meanLayerSize M m < |s|` whenever some upper layer `l ∈ [m, k)` has
+  `1 < scalingRatio M l`.
+* `ratchet_contraction_constant_fidelity`: for `K > 0`, `s ∈ (0, 1)`, `μ > 0`, and
+  `n₁ < n₂`, `K * pstar (retention s n₁) μ < K * pstar (retention s n₂) μ` in
+  `Anthro.Culture.Ratchet`.
 -/
 
 namespace Anthro.Culture.Stranding
@@ -90,8 +94,9 @@ def multiplicativeNet : NetworkLaw where
   strictMono_yield := fun {_} hc {_ _} _ hy => effectivePop_strictMono_yield hc hy
   strictMono_conn := fun {_} hy {_ _} _ hc => effectivePop_strictMono_conn hy hc
 
-/-- PROVED. Under any `NetworkLaw`, a drop in yield, a drop in connectivity, or both
-strictly lowers the effective connected population `N_eff`. -/
+/-- PROVED. Under any `NetworkLaw`, if `(y₁, c₁)` is no higher than `(y₂, c₂)` in either
+coordinate (`0 < y₁ ≤ y₂`, `0 < c₁ ≤ c₂`) and strictly lower in at least one
+(`y₁ < y₂ ∨ c₁ < c₂`), then `net.eval y₁ c₁ < net.eval y₂ c₂`. -/
 theorem NetworkLaw.stranding_lowers_eval (net : NetworkLaw) {y₁ y₂ c₁ c₂ : ℝ}
     (hy₁ : 0 < y₁) (hy : y₁ ≤ y₂) (hc₁ : 0 < c₁) (hc : c₁ ≤ c₂)
     (hstrict : y₁ < y₂ ∨ c₁ < c₂) :
@@ -106,8 +111,9 @@ theorem NetworkLaw.stranding_lowers_eval (net : NetworkLaw) {y₁ y₂ c₁ c₂
     · exact lt_trans (net.strictMono_yield hc₁ hy₁ hylt')
         (net.strictMono_conn (lt_trans hy₁ hylt') hc₁ hclt)
 
-/-- PROVED. Under the multiplicative law `N_eff = y · c`, a drop in yield, connectivity,
-or both strictly lowers `N_eff`. -/
+/-- PROVED. Under the multiplicative law `effectivePop y c = y * c`, if `(y₁, c₁)` is no
+higher than `(y₂, c₂)` in either coordinate (`0 < y₁ ≤ y₂`, `0 < c₁ ≤ c₂`) and strictly
+lower in at least one, then `effectivePop y₁ c₁ < effectivePop y₂ c₂`. -/
 theorem effectivePop_drop_lowers {y₁ y₂ c₁ c₂ : ℝ}
     (hy₁ : 0 < y₁) (hy : y₁ ≤ y₂) (hc₁ : 0 < c₁) (hc : c₁ ≤ c₂)
     (hstrict : y₁ < y₂ ∨ c₁ < c₂) :
@@ -141,8 +147,9 @@ theorem meanLayerSize_mul_upper_prod {s : Finset ι} (hs : s.Nonempty) {k : ℕ}
     Finset.prod_range_mul_prod_Ico (fun l => scalingRatio M l) hm]
   exact prod_scalingRatio_eq_card hs M
 
-/-- PROVED. Severing connectivity above layer `m ≤ k` in a `MultilevelSociety` reduces
-log-connected-population by the exact sum of upper-layer log scaling ratios. -/
+/-- PROVED. In a `MultilevelSociety s k` with `m ≤ k`, the log difference
+`Real.log |s| - Real.log (meanLayerSize M m)` equals the sum of upper-layer log scaling
+ratios `∑ l ∈ Finset.Ico m k, Real.log (scalingRatio M l)`. -/
 theorem log_card_sub_log_meanLayerSize {s : Finset ι} (hs : s.Nonempty) {k : ℕ}
     (M : MultilevelSociety s k) {m : ℕ} (hm : m ≤ k) :
     Real.log (s.card : ℝ) - Real.log (meanLayerSize M m) =
@@ -172,9 +179,9 @@ private lemma one_le_prod_real {α : Type*} [DecidableEq α] (S : Finset α) (f 
     have h2 : 1 ≤ ∏ b ∈ t, f b := ih fun b hb => hf b (Finset.mem_insert_of_mem hb)
     nlinarith
 
-/-- PROVED. If a nested multilevel society has at least one non-trivial aggregation layer
-above `m` (`1 < scalingRatio M l` for some `l ∈ [m, k)`), then severing connectivity above
-layer `m` strictly lowers connected size from `|s|` to `meanLayerSize M m`. -/
+/-- PROVED. If a nested multilevel society `M : MultilevelSociety s k` has at least one
+upper layer `l ∈ [m, k)` with `1 < scalingRatio M l`, then the mean layer size
+`meanLayerSize M m` is strictly less than the full society size `|s|`. -/
 theorem severing_upper_layer_lowers_meanLayerSize {s : Finset ι} (hs : s.Nonempty) {k : ℕ}
     (M : MultilevelSociety s k) {m : ℕ} (hm : m ≤ k)
     (hagg : ∃ l ∈ Finset.Ico m k, 1 < scalingRatio M l) :
@@ -193,10 +200,9 @@ theorem severing_upper_layer_lowers_meanLayerSize {s : Finset ι} (hs : s.Nonemp
 
 end MultilevelSpine
 
-/-- PROVED. Bridge to `Anthro.Culture.Ratchet`: when network contraction reduces the
-number of teachers per learner from `n₂` to `n₁ < n₂`, with individual transmission
-fidelity `s ∈ (0, 1)` and re-invention rate `μ > 0` held constant, the stationary expected
-repertoire strictly falls. -/
+/-- PROVED. Bridge to `Anthro.Culture.Ratchet`: for repertoire scale `K > 0`, individual
+transmission fidelity `s ∈ (0, 1)`, and re-invention rate `μ > 0` held constant, `n₁ < n₂`
+implies `K * pstar (retention s n₁) μ < K * pstar (retention s n₂) μ`. -/
 theorem ratchet_contraction_constant_fidelity {K s μ : ℝ} (hK : 0 < K)
     (hs0 : 0 < s) (hs1 : s < 1) (hμ : 0 < μ) {n₁ n₂ : ℕ} (hn : n₁ < n₂) :
     K * pstar (retention s n₁) μ < K * pstar (retention s n₂) μ :=

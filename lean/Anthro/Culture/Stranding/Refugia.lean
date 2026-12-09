@@ -30,22 +30,24 @@ contracts.
 ## Main results (PROVED unless marked)
 
 * `refuge_exceeds_interior_constant_learningAbility`: under any `NetworkLaw` and the same
-  `L : LearningAbility`, a higher-yield (or better-connected) refuge attains strictly
-  higher equilibrium skill than a lower-yield interior.
+  `L : LearningAbility`, when `interior` is no higher than `refuge` in either yield or
+  connectivity and strictly lower in at least one, `refuge` attains strictly higher
+  equilibrium skill.
 * `two_region_tech_divergence_constant_learningAbility`: for any technology threshold
   straddling the two regions' effective populations, under the same `L : LearningAbility`,
-  the refuge maintains the technology while the low-yield region loses it.
+  `refuge` maintains the technology while `interior` does not.
 * `idealFree_refuge_skill_gap_constant_learningAbility`: bridging to
   `Anthro.Foraging.IdealFree`, under input matching across two regions with renewal rates
   `0 < Q 1 < Q 0`, the refuge attains strictly higher equilibrium skill by
   `(β / κ) log (Q 0 / Q 1)`, independent of total population `N` and baseline shortfall `α₀`.
-* `intensification_raises_equilibriumSkill_constant_learningAbility`: ecological
-  intensification (raising yield from `y₀` to `y₁ > y₀` via wetland engineering or
-  fire-mosaic management) raises equilibrium skill by `(β / κ) log (y₁ / y₀)` at constant
-  `L : LearningAbility`.
+* `intensification_raises_equilibriumSkill_constant_learningAbility`: under
+  `effectivePop y c = y * c` at fixed connectivity `c > 0` and constant
+  `L : LearningAbility`, raising yield from `y₀` to `y₁ > y₀` (e.g. via wetland engineering
+  or fire-mosaic management) raises equilibrium skill by `(β / κ) log (y₁ / y₀)`.
 * `two_region_ratchet_divergence_constant_fidelity`: bridging to `Anthro.Culture.Ratchet`,
-  a refuge with more teachers per learner maintains strictly larger stationary repertoire
-  than a low-yield interior at identical transmission fidelity `s` and innovation `μ`.
+  for repertoire scale `K > 0`, identical transmission fidelity `s ∈ (0, 1)`, and
+  innovation `μ > 0`, `n_int < n_ref` implies
+  `K * pstar (retention s n_int) μ < K * pstar (retention s n_ref) μ`.
 -/
 
 namespace Anthro.Culture.Stranding
@@ -73,9 +75,10 @@ theorem refuge_exceeds_interior_constant_learningAbility
   stranding_contraction_constant_learningAbility L net interior.hy hy interior.hc hc hstrict
 
 /-- PROVED (GUARDRAIL). Two-region divergence under the same `LearningAbility` `L`:
-when a technology's maintenance threshold `maintThreshold L z_req` lies above the degraded
-interior's effective population and at or below the refuge's effective population, the
-refuge maintains the technology while the low-yield interior loses it. -/
+when a technology's maintenance threshold `maintThreshold L z_req` lies strictly above
+`interior`'s effective population and at or below `refuge`'s effective population,
+`refuge` maintains the technology while `interior` does not (and `techStep` keeps `true`
+in `refuge` and drops `true` to `false` in `interior`). -/
 theorem two_region_tech_divergence_constant_learningAbility
     (L : LearningAbility) (net : NetworkLaw) (interior refuge : RegionEcology)
     (z_req r : ℝ)
@@ -126,9 +129,9 @@ theorem idealFree_refuge_skill_gap_constant_learningAbility
   refine ⟨equilibriumSkill_strictMono L h1_pos hlt, ?_⟩
   rw [equilibriumSkill_sub_eq_log_ratio L h1_pos h0_pos, hratio]
 
-/-- PROVED (GUARDRAIL). Ecological intensification (such as wetland aquaculture channels or
-fire-mosaic management raising sustainable yield from `y₀` to `y₁ > y₀` at fixed
-connectivity `c > 0` and constant `LearningAbility` `L`) strictly raises equilibrium skill
+/-- PROVED (GUARDRAIL). Under `effectivePop y c = y * c`, raising yield from `y₀` to
+`y₁ > y₀` at fixed connectivity `c > 0` and constant `LearningAbility` `L` (e.g. via
+wetland aquaculture channels or fire-mosaic management) strictly raises equilibrium skill
 by `(β / κ) log (y₁ / y₀)`. -/
 theorem intensification_raises_equilibriumSkill_constant_learningAbility
     (L : LearningAbility) {c y₀ y₁ : ℝ} (hc : 0 < c) (hy₀ : 0 < y₀) (hy : y₀ < y₁) :
@@ -143,11 +146,10 @@ theorem intensification_raises_equilibriumSkill_constant_learningAbility
   unfold effectivePop
   rw [mul_div_mul_right y₁ y₀ hc.ne']
 
-/-- PROVED (GUARDRAIL, bridge to `Anthro.Culture.Ratchet`). In a two-region system with
-identical individual transmission fidelity `s ∈ (0, 1)`, innovation rate `μ > 0`, and
-repertoire scale `K > 0`, if the refuge supports strictly more teachers per learner
-(`n_int < n_ref`) than the degraded interior, the refuge maintains a strictly larger
-stationary repertoire. -/
+/-- PROVED (GUARDRAIL, bridge to `Anthro.Culture.Ratchet`). For repertoire scale `K > 0`,
+identical individual transmission fidelity `s ∈ (0, 1)`, and innovation rate `μ > 0`, if
+`n_int < n_ref` (strictly more teachers per learner in `refuge` than in `interior`), then
+`K * pstar (retention s n_int) μ < K * pstar (retention s n_ref) μ`. -/
 theorem two_region_ratchet_divergence_constant_fidelity
     {K s μ : ℝ} (hK : 0 < K) (hs0 : 0 < s) (hs1 : s < 1) (hμ : 0 < μ)
     {n_int n_ref : ℕ} (hn : n_int < n_ref) :
