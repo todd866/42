@@ -31,9 +31,10 @@ The four presence/absence regimes of `(P, H_M)` are `intact`, `predRemoved`, `me
 and `bothRemoved`. Under positivity of parameters (`Params`) and interior viability
 (`Viable`: intact vegetation, mid-sized herbivores, and apex predators are strictly positive):
 
-* `eq_is_zero_drift` (PROVED): in each of the four regimes, the closed-form equilibrium
-  `(V*, H_m*, H_M*, P*)` is the unique equilibrium of the drift equations on its active
-  compartments (using `Unification.StateFormation.Yield.netDrift_eq_zero_iff`).
+* `eq_is_zero_drift` (PROVED): in each of the four regimes, the closed-form state
+  `(V*, H_m*, H_M*, P*)` is a zero of all four drift equations; `intact_eq_unique` and
+  `predRemoved_eq_unique` (PROVED) establish uniqueness of the intact and predator-removed
+  positive equilibria (using `Unification.StateFormation.Yield.netDrift_eq_zero_iff`).
 * `remove_pred_trophic_cascade` (PROVED): removing `P` from `intact` strictly raises `H_m`
   and strictly lowers `V` by `g_m * a * P_intact / D`, where `D = (r_V / K_V) * c_m + e_m * g_m^2`.
   The same cascade holds when `H_M` is already absent (`remove_pred_without_mega_cascade`).
@@ -465,7 +466,7 @@ theorem predRemoved_eq_unique {V H_m H_M : ℝ}
 
 /-! ### Target 1a: Trophic cascade on predator removal -/
 
-/-- PROVED (BRIDGE to Hairston–Smith–Slobodkin 1960 / Estes et al. 2011).
+/-- PROVED (cf. Hairston–Smith–Slobodkin 1960; Estes et al. 2011).
 **Three-level trophic cascade.** Under intact viability, removing apex predators `P` strictly
 raises equilibrium mid-sized herbivores `H_m`, strictly raises total grazing pressure, and
 strictly lowers equilibrium vegetation `V` (via `Unification.StateFormation.Yield.eqReservoir_strictAnti`). -/
@@ -644,9 +645,11 @@ theorem seq_mega_first (hv : p.Viable) {fuel : ℝ → ℝ} (hfuel : StrictMono 
   exact ⟨hrise, hfuel hrise, (p.remove_pred_without_mega_cascade hv).2,
     p.remove_both_raises_veg_iff⟩
 
-/-- PROVED. **Path-independence of final equilibrium in the linear-chain model without drying
-feedback:** both removal orders terminate at the same equilibrium `V 2`, while their intermediate
-states strictly disagree (`V_predFirst 1 < V_intact < V_megaFirst 1`). -/
+/-- PROVED (midpoint inequalities under `Viable`; shared final `V 2` is DEFINITION / `rfl`).
+**Path-independence of final equilibrium in the linear-chain model without drying feedback:**
+both removal orders end at `.bothRemoved` (so `V 2` agrees by `rfl`), while under `Viable`
+their intermediate states sit strictly on opposite sides of `V_intact`
+(`V_predFirst 1 < V_intact < V_megaFirst 1`). -/
 theorem linear_chain_same_endpoint_opposite_midpoint (hv : p.Viable) :
     p.vegTrajectory predFirstSeq 2 = p.vegTrajectory megaFirstSeq 2 ∧
     p.vegTrajectory predFirstSeq 1 < p.eqV .intact ∧

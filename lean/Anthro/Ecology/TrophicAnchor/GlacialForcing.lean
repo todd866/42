@@ -29,9 +29,9 @@ The results here are deliberately elementary, honest accounting bounds (labelled
 * `temp_share_eq_forcing_share` (PROVED): under linear climate sensitivity `ΔT = λ_c * ΔF`
   (`λ_c > 0`), the land-cover share of temperature change equals its forcing share, independent
   of `λ_c`.
-* `drying_transition_forcing_drop` (PROVED): coupling to `DryingFeedback`, crossing from the wet
-  branch `V_wet` to the dry branch `V_dry` (cover drop `β > 0`) at radiative sensitivity `s > 0`
-  produces a land-forcing drop of `-s * β`.
+* `drying_transition_forcing_drop` (ILLUSTRATION): coupling to `DryingFeedback`, if `F_land` is
+  reduced by `s * (V_wet - V_dry)` with `s > 0`, unpacking `V_wet f₀ - V_dry f₀ = β` gives a
+  total forcing shift of `-s * β` (magnitude `s * β`).
 * `lgm_kohler_split_witness` (ILLUSTRATION): arithmetic check on a representative LGM forcing
   split based on Köhler et al. (2010), confirming that the land-cover and dust terms are a
   minority share (`< 1/4` of total LGM cooling forcing).
@@ -124,10 +124,9 @@ theorem temp_share_eq_forcing_share {sens : ℝ} (hsens : 0 < sens) {b : Forcing
     (sens * b.land) / (sens * b.total) = b.land / b.total := by
   field_simp [hsens.ne', htot]
 
-/-- PROVED. **Coupling to `DryingFeedback`:** when an ecosystem shifts from the wet equilibrium
-`V_wet(f₀)` to the dry equilibrium `V_dry(f₀)` (a cover drop of `β > 0`) and land-cover
-radiative forcing shifts linearly with cover sensitivity `s > 0` (`F_land(V) = F₀ + s * (V - V_wet)`),
-crossing the drying threshold contributes a land-forcing change of exactly `-s * β`. -/
+/-- ILLUSTRATION. **Coupling to `DryingFeedback`:** if `F_land` is reduced by
+`s * (V_wet f₀ - V_dry f₀)` at radiative sensitivity `s > 0`, unpacking `V_wet f₀ - V_dry f₀ = β`
+yields a total forcing change of `-s * β` (magnitude `s * β`). -/
 theorem drying_transition_forcing_drop (p : RecyclingParams) (b_wet : ForcingBudget)
     (f₀ s : ℝ) (hs : 0 < s) :
     let b_dry : ForcingBudget :=

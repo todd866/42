@@ -19,7 +19,7 @@ Aggregator for the `Anthro.Ecology.TrophicAnchor` library:
   `Unification.StateFormation.Yield` from `whole`.
 * `Anthro.Ecology.TrophicAnchor.DryingFeedback` — threshold-linear moisture-recycling feedback,
   critical cover `V*(f)`, self-sustaining dry basin, wet recovery, hysteresis, weak-feedback
-  contraction converse, and order-dependent basin selection coupled to `TrophicChain`. Reuses
+  uniqueness converse, and order-dependent basin selection coupled to `TrophicChain`. Reuses
   `Anthro.Appetite.SetPoint`.
 * `Anthro.Ecology.TrophicAnchor.GlacialForcing` — additive glacial forcing decomposition
   `F = F_orbital + F_ghg + F_ice + F_land`, direct and feedback-amplified land-term bounds,

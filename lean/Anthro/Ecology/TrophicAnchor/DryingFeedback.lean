@@ -52,10 +52,11 @@ the bistable forcing band `(fDown, fUp) = (v₁ - β, v₀)` has positive width 
   temporary forcing drop to `f_shock < fDown` drives every state to `V_dry(f_shock) < v₀`;
   restoring forcing back to `f₀` lands on `V_dry(f₀) = V_wet(f₀) - β < V_wet(f₀)` and stays
   there forever — restoring the original forcing does not restore `V`.
-* `hysteresis_loop_recovery` (PROVED): escaping the dry basin requires forcing to overshoot
-  above `fUp = v₀`, after which returning to `f₀` retains `V_wet(f₀)`.
+* `hysteresis_loop_recovery` (PROVED): from `V_dry(f₀)` with `fDown < f₀`, pushing forcing above
+  `fUp = v₀` for finitely many steps and then returning to `f₀` suffices to restore and retain
+  `V_wet(f₀)`.
 * `no_bistability_of_weak_feedback` (PROVED): conversely, when `β < v₁ - v₀` (slope `< 1`),
-  `step p f` is a strict contraction and has at most one fixed point (no hysteresis).
+  `step p f` has at most one fixed point (no hysteresis).
 * `removal_order_decides_basin` (PROVED): coupling `TrophicChain` to the drying map, if
   predator removal drops forcing below `fDown` while the intact and both-removed forcings lie in
   `(fDown, fUp)`, removing predators first traps the system on the dry branch even after
@@ -530,18 +531,21 @@ theorem push_recovers_all (hs : p.StrongFeedback) {f_push : ℝ}
     Function.iterate_add_apply, Function.iterate_add_apply, Function.iterate_one]
   exact p.iterate_wet_from_ge hfDown.le hge_k (m + 1) (by omega)
 
-/-- PROVED. **Hysteresis (restoring the original forcing does not restore `V`):**
-Starting in the wet equilibrium `V_wet(f₀)` at `f₀ ∈ (fDown, fUp)`, a temporary forcing drop
-to `f_shock < fDown` drives the cover to `V_dry(f_shock)` (in finitely many steps); restoring
-the original forcing `f₀` then sends cover to `V_dry(f₀)` and holds it there for every
-subsequent step `n ≥ 1`, permanently `β > 0` below the original cover `V_wet(f₀)`. -/
+/-- PROVED (cf. Scheffer et al. 2001; Brovkin et al. 1998).
+**Hysteresis (restoring the original forcing does not restore `V`):**
+Starting at `f₀ ∈ (fDown, fUp)` where `V_wet(f₀)` is a fixed point of `step p f₀`, a temporary
+forcing drop to `f_shock < fDown` drives the cover to `V_dry(f_shock)` (in finitely many steps);
+restoring the original forcing `f₀` then sends cover to `V_dry(f₀)` and holds it there for every
+subsequent step `n ≥ 1`, permanently `β > 0` below `V_wet(f₀)`. -/
 theorem hysteresis_no_recovery (hs : p.StrongFeedback) {f₀ f_shock : ℝ}
     (h1 : p.fDown < f₀) (h2 : f₀ < p.fUp) (hshock : f_shock < p.fDown) :
+    p.step f₀ (p.vWet f₀) = p.vWet f₀ ∧
     ∃ N : ℕ, ∀ n_shock, N ≤ n_shock → ∀ n_after, 1 ≤ n_after →
       let V_after_shock := (p.step f_shock)^[n_shock] (p.vWet f₀)
       (p.step f₀)^[n_after] V_after_shock = p.vDry f₀ ∧
       p.vDry f₀ < p.vWet f₀ ∧
       p.vWet f₀ - p.vDry f₀ = p.β := by
+  refine ⟨p.vWet_fixed h1.le, ?_⟩
   obtain ⟨N, hN⟩ := p.shock_collapses_all hs hshock (p.vWet f₀)
   refine ⟨N, fun n_shock hn_shock n_after hn_after => ?_⟩
   dsimp only
@@ -552,9 +556,10 @@ theorem hysteresis_no_recovery (hs : p.StrongFeedback) {f₀ f_shock : ℝ}
   · unfold vDry vWet; linarith [p.hβ]
   · unfold vDry vWet; ring
 
-/-- PROVED. **Closing the hysteresis loop:** from `V_dry(f₀)`, forcing must overshoot above
-`fUp = v₀` to some `f_push > fUp`; after finitely many steps at `f_push`, returning forcing
-to `f₀` restores and retains `V_wet(f₀)`. -/
+/-- PROVED (cf. Scheffer et al. 2001; Brovkin et al. 1998).
+**Closing the hysteresis loop (sufficiency):** from `V_dry(f₀)` with `fDown < f₀`, pushing
+forcing above `fUp = v₀` to `f_push > fUp` for finitely many steps and then returning forcing
+to `f₀` suffices to restore and retain `V_wet(f₀)`. -/
 theorem hysteresis_loop_recovery (hs : p.StrongFeedback) {f₀ f_push : ℝ}
     (h1 : p.fDown < f₀) (hpush : p.fUp < f_push) :
     ∃ N : ℕ, ∀ n_push, N ≤ n_push → ∀ n_after, 1 ≤ n_after →
@@ -571,8 +576,8 @@ theorem hysteresis_loop_recovery (hs : p.StrongFeedback) {f₀ f_push : ℝ}
   exact p.iterate_wet_from_ge h1.le hge n_after hn_after
 
 /-- PROVED. **Weak-feedback converse (no bistability when `β < v₁ - v₀`):**
-when the recycling slope is strictly below `1`, `step p f` is a strict contraction and
-therefore has at most one fixed point at every forcing `f`. -/
+when the recycling slope is strictly below `1`, `step p f` has at most one fixed point at every
+forcing `f`. -/
 theorem no_bistability_of_weak_feedback (hw : p.β < p.v₁ - p.v₀) (f : ℝ) :
     ∀ u v, p.step f u = u → p.step f v = v → u = v := by
   have hd : 0 < p.v₁ - p.v₀ := by linarith [p.hv]
@@ -622,8 +627,8 @@ def regimeForcing (tp : TrophicChain.Params) (f_base α : ℝ) (R : Regime) : �
   f_base - α * tp.grazingRate (tp.eqHm R) (tp.eqHM R)
 
 /-- PROVED. **Order decides the final attractor when drying feedback is coupled to the
-trophic chain:** suppose `α > 0`, `tp` is viable, `StrongFeedback` holds, the intact and
-both-removed forcings lie in `(fDown, fUp)`, and the intermediate predator-removed forcing
+trophic chain:** suppose `α > 0`, `StrongFeedback` holds, the intact forcing exceeds `fDown`,
+the both-removed forcing lies in `(fDown, fUp)`, and the intermediate predator-removed forcing
 dips below `fDown` (`regimeForcing .predRemoved < fDown`). Then:
 1. Removing predators first (`intact → predRemoved → bothRemoved`) collapses cover onto the
    dry branch, and subsequent megaherbivore removal leaves cover permanently trapped at
@@ -632,7 +637,7 @@ dips below `fDown` (`regimeForcing .predRemoved < fDown`). Then:
    above `f_intact > fDown`, keeping cover on the wet branch at every step, so subsequent
    predator removal lands permanently at `V_wet(f_both) = V_dry(f_both) + β > V_dry(f_both)`. -/
 theorem removal_order_decides_basin (hs : p.StrongFeedback)
-    (tp : TrophicChain.Params) (hv : tp.Viable) {f_base α : ℝ} (hα : 0 < α)
+    (tp : TrophicChain.Params) {f_base α : ℝ} (hα : 0 < α)
     (hf_int : p.fDown < regimeForcing tp f_base α .intact)
     (hf_both_lo : p.fDown < regimeForcing tp f_base α .bothRemoved)
     (hf_both_hi : regimeForcing tp f_base α .bothRemoved < p.fUp)

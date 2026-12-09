@@ -35,37 +35,43 @@ parameter in those equations.
 ## The thesis (THESIS)
 
 > **THESIS:** Large predators anchored inland ecosystems, and social/ecological complexity
-> evolved on the coasts. Once humans could hold the interior, they removed the big predators.
-> Mid-sized herbivores were released, overgrazing and desertification followed, and the drying
-> amplified the last glacial. On this view the Anthropocene began at least 100,000 years ago.
+> evolved on the coasts. Once persons could hold the interior, the sequence ran:
+> 1. apex predators were removed first;
+> 2. megaherbivores followed;
+> 3. fuel accumulated and fire increased (the under-grazing/charcoal stage seen in Gill et al. 2009 and Rule et al. 2012);
+> 4. small-animal release followed (`THESIS`; no formal theorem here);
+> 5. vegetation loss crossed drying feedbacks and amplified the last glacial.
+> On this view the Anthropocene began at least 100,000 years ago.
 
 This document separates what is proved inside four explicit mathematical models (`PROVED` /
-`CONDITIONAL` / `BRIDGE`) from the empirical hypothesis (`THESIS`), states the strongest
+`DEFINITION` / `ILLUSTRATION`) from the empirical hypothesis (`THESIS`), states the strongest
 empirical objections alongside allied evidence, and specifies the sediment-core test that
 discriminates the two trophic removal sequences.
 
 ---
 
-## Strongest objections and allied literature
+## Stages of the thesis, strongest objections, and allied literature
 
 All DOIs below were verified against Crossref (`api.crossref.org`) on 9 Dec 2026.
 
+### Under-grazing and fire as a stage of the thesis
+
+At Appleman Lake (Indiana), *Sporormiella* dung-fungus spores declined before novel
+broadleaf–conifer plant assemblages and a sharp charcoal rise, indicating biomass and fuel
+accumulation after megaherbivore loss (Gill et al. 2009). At Lynch's Crater (northeastern
+Australia), *Sporormiella* collapse around 41 ka was followed by sclerophyll expansion and
+elevated charcoal, again pointing to released vegetation and increased fire (Rule et al. 2012).
+In the formal chain, `TrophicChain.seq_pred_first` proves that even when predators are removed
+first (`intact → predRemoved → bothRemoved`), the subsequent megaherbivore removal still yields a
+strict vegetation and fuel rebound (`V 1 < V 2`). The Gill/Rule fire signature therefore matches
+the third stage (the `V 1 < V 2` limb of `seq_pred_first`, or `V 0 < V 1` where megaherbivores
+declined first under `seq_mega_first`), while `remove_both_lowers_veg_iff` compares only the final
+equilibrium `V 2` to intact `V 0`. Small-animal release after that fire stage remains `THESIS`
+(no formal theorem here).
+
 ### Strongest objections to the THESIS
 
-1. **Direct under-grazing evidence in sediment cores (megaherbivore collapse raised biomass and
-   fire, rather than overgrazing collapsing vegetation).**
-   At Appleman Lake (Indiana), *Sporormiella* dung-fungus spores declined before novel
-   broadleaf–conifer plant assemblages and a sharp charcoal rise, indicating biomass/fuel
-   accumulation after megaherbivore loss rather than an overgrazing dip (Gill et al. 2009). At
-   Lynch's Crater (northeastern Australia), *Sporormiella* collapse around 41 ka was followed
-   immediately by sclerophyll expansion and elevated charcoal, again pointing to released
-   vegetation and increased fire rather than mid-herbivore overgrazing (Rule et al. 2012).
-   *Formal reconciliation:* `TrophicChain.remove_both_lowers_veg_iff` and `seq_pred_first` /
-   `seq_mega_first` show both outcomes arise in the same chain depending on the parameter balance
-   `c_m * g_M * K_M ≷ g_m * a * P_intact` and on removal order. Where megaherbivore removal came
-   first (or dominated `g_m * a * P_intact`), the model predicts the Gill/Rule signature.
-
-2. **The Last Glacial Maximum (LGM) is comparable in magnitude to earlier glacials (MIS 12 and
+1. **The Last Glacial Maximum (LGM) is comparable in magnitude to earlier glacials (MIS 12 and
    MIS 16) that predate modern human global dispersal.**
    In the LR04 global benthic $\delta^{18}\text{O}$ stack (Lisiecki & Raymo 2005), MIS 12
    (~430 ka) and MIS 16 (~630 ka) reach ice-volume maxima comparable to or exceeding the LGM
@@ -75,7 +81,7 @@ All DOIs below were verified against Crossref (`api.crossref.org`) on 9 Dec 2026
    effect therefore cannot be the primary cause of glacial cycles; at most it can modulate or
    amplify an existing glacial stage (`GlacialForcing.land_share_lt_one`).
 
-3. **Orbital pacing drives the timing of glacial–interglacial cycles.**
+2. **Orbital pacing drives the timing of glacial–interglacial cycles.**
    Spectral analysis of marine records established that variations in Earth's eccentricity,
    obliquity, and precession pace the Pleistocene ice ages (Hays, Imbrie & Shackleton 1976).
    Global-mean LGM radiative forcing relative to pre-industrial is dominated by greenhouse gases
@@ -85,13 +91,13 @@ All DOIs below were verified against Crossref (`api.crossref.org`) on 9 Dec 2026
    aerosol treatment) forming the smaller human-accessible land-cover share out of a total
    forcing of roughly $-6.5$ to $-9.5\text{ W m}^{-2}$ (Köhler et al. 2010).
 
-4. **Africa is a partial contrast, not zero extinction.**
+3. **Africa is a partial contrast, not zero extinction.**
    While Africa retained far more of its large-carnivore and megaherbivore guilds than the
-   Americas or Australia — consistent with long hominin–fauna co-evolution (Koch & Barnosky
-   2006) — continental Africa still lost at least two dozen large mammal species across the Late
-   Pleistocene and Holocene, concentrated among specialized grazers (Faith 2014). The
-   co-adaptation mechanism in `AfricaContrast` accounts for higher predator persistence under
-   gradual co-evolution, not for total immunity of all African guilds.
+   Americas or Australia — consistent with long co-evolution between human hunters and African
+   fauna (Koch & Barnosky 2006) — continental Africa still lost at least two dozen large mammal
+   species across the Late Pleistocene and Holocene, concentrated among specialized grazers
+   (Faith 2014). The co-adaptation mechanism in `AfricaContrast` accounts for higher predator
+   persistence under gradual co-evolution, not for total immunity of all African guilds.
 
 ### Allied literature
 
@@ -192,8 +198,8 @@ in high-resolution lake/mire sediment cores combining three proxies:
 
 | Sequence | Stratigraphic order predicted |
 |---|---|
-| **Predators first, then megaherbivores (`seq_pred_first`)** | First, grazing-tolerant pollen index rises and palatable/woody cover falls (`V 1 < V 0`, with steady or rising *Sporormiella* as `H_m` expands) while fuel/charcoal stays low or drops; only afterward does *Sporormiella* collapse, followed by a partial vegetation/charcoal rebound (`V 1 < V 2`) — or persistent arid-taxa dominance if the dip crossed the drying threshold `V*(f)`. |
-| **Megaherbivores first, then predators (`seq_mega_first`)** | First, *Sporormiella* declines sharply; immediately after, palatable/woody cover rises, the grazing-tolerant pollen index drops (`V 0 < V 1`), and charcoal spikes from accumulated un-grazed fuel (the pattern reported at Appleman Lake by Gill et al. 2009 and at Lynch's Crater by Rule et al. 2012). Only later (if predators also decline) does cover pull back (`V 2 < V 1`). |
+| **Predators first, then megaherbivores (`seq_pred_first`)** | First, grazing-tolerant pollen index rises and palatable/woody cover falls (`V 1 < V 0`, with steady or rising *Sporormiella* as `H_m` expands) while fuel/charcoal stays low or drops; only afterward does *Sporormiella* collapse, followed by a vegetation/charcoal rebound (`V 1 < V 2`, the under-grazing and fire stage recorded by Gill et al. 2009 and Rule et al. 2012) — or persistent arid-taxa dominance if the dip crossed the drying threshold `V*(f)`. |
+| **Megaherbivores first, then predators (`seq_mega_first`)** | First, *Sporormiella* declines sharply; immediately after, palatable/woody cover rises, the grazing-tolerant pollen index drops (`V 0 < V 1`), and charcoal spikes from accumulated un-grazed fuel (also compatible with the *Sporormiella*-decline-to-charcoal transition in Gill et al. 2009 and Rule et al. 2012 if predator loss did not precede megaherbivore loss). Only later (if predators also decline) does cover pull back (`V 2 < V 1`). |
 
 ---
 
@@ -203,24 +209,26 @@ Four coupled population compartments: logistic vegetation `V` (`Unification.Stat
 self-limited mid-sized herbivores `H_m` (`c_m > 0`), size-escaped megaherbivores `H_M`, and apex
 predators `P` preying on `H_m`.
 
-NAMED PREMISES: (a) mass-action Lotka–Volterra grazing and predation (linear functional response,
-no Holling saturation); (b) adult megaherbivores `H_M` escape predation by `P` and are governed
-by independent logistic capacity `K_M`; (c) mid-sized herbivores have positive non-food
-self-limitation `c_m > 0`; (d) each removal step relaxes to its interior equilibrium before the
-next step.
+NAMED PREMISES (model structure): (a) mass-action Lotka–Volterra grazing and predation (linear
+functional response, no Holling saturation); (b) adult megaherbivores `H_M` escape predation by
+`P` and are governed by independent logistic capacity `K_M`; (c) mid-sized herbivores have
+positive non-food self-limitation `c_m > 0`. (Unproved stratigraphic reading, not a theorem
+hypothesis: reading `vegTrajectory` as a sediment-core time series assumes each removal step
+relaxes to its interior equilibrium before the next step.)
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `Params`, `Regime`, `grazingRate`, `dVdt`, `dHmdt`, `dHMdt`, `dPdt`, `denom`, `HmWithPred`, `eqHM`, `VWithPred`, `PWithPred`, `VNoPred`, `HmNoPred`, `eqV`, `eqHm`, `eqP`, `Viable`, `predFirstSeq`, `megaFirstSeq`, `vegTrajectory` | Model parameters, four presence/absence regimes, drift equations, closed-form equilibria, viability predicate, and three-step removal sequences | DEFINITION | Coupled Lotka–Volterra with `Yield.LogisticReservoir` |
 | `denom_pos`, `HmWithPred_pos`, `VNoPred_eq_eqReservoir`, `Hm_release_identity`, `V_cascade_drop_identity`, `V_mega_gain_with_pred`, `V_mega_gain_without_pred`, `active_pos` | Denominator `D = (r_V/K_V)·c_m + e_m·g_m² > 0`; exact equilibrium differences across regimes; positivity of all active compartments under `Viable` | PROVED | — |
 | `eq_is_zero_drift`, `intact_eq_unique`, `predRemoved_eq_unique` | Every regime's closed-form state is a zero of all four drift equations; the intact and predator-removed positive equilibria are unique (via `Yield.netDrift_eq_zero_iff`) | PROVED | Uses `whole` (`Yield`) |
-| `remove_pred_trophic_cascade`, `remove_pred_without_mega_cascade` | Under `Viable`, removing `P` (with or without `H_M`) strictly raises `H_m`, raises total grazing, and strictly lowers `V` (via `Yield.eqReservoir_strictAnti`) | BRIDGE / CONDITIONAL (premises a–d) | Hairston, Smith & Slobodkin 1960; Estes et al. 2011 |
-| `remove_mega_with_pred_raises_veg`, `remove_mega_without_pred_raises_veg` | Removing `H_M` strictly raises `V` whether `P` is present (with `H_m` pinned) or already gone (with `H_m` also rising into vacated forage) | CONDITIONAL (premises a–d) | Under-grazing release |
+| `remove_pred_trophic_cascade` | Under `Viable`, removing `P` from `intact` strictly raises `H_m`, strictly raises total grazing, and strictly lowers `V` (via `Yield.eqReservoir_strictAnti`) | PROVED | cf. Hairston, Smith & Slobodkin 1960; Estes et al. 2011 |
+| `remove_pred_without_mega_cascade` | Under `Viable`, removing `P` when `H_M` is already absent strictly raises `H_m` and strictly lowers `V` | PROVED | cf. Hairston, Smith & Slobodkin 1960; Estes et al. 2011 |
+| `remove_mega_with_pred_raises_veg`, `remove_mega_without_pred_raises_veg` | Removing `H_M` strictly raises `V` whether `P` is present (with `H_m` pinned) or already gone (with `H_m` also rising into vacated forage) | PROVED | Under-grazing release |
 | `remove_mega_gain_smaller_without_pred` | Removing `H_M` raises `V` by strictly less when `P` is already absent than when `P` is present | PROVED | — |
 | `remove_both_veg_diff`, `remove_both_lowers_veg_iff`, `remove_both_raises_veg_iff`, `remove_both_equal_veg_iff` | Exact net shift `V_both - V_intact = (c_m·g_M·K_M - g_m·a·P_intact) / D`; removing both lowers `V` iff `c_m·g_M·K_M < g_m·a·P_intact` and raises `V` iff the reverse holds | PROVED | Exact sign condition |
-| `seq_pred_first` | Predators first then megaherbivores (`intact → predRemoved → bothRemoved`) yields a strict `V` dip followed by a strict `V` rise (`V 1 < V 0 ∧ V 1 < V 2`), ending below intact iff `c_m·g_M·K_M < g_m·a·P_intact` | CONDITIONAL (premises a–d) | Timing prediction A |
-| `seq_mega_first` | Megaherbivores first then predators (`intact → megaRemoved → bothRemoved`) yields an immediate strict `V` rise (`V 0 < V 1`, raising any strictly increasing `fuel`) followed by a drop (`V 2 < V 1`), ending above intact iff `g_m·a·P_intact < c_m·g_M·K_M` | CONDITIONAL (premises a–d) | Timing prediction B |
-| `linear_chain_same_endpoint_opposite_midpoint` | Without drying feedback, both orders share the final equilibrium `V 2` while their midpoints sit strictly on opposite sides of `V_intact` | PROVED | — |
+| `seq_pred_first` | Under `Viable`, predators first then megaherbivores (`intact → predRemoved → bothRemoved`) yields a strict `V` dip followed by a strict `V` rise (`V 1 < V 0 ∧ V 1 < V 2`), ending below intact iff `c_m·g_M·K_M < g_m·a·P_intact` | PROVED | Timing prediction A |
+| `seq_mega_first` | Under `Viable` and `StrictMono fuel`, megaherbivores first then predators (`intact → megaRemoved → bothRemoved`) yields an immediate strict `V` rise (`V 0 < V 1`, raising `fuel`) followed by a drop (`V 2 < V 1`), ending above intact iff `g_m·a·P_intact < c_m·g_M·K_M` | PROVED | Timing prediction B |
+| `linear_chain_same_endpoint_opposite_midpoint` | Shared final `V 2` is `DEFINITION` (`rfl`, both sequences end at `bothRemoved`); under `Viable`, the two midpoints sit strictly on opposite sides of `V_intact` (`PROVED`) | PROVED | Midpoint separation (`V 2` equality is `DEFINITION`) |
 
 ---
 
@@ -241,11 +249,12 @@ no spatial heterogeneity or multi-year climate variability.
 | `strongFeedback_iff_one_lt_slope`, `recycle_of_le`, `recycle_of_ge`, `recycle_of_mem`, `recycle_bounds`, `step_mono`, `fDown_lt_fUp_iff`, `vDry_fixed`, `vWet_fixed` | Piecewise formulas, monotonicity, positive hysteresis band iff `StrongFeedback`, dry/wet fixed points | PROVED | — |
 | `dry_plateau_unique_stable`, `wet_plateau_unique_stable` | On `[a, v₀]` (when `f ≤ v₀`) and `[v₁, b]` (when `fDown ≤ f`), `V_dry = f` and `V_wet = f + β` are unique locally stable equilibria of `drift` | PROVED | Reuses `Anthro.Appetite.SetPoint.{exists_unique_eq, stable_sign}` |
 | `vCrit_mem`, `vCrit_fixed`, `step_sub_vCrit_on_ramp`, `drift_sign_around_vCrit` | For `f ∈ (fDown, fUp)`, `V*(f) ∈ (v₀, v₁)` is an unstable fixed point; drift is strictly negative on `(f, V*(f))` and strictly positive on `(V*(f), f + β)` | PROVED | — |
-| `below_crit_collapse`, `above_crit_recovery` | Below `V*(f)` every trajectory collapses in finitely many steps to the self-sustaining dry state `V_dry(f) = f`; above `V*(f)` every trajectory recovers to `V_wet(f) = f + β` | CONDITIONAL (premises a–c) | Basin separation |
+| `below_crit_collapse`, `above_crit_recovery` | Below `V*(f)` every trajectory collapses in finitely many steps to the self-sustaining dry state `V_dry(f) = f`; above `V*(f)` every trajectory recovers to `V_wet(f) = f + β` | PROVED | Basin separation |
 | `shock_collapses_all`, `push_recovers_all` | Below `fDown` every state collapses to `V_dry(f_shock)`; above `fUp` every state recovers to `V_wet(f_push)` | PROVED | — |
-| `hysteresis_no_recovery`, `hysteresis_loop_recovery` | After a temporary drop `f_shock < fDown`, restoring the original forcing `f₀ ∈ (fDown, fUp)` leaves cover permanently trapped at `V_dry(f₀) = V_wet(f₀) - β < V_wet(f₀)`; recovery requires overshooting `fUp` | BRIDGE / CONDITIONAL (premises a–c) | Scheffer et al. 2001; Brovkin et al. 1998 |
-| `no_bistability_of_weak_feedback` | Converse: when `β < v₁ - v₀` (slope `< 1`), `step p f` is a contraction with at most one fixed point (no hysteresis) | PROVED | — |
-| `removal_order_decides_basin` | Coupled to `TrophicChain`, when `predRemoved` dips forcing below `fDown` while `intact` and `bothRemoved` stay in `(fDown, fUp)`, removing `P` first traps the final state at `V_dry(f_both)`, whereas removing `H_M` first keeps it at `V_wet(f_both)` | CONDITIONAL (premises of `TrophicChain` + `DryingFeedback`) | Order-dependent attractor |
+| `hysteresis_no_recovery` | Starting at `f₀ ∈ (fDown, fUp)` where `V_wet(f₀)` is a fixed point, a temporary drop `f_shock < fDown` followed by restoring `f₀` leaves cover permanently trapped at `V_dry(f₀) = V_wet(f₀) - β < V_wet(f₀)` | PROVED | cf. Scheffer et al. 2001; Brovkin et al. 1998 |
+| `hysteresis_loop_recovery` | From `V_dry(f₀)` with `fDown < f₀`, pushing forcing above `fUp` for finitely many steps and returning to `f₀` suffices to restore and retain `V_wet(f₀)` | PROVED | cf. Scheffer et al. 2001; Brovkin et al. 1998 |
+| `no_bistability_of_weak_feedback` | Converse: when `β < v₁ - v₀` (slope `< 1`), `step p f` has at most one fixed point (no hysteresis) | PROVED | — |
+| `removal_order_decides_basin` | Coupled to `TrophicChain`, when `α > 0`, `StrongFeedback` holds, `f_intact > fDown`, `f_both ∈ (fDown, fUp)`, and `f_predRemoved < fDown`, removing `P` first traps the final state at `V_dry(f_both)`, whereas removing `H_M` first keeps it at `V_wet(f_both)` | PROVED | Order-dependent attractor |
 | Late Pleistocene overgrazing crossed an inland moisture-recycling threshold and locked continental interiors into drying | — | THESIS | Miller et al. 2005 (regional analogue) |
 
 ---
@@ -267,7 +276,7 @@ optional bounded secondary feedback `α` on `F_nonLand`).
 | `amplified_land_bound` | With secondary non-land response bounded by `|ΔF_nonLand| ≤ α·|ΔF_land|`, `|ΔF_total| ≤ (1 + α)·|ΔF_land|` | PROVED | Amplified bound |
 | `land_share_lt_one` | When `F_land ≤ 0` and `F_orbital + F_ghg + F_ice < 0`, `0 ≤ F_land / F_total < 1` (land cover is strictly a partial share, not 100% of glacial cooling) | PROVED | — |
 | `temp_share_eq_forcing_share` | Under linear climate sensitivity `λ_c > 0`, the land-cover share of temperature change equals its forcing share | PROVED | — |
-| `drying_transition_forcing_drop` | Crossing from `V_wet` to `V_dry` in `DryingFeedback` at radiative sensitivity `s > 0` produces a land-forcing shift of `-s·β` | PROVED | Coupled to `DryingFeedback` |
+| `drying_transition_forcing_drop` | If `F_land` is reduced by `s · (V_wet - V_dry)` with `s > 0`, unpacking `V_wet - V_dry = β` gives a total forcing shift of `-s·β` (magnitude `s·β`) | ILLUSTRATION | Coupled to `DryingFeedback` |
 | `lgm_kohler_split_witness` | Representative LGM split `(0, -2.8, -3.2, -1.3) W m⁻²` (total `-7.3 W m⁻²`) has land + dust share strictly below `1/4` | ILLUSTRATION | Köhler et al. 2010 |
 | Pleistocene human land-cover drying meaningfully amplified the LGM | — | THESIS | — |
 
@@ -289,9 +298,9 @@ rates `β, α ∈ (0, 1]` toward fixed asymptotes satisfying `h₀ < c_naive < h
 |---|---|---|---|
 | `CoEvoParams`, `successProb`, `coadaptCap`, `coadaptCost`, `arrivalCap`, `TakeoverOptimal`, `TakeoverStrict`, `withHumanHunting` | Co-evolution and sudden-arrival trajectories, engagement-optimality predicates, and hunting-augmented `TrophicChain` parameters | DEFINITION | Uses `whole` (`ErrorManagement`) |
 | `takeover_iff_cost_le_cap`, `takeoverStrict_iff_cost_lt_cap` | Via `emt_act_optimal_iff` / `emt_act_strict_optimal_iff`, engagement is optimal iff `c ≤ h` (strictly iff `c < h`) | PROVED | Uses `whole` (`ErrorManagement`) |
-| `coadaptation_never_crosses` | Under `h₀ < c_naive < h_cap < c_max` and `0 < β ≤ α ≤ 1`, for every `t : ℕ`, `h(t) < c(t)`, `p(t) < emtThreshold (c t) B`, and takeover is never optimal | CONDITIONAL (premises a–b) | Co-evolutionary persistence |
-| `sudden_arrival_crosses` | When the mature package `h_cap` meets naive predators `c_naive` at `t = 0`, `c_naive < h_cap` and takeover is strictly optimal immediately on arrival | CONDITIONAL (premises a–b) | Naive-fauna vulnerability |
-| `fast_capability_can_cross` | Witness showing that when `α < β`, valid `CoEvoParams` can cross the takeover threshold at `t = 1` (the pace condition `β ≤ α` is load-bearing) | PROVED | — |
+| `coadaptation_never_crosses` | Under `h₀ < c_naive < h_cap < c_max` and `0 < β ≤ α ≤ 1`, for every `t : ℕ`, `h(t) < c(t)`, `p(t) < emtThreshold (c t) B`, and takeover is never optimal | PROVED | Co-evolutionary persistence |
+| `sudden_arrival_crosses` | Restatement of `h_mature_above_naive` (`c_naive < h_cap`) at `t = 0` (`coadaptCost 0 = c_naive`, `arrivalCap 0 = h_cap`) through `emt_act_strict_optimal_iff` | ILLUSTRATION | Naive-fauna vulnerability |
+| `fast_capability_can_cross` | Numeric witness showing that when `α < β`, valid `CoEvoParams` can cross the takeover threshold at `t = 1` | ILLUSTRATION | — |
 | `hunting_mortality_extirpates_predator` | Adding hunting mortality `m_H > 0` lowers intact `P*` linearly by `slope_P · m_H`; for `m_H ≥ P_intact / slope_P`, `Viable` fails | PROVED | Coupled to `TrophicChain` |
 | Africa kept its apex predators because of long co-evolution, whereas other continents lost theirs upon the sudden arrival of a capable human hunting package | — | THESIS | Koch & Barnosky 2006; counter-evidence in Faith 2014 |
 
@@ -305,7 +314,7 @@ rates `β, α ∈ (0, 1]` toward fixed asymptotes satisfying `h₀ < c_naive < h
    `(V, H_m, H_M, P)` with mass-action (Type I) interaction rates and instantaneous
    relaxation to equilibrium. Real food webs exhibit saturating functional responses, omnivory,
    switching, spatial refugia, and transient dynamics that can damp or reverse three-level
-   cascades (Estes et al. 2011; Gill et al. 2009; Rule et al. 2012).
+   cascades (Estes et al. 2011).
 2. **Clocked discrete rounds and a scalar threshold in drying and co-adaptation.** Both
    `DryingFeedback` (iterated map `step^[n]`) and `AfricaContrast` (geometric discrete steps
    `t : ℕ` with fixed rates `α, β`) advance on a uniform global clock and reduce spatially

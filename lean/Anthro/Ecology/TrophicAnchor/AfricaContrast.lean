@@ -40,7 +40,7 @@ Parameterise capability in benefit-weighted odds `h = B * p / (1 - p) > 0` (so
 
 ## Main results
 
-Under `h₀ < c_naive < h_cap < c_max` (early hominins could not take over naive predators; a
+Under `h₀ < c_naive < h_cap < c_max` (early human hunters could not take over naive predators; a
 mature hunting package CAN take over naive predators; fully wary predators remain above the
 takeover cost):
 
@@ -50,20 +50,20 @@ takeover cost):
 * `coadaptation_never_crosses` (PROVED): if predator avoidance learning keeps pace with human
   capability growth (`0 < β ≤ α ≤ 1`), then at EVERY period `t : ℕ`, `h(t) < c(t)` and
   `p(t) < emtThreshold (c t) B` — the takeover threshold is NEVER crossed.
-* `sudden_arrival_crosses` (PROVED): when the capable package `h_cap` arrives at once against
-  naive predators (`c_naive`), at `t = 0` already `c_naive < h_cap` and
-  `emtThreshold c_naive B < p_cap` — the takeover threshold IS strictly crossed on arrival.
-* `fast_capability_can_cross` (PROVED, witness): the pace condition `β ≤ α` is load-bearing;
-  when `α < β`, there exist valid parameters with `h₀ < c_naive < h_cap < c_max` whose
-  co-adaptation trajectory crosses the takeover threshold at `t = 1`.
+* `sudden_arrival_crosses` (ILLUSTRATION): restates the field `h_mature_above_naive`
+  (`c_naive < h_cap`) at `t = 0` (`coadaptCost 0 = c_naive`, `arrivalCap 0 = h_cap`) through
+  `emt_act_strict_optimal_iff`.
+* `fast_capability_can_cross` (ILLUSTRATION, numeric witness): exhibits one valid parameter
+  tuple with `α < β` and `h₀ < c_naive < h_cap < c_max` whose trajectory crosses the takeover
+  threshold at `t = 1`.
 * `hunting_mortality_extirpates_predator` (PROVED): coupling to `TrophicChain`, when human
   takeover adds predator mortality `m_H` exceeding the predator's replacement margin in the
   intact chain, the intact predator equilibrium drops to `≤ 0` (violating `Viable`), triggering
   the predator-removal trophic cascade of `TrophicChain`.
 
-THESIS reading (not proved by the model): Africa kept its large predators because hominins and
-African predators co-evolved over millions of years, whereas humans arrived on other continents
-with a mature hunting package against naive predator populations.
+THESIS reading (not proved by the model): Africa kept its large predators because human hunters
+and African predators co-evolved over long timescales, whereas persons arrived on other
+continents with a mature hunting package against naive predator populations.
 -/
 
 namespace Anthro.Ecology.TrophicAnchor.AfricaContrast
@@ -74,7 +74,7 @@ noncomputable section
 
 /-- DEFINITION. Parameters of the human–predator encounter and co-adaptation model. -/
 structure CoEvoParams where
-  /-- Early-hominin hunting capability (in benefit-weighted odds). -/
+  /-- Initial hunting capability of early human hunters (in benefit-weighted odds). -/
   h₀ : ℝ
   /-- Mature hunting-package capability. -/
   h_cap : ℝ
@@ -94,7 +94,7 @@ structure CoEvoParams where
   hβ1 : β ≤ 1
   hα0 : 0 < α
   hα1 : α ≤ 1
-  /-- Core ordering: early hominins below naive cost; mature package above naive cost;
+  /-- Core ordering: initial human capability below naive cost; mature package above naive cost;
   fully wary predators above mature package. -/
   h_early_below : h₀ < c_naive
   h_mature_above_naive : c_naive < h_cap
@@ -218,9 +218,9 @@ theorem coadaptation_never_crosses (hpace : q.β ≤ q.α) (t : ℕ) :
     exact lt_of_not_ge hnot'
   exact ⟨hlt, hprob, hnot⟩
 
-/-- PROVED. **Sudden arrival crosses the takeover threshold immediately at `t = 0`:**
-when the mature hunting package `h_cap` meets naive predators (`coadaptCost 0 = c_naive`),
-`c_naive < h_cap`, `emtThreshold c_naive B < successProb h_cap`, and takeover is strictly optimal. -/
+/-- ILLUSTRATION. **Sudden arrival at `t = 0`:** restates the field `h_mature_above_naive`
+(`c_naive < h_cap`) using `coadaptCost 0 = c_naive` and `arrivalCap 0 = h_cap`, pushed through
+`emt_act_strict_optimal_iff`. -/
 theorem sudden_arrival_crosses :
     q.coadaptCost 0 < q.arrivalCap 0 ∧
     emtThreshold (q.coadaptCost 0) q.B < q.successProb (q.arrivalCap 0) ∧
@@ -239,10 +239,9 @@ theorem sudden_arrival_crosses :
 
 end CoEvoParams
 
-/-- PROVED (witness). **The pace condition `β ≤ α` is load-bearing:**
-when human capability grows faster than predator avoidance learning (`α < β`), there exist
-valid `CoEvoParams` (satisfying `h₀ < c_naive < h_cap < c_max`) whose co-adaptation trajectory
-strictly crosses the takeover threshold at `t = 1`. -/
+/-- ILLUSTRATION (numeric witness). **The pace condition `β ≤ α` is load-bearing:**
+exhibits one valid `CoEvoParams` tuple with `α < β` and `h₀ < c_naive < h_cap < c_max` whose
+co-adaptation trajectory strictly crosses the takeover threshold at `t = 1`. -/
 theorem fast_capability_can_cross :
     ∃ q : CoEvoParams, q.α < q.β ∧ q.TakeoverStrict (q.coadaptCap 1) (q.coadaptCost 1) := by
   let q : CoEvoParams :=
@@ -282,7 +281,7 @@ in `TrophicChain`, adding human hunting mortality `m_H > 0` lowers the intact eq
 predator population linearly by `slope_P * m_H`, where
 `slope_P = (e_m * g_m^2 * (K_V / r_V) + c_m) / (e_P * a^2) > 0`. Once `m_H` reaches or
 exceeds `P_intact / slope_P`, the predator equilibrium drops to `≤ 0`, violating `Viable`. -/
-theorem hunting_mortality_extirpates_predator (tp : TrophicChain.Params) (hv : tp.Viable)
+theorem hunting_mortality_extirpates_predator (tp : TrophicChain.Params)
     {m_H : ℝ} (hm : 0 < m_H) :
     let tp' := withHumanHunting tp hm
     let slope_P : ℝ := (tp.e_m * tp.g_m ^ 2 * (tp.veg.K / tp.veg.r) + tp.c_m) / (tp.e_P * tp.a ^ 2)
