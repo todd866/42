@@ -21,7 +21,7 @@ Setting. Finitely many voters, finitely many alternatives (at least three), stri
 |---|---|---|---|
 | `StrategyProof`, `Onto`, `IsDictatorial` | No voter gains (by her true order) from misreporting; every alternative is chosen at some profile; some voter always gets her top alternative. | DEFINITION | Gibbard (1973), Satterthwaite (1975) |
 | `liftTop`, `liftP`, `pair`, `swf` | Lifting a set of alternatives to the top of each order (order kept inside and outside); the social weak order induced by `f`. | DEFINITION | |
-| `linear_ext`, `liftTop_P_both`, `liftTop_P_in_out`, `liftP_pair_comm` | Extensionality of strict orders; the lifted order agrees with the original inside and outside the set and puts the set on top; lifting `{a, b}` is symmetric. | PROVED (helper) | |
+| `linear_ext`, `liftTop_P_both`, `liftTop_P_in_out`, `liftP_pair_comm` | Extensionality of strict orders; the lifted order agrees with the original when both alternatives lie in the set; every member is ranked above every non-member; lifting `{a, b}` is symmetric. | PROVED (helper) | |
 | `monotone_one`, `monotone` | Strategy-proofness implies Maskin monotonicity (one voter; then all voters, one at a time). | PROVED (helper) | standard step [verify: Muller–Satterthwaite 1977] |
 | `unanimous`, `pareto_ne`, `pick_lift`, `pick_restrict`, `pick_mem`, `pick_pair`, `nonempty_voters` | Onto + strategy-proof: unanimity; a Pareto-dominated alternative is never chosen; choices survive lifting; an onto rule on three alternatives has a voter. | PROVED (helper) | |
 | `swf_P_iff`, `swf_pareto`, `swf_iia` | The induced social order prefers `a` to `b` iff `f` picks `a` after lifting `{a, b}`; it satisfies weak Pareto and IIA. | PROVED (helper) | |
@@ -73,7 +73,7 @@ Economic Theory* 42(1), 94–107 [verify].
 Setting. Independent private values; each bidder's problem in an auction is summarised by an
 interim mechanism on values in `[lo, hi]`: win probability `Q v`, expected payment `P v`. `IsIC` is
 Bayesian incentive compatibility of truthful reporting. Types form a real interval (not a discrete
-set), unlike the requested discrete-type version: with finitely many types, incentive
+set). A finite-type version is not proved here: with finitely many types, incentive
 compatibility pins each payment down only within bounds, so equivalence does not hold in general.
 That last claim is standard but **not formalised here**.
 
@@ -150,7 +150,7 @@ private consumption may be any real number (unrestricted transfers).
 Limits. Samuelson's condition is for general utilities, with marginal rates of substitution
 evaluated at the efficient allocation; only the quasi-linear case, where the efficient level does
 not depend on the distribution of private consumption, is proved. The second welfare theorem
-(target 5's alternative) was not attempted.
+was not attempted.
 
 Source: P. A. Samuelson (1954), "The pure theory of public expenditure", *Review of Economics and
 Statistics* 36(4), 387–389. Prior art (searched 9 Dec 2026, Mathlib and web): none found.
