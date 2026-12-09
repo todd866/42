@@ -28,12 +28,13 @@ the normal type plays `a*`, `μ t` the opponents' belief in the commitment type,
   that depends only on the prior and `ε`.
 * `payoff_bound`: if in every other period the opponent's reply gives the long-run player at least
   `v` (`StackelbergPremise`, a NAMED PREMISE: for small `ε`, a prediction within `ε` of `a*`
-  makes the opponent reply as to `a*`, worth the Stackelberg payoff `v`), and every period gives
+  makes the opponent's reply worth at least `v` to the long-run player), and every period gives
   at least `m ≤ v`, then the normalised discounted payoff of playing `a*` over `T` periods is at
   least `(1 − δ^T) v − (1 − δ) L (v − m)`, `L = log μ₀ / log (1 − ε)`.
 * `bound_tendsto_T`, `bound_tendsto_delta`: that bound tends to `v − (1 − δ) L (v − m)` as
-  `T → ∞`, and this tends to `v` as `δ → 1`. A patient player with a small reputation for
-  toughness gets close to the Stackelberg payoff.
+  `T → ∞`, and this tends to `v` as `δ → 1`: a patient player with a small prior on the
+  commitment type is guaranteed nearly `v`. Reading `v` as the Stackelberg payoff is THESIS
+  (`StackelbergReply` takes `v = u₁ a* b*` without showing it is that payoff).
 
 ## References
 * D. Fudenberg & D. K. Levine, *Reputation and equilibrium selection in games with a patient
@@ -135,7 +136,7 @@ theorem count_bound (hμ0 : 0 < μ₀) (hμ1 : μ₀ ≤ 1) (hr : ∀ t, 0 ≤ r
   exact hlog
 
 /-- NAMED PREMISE. In every period before `T` in which the prediction of `a*` exceeds `1 − ε`,
-the opponent's reply gives the long-run player at least the Stackelberg payoff `v`. -/
+the opponent's reply gives the long-run player at least `v`. -/
 def StackelbergPremise (μ₀ : ℝ) (r : ℕ → ℝ) (ε v : ℝ) (x : ℕ → ℝ) (T : ℕ) : Prop :=
   ∀ t < T, 1 - ε < pred (post μ₀ r t) (r t) → v ≤ x t
 
@@ -195,7 +196,7 @@ theorem bound_tendsto_T {v m δ L : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
     ((tendsto_const_nhds.sub h).mul tendsto_const_nhds).sub tendsto_const_nhds
   simpa using this
 
-/-- PROVED. And that tends to the Stackelberg payoff `v` as `δ → 1`. -/
+/-- PROVED. And that tends to `v` as `δ → 1`. -/
 theorem bound_tendsto_delta (v m L : ℝ) :
     Tendsto (fun δ : ℝ => v - (1 - δ) * L * (v - m)) (𝓝 1) (𝓝 v) := by
   have : Tendsto (fun δ : ℝ => v - (1 - δ) * L * (v - m)) (𝓝 1)

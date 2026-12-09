@@ -43,8 +43,8 @@ rounds left including the current one, `p` the public belief that the incumbent 
   sure).
 * `entry_prob_pos_iff`: with prior `μ`, entry has positive probability exactly in the final
   `⌊log μ / log b⌋` rounds. `KrepsWilson.K = ⌈log μ / log b⌉ − 1` counts the rounds in which entry
-  is strictly profitable; the two differ by one exactly when `μ = b^j` for some `j`, where the
-  entrant is indifferent and mixes.
+  is strictly profitable; the two differ by one exactly when `log μ / log b` is an integer
+  `j ≥ 1` (that is, `μ = b^j`), where the entrant is indifferent and mixes.
 
 **Not formalised.** Tremble-consistency of the off-path beliefs (the belief `0` after a fight at
 belief `0`); the identification of the recursions `V` and `W` with expectations over an explicit

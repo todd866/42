@@ -419,13 +419,13 @@ frictions.
 | `Choice`, `value`, `Avail`, `IsBest` | Options; what each leaves the partner; availability; best available choice. | DEFINITION |
 | `avoid_tough_if_fair` | With a fair individual available, dealing with the tough one is never best. | PROVED |
 | `tough_best_iff`, `good_options_avoid` | With only the tough one available, dealing with it is best iff `w ≤ uT`; partners with `w > uT` never deal with it. | PROVED |
-| `tough_clientele_subset`, `lost_partner` | The tough one's partners would all deal with a fair one; partners with `uT < w ≤ uF` deal only with the fair one. | PROVED |
+| `tough_clientele_subset`, `lost_partner` | The tough one's partners would all deal with a fair one; for partners with `uT < w ≤ uF`, dealing with the fair one is best when the tough one is unavailable, and dealing with the tough one is not best when the fair one is unavailable (at `w = uF` the outside option ties with the fair one). | PROVED |
 | `tough_mean_outside` | The mean outside option of the tough one's partners is at most `uT`. | PROVED |
 | (reading) | A reputation for fighting is a locked-in strategy: opponents concede, and only partners without alternatives deal with you. | THESIS |
 
 ## 20. The one-shot deviation principle (`Signalling.Games.OneShot`)
 
-Source: D. Fudenberg & J. Tirole, *Game Theory* (1991), Theorem 4.1 [verify]. Finite-horizon games
+Source: D. Fudenberg & J. Tirole, *Game Theory* (1991), the one-stage deviation principle. Finite-horizon games
 of perfect information, pure strategies, a fixed action set. The chain store is encoded with `2N`
 moves; after "stay out" the incumbent makes a move that affects no payoff, and nothing is claimed
 about it.
@@ -437,8 +437,8 @@ about it.
 | `oneShot_iff` | A profile is subgame perfect iff no one-shot deviation is profitable. | BRIDGE |
 | `Pl`, `Payoffs`, `turn`, `stage`, `incTotal`, `entTotal`, `u`, `accommodate`, `rep` | The chain store as such a game. | DEFINITION |
 | `getD_mid`, `incTotal_append`, `incTotal_pair`, `entTotal_at`, `rep_length`, `play_acc_even`, `play_acc_odd`, `incTotal_rep` | Bookkeeping for the encoding. | PROVED |
-| `chain_store_spe` | On the standard definition: in every subgame-perfect profile, at every entrant history, the entrant enters and the incumbent, after entry, accommodates. | BRIDGE |
-| `accommodate_isSPE` | Always entering and always accommodating is subgame perfect. | PROVED |
+| `chain_store_spe` | On the standard definition, if `pFight < pAcc` and `0 < eAcc`: in every subgame-perfect profile, at every entrant history, the entrant enters and the incumbent, after entry, accommodates. | BRIDGE |
+| `accommodate_isSPE` | If `pFight ≤ pAcc` and `0 ≤ eAcc`, always entering and always accommodating is subgame perfect. | PROVED |
 
 ## 21. The Kreps–Wilson equilibrium (`Signalling.Games.KrepsWilsonEq`)
 
@@ -455,16 +455,18 @@ depend on the history only through `(k, p)`.
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `βs`, `εs`, `postF`, `V`, `QF`, `QA`, `Out`, `W` | The profile; the belief after a fight (Bayes on the profile); the normal type's value; continuation values after entry; the value of an arbitrary history-dependent deviation. | DEFINITION |
-| `βs_one`, `βs_succ_succ`, `βs_mem`, `εs_mem`, `εs_pos_iff`, `εs_lt_one_iff`, `postFight_mem`, `postF_mem` | The profile's probabilities are probabilities, and when entry has positive probability. | PROVED |
+| `βs_one`, `βs_succ_succ` | Unfoldings of `βs`: no fighting in the last round; with `k ≥ 2` rounds left, fight for sure at `p ≥ b^(k−1)`, else with probability `β(p, b^(k−1))`. | DEFINITION |
+| `βs_mem`, `εs_mem`, `εs_pos_iff`, `εs_lt_one_iff`, `postFight_mem`, `postF_mem` | The profile's probabilities are probabilities, and when entry has positive probability. | PROVED |
 | `postF_closed` | On path the posterior after a fight is `p` (fighting for sure) or `b^(k−1)` (mixing). | PROVED |
-| `entry_branch`, `V_facts` | The normal type's value is `0` below `b^k`, `1` at `b^k`, at least `a` above. | PROVED |
+| `entry_branch` | Below the threshold `b^m`, the fight term `βs · (−1 + V(postF))` of the value recursion is `0`. | PROVED |
+| `V_facts` | The normal type's value is `0` below `b^k`, `1` at `b^k`, at least `a` above. | PROVED |
 | `incumbent_support` | At every post-entry node, including those reached with probability `0`, the normal type puts weight only on best continuations. | BRIDGE |
 | `mix_le`, `post_le` | A mixture on best options beats any other; the post-entry step. | PROVED |
 | `incumbent_optimal`, `postEntry_optimal` | No behavioural deviation depending arbitrarily on the public history beats the profile, from any state or any post-entry node. | BRIDGE |
 | `fightProb_βs` | The fight probability the belief and the profile imply is `kwFight` of section 17. | PROVED |
 | `entrant_best_reply` | Each entrant best-replies to that fight probability. | BRIDGE |
 | `normal_fights_early` | With `k ≥ 2` rounds left and `p ≥ b^(k−1)` the normal type fights for sure. | PROVED |
-| `entry_prob_pos_iff` | From prior `μ`, entry has positive probability exactly in the final `⌊log μ / log b⌋` rounds. This differs from `K` of section 17 by one exactly when `μ = b^j`, where the entrant is indifferent and mixes. | PROVED |
+| `entry_prob_pos_iff` | From prior `μ`, entry has positive probability exactly in the final `⌊log μ / log b⌋` rounds. This differs from `K` of section 17 by one exactly when `log μ / log b` is an integer `j ≥ 1` (`μ = b^j`), where the entrant is indifferent and mixes. | PROVED |
 
 ## 22. The Stackelberg premise for finite stage games (`Signalling.Games.StackelbergReply`)
 
@@ -478,7 +480,7 @@ belief and the normal type's mixed action.
 | `predDist_self`, `predDist_dist` | Its mass on `a*` is the prediction `pred` of section 18; it is a distribution. | PROVED |
 | `strict_reply` | If the predicted mass on `a*` exceeds `1 − ε` and `ε (g + 2M) < g`, the only best reply is `b*`. | PROVED |
 | `stackelberg_premise` | Hence `StackelbergPremise` holds with `v` the payoff of `a*` against its strict best reply (not shown to be the Stackelberg payoff). | BRIDGE |
-| `payoff_bound_stage` | The Fudenberg–Levine bound of section 18 with no premise. | BRIDGE |
+| `payoff_bound_stage` | Section 18's bound, with `StackelbergPremise` discharged under a strict reply gap `g`, `|u₂| ≤ M`, `ε (g + 2M) < g`, and a best reply in every period. | BRIDGE |
 
 ## 23. Reputations under imperfect monitoring (`Signalling.Games.ImperfectMonitoring`)
 
@@ -493,7 +495,8 @@ history, which is stronger than "does not always play the commitment action"; tw
 |---|---|---|
 | `post`, `S`, `Pr`, `bhatt` | Belief from the likelihood ratio; expected root of the final ratio; probability the final belief is at least `δ`; the Bhattacharyya coefficient. | DEFINITION |
 | `post_step` | Multiplying the ratio by `q*/q` is the Bayes update. | PROVED |
-| `mul_sqrt_ratio`, `bhatt_le` | `bhatt x y ≤ 1 − (x − y)²/8`. | PROVED |
+| `mul_sqrt_ratio` | For `x, L ≥ 0`: `x √(L c / x) = √L √(x c)` (the algebraic step in the expectation of `√L`). | PROVED |
+| `bhatt_le` | For `x, y ∈ [0, 1]`: `bhatt x y ≤ 1 − (x − y)²/8`. | PROVED |
 | `S_le`, `Pr_nonneg`, `Pr_le` | `S n ≤ κ^n √L`; Markov's inequality on `√L`. | PROVED |
-| `reputation_vanishes` | The probability that the belief in the commitment type is still at least `δ` after `T` signals is at most `(1 − η²/8)^T / √c` and tends to `0`. | PROVED-WEAKER |
+| `reputation_vanishes` | The probability that the belief in the commitment type is still at least `δ` after `T` signals is at most `(1 − η²/8)^T / √c`, with `c = δ(1 − μ₀)/(μ₀(1 − δ))`, and tends to `0`. | PROVED-WEAKER |
 | (reading) | A reputation is temporary unless it is maintained by behaviour the commitment type would show. | THESIS |

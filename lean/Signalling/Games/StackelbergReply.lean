@@ -26,7 +26,9 @@ action is `predDist`: the belief `μ_t` on `a*` plus `1 − μ_t` times `s t`.
 * `stackelberg_premise`: hence the premise holds with `v = u₁ a* b*`, the long-run player's payoff
   from `a*` against its strict best reply (not shown here to be the Stackelberg payoff, which
   would need `a*` to maximise that over actions).
-* `payoff_bound_stage`: the Fudenberg–Levine bound with no premise.
+* `payoff_bound_stage`: the Fudenberg–Levine bound of `FudenbergLevine.payoff_bound`, with
+  `StackelbergPremise` discharged under a strict reply gap `g`, `|u₂| ≤ M`, `ε (g + 2M) < g`, and a
+  best reply in every period.
 
 ## References
 * D. Fudenberg & D. K. Levine, *Reputation and equilibrium selection in games with a patient
@@ -128,8 +130,8 @@ theorem stackelberg_premise {u₁ u₂ : A → B → ℝ} {M g ε : ℝ} {a0 : A
   have := strict_reply hM hg hgap hε hd.1 hd.2 hp (hb t)
   simp [this]
 
-/-- BRIDGE (Fudenberg–Levine payoff bound, finite stage game, no premise). Under the hypotheses of
-`stackelberg_premise`, with `m ≤ u₁ a0 b` for every `b`, the normalised discounted payoff of
+/-- BRIDGE (Fudenberg–Levine payoff bound, finite stage game, premise discharged). Under the
+hypotheses of `stackelberg_premise`, with `m ≤ u₁ a0 b` for every `b`, the normalised discounted payoff of
 playing `a0` for `T` periods is at least `(1 − δ^T) v − (1 − δ) L (v − m)`, `v = u₁ a0 bs`,
 `L = log μ₀ / log (1 − ε)`. -/
 theorem payoff_bound_stage {u₁ u₂ : A → B → ℝ} {M g ε : ℝ} {a0 : A} {bs : B}

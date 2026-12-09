@@ -31,14 +31,15 @@ at even length `2k` (`true` = enter), the incumbent at odd length (`true` = figh
 out" the incumbent still makes a move, which affects no payoff; nothing is claimed about the
 move there.
 
-* `chain_store_spe` (BRIDGE): in every subgame-perfect profile, at every entrant history, the
-  entrant enters and the incumbent, after entry, accommodates.
-* `accommodate_isSPE` (PROVED): the profile "always enter, always accommodate" is subgame
-  perfect, so the previous result is not vacuous.
+* `chain_store_spe` (BRIDGE): if `pFight < pAcc` and `0 < eAcc`, in every subgame-perfect
+  profile, at every entrant history, the entrant enters and the incumbent, after entry,
+  accommodates.
+* `accommodate_isSPE` (PROVED): if `pFight ≤ pAcc` and `0 ≤ eAcc`, the profile "always enter,
+  always accommodate" is subgame perfect, so the previous result is not vacuous.
 
 ## References
-* D. Fudenberg & J. Tirole, *Game Theory*, MIT Press (1991), Theorem 4.1 (one-shot deviation
-  principle for finite-horizon games) [verify].
+* D. Fudenberg & J. Tirole, *Game Theory*, MIT Press (1991) (one-stage deviation principle for
+  finite-horizon games).
 * R. Selten, *The chain store paradox*, Theory and Decision 9 (1978), 127–159.
 -/
 
