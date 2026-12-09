@@ -49,6 +49,7 @@ run_cmd do
     `Anthro.Legibility.ExitVoice,
     `Anthro.Legibility.BigMan,
     `Anthro.Property.Inheritance,
+    `Anthro.Property.Bourgeois,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
