@@ -7,10 +7,10 @@ import Signalling.ByResolution
 import Signalling.Games
 import Signalling.PhysicsLinks.Honesty
 import Signalling.Resolution
+import Signalling.Games.Coordination.SaturationThreshold
 
 /-!
 # Signalling
 
 42-specific signalling extensions (resolution, trajectory rate, thermodynamic honesty), importing `Unification.Signalling.*` from `nine-fourths`.
 -/
-import Signalling.Games.Coordination.SaturationThreshold
