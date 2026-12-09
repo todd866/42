@@ -5,6 +5,8 @@ Released under MIT license as described in the file LICENSE.
 
 import FortyTwo.Primitives
 import Signalling.Games.GrimTrigger
+import Anthro.Honour.HostMeal
+import Anthro.Honour.Compensation
 
 /-!
 # Homer, *Odyssey*: Xenia and the Suitors' Missing Continuation Stake
@@ -29,6 +31,13 @@ as the weight they put on a future in which Odysseus is home to settle accounts.
    the suitors would pray for swifter feet if they saw him return, says the same thing.
 4. **Raising the stake restores the code (`code_threshold_monotone`).** Any weight on the
    future above one that sustains the code also sustains it.
+5. **A guest with no stake in the host's good opinion takes the most (`stakeless_guest_takes_the_most`).**
+   In the host-meal model of `Anthro.Honour.HostMeal`, a guest who gains nothing from being
+   thought considerate (`V = 0`) does best by ordering the most the table offers, whatever
+   threshold the host uses.
+6. **Twenty oxen cannot settle it (`twenty_oxen_do_not_settle`).** In `Anthro.Honour.Compensation`,
+   a payment settles a killing only if it is at least what retaliation is worth to the victim's
+   side; an offer below that value is refused in equilibrium.
 
 ## Where the formal reading stops
 
@@ -37,9 +46,9 @@ guest), enforced by Zeus Xenios as a third party (Book IX, Book XIV) and by gods
 earth as strangers (Book XVII). The model's punishment is the end of cooperation; the
 *Odyssey*'s is the slaughter of Book XXII, which Eurymachus tries to buy off with *"atonement of
 twenty oxen worth"* and Odysseus refuses. The reading takes no view on Athene's role, Penelope's
-web, or the poem's own tension between hospitality and revenge. The task's preferred pairing,
-the host-meal status code (a guest with no continuation stake has no reason to restrain his
-order), is stated here only as a named premise until that module is available.
+web, or the poem's own tension between hospitality and revenge. The host-meal model
+measures a guest's restraint at one meal; the suitors' years of feasting are read as its
+limiting case.
 -/
 
 namespace FortyTwo.Literature.Odyssey
@@ -92,6 +101,24 @@ theorem suitors_code_turns_on_belief {δ T R P S : ℝ} (hδ1 : δ < 1) (hSP : S
   have hpos : 0 ≤ (T - R) / (T - P) := by apply div_nonneg <;> linarith
   exact ⟨believed_dead_host_code_fails hSP hPR hRT,
     expected_return_sustains_code (hpos.trans hhigh) hδ1 hSP hPR hRT hhigh⟩
+
+/-- **A guest with no stake takes the most:** in the host-meal model with no value placed on
+being thought considerate (`V = 0`), an order of `X` is at least as good as any order in
+`[0, X]`, whatever threshold `x̄` the host uses (`Anthro.Honour.HostMeal.payoff`). -/
+theorem stakeless_guest_takes_the_most {vE X xbar x : ℝ} (hE : 0 ≤ vE) (hx : x ≤ X) :
+    Unification.Anthro.Honour.HostMeal.payoff vE 0 xbar x ≤
+      Unification.Anthro.Honour.HostMeal.payoff vE 0 xbar X := by
+  unfold Unification.Anthro.Honour.HostMeal.payoff
+  simp only [ite_self, add_zero]
+  exact mul_le_mul_of_nonneg_left hx hE
+
+/-- **Twenty oxen do not settle it:** a payment `t` below the value `R` of retaliation to the
+victim's side is never a settlement, whatever the feud would cost the offender's side
+(`Anthro.Honour.Compensation.settles_iff`). -/
+theorem twenty_oxen_do_not_settle {R F t : ℝ} (ht : t < R) :
+    ¬ Unification.Anthro.Honour.Compensation.Settles R F t := by
+  rw [Unification.Anthro.Honour.Compensation.settles_iff]
+  exact fun h => absurd h.1 (not_le.2 ht)
 
 end
 

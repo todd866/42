@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import FortyTwo.PoliticalEconomy
+import Anthro.Honour.Feud
 
 /-!
 # Alexandre Dumas, *The Count of Monte Cristo*: Vengeance where the Magistrate is the Wrongdoer
@@ -33,12 +34,15 @@ charged with enforcing the law is one of the people who wronged him.
 The model compares two expected losses at one moment; the novel spans twenty-five years and
 turns on what vengeance does to the avenger. It does not capture the count's doubt after the
 death of Edouard de Villefort (*"God grant I may not have done too much already"*, Ch. 111),
-his mercy to Danglars, or the closing *"Wait and hope"* (Ch. 117). Two of the task's pairings
-rest on modules not used here and are stated as NAMED PREMISES in prose: that trust is
-asymmetric (one betrayal lowers trust more than one kept promise raises it, so a single
-denunciation outweighs years of friendship), and that a feud's length grows with the cost
-each side assigns to leaving the last blow unanswered. The Château d'If, Faria's treasure and
-the Roman bandits are outside the model.
+his mercy to Danglars, or the closing *"Wait and hope"* (Ch. 117). The feud model of
+`Anthro.Honour.Feud` (`a_feud_answered_with_probability_rho`, `compensation_shortens_the_feud`)
+gives the expected length of a feud in which each blow is answered with probability `ρ`, and
+shows that compensation shortens it exactly when some is paid and some blow would be answered;
+the novel's vengeance is one-sided and secret, so this is a bound on the feud the count avoids
+rather than a description of his. One pairing is stated as a NAMED PREMISE in prose: that trust
+is asymmetric (one betrayal lowers trust more than one kept promise raises it, so a single
+denunciation outweighs years of friendship). The Château d'If, Faria's treasure and the Roman
+bandits are outside the model.
 -/
 
 namespace FortyTwo.Literature.MonteCristo
@@ -96,6 +100,19 @@ theorem villefort_decides {L r cW cH sPen D η : ℝ} (hgain : cH < η * (D + cW
     bestStrategy (dantesParams L 0 cW cH sPen D η) = .honour ∧
       bestStrategy (dantesParams L r cW cH sPen D η) = .rule :=
   ⟨corrupt_magistrate_leaves_vengeance hgain, honest_magistrate_keeps_the_rule hden hr⟩
+
+/-- **A feud answered with probability `ρ`:** its expected number of blows is `1 / (1 - ρ)`
+(`Anthro.Honour.Feud.expected_length`). -/
+theorem a_feud_answered_with_probability_rho {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) :
+    HasSum (fun n : ℕ => ((n : ℝ) + 1) * Unification.Anthro.Honour.Feud.lengthProb ρ n)
+      (1 / (1 - ρ)) :=
+  Unification.Anthro.Honour.Feud.expected_length h0 h1
+
+/-- **Compensation shortens the feud** iff some blow would be answered (`0 < ρ`) and some
+compensation `w` is paid (`Anthro.Honour.Feud.wergild_shortens_iff`). -/
+theorem compensation_shortens_the_feud {ρ w : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) (hw0 : 0 ≤ w)
+    (hw1 : w ≤ 1) : 1 / (1 - ρ * (1 - w)) < 1 / (1 - ρ) ↔ 0 < ρ ∧ 0 < w :=
+  Unification.Anthro.Honour.Feud.wergild_shortens_iff h0 h1 hw0 hw1
 
 end
 

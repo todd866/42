@@ -6,6 +6,7 @@ Released under MIT license as described in the file LICENSE.
 import FortyTwo.Primitives
 import FortyTwo.Economics.Matching
 import Anthro.Demography.MarriagePayments
+import Anthro.Mating.Secretary
 
 /-!
 # Jane Austen, *Pride and Prejudice*: a Marriage Market with Men Proposing
@@ -39,11 +40,15 @@ universally acknowledged..."*), the scarce-positions case of
 
 Gale–Shapley assumes complete, fixed, strict rankings known to each person; the novel is about
 rankings that change as Elizabeth and Darcy learn what they mistook (*pride* and *prejudice*).
-The marriage-payment model treats partners as interchangeable; Wickham is not. Two of the
-task's pairings rest on modules not used here and are stated as NAMED PREMISES in prose:
-Charlotte Lucas's acceptance of Mr. Collins as an optimal-stopping decision (at twenty-seven,
-with a short remaining horizon, accepting a secure offer beats waiting; Ch. XXII), and
-Lady Catherine's objection (*"Are the shades of Pemberley to be thus polluted?"*) as a claim
+The marriage-payment model treats partners as interchangeable; Wickham is not. Charlotte
+Lucas's acceptance of Mr. Collins (Ch. XXII) is read through the secretary problem of
+`Anthro.Mating.Secretary` (`the_best_cutoff_rule`): among rules that pass over the first `m`
+suitors and then accept the first who beats them all, the cutoff `m*` is optimal, and at
+twenty-seven Charlotte reads her observation period as spent. The model assumes she can rank
+suitors only against each other and values nothing but the best; her *"comfortable home"* is
+a different objective, so the reading is loose. One pairing is stated as a NAMED PREMISE in
+prose, because the landed `Anthro.Mating.Assortative` module models the inflation of heritable
+variance and not matching on rank: Lady Catherine's objection (*"Are the shades of Pemberley to be thus polluted?"*) as a claim
 about assortative matching on rank, which Elizabeth answers by naming a different rank
 coordinate (*"He is a gentleman; I am a gentleman's daughter; so far we are equal"*, Ch. LVI).
 Austen's irony, the comedy of Mr. Collins and Mrs. Bennet, and the free indirect style are
@@ -101,6 +106,13 @@ theorem wickham_takes_the_whole_surplus (M : Anthro.Demography.MarriagePayments.
     (h : M.D < M.S) (hm : 0 < M.Sm) (hf : 0 < M.Sf) (t : ℝ) :
     Stable M t ↔ t = -M.Sf :=
   stable_of_scarce_positions M h hm hf t
+
+/-- **The best cutoff rule:** with `n ≥ 2` suitors in sequence, passing over the first
+`mstar n` and then taking the first who beats them all succeeds at least as often as any other
+cutoff `m ≤ n - 1` (`Anthro.Mating.Secretary.mstar_isMax`). -/
+theorem the_best_cutoff_rule {n : ℕ} (hn : 2 ≤ n) {m : ℕ} (hm : m ≤ n - 1) :
+    Anthro.Mating.Secretary.P n m ≤ Anthro.Mating.Secretary.P n (Anthro.Mating.Secretary.mstar n) :=
+  Anthro.Mating.Secretary.mstar_isMax hn hm
 
 end
 
