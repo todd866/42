@@ -236,6 +236,10 @@ run_cmd do
     `FortyTwo.Literature.Othello,
     `FortyTwo.Literature.JuliusCaesar,
     `FortyTwo.Literature.Macbeth,
+    `FortyTwo.Literature.PrideAndPrejudice,
+    `FortyTwo.Literature.MonteCristo,
+    `FortyTwo.Literature.GreatExpectations,
+    `FortyTwo.Literature.Middlemarch,
     `FortyTwo.PoliticalEconomy,
     `FortyTwo.Primitives,
     `FortyTwo.Traditions.CrossTradition
