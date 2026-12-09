@@ -28,22 +28,25 @@ total cost, `E·(A(E) - c)`.
 Assume `A` is differentiable with `A' < 0` at the equilibrium total, and the marginal product
 `M(E) = A(E) + E·A'(E)` is nonincreasing (concave total yield). If `n ≥ 2` individuals each put
 in `e > 0` and nobody gains by changing effort (a symmetric Nash equilibrium), and `E*` maximises
-rent, then `n·e > E*`: the commons is over-harvested. `linear_witness` checks that these
-hypotheses hold together in the linear model.
+rent, then `n·e > E*`: the commons is over-harvested. `linear_witness` proves the linear-model
+overuse inequality by applying this theorem; its hypotheses are discharged inside that proof.
 
 ## Linear average product (`A(E) = a - b·E`; write `K = a - c > 0`, `b > 0`)
 
-* Unique symmetric Nash effort `K/((n+1)·b)` per person (`linear_nash`, `linear_nash_unique`).
-* Nash total `= n/(n+1)` of the open-access level `K/b` (where rent is zero); the social optimum
-  is `1/2` of it (`linear_nash_total`, `linear_optimum`, `open_access_zero_rent`).
+* Unique symmetric Nash effort `K/((n+1)·b) > 0` per person, among efforts `x ≥ 0`
+  (`linear_nash`, `linear_nash_unique`).
+* Nash total `= n/(n+1)` of the open-access level `K/b`; the social optimum is `1/2` of it
+  (`linear_nash_total`, `linear_optimum`). Rent is zero at total effort `K/b`
+  (`open_access_zero_rent`, DEFINITION: immediate from `linRent`).
 * Nash total exceeds the optimum iff `n ≥ 2` (`linear_overuse`).
 * Rent at the Nash equilibrium is `4n/(n+1)²` of the maximal rent (`linear_rent_ratio`); as
   `n → ∞` it tends to `0` and Nash total effort tends to the open-access level
   (`rent_dissipation`, `nash_total_tendsto_open_access`).
 
-These are classical results re-proved here (status BRIDGE in `docs/COMMONS.md`). The `n`-user
-Nash form is the standard game-theoretic version of Gordon's open-access argument [verify the
-earliest source].
+The linear-model results are classical results re-proved here (status BRIDGE in
+`docs/COMMONS.md`). The general `n`-user Nash comparison `nash_total_exceeds_optimum` is a
+finite-`n` game-theoretic version of Gordon's open-access argument, not Gordon's own statement,
+and is labelled PROVED; `rent_dissipation` is the result that matches the open-access limit.
 -/
 
 namespace Unification.Anthro.Commons
@@ -121,8 +124,8 @@ def linPayoff (K b x others : ℝ) : ℝ := x * (K - b * (x + others))
 /-- Rent with linear average product. -/
 def linRent (K b E : ℝ) : ℝ := E * (K - b * E)
 
-/-- `linPayoff` and `linRent` are the general payoff and rent with `A(E) = a - b·E`,
-`K = a - c`. -/
+/-- DEFINITION (unpacks `payoff`, `rent`). `linPayoff` and `linRent` are the general payoff and
+rent with `A(E) = a - b·E`, `K = a - c`. -/
 theorem linPayoff_eq (a b c x others : ℝ) :
     payoff (fun E => a - b * E) c x others = linPayoff (a - c) b x others ∧
       rent (fun E => a - b * E) c x = linRent (a - c) b x := by
@@ -130,26 +133,50 @@ theorem linPayoff_eq (a b c x others : ℝ) :
   · simp only [payoff, linPayoff]; ring
   · simp only [rent, linRent]; ring
 
-/-- **Symmetric Nash effort.** With `b > 0`, effort `K/((n+1)b)` each is a Nash
-equilibrium: no individual gains by any other effort. -/
-theorem linear_nash (hb : 0 < b) (n : ℕ) (x : ℝ) :
+/-- **Symmetric Nash effort.** With `K > 0` and `b > 0`, effort `K/((n+1)b)` is positive, and
+the symmetric profile with that effort is a Nash equilibrium of the game with efforts `x ≥ 0`:
+no individual gains by any other nonnegative effort. -/
+theorem linear_nash (hK : 0 < K) (hb : 0 < b) (n : ℕ) :
+    0 < K / ((n + 1) * b) ∧ ∀ x, 0 ≤ x →
     linPayoff K b x ((n - 1 : ℝ) * (K / ((n + 1) * b))) ≤
       linPayoff K b (K / ((n + 1) * b)) ((n - 1 : ℝ) * (K / ((n + 1) * b))) := by
   have hn : (0 : ℝ) < n + 1 := by positivity
+  refine ⟨by positivity, fun x _ => ?_⟩
   set e := K / ((n + 1) * b) with he
   have hKe : K = (n + 1) * b * e := by rw [he]; field_simp
   unfold linPayoff
   rw [hKe]
   nlinarith [mul_nonneg hb.le (sq_nonneg (x - e))]
 
-/-- **Uniqueness.** If a symmetric profile with effort `e` is a Nash equilibrium (`b > 0`), then
-`e = K/((n+1)b)`. -/
-theorem linear_nash_unique (hb : 0 < b) (n : ℕ) {e : ℝ}
-    (hnash : ∀ x, linPayoff K b x ((n - 1 : ℝ) * e) ≤ linPayoff K b e ((n - 1 : ℝ) * e)) :
+/-- **Uniqueness.** With `K > 0` and `b > 0`, if a symmetric profile with effort `e ≥ 0` is a Nash
+equilibrium of the game with efforts `x ≥ 0`, then `e = K/((n+1)b)`. -/
+theorem linear_nash_unique (hK : 0 < K) (hb : 0 < b) (n : ℕ) {e : ℝ} (he0 : 0 ≤ e)
+    (hnash : ∀ x, 0 ≤ x →
+      linPayoff K b x ((n - 1 : ℝ) * e) ≤ linPayoff K b e ((n - 1 : ℝ) * e)) :
     e = K / ((n + 1) * b) := by
   have hn : (0 : ℝ) < n + 1 := by positivity
   set br := (K - b * ((n - 1 : ℝ) * e)) / (2 * b) with hbr
-  have h := hnash br
+  have hbr2 : br * (2 * b) = K - b * ((n - 1 : ℝ) * e) := by
+    rw [hbr]; field_simp
+  rcases lt_or_ge br 0 with hneg | hbr0
+  · -- the unconstrained best reply is negative: then only `e = 0` could be a best reply,
+    -- and `e = 0` makes it `K/(2b) > 0`
+    exfalso
+    have hX : K - b * ((n - 1 : ℝ) * e) < 0 := by
+      rw [← hbr2]; exact mul_neg_of_neg_of_pos hneg (by positivity)
+    have h0 := hnash 0 le_rfl
+    unfold linPayoff at h0
+    have hee : b * e ^ 2 ≤ 0 := by
+      nlinarith [mul_nonpos_of_nonneg_of_nonpos he0 hX.le]
+    have he : e = 0 := by
+      have : e ^ 2 ≤ 0 := by
+        by_contra hc
+        push Not at hc
+        linarith [mul_pos hb hc]
+      nlinarith [sq_nonneg e]
+    rw [he] at hX
+    linarith
+  have h := hnash br hbr0
   unfold linPayoff at h
   -- payoff(br) - payoff(e) = b (e - br)^2
   have hkey : (br * (K - b * (br + (n - 1 : ℝ) * e))) - (e * (K - b * (e + (n - 1 : ℝ) * e)))
@@ -172,7 +199,7 @@ theorem linear_nash_unique (hb : 0 < b) (n : ℕ) {e : ℝ}
   rw [eq_div_iff (by positivity)]
   linear_combination h3
 
-/-- **Open access.** Rent is zero at total effort `K/b`. -/
+/-- DEFINITION (immediate from `linRent`). Rent is zero at total effort `K/b`. -/
 theorem open_access_zero_rent (hb : 0 < b) : linRent K b (K / b) = 0 := by
   unfold linRent; field_simp; ring
 
@@ -236,8 +263,9 @@ theorem nash_total_tendsto_open_access (hb : 0 < b) :
   simp_rw [linear_nash_total hb]
   simpa using (tendsto_natCast_div_add_atTop (1 : ℝ)).mul_const (K / b)
 
-/-- **Satisfiability witness.** The linear model (`a > c`, `b > 0`, `n ≥ 2`) meets every
-hypothesis of `nash_total_exceeds_optimum`, which then gives `K/(2b) < n·K/((n+1)b)`. -/
+/-- ILLUSTRATION. In the linear model (`a > c`, `b > 0`, `n ≥ 2`), `K/(2b) < n·K/((n+1)b)`,
+proved by applying `nash_total_exceeds_optimum` (its hypotheses are discharged in the proof;
+the statement itself is the inequality, as in `linear_overuse`). -/
 theorem linear_witness {a c : ℝ} (hac : c < a) (hb : 0 < b) {n : ℕ} (hn : 2 ≤ n) :
     (a - c) / (2 * b) < n * ((a - c) / ((n + 1) * b)) := by
   have hn' : (0 : ℝ) < n + 1 := by positivity
@@ -250,9 +278,9 @@ theorem linear_witness {a c : ℝ} (hac : c < a) (hb : 0 < b) {n : ℕ} (hn : 2 
   · exact hn
   · exact div_pos (by linarith) (by positivity)
   · show -b < 0; linarith
-  · intro x _
+  · intro x hx
     rw [(linPayoff_eq a b c x _).1, (linPayoff_eq a b c _ _).1]
-    exact linear_nash hb n x
+    exact (linear_nash (sub_pos.2 hac) hb n).2 x hx
   · intro E
     rw [(linPayoff_eq a b c E 0).2, (linPayoff_eq a b c _ 0).2]
     exact (linear_optimum hb E).1

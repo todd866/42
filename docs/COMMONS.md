@@ -34,8 +34,9 @@ H. S. Gordon (1954), "The economic theory of a common-property resource: the fis
 Political Economy* 62(2):124–142, doi 10.1086/257497; G. Hardin (1968), "The tragedy of the
 commons", *Science* 162(3859):1243–1248, doi 10.1126/science.162.3859.1243.
 
-The `n`-user Nash form below is the standard game-theoretic version of Gordon's open-access
-argument [verify the earliest source].
+The `n`-user Nash comparison `nash_total_exceeds_optimum` below is a finite-`n` game-theoretic
+version of Gordon's open-access argument, not Gordon's own statement, so it is labelled PROVED;
+`rent_dissipation` is the row that matches the open-access limit.
 
 `n` users; user `i` puts in effort `e i`, total `E`. Total yield `E·A(E)` (`A` = average product),
 shared in proportion to effort; effort costs `c` per unit. Rent = `E·(A(E) - c)`.
@@ -43,18 +44,18 @@ shared in proportion to effort; effort costs `c` per unit. Rent = `E·(A(E) - c)
 | Claim | Declaration | Status |
 |---|---|---|
 | A user's payoff `x·(A(x + others) - c)`; rent `E·(A(E) - c)` | `payoff`, `rent` | DEFINITION |
-| **Concave yield**: if `A` is differentiable, `A' < 0` at `n·e`, the marginal product `A + E·A'` is nonincreasing, `n ≥ 2`, the symmetric profile `e > 0` is a Nash equilibrium over efforts `x ≥ 0`, and `E*` maximises rent, then `E* < n·e` | `nash_total_exceeds_optimum` | BRIDGE |
+| **Concave yield**: if `A` is differentiable, `A' < 0` at `n·e`, the marginal product `A + E·A'` is nonincreasing, `n ≥ 2`, the symmetric profile `e > 0` is a Nash equilibrium over efforts `x ≥ 0`, and `E*` maximises rent, then `E* < n·e` | `nash_total_exceeds_optimum` | PROVED |
 | Linear average product `A(E) = a - b·E`: payoff and rent in terms of `K = a - c` | `linPayoff`, `linRent` | DEFINITION |
-| These agree with the general payoff and rent | `linPayoff_eq` | BRIDGE |
-| Effort `K/((n+1)b)` each is a symmetric Nash equilibrium (`b > 0`) | `linear_nash` | BRIDGE |
-| It is the only symmetric Nash equilibrium | `linear_nash_unique` | BRIDGE |
-| Rent is zero at the open-access level `K/b` | `open_access_zero_rent` | BRIDGE |
+| These agree with the general payoff and rent (unpacking the definitions) | `linPayoff_eq` | DEFINITION |
+| With `K > 0`, `b > 0`: effort `K/((n+1)b) > 0` each is a symmetric Nash equilibrium of the game with efforts `x ≥ 0` | `linear_nash` | BRIDGE |
+| With `K > 0`, `b > 0`: it is the only symmetric Nash equilibrium with effort `e ≥ 0` against deviations `x ≥ 0` | `linear_nash_unique` | BRIDGE |
+| Rent is zero at total effort `K/b` | `open_access_zero_rent` | DEFINITION |
 | Rent is maximised, uniquely, at `K/(2b)`, half the open-access level | `linear_optimum` | BRIDGE |
 | Nash total effort is `n/(n+1)` of the open-access level | `linear_nash_total` | BRIDGE |
 | Nash total exceeds the optimum iff `n ≥ 2` (`K, b > 0`) | `linear_overuse` | BRIDGE |
 | Rent at Nash is `4n/(n+1)²` of the maximal rent | `linear_rent_ratio` | BRIDGE |
 | **Full rent dissipation**: Nash rent `→ 0` as `n → ∞` | `rent_dissipation` | BRIDGE |
-| The linear model satisfies every hypothesis of `nash_total_exceeds_optimum` together (`a > c`, `b > 0`, `n ≥ 2`) | `linear_witness` | ILLUSTRATION (satisfiability witness) |
+| In the linear model (`a > c`, `b > 0`, `n ≥ 2`), `(a−c)/(2b) < n·(a−c)/((n+1)b)`, proved by applying `nash_total_exceeds_optimum`, whose hypotheses are discharged inside the proof | `linear_witness` | ILLUSTRATION |
 | Nash total effort `→` the open-access level as `n → ∞` | `nash_total_tendsto_open_access` | BRIDGE |
 
 ## 2. Monitoring and sanctions (`Ostrom.lean`)
