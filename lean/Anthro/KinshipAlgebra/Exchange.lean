@@ -85,7 +85,8 @@ theorem restricted_splits {w : Perm α} (h : w * w = 1) (hk : 3 ≤ Fintype.card
   obtain ⟨x⟩ : Nonempty α := Fintype.card_pos_iff.1 (by omega)
   exact no_direct_reciprocity hl hk x (restricted_reciprocal h x)
 
-/-- **Generalised exchange is the kula ring relabelled.** -/
+/-- **Generalised exchange is the kula ring relabelled.** PROVED: `KulaCycle.ring_relabelling`
+applied to the permutation `w`. -/
 theorem generalised_is_ring {k : ℕ} [NeZero k] (hk : Fintype.card α = k) {w : Perm α}
     (hl : Links w) (x : α) :
     ∃ e : ZMod k → α, Bijective e ∧ ∀ m, w (e m) = e (Unification.Anthro.Gifts.Kula.necklace m 1) :=

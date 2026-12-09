@@ -16,7 +16,7 @@ appendix to C. Lévi-Strauss, *Les Structures élémentaires de la parenté*, Pa
 Universitaires de France, pp. 278–285; H. C. White (1963), *An Anatomy of Kinship*, Englewood
 Cliffs: Prentice-Hall, ch. 2.
 
-Persons belong to one of finitely many classes `α`. A man of class `x` marries a woman of class
+Persons belong to one of the classes `α`. A man of class `x` marries a woman of class
 `w x`; his children belong to class `c x` (descent through the father; sisters and brothers share
 a class). Both `w` and `c` are permutations. Hence:
 
@@ -185,13 +185,14 @@ theorem bilateral_involution {w c : Perm α} (hm : c * w = w * c) (hf : c * w⁻
     _ = 1 := mul_inv_cancel w
 
 /-- **Parallel cousins are of ego's own class**: father's brother's children and mother's
-sister's children. -/
+sister's children. DEFINITION: unfolds `mother` and `childOfWoman`. -/
 theorem parallel_cousins_own_class (w c : Perm α) (x : α) :
     c (c⁻¹ x) = x ∧ childOfWoman w c (mother w c x) = x := by
   unfold childOfWoman mother
   simp
 
-/-- Marriage with a parallel cousin is permitted iff `w` fixes ego's class. -/
+/-- Marriage with a parallel cousin is permitted iff `w` fixes ego's class. DEFINITION: one
+rewrite by `parallel_cousins_own_class`. -/
 theorem parallel_permitted_iff (w c : Perm α) (x : α) :
     w x = childOfWoman w c (mother w c x) ↔ w x = x := by
   rw [(parallel_cousins_own_class w c x).2]
