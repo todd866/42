@@ -38,6 +38,7 @@ principle of `Signalling.Games.OneShot` covers finite horizons only, so it is no
 | `spe_unique` | The SPE is unique: `σ = stationary δ`. | BRIDGE |
 | `stationary_isSPE` | `stationary` is subgame perfect (existence). | BRIDGE |
 | `x1_strictMono_left`, `x1_strictAnti_right` | The first proposer's share rises with its own patience and falls with the other's. | BRIDGE |
+| `xs_false_eq_x1` | `x1 (δ false) (δ true)` is the first proposer's equilibrium share `xs δ false`. | PROVED |
 | `x1_equal`, `x1_equal_tendsto` | With equal discounting the first proposer gets `1/(1 + δ)`, which tends to `1/2` as `δ → 1`. | BRIDGE |
 
 ## 2. The war of attrition (`Signalling.Games.WarOfAttrition`)
@@ -57,14 +58,14 @@ derivation from the opponent's distribution is not formalised.
 | `exp_equalizer` | Against the exponential strategy every persistence time earns `0`. | BRIDGE |
 | `expected_payoff_zero` | So does every mixed strategy, the exponential included: the prize is fully dissipated. | BRIDGE |
 | `exp_mean` | The exponential persistence time has mean `V/c`. | PROVED |
-| `equalizer_unique` | A continuous survival function with `G 0 = 1` against which all persistence times earn the same payoff is the exponential one. | BRIDGE |
-| `beats_pure_mutant` | Against every pure-time mutant `s`, the exponential strategy does strictly better than the mutant does against itself: `V(2e^{−cs/V} − 1) > V/2 − cs`. | BRIDGE (pure-time mutants only) |
+| `equalizer_unique` | [verify: attribution of this step] A continuous survival function with `G 0 = 1` against which all persistence times earn the same payoff is the exponential one. | BRIDGE |
+| `beats_pure_mutant` | Against every pure-time mutant `s`, the exponential strategy does strictly better than the mutant does against itself: `V(2e^{−cs/V} − 1) > V/2 − cs`. | PROVED-WEAKER |
 
 Scope: the symmetric ESS claim is PROVED-WEAKER. Stability against mixed mutants and the
 exclusion of atoms in an equilibrium strategy are not formalised.
 
-Contrast with the all-pay auction. In the all-pay auction (formalised separately for potlatch gift
-contests, where gifts are bids paid in full) the symmetric equilibrium also dissipates the whole prize. The war of
+Contrast with the all-pay auction. In an all-pay auction, where bids (for instance competitive
+gifts) are paid in full, the symmetric equilibrium also dissipates the whole prize. The war of
 attrition is the timed version of the same contest: the loser pays only up to the moment it
 quits, and the winner pays for the loser's time, not its own plan. The rent is dissipated in
 both; what differs is who pays what and when.

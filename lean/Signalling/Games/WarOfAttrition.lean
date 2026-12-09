@@ -36,7 +36,7 @@ distribution of `T` (an integration by parts) is not formalised.
   one. So the exponential is the only candidate for a symmetric mixed equilibrium among
   continuous survival functions.
 * `exp_mean` (PROVED): the exponential persistence time has mean `V / c`.
-* `beats_pure_mutant` (BRIDGE, pure-time mutants only): stability against every pure-time mutant `s ≥ 0`: the
+* `beats_pure_mutant` (PROVED-WEAKER: pure-time mutants only): stability against every pure-time mutant `s ≥ 0`: the
   exponential strategy does strictly better against `s` than `s` does against itself (the tie
   at `s` splits the prize), `V (2 e^{-cs/V} - 1) > V/2 - c s`.
 
@@ -108,7 +108,7 @@ theorem exp_mean {V c : ℝ} (hV : 0 < V) (hc : 0 < c) :
   rw [integral_exp_mul_Ioi (by have := div_pos hc hV; linarith) 0]
   simp
 
-/-- BRIDGE (Bishop & Cannings 1978). If `G` is continuous with `G 0 = 1` and every
+/-- BRIDGE (Bishop & Cannings 1978 [verify: which paper carries the uniqueness step]). If `G` is continuous with `G 0 = 1` and every
 persistence time `t ≥ 0` earns the same payoff against `G`, then `G` is the exponential
 survival function with rate `c / V` on `[0, ∞)`. (The common payoff is `pay 0 = 0`.) -/
 theorem equalizer_unique {V c : ℝ} (hV : 0 < V) (hc : 0 < c) {G : ℝ → ℝ} (hG : Continuous G)
@@ -165,7 +165,7 @@ theorem two_exp_neg_ge (u : ℝ) : 1 - u + log 2 ≤ 2 * exp (-u) := by
   rw [div_eq_mul_inv] at h
   linarith
 
-/-- BRIDGE (Bishop & Cannings 1978, restricted to pure-time mutants). Stability against pure-time mutants. A mutant that always persists exactly `s` (the inequality holds for every real `s`)
+/-- PROVED-WEAKER (the Bishop & Cannings 1978 ESS condition [verify], against pure-time mutants only). Stability against pure-time mutants. A mutant that always persists exactly `s` (the inequality holds for every real `s`)
 earns `V/2 - c s` against itself (a tie splits the prize) and the exponential strategy earns
 `V G(s) - c ∫₀ˢ G` against it; the latter is strictly larger. -/
 theorem beats_pure_mutant {V c : ℝ} (hV : 0 < V) (hc : 0 < c) (s : ℝ) :

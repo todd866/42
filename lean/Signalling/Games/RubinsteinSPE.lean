@@ -698,6 +698,10 @@ omit hδ
 /-- DEFINITION. The first proposer's share as a function of the two discount factors. -/
 def x1 (d1 d2 : ℝ) : ℝ := (1 - d2) / (1 - d1 * d2)
 
+/-- PROVED. `x1` is the first proposer's equilibrium share: `xs δ false = x1 (δ false) (δ true)`,
+so by `spe_value` it is the first proposer's payoff in every subgame-perfect profile. -/
+theorem xs_false_eq_x1 : xs δ false = x1 (δ false) (δ true) := rfl
+
 /-- BRIDGE (Rubinstein 1982). The first proposer's share rises with its own patience. -/
 theorem x1_strictMono_left {d1 d1' d2 : ℝ} (h1 : 0 ≤ d1) (h1' : d1' < 1) (h2 : 0 < d2)
     (h2' : d2 < 1) (hlt : d1 < d1') : x1 d1 d2 < x1 d1' d2 := by
@@ -725,11 +729,15 @@ theorem x1_equal {d : ℝ} (hd0 : 0 ≤ d) (hd : d < 1) : x1 d d = 1 / (1 + d) :
   rw [one_div]
 
 /-- BRIDGE (Rubinstein 1982). As the common discount factor tends to `1`, the split tends to `1/2`. -/
-theorem x1_equal_tendsto : Tendsto (fun d : ℝ => 1 / (1 + d)) (𝓝[<] 1) (𝓝 (1 / 2)) := by
+theorem x1_equal_tendsto : Tendsto (fun d : ℝ => x1 d d) (𝓝[<] 1) (𝓝 (1 / 2)) := by
   have : Tendsto (fun d : ℝ => 1 / (1 + d)) (𝓝 1) (𝓝 (1 / (1 + 1))) :=
     tendsto_const_nhds.div (tendsto_const_nhds.add tendsto_id) (by norm_num)
   norm_num at this
-  exact (by simpa using this.mono_left nhdsWithin_le_nhds)
+  have h : Tendsto (fun d : ℝ => 1 / (1 + d)) (𝓝[<] 1) (𝓝 (1 / 2)) := by
+    simpa using this.mono_left nhdsWithin_le_nhds
+  refine h.congr' ?_
+  filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)] with d hd
+  exact (x1_equal hd.1.le hd.2).symm
 
 end
 
