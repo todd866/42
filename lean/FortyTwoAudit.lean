@@ -74,6 +74,8 @@ run_cmd do
     `Anthro.Assemblies.Sortition,
     `Anthro.Assemblies.Insurance,
     `Anthro.KinshipAlgebra.Weil,
+    `Anthro.KinshipAlgebra.Sections,
+    `Anthro.KinshipAlgebra.Exchange,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
