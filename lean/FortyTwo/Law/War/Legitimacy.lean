@@ -9,18 +9,21 @@ import Mathlib.Tactic
 # Legitimacy: a settlement no major power wants to revise
 
 A stylised reading of the idea of a legitimate order in H. Kissinger, *A World Restored* (1957)
-[verify]: an order is stable when every major power, each led by a person, does at least as well
-inside it as by trying to overturn it. The model is not his.
+[verify]: an order is stable when the leader of every major power does at least as well inside it
+as by trying to overturn it. The model is not his. The index `i` labels a payoff; the persons who
+decide are the leaders.
 
 Model (DEFINITION). Powers `ι` (finite) share a settlement worth `V`. An order gives power `i` the
-payoff `o i`, with `∑ o = V`. Power `i` can instead try to revise the order, with expected payoff
-`r i` (its revision value). The order is *stable* iff `r i ≤ o i` for every `i`.
+payoff `o i`, with `∑ o = V`. The leader of `i` can instead try to revise the order, with expected
+payoff `r i` (the revision value). The order is *stable* iff `r i ≤ o i` for every `i`.
 
-* `stable_exists_iff` (PROVED): a stable order including every power exists iff `∑ r ≤ V`.
-* `excluded_stable_iff` (PROVED): a stable order that gives a defeated power `d` nothing exists iff
-  `r d ≤ 0` and the others' revision values sum to at most `V`.
-* `inclusion_stabilises_iff` (PROVED): including `d` makes a stable order possible where excluding
-  it does not iff `∑ r ≤ V` and (`r d > 0` or the others' revision values exceed `V`); with
+* `stable_exists_iff` (PROVED): with at least one power, a stable order including every power
+  exists iff `∑ r ≤ V`.
+* `excluded_stable_iff` (PROVED): with some power other than `d`, a stable order that gives a
+  defeated power `d` nothing exists iff `r d ≤ 0` and the others' revision values sum to at most
+  `V`.
+* `inclusion_stabilises_iff` (PROVED): with some power other than `d`, including `d` makes a stable
+  order possible where excluding it does not iff `∑ r ≤ V` and (`r d > 0` or the others' revision values exceed `V`); with
   `r d ≥ 0` the second case cannot arise, so the condition is `0 < r d` and `∑ r ≤ V`.
 
 Reading (THESIS): a settlement that includes a defeated power with something to gain from revision

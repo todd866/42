@@ -18,8 +18,8 @@ A deal gives leader `s ∈ {1, 2}` the gain `u s k` on issue `k ∈ {1, 2}` rela
 taken as a *bundle*, each leader accepts iff the total gain is nonnegative (DEFINITION).
 
 * `issuewise_imp_bundle` (PROVED): every deal acceptable issue by issue is acceptable as a bundle.
-* `bundle_only_iff` (PROVED): a deal is acceptable as a bundle but not issue by issue iff both
-  totals are nonnegative and some single-issue gain is negative.
+* `bundle_only_iff` (DEFINITION, unfolding): a deal is acceptable as a bundle but not issue by
+  issue iff both totals are nonnegative and some single-issue gain is negative.
 
 ## Valuation form
 
@@ -45,15 +45,15 @@ theorem issuewise_imp_bundle {u₁₁ u₁₂ u₂₁ u₂₂ : ℝ} (h : Issuew
     Bundle u₁₁ u₁₂ u₂₁ u₂₂ := by
   obtain ⟨a, b, c, d⟩ := h; exact ⟨by linarith, by linarith⟩
 
-/-- **PROVED. Deals that only the bundle admits.** -/
+/-- **DEFINITION (unfolding). Deals that only the bundle admits.** -/
 theorem bundle_only_iff {u₁₁ u₁₂ u₂₁ u₂₂ : ℝ} :
     (Bundle u₁₁ u₁₂ u₂₁ u₂₂ ∧ ¬ Issuewise u₁₁ u₁₂ u₂₁ u₂₂) ↔
       Bundle u₁₁ u₁₂ u₂₁ u₂₂ ∧ (u₁₁ < 0 ∨ u₂₁ < 0 ∨ u₁₂ < 0 ∨ u₂₂ < 0) := by
   unfold Issuewise
   simp only [not_and_or, not_le]
 
-/-- **PROVED. The linked deal is accepted as a bundle iff each side values more the issue it
-gains.** Gains: leader 1 gets `a₁/2` on `A` and loses `b₁/2` on `B`; leader 2 loses `a₂/2` on `A`
+/-- **PROVED. The linked deal is accepted as a bundle iff each side values the issue it gains at
+least as much as the issue it gives up.** Gains: leader 1 gets `a₁/2` on `A` and loses `b₁/2` on `B`; leader 2 loses `a₂/2` on `A`
 and gets `b₂/2` on `B`. -/
 theorem linked_deal_iff {a₁ b₁ a₂ b₂ : ℝ} :
     Bundle (a₁ / 2) (-(b₁ / 2)) (-(a₂ / 2)) (b₂ / 2) ↔ b₁ ≤ a₁ ∧ a₂ ≤ b₂ := by
