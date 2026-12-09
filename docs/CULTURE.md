@@ -2,7 +2,7 @@
 
 Stylised models in [`lean/Anthro/Culture/`](../lean/Anthro/Culture/) (aggregator
 `Anthro.Culture`). A code — a skill, a toolkit, a set of norms — exists only while enough
-people carry it. The four modules cover population size and skill (the Tasmania effect), a
+people carry it. The six modules cover population size and skill (the Tasmania effect), a
 cumulative code that loses components, ethnic markers as coordination codes, internalised
 norms against external sanctions, language as a code with a population threshold, and writing
 as a stored code. Each model is stated with its assumptions. Interpretations
@@ -37,7 +37,7 @@ of skill `z_h`. A learner's skill is `z_h − α + ε`, with `ε` Gumbel-distrib
 |---|---|---|---|
 | `gumbelCDF`, `stdDensity`, `gumbelPDF`, `gumbelMean`, `deltaZ`, `nstar` | Gumbel distribution function, standard and general density, mean `∫ x g_{μ,β}(x) dx`; expected change in top skill (mean of the new maximum minus `z_h`); critical size `N* = exp(α/β − γ)` | DEFINITION | Henrich 2004 [verify] |
 | `gumbelCDF_hasDerivAt` | For `β ≠ 0`, the density is the derivative of the distribution function | PROVED | — |
-| `gumbel_max_cdf` | For `β > 0` and `N ≥ 1`, the maximum of `N` independent `Gumbel(μ, β)` draws is `Gumbel(μ + β log N, β)`: `G_{μ,β}(x)^N = G_{μ+β log N, β}(x)` | BRIDGE | extreme-value theory (Gumbel 1958 [verify]) |
+| `gumbel_max_cdf` | For `β > 0` and `N ≥ 1`, the Gumbel distribution function raised to the power `N` is the Gumbel distribution function shifted by `β log N`: `G_{μ,β}(x)^N = G_{μ+β log N, β}(x)` | PROVED | cf. extreme-value theory (Gumbel 1958 [verify]) |
 | `gumbel_mean_eq` | For `β > 0`, the mean of `Gumbel(μ, β)` is `μ + βγ`, `γ` the Euler–Mascheroni constant | BRIDGE | standard; via Mathlib's `γ = −∫₀^∞ log t · e^{−t} dt` |
 | `deltaZ_eq` | For `β > 0`, `Δz = −α + β(γ + log N)` | PROVED | Henrich 2004 [verify] |
 | `deltaZ_pos_iff` | For `β > 0`, `N ≥ 1`: skill rises iff `N > N*` | PROVED | Henrich 2004 [verify] |
@@ -46,8 +46,10 @@ of skill `z_h`. A learner's skill is `z_h − α + ε`, with `ε` Gumbel-distrib
 | `nstar_strictMono` | `N*` rises strictly with the difficulty ratio `α/β` | PROVED | — |
 | `nstar_add` | For `β > 0`: raising `α/β` by `d` multiplies `N*` by `e^d` (harder skills need exponentially larger populations) | PROVED | — |
 
-Both steps are proved in full. The maximum of the draws is again Gumbel, shifted by
-`β log N`. The Gumbel mean is computed in Mathlib: the substitution `t = e^{−x}` turns
+Both steps are proved in full. The distribution-function identity is proved; reading
+`G_{μ,β}(x)^N` as the distribution function of the maximum of `N` independent draws is the
+model's interpretation (no probability space is formalised), under which the maximum is again
+Gumbel, shifted by `β log N`. The Gumbel mean is computed in Mathlib: the substitution `t = e^{−x}` turns
 `∫ x e^{−x} e^{−e^{−x}} dx` into `−∫₀^∞ log t · e^{−t} dt`, which Mathlib identifies with `γ`
 (`eulerMascheroniConstant_eq_neg_integral_log`, from `Γ′(1) = −γ`); the location–scale step
 uses the change of variables `x = βz + μ`. Integrability comes free: each integral is non-zero
@@ -152,11 +154,9 @@ sanctions alone because most members have internalised the relevant norms.
 
 ## 5. Language as a code with a population threshold — `Anthro.Culture.Language`
 
-Lewis 1969, *Convention: A Philosophical Study*, Harvard University Press. The Lewis-game
-results (signalling systems are exactly the strict Nash equilibria of the common-interest game)
-are in `Signalling.Games.Lewis`, which is on the `cooperation`, `games` and related branches,
-not on `main` and not on this branch's line; the payoff is restated here so that this module
-stands alone.
+Lewis 1969, *Convention: A Philosophical Study*, Harvard University Press, is cited for the
+setting only. The payoff is defined here so that this module stands alone; no Lewis-game result
+is used or proved.
 
 Model (DEFINITION): `K` meanings with a uniform prior. A community shares the items `H`; on a
 meaning in `H` communication succeeds, otherwise it fails. A child learns each item from each of
@@ -168,7 +168,7 @@ are coined from held ones at rate `λ > 0`, and the expected vocabulary follows
 |---|---|---|---|
 | `commPayoff`, `nCrit` | Expected Lewis payoff of the shared items; critical speakers per learner `n* = log λ / log(1 − ρ)` | DEFINITION | Lewis 1969 (setting) |
 | `commPayoff_eq` | The expected payoff is `card H / K` | PROVED | — |
-| `commPayoff_eq_one_iff` | For `K ≥ 1`, the payoff is `1` iff the vocabulary covers every meaning (a full signalling system) | PROVED | — |
+| `commPayoff_eq_one_iff` | For `K ≥ 1`, the payoff is `1` iff the vocabulary covers every meaning | PROVED | — |
 | `vocab_decays_iff` | For `0 < ρ < 1`, `λ > 0` and a positive start, the vocabulary tends to `0` iff `n < n*` | PROVED | — |
 | `payoff_decays_iff` | Under the same conditions and `K > 0`, the expected payoff `x_t/K` tends to `0` iff `n < n*` | PROVED | — |
 | `vocab_grows` | If `r(n) + λ > 1`, the vocabulary grows without bound in the linear model (until the cap `K` binds) | PROVED | — |
@@ -195,14 +195,14 @@ generation, independently of teachers.
 | `store_floor` | For `r ≥ 0`, `0 ≤ ω ≤ 1`, `p₀ ≥ 0`: after one generation the holding probability is at least `ω` | PROVED | — |
 | `store_no_collapse` | For `0 < ρ < 1`, `0 < ω ≤ 1`, `p₀ ≥ 0`: the holding probability does not tend to `0`, for any `n` | PROVED | — |
 | `cumulative_store_floor` | For `a, c, x₀ ≥ 0`: after one generation the repertoire is at least `c = ωK` | PROVED | — |
-| `cumulative_store_no_collapse` | For `a ≥ 0`, `c > 0`, `x₀ ≥ 0`: the repertoire does not tend to `0`, for any `n` | PROVED | — |
+| `cumulative_store_no_collapse` | For every `a ≥ 0`, `c > 0`, `x₀ ≥ 0`: the repertoire does not tend to `0` | PROVED | — |
 | `trajS_eq` | Closed form `x_t − c/(1 − a) = a^t (x₀ − c/(1 − a))` (`a ≠ 1`) | PROVED | — |
 | `cumulative_store_tendsto` | For `0 ≤ a < 1`, the repertoire converges to `c/(1 − a)` | PROVED | — |
-| `cumulative_store_stationary` | With `a = r(n) + λ`, `c = ωK`: `c/(1 − a) = ωK/((1 − ρ)^n − λ)` | ILLUSTRATION | — |
+| `cumulative_store_stationary` | With `a = r(n) + λ`, `c = ωK`: `c/(1 − a) = ωK/((1 − ρ)^n − λ)` (algebraic form; it is the limit only for `0 ≤ a < 1`, by `cumulative_store_tendsto`) | ILLUSTRATION | — |
 
 Without a store the per-component model collapses for every `n` (`no_invention_collapse`) and
-the cumulative model collapses iff `n < n*` (`vocab_decays_iff`). With any `ω > 0` neither
-collapses for any number of teachers: below the old threshold the cumulative repertoire settles
+the cumulative model collapses iff `n < n*` (`vocab_decays_iff`). With `ω > 0` (and, in the
+cumulative model, `K > 0`) neither collapses for any number of teachers: below the old threshold the cumulative repertoire settles
 at `ωK/((1 − ρ)^n − λ)`, and at or above it the repertoire does not decay. The helper
 `retention_mem` carries PROVED (helper).
 
@@ -221,5 +221,5 @@ THESIS (not proved): that writing broke the population bound on codes.
 | `Language` | 5 | 2 |
 | `Writing` | 12 | 2 |
 
-Theorem counts include helper lemmas. Labels on the rows of this document: PROVED 36,
-BRIDGE 2, ILLUSTRATION 9, DEFINITION 6, plus five THESIS paragraphs.
+Theorem counts include helper lemmas. Labels on the rows of this document: PROVED 37,
+BRIDGE 1, ILLUSTRATION 9, DEFINITION 6, plus four THESIS paragraphs.

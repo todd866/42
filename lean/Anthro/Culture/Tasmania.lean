@@ -29,9 +29,10 @@ The Gumbel distribution with location `μ` and scale `β` has distribution funct
 
 ## Main results
 
-* `gumbel_max_cdf` (BRIDGE, extreme-value theory): the maximum of `N` independent
-  `Gumbel(μ, β)` draws has distribution function `G_{μ,β}(x)^N = G_{μ + β log N, β}(x)`: it is
-  again Gumbel, shifted by `β log N`.
+* `gumbel_max_cdf` (PROVED, cf. extreme-value theory): the distribution-function identity
+  `G_{μ,β}(x)^N = G_{μ + β log N, β}(x)`. Read as the distribution function of the maximum of
+  `N` independent `Gumbel(μ, β)` draws (an interpretation; no probability space is formalised),
+  the maximum is again Gumbel, shifted by `β log N`.
 * `gumbel_mean_eq` (BRIDGE): the mean of `Gumbel(μ, β)` is `μ + β γ`, with `γ` the
   Euler–Mascheroni constant. Proof: the substitution `t = e^{-x}` turns `∫ x e^{-x} e^{-e^{-x}} dx`
   into `-∫₀^∞ log t · e^{-t} dt`, which is `γ` by Mathlib's
@@ -53,8 +54,9 @@ noncomputable section
 /-- DEFINITION. Gumbel distribution function with location `μ` and scale `β`. -/
 def gumbelCDF (μ β x : ℝ) : ℝ := exp (-exp (-(x - μ) / β))
 
-/-- BRIDGE (extreme-value theory). The maximum of `N ≥ 1` independent `Gumbel(μ, β)` draws is
-`Gumbel(μ + β log N, β)`: `G_{μ,β}(x)^N = G_{μ + β log N, β}(x)`. -/
+/-- PROVED (cf. extreme-value theory). Distribution-function identity for `N ≥ 1`:
+`G_{μ,β}(x)^N = G_{μ + β log N, β}(x)`. Its reading as the law of the maximum of `N` independent
+`Gumbel(μ, β)` draws is an interpretation; no probability space is formalised here. -/
 theorem gumbel_max_cdf {β : ℝ} (hβ : 0 < β) {N : ℕ} (hN : 1 ≤ N) (μ x : ℝ) :
     gumbelCDF μ β x ^ N = gumbelCDF (μ + β * log N) β x := by
   unfold gumbelCDF

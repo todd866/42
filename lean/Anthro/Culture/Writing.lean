@@ -133,8 +133,8 @@ theorem cumulative_store_floor {a c x₀ : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (h
   have := mul_nonneg ha (hnn t)
   linarith
 
-/-- PROVED. With a store (`c = ω K > 0`), the repertoire does not tend to `0`, for any number of
-teachers. -/
+/-- PROVED. With a store (`c = ω K > 0`), the repertoire does not tend to `0`, for every
+`a ≥ 0` (so for any number of teachers, `a = r(n) + λ`). -/
 theorem cumulative_store_no_collapse {a c x₀ : ℝ} (ha : 0 ≤ a) (hc : 0 < c) (hx : 0 ≤ x₀) :
     ¬ Tendsto (trajS a c x₀) atTop (𝓝 0) := by
   intro h
@@ -164,8 +164,9 @@ theorem cumulative_store_tendsto {a c : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (x₀
   have := (tendsto_pow_atTop_nhds_zero_of_lt_one ha0 ha1).mul_const (x₀ - c / (1 - a))
   simpa using this.add_const (c / (1 - a))
 
-/-- ILLUSTRATION (algebra). With `a = r(n) + λ` and `c = ω K`, the stationary repertoire is
-`ω K / ((1 - ρ)^n - λ)`. -/
+/-- ILLUSTRATION (algebra). With `a = r(n) + λ` and `c = ω K`, `c / (1 - a)` has the algebraic form
+`ω K / ((1 - ρ)^n - λ)`. It is the limit of the repertoire only when `0 ≤ a < 1`
+(`cumulative_store_tendsto`). -/
 theorem cumulative_store_stationary (ρ l ω K : ℝ) (n : ℕ) :
     ω * K / (1 - (retention ρ n + l)) = ω * K / ((1 - ρ) ^ n - l) := by
   unfold retention; congr 1; ring

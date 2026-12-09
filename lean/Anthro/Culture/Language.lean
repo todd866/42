@@ -8,12 +8,10 @@ import Anthro.Culture.Ratchet
 /-!
 # Language as a code with a population threshold
 
-A vocabulary is a code: each item is a convention pairing a signal with a meaning. A shared
-vocabulary covering every meaning is a signalling system in the sense of Lewis (1969,
-*Convention: A Philosophical Study*, Harvard University Press). The Lewis-game results
-(signalling systems are exactly the strict equilibria) are in `Signalling.Games.Lewis`, which
-is on the `cooperation` and `games` branches, not on this branch's line; the communicative
-payoff is restated here so this module stands alone.
+A vocabulary is a code: each item is a convention pairing a signal with a meaning. The setting
+is that of Lewis (1969, *Convention: A Philosophical Study*, Harvard University Press); the
+communicative payoff is defined here so this module stands alone, and no Lewis-game result is
+used or proved.
 
 ## Model (DEFINITION)
 
@@ -30,8 +28,7 @@ payoff is restated here so this module stands alone.
 ## Main results
 
 * `commPayoff_eq` (PROVED): the expected payoff is `|H| / K`; `commPayoff_eq_one_iff`
-  (PROVED): it is `1` iff the vocabulary covers every meaning, i.e. it is a full signalling
-  system.
+  (PROVED): it is `1` iff the vocabulary covers every meaning.
 * `vocab_decays_iff` (PROVED): a positive vocabulary tends to `0` iff the community has fewer
   than `n* = log λ / log (1 - ρ)` speakers per learner.
 * `payoff_decays_iff` (PROVED): the expected communicative payoff `x_t / K` tends to `0` iff
