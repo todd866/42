@@ -84,8 +84,8 @@ lemma sum_mul_choose (x y : ℝ) (n : ℕ) :
 /-- DEFINITION. Posterior mean after `n` periods with `k` successes, prior `Beta(a, b)`. -/
 noncomputable def postMean (a b : ℝ) (n k : ℕ) : ℝ := (a + k) / (a + b + n)
 
-/-- PROVED. If reliability is `θ'`, the expected posterior mean after `n` periods (over the
-binomial number of successes) is `(a + θ' n) / (a + b + n)`. -/
+/-- BRIDGE (Beta–Bernoulli conjugacy, standard). If reliability is `θ'`, the expected posterior
+mean after `n` periods (over the binomial number of successes) is `(a + θ' n) / (a + b + n)`. -/
 theorem expected_posterior_mean (a b θ' : ℝ) (n : ℕ) :
     ∑ k ∈ range (n + 1), (n.choose k : ℝ) * θ' ^ k * (1 - θ') ^ (n - k) * postMean a b n k =
       (a + θ' * n) / (a + b + n) := by

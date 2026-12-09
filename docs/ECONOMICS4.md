@@ -132,3 +132,57 @@ half). Only the two-bargainer case is done, as asked.
 Prior art. No bargaining results in Mathlib (`grep -ri "bargain"`: no hits in Mathlib, Archive
 or Counterexamples). The proof follows the textbook route: rescale to `d = 0`, `z = (1,1)`,
 embed in a symmetric problem, then apply symmetry, Pareto and IIA.
+
+## 6. Kiyotaki–Wright: the decision rule from the Bellman equations (`FortyTwo.Economics.KiyotakiWright`, extended)
+
+This closes the gap left in `ECONOMICS3.md` section 4, where the marketability rule was a NAMED
+PREMISE. A trader who holds one of two goods `g`, `h` she does not consume, discounts at
+`β ∈ (0,1)`, and swaps `g` for `h` when offered, has values `V_g`, `V_h` solving two Bellman
+equations. They depend on the storage costs, the marketabilities `m_g`, `m_h`, the chance `q`
+of being offered a swap, and her production good.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Bellman` | The two policy-evaluation Bellman equations. | DEFINITION | Kiyotaki and Wright (1989), model A |
+| `bellman_exists` | They have a solution for every production good (the results are not vacuous). | PROVED | |
+| `bellman_rule` | For every solution, `V_g < V_h` iff `c_h - c_g < β (m_h - m_g) u`, whatever `q` and the production good. | PROVED | |
+| `SwapOptimal`, `EquilibriumBellman` | Swapping `j` for `j'` is strictly Bellman-optimal for type `i`; an equilibrium in which each type accepts exactly the strictly Bellman-optimal swaps. | DEFINITION | |
+| `mkt_mem` | Marketabilities lie in `[0,1]`. | PROVED (helper) | |
+| `bestResponse_iff_bellman` | The marketability rule at utility `β u` holds iff every accepted swap, and no refused one, is strictly Bellman-optimal. | PROVED | |
+| `fundamental_iff_bellman` | The fundamental profile is a Bellman equilibrium iff `c 2 - c 1 > β u / 6`. | PROVED | KW (1989) [verify threshold] |
+| `speculative_iff_bellman` | The speculative profile is a Bellman equilibrium iff `c 2 - c 1 < (√2 - 1) β u / 3`. | PROVED | KW (1989) [verify threshold] |
+| `medium_of_exchange_iff_bellman` | Among the two profiles, good `2` is accepted as a medium of exchange in some Bellman equilibrium iff `c 2 - c 1 < (√2 - 1) β u / 3`. | PROVED | |
+
+Relabelled: `BestResponse` is now a DEFINITION (the marketability rule), and `fundamental_iff`,
+`speculative_iff` and `medium_of_exchange_iff` are PROVED statements about that rule, no longer
+CONDITIONAL. Remaining premise: a policy that satisfies the Bellman optimality condition is
+optimal (the one-shot deviation principle for discounted problems). This is standard and is not
+re-proved.
+
+Threshold check. The original paper (JPE 97(4), 927–954) was not accessible: a web search gave
+only secondary descriptions of the fundamental and speculative equilibria. So both thresholds
+stay marked [verify]. The discount factor enters as `β u`; KW state their conditions with a
+discount factor too, but the exact form there is unchecked.
+
+## Label counts (economics4 additions)
+
+| Label | Count |
+|---|---|
+| BRIDGE | 8 (`tax_insurance_eliminates_run`, `expected_posterior_mean`, `pays_iff`, `shapley_axioms`, `value_eq_dividends`, `shapley_unique`, `nash_characterization`, `solution_unique`) |
+| PROVED | 23 headline, plus 4 parts of the Shapley BRIDGE and 17 helpers |
+| PROVED-WEAKER | 1 (`balanced_of_core_nonempty`) |
+| NAMED PREMISE | 1 (in the doc: the discounted-prior model of a partial rename link) |
+| THESIS | 1 (in the doc: names as tradable reputation assets) |
+| DEFINITION | 36 |
+| CONDITIONAL | 0 new; the three earlier KW results relabelled PROVED (for the marketability rule) |
+| ILLUSTRATION | 0 new |
+
+## Not done
+
+* Bondareva–Shapley converse (balanced implies nonempty core): needs closedness of finitely
+  generated cones or LP duality, which this Mathlib lacks.
+* Nash bargaining: the existence half (the Nash product maximiser satisfies the axioms).
+* Reputation: the expected first-passage time of the random posterior. The repair time here is
+  the first period at which the expected posterior mean exceeds the target.
+* Kiyotaki–Wright: the paper's thresholds are unchecked against the original. The one-shot
+  deviation principle is not re-proved.
