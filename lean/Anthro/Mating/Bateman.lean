@@ -28,16 +28,16 @@ the least-squares slope `β = Sxy / Sxx` and the residual is `e = dy - β·dx`.
 
 ## Main results
 
-* `var_decomp` (PROVED): `Syy = β²·Sxx + ∑ e²` and `∑ dx·e = 0`: the variance in reproductive
+* `var_decomp` (BRIDGE): `Syy = β²·Sxx + ∑ e²` and `∑ dx·e = 0`: the variance in reproductive
   success is the mating-success variance times the squared gradient, plus an uncorrelated
   residual. Exact in any finite population.
 * `var_decomp_mean` (PROVED): the same identity divided by the population size.
 * `constant_fecundity` (PROVED): if every mating yields `c` offspring, `β = c` and `e = 0`.
 * `selGrad_eq` (PROVED): the selection gradient on mating success, computed on relative
   fitness `y / ȳ`, equals `β / ȳ`.
-* `steeper_stronger` (PROVED): if each child has one mother and one father (equal total
-  offspring) and the sexes are equally numerous, the sex with the steeper Bateman gradient has
-  the larger selection gradient on mating success.
+* `steeper_stronger` (BRIDGE, Arnold 1994): if each child has one mother and one father
+  (equal total offspring) and the sexes are equally numerous, the sex with the steeper Bateman
+  gradient has the larger selection gradient on mating success.
 -/
 
 namespace Anthro.Mating.Bateman
@@ -68,7 +68,7 @@ def RS {κ : Type*} (mates : ι → Finset κ) (o : ι → κ → ℝ) (i : ι) 
 /-- DEFINITION. Mating success: number of mates. -/
 def MS {κ : Type*} (mates : ι → Finset κ) (i : ι) : ℝ := ((mates i).card : ℝ)
 
-/-- PROVED. Exact regression decomposition: `Syy = β²·Sxx + ∑ e²`, and the residual is
+/-- BRIDGE. Exact regression decomposition: `Syy = β²·Sxx + ∑ e²`, and the residual is
 uncorrelated with mating success, whenever mating success varies (`Sxx ≠ 0`). -/
 theorem var_decomp (s : Finset ι) (x y : ι → ℝ) (h : S s x x ≠ 0) :
     S s y y = grad s x y ^ 2 * S s x x + ∑ i ∈ s, resid s x y i ^ 2 ∧
@@ -133,8 +133,9 @@ theorem selGrad_eq (s : Finset ι) (x y : ι → ℝ) :
     unfold S; rw [mul_sum]; exact sum_congr rfl fun i _ => by rw [dev_mul]; ring
   rw [hS]; ring
 
-/-- PROVED. Two sexes, `s` (one sex) and `t` (the other). Each child has one parent in each,
-so total reproductive success is equal (`htot`); the sexes are equally numerous (`hcard`).
+/-- BRIDGE (Arnold 1994; Arnold & Duffy 1994). Two sexes, `s` (one sex) and `t` (the other).
+Each child has one parent in each, so total reproductive success is equal (`htot`); the sexes
+are equally numerous (`hcard`).
 Then the sex with the steeper Bateman gradient has the larger selection gradient on mating
 success. -/
 theorem steeper_stronger {κ : Type*} (s : Finset ι) (t : Finset κ)
