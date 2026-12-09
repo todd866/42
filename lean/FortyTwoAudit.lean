@@ -80,6 +80,7 @@ run_cmd do
     `FortyTwo.Guardrails,
     `FortyTwo.Law.Enforcement.Becker,
     `FortyTwo.Law.Enforcement.Community,
+    `FortyTwo.Law.Enforcement.Compliance,
     `FortyTwo.Law.Enforcement.Dixit,
     `FortyTwo.Law.Enforcement.Reputation,
     `FortyTwo.Law.GuardrailBridge,
