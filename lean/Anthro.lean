@@ -21,6 +21,7 @@ import Anthro.Commons
 import Anthro.Gifts
 import Anthro.Honour
 import Anthro.Legibility
+import Anthro.Pleistocene
 import Anthro.PoliticalEconomy.AuthorityGradient
 import Anthro.PoliticalEconomy.ChannelSaturation
 import Anthro.PoliticalEconomy.DebtCodeLayer
