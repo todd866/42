@@ -31,10 +31,6 @@ and no available option leaves the partner more.
 
 A choice model without capacities or matching frictions. It is the cost side of the benefit in
 `KrepsWilson` and `FudenbergLevine`.
-
-## References
-* G. A. Akerlof, *The market for "lemons": quality uncertainty and the market mechanism*,
-  Quarterly Journal of Economics 84 (1970), 488–500 (selection on the other side's options).
 -/
 
 open Finset

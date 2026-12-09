@@ -358,13 +358,15 @@ itself but seeds its neighbours, and on a cycle of `3` it still takes over.
 
 Source: R. Selten, *The chain store paradox*, Theory and Decision 9 (1978), 127–159. One
 incumbent, `N` entrants in sequence, complete information; strategies depend on the whole
-history. `IsSPE` here is the one-shot condition; section 20 proves it equivalent to the standard
-definition and proves the result on that definition.
+history. `IsSPE` here means one-shot deviation; its equivalence with Nash equilibrium in every
+subgame is not proved for this encoding. Section 20 proves the one-shot deviation principle in a
+separate `2N`-move encoding of the same game and proves the result there on the standard
+definition; the two encodings are not formally linked.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `Outcome`, `Payoffs`, `Profile`, `incPay`, `entPay`, `resp`, `outcome`, `U`, `IsSPE`, `accommodate` | Round outcomes; stage payoffs; history-dependent strategies; continuation payoff; the one-shot form of subgame perfection; the accommodating profile. | DEFINITION |
-| `chain_store` | If fighting pays less than accommodating in the round and accommodated entry pays the entrant, then in every subgame-perfect profile, at every history, the entrant enters and the incumbent accommodates, for any finite `N`. | BRIDGE |
+| `chain_store` | If fighting pays less than accommodating in the round and accommodated entry pays the entrant, then in every profile satisfying `IsSPE` (no profitable one-shot deviation), at every history, the entrant enters and the incumbent accommodates, for any finite `N`. The standard-definition form is `chain_store_spe` (section 20). | PROVED (cf. Selten 1978) |
 | `accommodate_spe` | That profile is subgame perfect. | PROVED |
 
 ## 17. Reputation in the finite chain store (`Signalling.Games.KrepsWilson`)
@@ -377,18 +379,18 @@ which shows that `kwFight` is the fight probability it implies.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
-| `fightProb`, `postFight`, `postAcc`, `entryPay`, `beta`, `kwFight`, `K` | Fight probability; Bayes posteriors; entrant's payoff; the normal type's mixing; equilibrium fight probability; number of final entry rounds. | DEFINITION |
+| `fightProb`, `postFight`, `postAcc`, `entryPay`, `beta`, `kwFight`, `K` | Fight probability; Bayes posteriors; entrant's payoff; the normal type's mixing; equilibrium fight probability; number of final rounds in which entering is strictly profitable at belief `μ`. | DEFINITION |
 | `entryPay_eq` | Entering pays `b − f`, `f` the fight probability. | PROVED |
-| `posterior_acc` | After an accommodation the belief in toughness is `0`; the rest is the chain store of section 16. | BRIDGE |
+| `posterior_acc` | The accommodation posterior `postAcc` is `0` (its numerator is `p · 0`). As Bayes' rule this needs `(1 − p)(1 − β) ≠ 0`; otherwise the value is Lean's `x / 0 = 0`. | DEFINITION |
 | `postFight_ge`, `postFight_one` | After a fight the belief does not fall; if the normal type fights for certain it is unchanged. | PROVED |
-| `fightProb_beta`, `posterior_hits` | If the normal type fights with probability `β(p, q)`, a fight has probability `p/q` and the posterior after it is `q`. | BRIDGE |
-| `beta_lt_one_iff` | The normal type mixes iff `p < q`; with `q = b^(k−1)` it fights early entrants for certain. | PROVED |
-| `deterred_iff` | Against the equilibrium fight probability (section 21), entering does not pay iff the belief is at least `b^k`. | BRIDGE |
-| `entry_rounds` | Starting from prior `μ`, entering is strictly profitable only in the final `K(μ, b) = ⌈log μ / log b⌉ − 1` rounds, whatever the length of the chain. | BRIDGE |
-| `fights_early` | With at least `K + 2` rounds left, an entrant would be fought for certain. | PROVED |
-| `fight_keeps_deterrence` | Fighting with reputation `p ≥ b^(k−1)` keeps the belief at `p` and deters the next entrant. | PROVED |
-| `accommodate_invites` | After accommodating, the belief is `0` and entry pays every later entrant `b > 0`. | PROVED |
-| `mimic_pays` | Given the continuation values those two results describe, fighting an early entrant pays when `a > 1`. Superseded by `KrepsWilsonEq.incumbent_support`. | CONDITIONAL |
+| `fightProb_beta`, `posterior_hits` | For `p < 1`, `q > 0`: with `β(p, q)` as the normal type's fight weight, `fightProb` is `p/q`, and (for `p > 0`) the posterior after a fight is `q`. These are probabilities only when `0 ≤ p ≤ q ≤ 1`. | PROVED |
+| `beta_lt_one_iff` | For `p < 1`, `q > 0`: `β(p, q) < 1` iff `p < q`. | PROVED |
+| `deterred_iff` | Against the equilibrium fight probability (section 21), entering pays at most `0` (staying out is a best reply) iff the belief is at least `b^k`; at equality the entrant is indifferent. | PROVED (cf. Kreps–Wilson 1982) |
+| `entry_rounds` | At belief `μ` with `k ≥ 1` rounds left, entering pays at most `0` iff `k > K(μ, b) = ⌈log μ / log b⌉ − 1`. No history appears; that the belief stays at `μ` until the first entry is part of the profile of section 21. | PROVED (cf. Kreps–Wilson 1982) |
+| `fights_early` | With at least `K + 2` rounds left, `kwFight` at belief `μ` is `1`. | PROVED |
+| `fight_keeps_deterrence` | Fighting with reputation `p ≥ b^(k−1)` keeps the belief at `p`, and entering then pays the next entrant at most `0`. | PROVED |
+| `accommodate_invites` | After accommodating, the belief is `0` and entering pays every later entrant a positive amount. | PROVED |
+| `mimic_pays` | Arithmetic: if `a > 1` and `c ≥ 0`, then `−1 + a + c > 0`. The incentive to fight is `KrepsWilsonEq.incumbent_support`. | ILLUSTRATION |
 
 ## 18. The Fudenberg–Levine reputation bound (`Signalling.Games.FudenbergLevine`)
 

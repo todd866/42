@@ -20,23 +20,25 @@ the incumbent is tough; `k` the number of rounds left, counting the current one.
 
 The key lemmas of the sequential equilibrium:
 
-* `posterior_acc`: after an accommodation the belief drops to `0` (a tough type never
-  accommodates), and the rest is the complete-information chain store.
-* `postFight_ge`, `posterior_hits`: after a fight the belief does not fall; if the normal type
-  fights with probability `β(p, q) = p(1 − q)/((1 − p) q)`, the posterior is exactly `q`.
-* `beta_lt_one_iff`: the normal type mixes (`β < 1`) iff `p < q`. In the equilibrium
-  `q = b^(k−1)`, so with reputation `p ≥ b^(k−1)` the normal type fights for certain: early
-  entrants are fought, keeping the reputation intact.
-* `deterred_iff`: against that incumbent behaviour, the entrant's best reply is to stay out iff
-  `p ≥ b^k`.
-* `entry_rounds`: before any entry the belief stays at the prior `μ`, so entry can occur only in
-  the final `K(μ, b) = ⌈log μ / log b⌉ − 1` rounds, however long the chain; in every earlier
-  round the entrant stays out. `fights_early`: in rounds with at least `K + 2` left, an entrant
-  would be fought for certain.
-* `fight_keeps_deterrence`, `accommodate_invites`, `mimic_pays`: the normal type's incentive to
-  mimic. Fighting with reputation `p ≥ b^(k−1)` (fighting for certain) leaves the belief at `p`,
-  which deters the next entrant (worth `a`); accommodating sets the belief to `0`, after which
-  every later entrant's entry pays `b > 0`. So fighting at cost `1` pays when `a > 1`.
+* `posterior_acc` (DEFINITION): the accommodation posterior `postAcc` is `0`, since its
+  numerator is `p · 0` (a tough type never accommodates). Bayes' rule applies only when
+  accommodation has positive probability, `(1 − p)(1 − β) ≠ 0`; otherwise the value `0` is
+  Lean's `x / 0 = 0`.
+* `postFight_ge`, `posterior_hits`: after a fight the belief does not fall; for `0 < p < 1` and
+  `q > 0`, `postFight p (β(p, q)) = q` with `β(p, q) = p(1 − q)/((1 − p) q)`. `β` and `p/q` are
+  probabilities only when `0 ≤ p ≤ q ≤ 1`.
+* `beta_lt_one_iff`: for `p < 1`, `q > 0`: `β(p, q) < 1` iff `p < q`.
+* `deterred_iff`: against the fight probability `kwFight`, entering pays at most `0` (so staying
+  out is a best reply) iff `p ≥ b^k`; at equality the entrant is indifferent.
+* `entry_rounds`: at belief `μ` with `k ≥ 1` rounds left, entering pays at most `0` iff
+  `k > K(μ, b) = ⌈log μ / log b⌉ − 1`. That the belief stays at `μ` until the first entry is part
+  of the profile of `KrepsWilsonEq` (beliefs unchanged after "out"), not of this lemma.
+  `fights_early`: with at least `K + 2` rounds left, `kwFight` at belief `μ` is `1`.
+* `fight_keeps_deterrence`, `accommodate_invites`: fighting for certain at reputation
+  `p ≥ b^(k−1)` leaves the belief at `p`, and entering then pays the next entrant at most `0`;
+  accommodating sets the belief to `0`, after which entering pays every later entrant a
+  positive amount. `mimic_pays` (ILLUSTRATION) is the arithmetic `−1 + a + c > 0`; the normal
+  type's incentive to fight is proved in `KrepsWilsonEq.incumbent_support`.
 
 The equilibrium itself (optimality of the incumbent's rule against arbitrary deviations, the
 entrants' mixing at the threshold, the belief rule) is constructed in `KrepsWilsonEq`, where
@@ -65,10 +67,11 @@ noncomputable def postAcc (p β : ℝ) : ℝ := p * 0 / (p * 0 + (1 - p) * (1 - 
 /-- DEFINITION. Entrant's expected payoff from entering, given the fight probability. -/
 def entryPay (b f : ℝ) : ℝ := (1 - f) * b + f * (b - 1)
 
-/-- PROVED. Entering pays `b − f`: the entrant enters iff the fight probability is below `b`. -/
+/-- PROVED. Entering pays `b − f`. -/
 theorem entryPay_eq (b f : ℝ) : entryPay b f = b - f := by unfold entryPay; ring
 
-/-- BRIDGE. After an accommodation the belief is `0`. -/
+/-- DEFINITION (the numerator of `postAcc` is `p · 0`). The accommodation posterior is `0`.
+As Bayes' rule this needs `(1 − p)(1 − β) ≠ 0`; otherwise the value is Lean's `x / 0 = 0`. -/
 theorem posterior_acc (p β : ℝ) : postAcc p β = 0 := by simp [postAcc]
 
 /-- DEFINITION. The normal type's fighting probability that makes the posterior equal `q`. -/
@@ -87,21 +90,21 @@ theorem postFight_ge {p β : ℝ} (hp : 0 < p) (hp1 : p ≤ 1) (hβ0 : 0 ≤ β)
 theorem postFight_one (p : ℝ) : postFight p 1 = p := by
   unfold postFight fightProb; simp
 
-/-- PROVED. With that mixing, a fight happens with probability `p / q`. -/
+/-- PROVED. With that mixing, `fightProb` is `p / q` (a probability when `0 ≤ p ≤ q ≤ 1`). -/
 theorem fightProb_beta {p q : ℝ} (hp1 : p < 1) (hq : 0 < q) : fightProb p (beta p q) = p / q := by
   unfold fightProb beta
   have : (1 - p) ≠ 0 := by linarith
   field_simp
   ring
 
-/-- BRIDGE. And the posterior after a fight is exactly `q`. -/
+/-- PROVED. And the posterior after a fight is exactly `q`. -/
 theorem posterior_hits {p q : ℝ} (hp : 0 < p) (hp1 : p < 1) (hq : 0 < q) :
     postFight p (beta p q) = q := by
   unfold postFight
   rw [fightProb_beta hp1 hq]
   field_simp
 
-/-- PROVED. The normal type mixes (`β < 1`) iff `p < q`; at `p ≥ q` it must fight for certain. -/
+/-- PROVED. `β(p, q) < 1` iff `p < q`. -/
 theorem beta_lt_one_iff {p q : ℝ} (hp1 : p < 1) (hq : 0 < q) :
     beta p q < 1 ↔ p < q := by
   unfold beta
@@ -116,9 +119,9 @@ normal type fights for certain if `p ≥ b^(k−1)`, otherwise mixes so the post
 noncomputable def kwFight (b : ℝ) (k : ℕ) (p : ℝ) : ℝ :=
   if b ^ (k - 1) ≤ p then 1 else p / b ^ (k - 1)
 
-/-- BRIDGE (Kreps–Wilson). Against the fight probability `kwFight`, which is the one the
-equilibrium of `KrepsWilsonEq` implies (`KrepsWilsonEq.fightProb_βs`), entering does not pay iff
-`p ≥ b^k`. -/
+/-- PROVED (cf. Kreps–Wilson). Against the fight probability `kwFight`, which is the one the
+equilibrium of `KrepsWilsonEq` implies (`KrepsWilsonEq.fightProb_βs`), entering pays at most `0`
+(staying out is a best reply) iff `p ≥ b^k`; at equality the entrant is indifferent. -/
 theorem deterred_iff {b p : ℝ} (hb : 0 < b) (hb1 : b < 1) {k : ℕ} (hk : 1 ≤ k) :
     entryPay b (kwFight b k p) ≤ 0 ↔ b ^ k ≤ p := by
   rw [entryPay_eq]
@@ -135,13 +138,12 @@ theorem deterred_iff {b p : ℝ} (hb : 0 < b) (hb1 : b < 1) {k : ℕ} (hk : 1 �
     · intro _; linarith
   · rw [sub_nonpos, le_div_iff₀ hpos, ← hpow]
 
-/-- DEFINITION. The number of final rounds in which entry can occur. -/
+/-- DEFINITION. The number of final rounds in which entering is strictly profitable at belief `μ`. -/
 noncomputable def K (μ b : ℝ) : ℕ := ⌈Real.log μ / Real.log b⌉₊ - 1
 
-/-- BRIDGE (Kreps–Wilson; the equilibrium is `KrepsWilsonEq`). Before any entry the belief
-is the prior `μ`. With `k ≥ 1` rounds
-left, the entrant is deterred iff `k > K(μ, b)`: entry can occur only in the final `K` rounds,
-`K = ⌈log μ / log b⌉ − 1`, whatever the length of the chain. -/
+/-- PROVED (cf. Kreps–Wilson). At belief `μ` with `k ≥ 1` rounds left, entering pays at most
+`0` iff `k > K(μ, b)`, `K = ⌈log μ / log b⌉ − 1`. No history or chain length appears; the
+on-path statement uses the profile of `KrepsWilsonEq` (beliefs unchanged after "out"). -/
 theorem entry_rounds {μ b : ℝ} (hμ : 0 < μ) (hb : 0 < b) (hb1 : b < 1) {k : ℕ} (hk : 1 ≤ k) :
     entryPay b (kwFight b k μ) ≤ 0 ↔ K μ b < k := by
   rw [deterred_iff hb hb1 hk]
@@ -159,7 +161,7 @@ theorem entry_rounds {μ b : ℝ} (hμ : 0 < μ) (hb : 0 < b) (hb1 : b < 1) {k :
     have : ⌈Real.log μ / Real.log b⌉₊ ≤ k := by omega
     exact Nat.ceil_le.mp this
 
-/-- PROVED. In rounds with at least `K + 2` left, an entrant would be fought for certain. -/
+/-- PROVED. With at least `K + 2` rounds left, `kwFight` at belief `μ` is `1`. -/
 theorem fights_early {μ b : ℝ} (hμ : 0 < μ) (hb : 0 < b) (hb1 : b < 1) {k : ℕ}
     (hk : K μ b + 2 ≤ k) : kwFight b k μ = 1 := by
   have h := (entry_rounds hμ hb hb1 (k := k - 1) (by omega)).mpr (by omega)
@@ -167,16 +169,16 @@ theorem fights_early {μ b : ℝ} (hμ : 0 < μ) (hb : 0 < b) (hb1 : b < 1) {k :
   unfold kwFight
   simp only [h, ↓reduceIte]
 
-/-- PROVED. Fighting with reputation `p ≥ b^(k−1)` (`k ≥ 2`), for certain, keeps the belief at `p`
-and deters the next entrant. -/
+/-- PROVED. Fighting with reputation `p ≥ b^(k−1)` (`k ≥ 2`), for certain, keeps the belief at `p`,
+and entering then pays the next entrant at most `0`. -/
 theorem fight_keeps_deterrence {b p : ℝ} (hb : 0 < b) (hb1 : b < 1) {k : ℕ}
     (hk : 2 ≤ k) (hpk : b ^ (k - 1) ≤ p) :
     postFight p 1 = p ∧ entryPay b (kwFight b (k - 1) (postFight p 1)) ≤ 0 := by
   rw [postFight_one p]
   exact ⟨rfl, (deterred_iff hb hb1 (by omega)).mpr hpk⟩
 
-/-- PROVED. After an accommodation the belief is `0`, and in every later round entry pays the
-entrant `b > 0`. -/
+/-- PROVED. After an accommodation the belief is `0`, and in every later round entering pays
+the entrant a positive amount. -/
 theorem accommodate_invites {b p β : ℝ} (hb : 0 < b) {j : ℕ} :
     postAcc p β = 0 ∧ 0 < entryPay b (kwFight b j (postAcc p β)) := by
   rw [posterior_acc]
@@ -187,14 +189,9 @@ theorem accommodate_invites {b p β : ℝ} (hb : 0 < b) {j : ℕ} :
   simp only [this, ↓reduceIte, zero_div, sub_zero]
   exact hb
 
-/-- CONDITIONAL (superseded by `KrepsWilsonEq.incumbent_support`, which proves the normal type's
-optimality in the constructed equilibrium; kept as the arithmetic step). The normal type's
-incentive to mimic: fighting costs `1` now and, by
-`fight_keeps_deterrence`, earns `a` next round (plus a continuation `c ≥ 0`); accommodating
-earns `0` now and, by `accommodate_invites`, faces entry in every later round, worth `0` per
-round if the normal type then accommodates (`ChainStore.chain_store` with accommodation
-payoff `0`). The continuation values are premises; given them, fighting is strictly better
-when `a > 1`. -/
+/-- ILLUSTRATION (arithmetic). If `a > 1` and `c ≥ 0`, then `−1 + a + c > 0`. It uses no other
+lemma of this module; the normal type's incentive to fight is proved in
+`KrepsWilsonEq.incumbent_support`. -/
 theorem mimic_pays {a c : ℝ} (ha : 1 < a) (hc : 0 ≤ c) : 0 < -1 + (a + c) := by linarith
 
 end Unification.Signalling.GameTheory.KrepsWilson

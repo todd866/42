@@ -19,10 +19,13 @@ the incumbent gets `pOut` if the entrant stays out, `pAcc` if it accommodates an
 fights, with `pFight < pAcc`; the entrant gets `0` out, `eAcc > 0` if accommodated, `eFight < 0` if
 fought. Each entrant cares only about its own round; the incumbent sums its stage payoffs.
 
-Strategies are functions of the whole history. `IsSPE` here is the one-shot condition: at every
-history before the last round, neither player gains by deviating once, against the profile's own
-continuation. Its equivalence with the standard definition, and the result on the standard
-definition, are in `OneShotDeviation`.
+Strategies are functions of the whole history. `IsSPE` here means the one-shot condition: at
+every history before the last round, neither player gains by deviating once, against the
+profile's own continuation. Its equivalence with Nash equilibrium in every subgame is not proved
+for this encoding. `OneShotDeviation` (module `OneShot`) proves the one-shot deviation principle
+in a separate `2N`-move encoding of the same game and proves the chain-store result there on the
+standard definition (`OneShotDeviation.chain_store_spe`); the two encodings are not formally
+linked.
 
 * `chain_store`: in every subgame-perfect profile, at every history, the entrant enters and the
   incumbent accommodates. Fighting to deter later entrants never pays, however many there are.
@@ -78,10 +81,10 @@ def U (σ : Profile) : ℕ → List Outcome → ℝ
   | 0, _ => 0
   | r + 1, h => incPay P (outcome σ h) + U σ r (h ++ [outcome σ h])
 
-/-- DEFINITION. The one-shot form of subgame perfection (the standard form, any number of
-deviations at every history, is `OneShotDeviation.IsSPE`; the two are equivalent by
-`OneShotDeviation.oneShot_iff`, and `OneShotDeviation.chain_store_spe` proves this module's
-conclusion on the standard definition). At every history `h`
+/-- DEFINITION. The one-shot form of subgame perfection. Its equivalence with the standard form
+is not proved for this encoding; in the `2N`-move encoding of `OneShotDeviation` the one-shot
+deviation principle is `OneShotDeviation.oneShot_iff`, and `OneShotDeviation.chain_store_spe`
+proves the chain-store conclusion on the standard definition there. At every history `h`
 before the last round (`r = N − |h|` rounds remain), the incumbent's response after entry is
 at least as good as the other response, each followed by the profile; and the entrant enters
 only if that is at least as good as staying out, and stays out only if that is. -/
@@ -94,7 +97,8 @@ def IsSPE (N : ℕ) (σ : Profile) : Prop :=
 
 variable {P}
 
-/-- BRIDGE (Selten 1978). In every subgame-perfect profile, at every history before the end, the
+/-- PROVED (cf. Selten 1978; the standard-definition form is `OneShotDeviation.chain_store_spe`).
+In every profile satisfying `IsSPE` (one-shot form), at every history before the end, the
 entrant enters and the incumbent accommodates. -/
 theorem chain_store (hfa : P.pFight < P.pAcc) (heA : 0 < P.eAcc) {N : ℕ}
     {σ : Profile} (hσ : IsSPE P N σ) :
