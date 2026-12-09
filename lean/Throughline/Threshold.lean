@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 import Unification.Anthro.ErrorManagement
 import Anthro.Swarm.Veto
 import FortyTwo.PoliticalEconomy
+import FortyTwo.Literature.BillyBudd
 
 /-!
 # Throughline: the veto decision is an error-management decision
@@ -116,5 +117,21 @@ theorem veto_threshold_from_emt {taskValue cReview ℓ hUnsup hVeto : ℝ}
       cReview / (hUnsup - hVeto) ≤ ℓ := by
   rw [veto_decision_iff_error_management, veto_threshold_eq_emtThreshold]
   exact emt_act_optimal_iff hrev (by linarith)
+
+/-- PROVED. **Captain Vere's decision as an error-management decision.** In any
+`BellipotentCase` of the Billy Budd module, exercising the veto is privately optimal for
+Vere at accountability share `ℓ` iff the error-management rule acts at posterior `ℓ` with
+false-positive cost the mutiny-risk cost and false-negative cost the harm saved by the
+veto less that cost. (The identification of the novel's situation with this model is the
+Billy Budd module's own CONJECTURE; this theorem is about the model.) -/
+theorem vere_decision_iff_error_management (C : FortyTwo.Literature.BillyBudd.BellipotentCase)
+    (ℓ : ℝ) :
+    FortyTwo.PoliticalEconomy.commanderPayoff C.missionValue 0 ℓ C.martialExecutionHarm ≤
+        FortyTwo.PoliticalEconomy.commanderPayoff C.missionValue C.mutinyRiskCost ℓ
+          C.naturalJusticeHarm ↔
+      actCost C.mutinyRiskCost ℓ ≤
+        noActCost ((C.martialExecutionHarm - C.naturalJusticeHarm) - C.mutinyRiskCost) ℓ :=
+  veto_decision_iff_error_management' C.missionValue C.mutinyRiskCost ℓ
+    C.martialExecutionHarm C.naturalJusticeHarm
 
 end Unification.Throughline.Threshold

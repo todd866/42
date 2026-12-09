@@ -57,4 +57,16 @@ theorem pooled_log_wealth_wVar_bounded (hN : 1 ≤ N) {τ : ℝ} (hτ0 : 0 < τ)
   rw [← popVar_eq_wVar]
   exact pooled_log_wealth_variance_bounded hN hτ0 hτ1 hR hw₀ t
 
+/-- PROVED. **The log-wealth spread under pooling lies in a fixed interval.** The
+upstream variance of log wealth is non-negative (upstream `wVar_nonneg`) and, under the
+hypotheses of `pooled_log_wealth_wVar_bounded`, at most `log (N / τ) ^ 2 / 4`, for every
+round after the first, however many rounds are played. -/
+theorem pooled_log_wealth_wVar_mem (hN : 1 ≤ N) {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ ≤ 1)
+    {R : ℕ → Fin N → ℝ} (hR : ∀ t i, 0 < R t i) {w₀ : Fin N → ℝ} (hw₀ : ∀ i, 0 < w₀ i)
+    (t : ℕ) :
+    wVar univ (unifWeight univ) (fun i => Real.log (pooledOrbit τ R w₀ (t + 1) i)) ∈
+      Set.Icc 0 (Real.log (N / τ) ^ 2 / 4) :=
+  ⟨wVar_nonneg (fun i _ => unifWeight_nonneg univ i) _,
+    pooled_log_wealth_wVar_bounded hN hτ0 hτ1 hR hw₀ t⟩
+
 end Unification.Throughline.Luck

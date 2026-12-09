@@ -28,8 +28,9 @@ in the linear group-benefit model the regression relatedness of `Hamilton.lean`
 *equals* the between-group variance share `Var_G(Z) / Var(z)` of the upstream rule
 (`regression_relatedness_eq_between_share`). It is derived by setting the 42 identity
 `hamilton_genotypic_identity` against the upstream identity `linear_public_goods_price`.
-As a consequence the upstream group rule is recovered from the 42 regression rule
-(`group_rule_of_regression_rule`).
+With it, the upstream group rule is an instance of the 42 regression rule applied to the
+linear group model (`group_rule_of_regression_rule`); the relatedness rewrite itself rests
+on the upstream identity.
 
 Labels: every theorem here is PROVED (a bridge between modules of this repository and
 the upstream library; no published result is restated).
@@ -168,10 +169,13 @@ theorem regression_relatedness_eq_between_share {s : Finset ι} {G : Finset γ}
       b * wVar G (groupWeight s q grp) (groupMean s q grp z) := by linarith
   exact mul_left_cancel₀ hb h2
 
-/-- PROVED. **The upstream group rule follows from the 42 regression rule.** Under the
+/-- PROVED. **The group rule as an instance of the regression rule.** Under the
 hypotheses of `Unification.Anthro.Price.hamilton_rule_from_price` plus `b ≠ 0`, its
-conclusion is obtained from `Anthro.LifeHistory.Hamilton.hamilton_genotypic` and
-`regression_relatedness_eq_between_share`, without the multilevel Price expansion. -/
+conclusion is obtained by applying `Anthro.LifeHistory.Hamilton.hamilton_genotypic` to
+the linear group model and rewriting the relatedness with
+`regression_relatedness_eq_between_share`. That rewrite uses the upstream identity
+`linear_public_goods_price`, so this is a second route to the upstream conclusion through
+the 42 regression rule, not a proof independent of the upstream expansion. -/
 theorem group_rule_of_regression_rule {s : Finset ι} {G : Finset γ} {grp : ι → γ}
     (hgrp : ∀ i ∈ s, grp i ∈ G) {q : ι → ℝ}
     (hq : ∑ i ∈ s, q i = 1) (hq0 : ∀ i ∈ s, 0 ≤ q i)
@@ -185,21 +189,6 @@ theorem group_rule_of_regression_rule {s : Finset ι} {G : Finset γ} {grp : ι 
     (transmissionTerm_faithful s q w z)
   rw [h, regression_relatedness_eq_between_share hgrp hq hq0 w0 b c z w hw_def hw.ne'
     hvar.ne' hb, neg_neg, mul_comm]
-
-/-- PROVED. The two group-form statements agree: the rule recovered from the 42
-regression form and the upstream `hamilton_rule_from_price` state the same condition. -/
-theorem group_rule_agrees_with_upstream {s : Finset ι} {G : Finset γ} {grp : ι → γ}
-    (hgrp : ∀ i ∈ s, grp i ∈ G) {q : ι → ℝ}
-    (hq : ∑ i ∈ s, q i = 1) (hq0 : ∀ i ∈ s, 0 ≤ q i)
-    (w0 b c : ℝ) (z w : ι → ℝ)
-    (hw_def : ∀ i ∈ s, w i = w0 - c * z i + b * groupMean s q grp z (grp i))
-    (hw : 0 < wMean s q w) (hvar : 0 < wVar s q z) (hb : b ≠ 0) :
-    (0 < traitChange s q w z z ↔
-      c < b * (wVar G (groupWeight s q grp) (groupMean s q grp z) / wVar s q z)) ∧
-    (0 < traitChange s q w z z ↔
-      c < b * (wVar G (groupWeight s q grp) (groupMean s q grp z) / wVar s q z)) :=
-  ⟨group_rule_of_regression_rule hgrp hq hq0 w0 b c z w hw_def hw hvar hb,
-    hamilton_rule_from_price hgrp hq hq0 w0 b c z w hw_def hw hvar⟩
 
 end Group
 

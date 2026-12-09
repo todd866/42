@@ -129,21 +129,29 @@ def doc_rows(repo: Path):
     return rows
 
 
-def find_row(rows, name: str, module_path: str):
+def find_row(rows, name: str, module_path: str, suffix_count, doc_text):
+    """The docs row naming this theorem, or None.
+
+    A row written with a qualified suffix that names only this declaration is accepted.
+    A row written with an ambiguous short name (several declarations share it) is accepted
+    only if its docs file names this module's file or folder; otherwise None."""
     parts = name.split(".")
-    cands = []
-    for k in range(len(parts)):
-        cands += rows.get(".".join(parts[k:]), [])
-    if not cands:
-        return None
     stem = Path(module_path).stem
     folder = Path(module_path).parent.name
-
-    def rank(r):
-        text = r["file"]
-        return (0 if stem.lower() in text.lower() or folder.lower() in text.lower() else 1,
-                r["file"], r["line"])
-    return sorted(cands, key=rank)[0]
+    best = None
+    for k in range(len(parts)):
+        suffix = ".".join(parts[k:])
+        for r in rows.get(suffix, []):
+            text = doc_text[r["file"]]
+            local = ("%s.lean" % stem) in text or ("/%s/" % folder) in text or (
+                "%s/" % folder) in text
+            unique = suffix_count.get(suffix, 0) == 1
+            if not (unique or local):
+                continue
+            key = (0 if k < len(parts) - 1 else 1, 0 if local else 1, r["file"], r["line"])
+            if best is None or key < best[0]:
+                best = (key, r)
+    return best[1] if best else None
 
 
 def label_word(text):
@@ -172,6 +180,17 @@ def main(argv=None):
         uses_x[a].add(b)
         used_by_x[b].add(a)
     rows = doc_rows(repo)
+    suffix_count = defaultdict(int)
+    for m in mods.values():
+        for d in m.decls:
+            ps = d.name.split(".")
+            for k in range(len(ps)):
+                suffix_count[".".join(ps[k:])] += 1
+    doc_text = {}
+    for lst in rows.values():
+        for r in lst:
+            if r["file"] not in doc_text:
+                doc_text[r["file"]] = (repo / r["file"]).read_text(encoding="utf-8")
 
     def tag(n):
         mod = decl_module.get(n)
@@ -189,7 +208,7 @@ def main(argv=None):
             if d.kind != "theorem":
                 continue
             doc = docstring_of(d, raw_lines)
-            row = find_row(rows, d.name, rel)
+            row = find_row(rows, d.name, rel, suffix_count, doc_text)
             lab_doc = label_word(row["label"]) if row and row.get("label") else None
             lab_src = None
             if doc:

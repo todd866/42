@@ -129,17 +129,23 @@ def parse_module(mod: Module) -> None:
         m = NAMESPACE.match(line)
         if m:
             stack.append(("ns", m.group(1)))
+            if current is not None:
+                current.stop = i
             current = None
             continue
         m = END.match(line)
         if m:
             if stack:
                 stack.pop()
+            if current is not None:
+                current.stop = i
             current = None
             continue
         m = SECTION.match(line)
         if m and not DECL.match(line):
             stack.append(("sec", m.group(1)))
+            if current is not None:
+                current.stop = i
             current = None
             continue
         m = OPEN.match(line)
@@ -353,10 +359,13 @@ def build(repo: Path):
                 edges.append({"source": n, "target": i, "kind": "import"})
     for (src, dst) in sorted(uses):
         pairs = sorted(uses[(src, dst)])
+        used = sorted({b for _, b in pairs})
         edges.append({
             "source": src, "target": dst, "kind": "uses",
             "count": len(pairs),
-            "used": sorted({b for _, b in pairs}),
+            "used": used,
+            "used_theorems": [b for b in used if by_name.get(b) is not None
+                              and by_name[b].kind == "theorem"],
         })
     theorem_edges = sorted(
         [a, b] for (s, t), ps in uses.items() for (a, b) in ps
@@ -418,19 +427,32 @@ def words(name: str) -> set[str]:
 
 
 def spine(mods, nodes, edges, exclude_prefix: str | None = None):
-    """The spine is the upstream `whole` package. For every 42 module: the shortest import
-    path to an upstream module, the shortest path along theorem uses, and (for modules with
-    neither) whether a bridge module uses both it and upstream theorems."""
+    """The spine is the upstream `whole` package.
+
+    For every 42 module: the shortest import path to an upstream module, and the shortest
+    chain of theorem uses (edges whose used declarations include a theorem, not only
+    definitions or structures) ending at an upstream theorem.
+
+    Status (one per module):
+      theorem-spine  a chain of theorem uses reaches an upstream theorem;
+      import-spine   an import chain reaches upstream, but no theorem-use chain does;
+      gap            no import path to upstream. A gap module is flagged `bridged` when a
+                     `Throughline` bridge (itself on the theorem spine) uses its
+                     declarations; the module's own imports are unchanged.
+    """
     node_by_id = {x["id"]: x for x in nodes}
     imp = defaultdict(set)
-    use = defaultdict(set)
+    thm = defaultdict(set)
     used_by = defaultdict(set)
     for e in edges:
         if exclude_prefix and (e["source"].startswith(exclude_prefix)):
             continue
-        (imp if e["kind"] == "import" else use)[e["source"]].add(e["target"])
-        if e["kind"] == "uses":
+        if e["kind"] == "import":
+            imp[e["source"]].add(e["target"])
+        else:
             used_by[e["target"]].add(e["source"])
+            if e.get("used_theorems"):
+                thm[e["source"]].add(e["target"])
 
     def bfs(start, adj):
         prev = {start: None}
@@ -451,9 +473,9 @@ def spine(mods, nodes, edges, exclude_prefix: str | None = None):
             queue = nxt
         return None
 
-    # vocabulary of upstream modules, for the cheapest-connection hint
-    up_vocab = {}
+    # vocabulary of upstream modules, for the cheapest-connection hint;
     # hints are drawn from upstream modules that some 42 module already reaches
+    up_vocab = {}
     for n, m in mods.items():
         if m.upstream and m.decls and n in node_by_id:
             v = set()
@@ -467,44 +489,22 @@ def spine(mods, nodes, edges, exclude_prefix: str | None = None):
     n_up = max(len(up_vocab), 1)
     idf = {w: math.log(n_up / c) for w, c in df.items() if c <= max(2, n_up // 20)}
 
-    # undirected component of the spine along theorem uses (bridges included)
-    und = defaultdict(set)
-    for e in edges:
-        if e["kind"] != "uses":
-            continue
-        if exclude_prefix and e["source"].startswith(exclude_prefix):
-            continue
-        und[e["source"]].add(e["target"])
-        und[e["target"]].add(e["source"])
-    linked = {n for n, x in node_by_id.items() if x["upstream"]}
-    frontier = list(linked)
-    while frontier:
-        n = frontier.pop()
-        for t in und.get(n, ()):
-            if t not in linked and not node_by_id.get(t, {}).get("aggregator"):
-                linked.add(t)
-                frontier.append(t)
-
     rows = {}
     local = [x for x in nodes if not x["upstream"] and not x["aggregator"]
              and not x["id"].endswith("Audit")
              and not (exclude_prefix and x["id"].startswith(exclude_prefix))]
     for x in local:
         n = x["id"]
-        rows[n] = {"import_path": bfs(n, imp), "use_path": bfs(n, use)}
+        rows[n] = {"import_path": bfs(n, imp), "theorem_path": bfs(n, thm)}
     for x in local:
         n = x["id"]
         r = rows[n]
-        bridged_by = sorted(
+        r["status"] = ("theorem-spine" if r["theorem_path"] else
+                       "import-spine" if r["import_path"] else "gap")
+        r["bridged_by"] = sorted(
             b for b in used_by.get(n, ())
-            if node_by_id[b]["domain"] == "bridge" and n != b
-            and (rows.get(b, {}).get("use_path") or bfs(b, use)))
-        r["bridged_by"] = bridged_by
-        r["on_spine"] = bool(r["import_path"]) and bool(r["use_path"])
-        r["status"] = ("uses-spine" if r["use_path"] else
-                       "imports-spine" if r["import_path"] else
-                       "bridged" if bridged_by else
-                       "linked" if n in linked else "gap")
+            if node_by_id[b]["domain"] == "bridge" and b.startswith("Throughline")
+            and bfs(b, thm)) if r["status"] == "gap" else []
     gaps = []
     for x in local:
         n = x["id"]
@@ -512,7 +512,7 @@ def spine(mods, nodes, edges, exclude_prefix: str | None = None):
         if r["status"] != "gap":
             continue
         group = ".".join(n.split(".")[:-1])
-        sibling = any(rows[o]["use_path"] for o in rows
+        sibling = any(rows[o]["import_path"] for o in rows
                       if o != n and ".".join(o.split(".")[:-1]) == group)
         vocab = set()
         for d in mods[n].decls:
@@ -525,18 +525,24 @@ def spine(mods, nodes, edges, exclude_prefix: str | None = None):
                 best, score, shared = u, sc, sorted(s, key=lambda w: -idf[w])
         gaps.append({
             "module": n, "domain": x["domain"],
+            "bridged_by": r["bridged_by"],
             "sibling_on_spine": sibling,
             "nearest_upstream": best, "shared_words": shared[:12], "score": round(score, 2),
         })
-    gaps.sort(key=lambda g: (not g["sibling_on_spine"], -g["score"], g["module"]))
+    gaps.sort(key=lambda g: (not g["bridged_by"], not g["sibling_on_spine"], -g["score"],
+                             g["module"]))
     for i, g in enumerate(gaps, 1):
         g["rank"] = i
     counts = defaultdict(int)
     for r in rows.values():
         counts[r["status"]] += 1
+        if r["bridged_by"]:
+            counts["gap-bridged"] += 1
     by_domain = defaultdict(lambda: defaultdict(int))
     for n, r in rows.items():
         by_domain[node_by_id[n]["domain"]][r["status"]] += 1
+        if r["bridged_by"]:
+            by_domain[node_by_id[n]["domain"]]["gap-bridged"] += 1
     return {
         "counts": dict(sorted(counts.items())),
         "by_domain": {d: dict(sorted(v.items())) for d, v in sorted(by_domain.items())},
@@ -629,21 +635,21 @@ def render_doc(doc) -> str:
               "cross_domain_theorem_uses", "isolated", "isolated_without_throughline"):
         out.append("| `%s` | %s |" % (k, st[k]))
     out.append("")
-    out.append("### Spine status (with / without the `Throughline` bridges)")
+    out.append("### Spine status by domain")
     out.append("")
-    out.append("`uses-spine`: a chain of theorem uses leads to an upstream theorem. "
-               "`imports-spine`: an import chain reaches upstream but no theorem is used. "
-               "`bridged`: a `Throughline` bridge uses this module's declarations together "
-               "with upstream theorems. `linked`: connected to upstream only through other "
-               "modules' uses (undirected). `gap`: none of these.")
+    out.append("`theorem-spine`: a chain of theorem uses (not only definitions) leads to an "
+               "upstream theorem. `import-spine`: an import chain reaches upstream but no "
+               "theorem-use chain does. `gap`: no import path to upstream at all. "
+               "`gap-bridged`: a gap module whose declarations a `Throughline` bridge uses "
+               "together with upstream theorems; its own imports are unchanged, so it is "
+               "still counted as a gap.")
     out.append("")
-    out.append("| Domain | uses-spine | imports-spine | bridged | linked | gap | gap without bridges |")
-    out.append("|---|---|---|---|---|---|---|")
-    before = doc["spine_without_throughline"]["by_domain"]
+    out.append("| Domain | theorem-spine | import-spine | gap | of which gap-bridged |")
+    out.append("|---|---|---|---|---|")
     for d, v in sp["by_domain"].items():
-        out.append("| %s | %d | %d | %d | %d | %d | %d |" % (
-            d, v.get("uses-spine", 0), v.get("imports-spine", 0), v.get("bridged", 0),
-            v.get("linked", 0), v.get("gap", 0), before.get(d, {}).get("gap", 0)))
+        out.append("| %s | %d | %d | %d | %d |" % (
+            d, v.get("theorem-spine", 0), v.get("import-spine", 0), v.get("gap", 0),
+            v.get("gap-bridged", 0)))
     out.append("")
     out.append("### Domain-to-domain link matrix")
     out.append("")
@@ -667,15 +673,20 @@ def render_doc(doc) -> str:
     out.append("")
     out.append("### Spine gaps, cheapest first (%d)" % len(sp["gaps"]))
     out.append("")
-    out.append("Rank: a sibling module in the same folder already uses the spine first, then "
-               "by shared rare vocabulary with an upstream module (a hint, not a proof of fit).")
+    out.append("Every module with no import path to upstream. Rank: already bridged first, "
+               "then a sibling module in the same folder that imports the spine (an import "
+               "away), then shared rare vocabulary with an upstream module that 42 already "
+               "reaches (a hint, not a proof of fit).")
     out.append("")
-    out.append("| # | Module | Sibling on spine | Nearest upstream module (vocabulary) | Shared words |")
-    out.append("|---|---|---|---|---|")
+    out.append("| # | Module | Bridged by | Sibling on spine | Nearest upstream module (vocabulary) | Shared words |")
+    out.append("|---|---|---|---|---|---|")
     for g in sp["gaps"]:
-        out.append("| %d | `%s` | %s | `%s` | %s |" % (
-            g["rank"], g["module"], "yes" if g["sibling_on_spine"] else "no",
-            g["nearest_upstream"], ", ".join(g["shared_words"][:6])))
+        out.append("| %d | `%s` | %s | %s | %s | %s |" % (
+            g["rank"], g["module"],
+            ", ".join("`%s`" % b for b in g["bridged_by"]) or "—",
+            "yes" if g["sibling_on_spine"] else "no",
+            ("`%s`" % g["nearest_upstream"]) if g["nearest_upstream"] else "—",
+            ", ".join(g["shared_words"][:6])))
     out.append("")
     out.append("### Shortest import path to the spine (modules that have one)")
     out.append("")
