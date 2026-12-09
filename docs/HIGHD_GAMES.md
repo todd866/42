@@ -154,7 +154,7 @@ formalised.
 
 ## 8. Independent best replies and one equilibrium, from the payoffs (`Signalling.Games.IndependentReplies`)
 
-Closes the second gap in section 1 for two players. An `m × n` game has all `2 m n` payoff
+Closes, for two players, the independence gap left open after section 4. An `m × n` game has all `2 m n` payoff
 entries i.i.d. from a law with no point masses. The row player's payoffs are stored column by
 column and the column player's row by row; this only relabels the entries.
 
@@ -179,9 +179,9 @@ a coordination game when `c < a` and `b < d`; `(A, A)` risk-dominates when
 
 In the `N`-action pure coordination game of section 6 (zero off the diagonal) the two criteria
 always agree, so that model cannot show a selection conflict. The conflict appears in the
-general `2 × 2` game. The exact `2/3` below holds for every law with no point masses that is
-symmetric about some centre (uniform on an interval, normal). It depends on the law: a simulation
-gives about `5/6` for exponential payoffs and `1/2` for their mirror image (not formalised).
+symmetric `2 × 2` game. The exact `2/3` below holds for every law with no point masses that is
+symmetric about some centre (uniform on an interval, normal). Other laws are not formalised
+here.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
@@ -190,11 +190,12 @@ gives about `5/6` for exponential payoffs and `1/2` for their mirror image (not 
 | `CoordGame`, `RiskA`, `RiskB`, `Agree` | Coordination game; risk dominance of each equilibrium; the payoff-dominant equilibrium is also risk dominant. | DEFINITION |
 | `example_conflict` | A stag hunt `(10, 0, 9, 5)`: `(A, A)` pays more, `(B, B)` risk-dominates. | ILLUSTRATION |
 | `L`, `R`, `H`, `H'`, `O1`, `O2`, `O3`, `flipP`, `mirrorP` | Linearised risk regions, the two payoff-dominance halves, three orderings, two coordinate permutations. | DEFINITION |
-| `coord_agree_eq`, `le_of_sub_null`, `perm_pre`, `ms_lt'`, `ms_L`, `ms_R`, `ms2`, `ms3`, `ties_null`, `mem_ties`, `bd_null`, `L_R_cover`, `L_R_disjoint`, `reflect_pre`, `half`, `flipP_0`–`flipP_3`, `mirrorP_0`–`mirrorP_3` | Set identities, null boundaries, symmetry lemmas. | PROVED |
-| `coord_prob` | With i.i.d. payoffs from a law with no point masses, a coordination game arises with probability `1/4`. | BRIDGE |
+| `coord_agree_eq`, `le_of_sub_null`, `perm_pre`, `ms_lt'`, `ms_L`, `ms_R`, `ms2`, `ms3`, `ties_null`, `mem_ties`, `bd_null`, `L_R_cover`, `L_R_disjoint`, `reflect_pre`, `half` | Set identities, null boundaries, symmetry lemmas (`reflect_pre`: the reflection composed with `flipP` preserves the law). | PROVED |
+| `flipP_0`–`flipP_3`, `mirrorP_0`–`mirrorP_3` | Values of the two hand-set coordinate permutations (`decide`). | DEFINITION |
+| `coord_prob` | With i.i.d. payoffs from a law with no point masses, a coordination game arises with probability `1/4`. | PROVED |
 | `agree_ratio` | For such a law symmetric about some centre: `3 · P(coordination ∧ agree) = 2 · P(coordination)`. | PROVED |
-| `agree_prob` | `P(coordination ∧ agree) = 1/6`. | PROVED |
-| `agree_cond` | Given a coordination game, the payoff-dominant equilibrium is risk dominant with probability exactly `2/3`. | PROVED |
+| `agree_prob` | For i.i.d. payoffs from an atomless law symmetric about a centre, `P(coordination ∧ agree) = 1/6`. | PROVED |
+| `agree_cond` | For i.i.d. payoffs from an atomless law symmetric about a centre, given a coordination game, the payoff-dominant equilibrium is risk dominant with probability exactly `2/3`. | PROVED |
 | (reading) | Payoffs alone do not settle selection: for symmetric payoff laws, in a third of random coordination games the two standard criteria point to different equilibria, so selection needs a shared code beyond the payoffs. | THESIS |
 
 ## 10. Focal points as shared codes (`Signalling.Games.FocalPoints`)
@@ -206,19 +207,20 @@ Econometrica 58 (1990), 571–595 [verify].
 A code is a shared labelling of the `N` actions of the pure coordination game (section 6). A
 strategy without access to anything else must be unchanged by every relabelling of actions
 that preserves the code (Crawford and Haller's symmetry condition). The condition matters:
-"symmetric" in the weaker sense of both individuals using the same mixed strategy gives
-coordination `Σ pᵢ² ≥ 1/N`, and a pure strategy gives `1`.
+"symmetric" in the weaker sense of both individuals using the same mixed strategy does not bound
+coordination by `1/N`: a shared pure strategy gives `1` (`same_strategy_counterexample`).
 
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `IsDist`, `Invariant`, `coord`, `cls`, `Focal`, `delta`, `rule` | Mixed strategy; invariance under code-preserving relabellings; probability of a match; class size; the only action with its label; point mass; "pick the uniquely labelled action". | DEFINITION |
-| `const_on_class`, `mul_cls_le`, `delta_dist`, `coord_delta` | Invariant strategies are constant on classes and put at most `1/|class|` on each action. | PROVED |
+| `const_on_class`, `mul_cls_le` | Invariant strategies are constant on classes and put at most `1/|class|` on each action. | PROVED |
+| `delta_dist`, `coord_delta` | A point mass is a mixed strategy; it matches itself with probability `1`. | PROVED |
 | `coord_le` | If every class has at least `m` actions, an invariant strategy coordinates with any strategy with probability at most `1/m`. | PROVED |
 | `no_code_uniform`, `no_code_coord` | With no code the only invariant strategy is uniform, and coordination has probability exactly `1/N`. | BRIDGE |
 | `no_code_eq_coordination` | That equals the fraction of matched profiles in `Coordination.coordination_prob`. | PROVED |
 | `focal_invariant` | The point mass on a focal action is invariant. | PROVED |
 | `rule_coordinates` | With exactly one focal action, the rule is invariant, two followers match with probability `1`, and the match is a strict equilibrium. | PROVED |
 | `example_code` | Three actions labelled `0, 1, 1`: exactly one focal action. | ILLUSTRATION |
-| `code_value` | The code raises the best coordination probability of invariant strategies from `1/N` to `1`. | PROVED |
+| `code_value` | If the code has exactly one focal action, some invariant strategy self-coordinates with probability `1`; with the constant labelling, every invariant strategy coordinates with any strategy at `1/N`. | PROVED |
 | `same_strategy_counterexample` | Without invariance, both picking action `0` coordinates with probability `1 > 1/N`. | ILLUSTRATION |
 | (reading) | Codes are what make selection possible in high-dimensional games; the payoffs alone leave the actions interchangeable. | THESIS |

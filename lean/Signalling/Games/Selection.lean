@@ -27,8 +27,8 @@ with the larger product of deviation losses).
   (`coord_prob`), and the payoff-dominant equilibrium is also risk dominant with probability
   `1/6`, so with probability exactly `2/3` given a coordination game (`agree_ratio`).
 
-The `2/3` depends on the law: risk dominance compares sums of payoffs, not their order. Skewed laws do not: a simulation gives about `5/6`
-for the exponential law and `1/2` for its mirror image (not formalised).
+The `2/3` is proved only for laws symmetric about a centre: risk dominance compares sums of
+payoffs, not their order. Other laws are not formalised here.
 
 ## References
 * J. C. Harsanyi & R. Selten, *A General Theory of Equilibrium Selection in Games*, MIT Press
@@ -158,7 +158,7 @@ theorem ties_null : (μ) Ties = 0 := pi_no_ties ν
 theorem mem_ties {x : Fin 4 → ℝ} {i j : Fin 4} (hij : i ≠ j) (h : x i = x j) : x ∈ Ties :=
   ⟨i, j, hij, h⟩
 
-/-- BRIDGE. A coordination game arises with probability `1/4`. -/
+/-- PROVED. A coordination game arises with probability `1/4`. -/
 theorem coord_prob : (μ) CoordGame = 4⁻¹ := by
   set P2 : Set (Fin 4 → ℝ) := {x | x 0 < x 2 ∧ x 1 < x 3}
   set P3 : Set (Fin 4 → ℝ) := {x | x 2 < x 0 ∧ x 3 < x 1}
@@ -255,8 +255,8 @@ theorem L_R_disjoint (A : Set (Fin 4 → ℝ)) : Disjoint (A ∩ L) (A ∩ R) :=
   linarith
 
 /-- PROVED. For a law symmetric about `s/2`, the map `(a, b, c, d) ↦ (s−b, s−a, s−d, s−c)` preserves
-probability; it preserves the orderings `O2`, `O3` and swaps the
-two risk-dominance regions. -/
+probability. (That it preserves `O2`, `O3` and swaps the two risk-dominance regions is proved
+inside `agree_ratio`.) -/
 theorem reflect_pre (s : ℝ) (hsym : ν.map (fun t => s - t) = ν) {S : Set (Fin 4 → ℝ)} (hS : MeasurableSet S) :
     (μ) ((fun x => x ∘ flipP) ⁻¹'
       ((fun x : Fin 4 → ℝ => fun i => s - x i) ⁻¹' S)) = (μ) S := by

@@ -28,7 +28,10 @@ code distinguishes: it must be unchanged by every relabelling of actions that pr
 * `focal_invariant`, `rule_coordinates`: if exactly one action carries a label no other action
   carries, "pick the uniquely labelled action" is an invariant rule; two individuals who follow
   it choose the same action, a strict equilibrium, with probability `1`.
-* `code_value`: the code raises the coordination probability from `1/N` to `1`.
+* `code_value`: if the code has exactly one focal action, some invariant strategy
+  self-coordinates with probability `1`; with the constant labelling, every invariant strategy
+  coordinates with any strategy at `1/N`. A code whose classes all have at least `m ≥ 2`
+  actions cannot reach `1` (`coord_le`).
 * `same_strategy_counterexample`: invariance is needed. Merely using the same mixed strategy
   does not bound coordination by `1/N`: both picking action `0` coordinates with probability
   `1`.
@@ -183,8 +186,8 @@ theorem rule_coordinates (ℓ : Fin N → β) (h : ∃! i, Focal ℓ i) {d : Fin
     (Coordination.pureNE_iff hdpos _ _).mpr rfl, (Coordination.diag_strict hdpos _).1,
     (Coordination.diag_strict hdpos _).2⟩
 
-/-- PROVED. The value of the code: with it, an invariant strategy coordinates with probability
-`1`; without it, every invariant strategy coordinates with probability `1/N`. -/
+/-- PROVED. The value of a code with exactly one focal action: with it, some invariant strategy
+self-coordinates with probability `1`; without it, every invariant strategy coordinates with probability `1/N`. -/
 theorem code_value (ℓ : Fin N → β) (h : ∃! i, Focal ℓ i) :
     (∃ p, Invariant ℓ p ∧ IsDist p ∧ coord p p = 1) ∧
       ∀ p q : Fin N → ℝ, Invariant (fun _ : Fin N => ()) p → IsDist p → IsDist q →
