@@ -17,11 +17,11 @@ monitor avoid the bill.
 
 ## Results
 
-* `compliant_iff`: with persons `i` facing gains `g i`, everybody complying is each person's best
-  response (a Nash equilibrium, since choices do not interact) iff `g i ≤ p·f` for all `i`.
+* `compliant_iff` (DEFINITION, unfolded): with persons `i` facing gains `g i`, everybody
+  complies iff `g i ≤ p·f` for all `i`.
 * `compliance_cost_floor`: in every feasible compliant policy, fine revenue is exactly `0`, while
-  for each person `i` the policing cost is at least `c (g i / W)`; if some `g i > 0` and policing
-  nothing costs nothing (`c 0 = 0`), the cost is strictly positive. The bill is paid although nobody
+  for each person `i` with `0 ≤ g i ≤ W` the policing cost is at least `c (g i / W)`; if some such
+  `g i > 0` and policing nothing costs nothing (`c 0 = 0`), the cost is strictly positive. The bill is paid although nobody
   offends.
 * `relational_keeps_iff`: in a repeated relationship (keep earns `b` a period; cheating earns
   `b + g` once and ends the relationship; a formal sanction `f` follows with probability `p`),
@@ -45,7 +45,8 @@ noncomputable section
 /-- DEFINITION. Nobody commits the offence. -/
 def Compliant {ι : Type*} (g : ι → ℝ) (p f : ℝ) : Prop := ∀ i, ¬ Commits (g i) p f
 
-/-- PROVED. Everybody complies iff the expected sanction covers every person's gain. -/
+/-- DEFINITION (unfolded). Everybody complies iff the expected sanction covers every person's
+gain: `Compliant` unfolded, with `¬ (p·f < g) ↔ g ≤ p·f`. -/
 theorem compliant_iff {ι : Type*} (g : ι → ℝ) (p f : ℝ) :
     Compliant g p f ↔ ∀ i, g i ≤ p * f := by
   unfold Compliant Commits

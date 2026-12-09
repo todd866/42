@@ -69,8 +69,8 @@ detection costs `c(p)` (paid to people who watch), the fine is costless up to th
 | `wrongful_proportional_neutral` | If wrongful sanctions scale with policing (rate `ε·p`), the maximal fine is optimal again | PROVED |
 | `PrefersGreater` | A person prefers the greater offence to the lesser | DEFINITION |
 | `uniform_sanction_no_marginal_deterrence` | With a common `p` and the maximal fine on both offences, every person ranks the two offences exactly as with no sanctions at all | ILLUSTRATION (algebra) |
-| `marginal_deterrence_forces` | A marginal deterrent `Δ` under common `p` forces the lesser fine to `≤ W - Δ/p` | PROVED |
-| `marginal_deterrence_cost` | Deterring the lesser offence to `D` and keeping a marginal deterrent `Δ ≥ 0` needs `p ≥ (D+Δ)/W`, and this is attained; for `Δ > 0` that is strictly more than the `D/W` deterrence alone needs | PROVED |
+| `marginal_deterrence_forces` | For `p > 0`, a marginal deterrent `Δ` under common `p` forces the lesser fine to `≤ W - Δ/p` | PROVED |
+| `marginal_deterrence_cost` | For `0 < D`, `0 ≤ Δ`, `D+Δ ≤ W`: deterring the lesser offence to `D` and keeping a marginal deterrent `Δ` needs `p ≥ (D+Δ)/W` (in place of the `D/W` of deterrence alone), and this bound is attained | PROVED |
 
 NAMED PREMISES: in the risk-aversion counterpoint, the deterrence target is held at the expected
 sanction `s` and the risk premium enters only the social cost; the premium is mean–variance. In
@@ -87,8 +87,8 @@ Enforcement of Laws", *Journal of Political Economy* 78(3), 526–536 [verify].
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `Compliant`, `revenue`, `relation` | Nobody offends; expected fine revenue; a relationship with a formal sanction | DEFINITION |
-| `compliant_iff` | Everybody complying is each person's best response iff every gain is at most `p·f` | PROVED |
-| `compliance_cost_floor` | In every feasible compliant policy fine revenue is `0`, yet the policing cost is at least `c(gᵢ/W)` for every person `i`, and strictly positive if some `gᵢ > 0` and `c 0 = 0` | PROVED |
+| `compliant_iff` | Everybody complies iff every gain is at most `p·f` (the definition unfolded) | DEFINITION |
+| `compliance_cost_floor` | In every feasible compliant policy fine revenue is `0`, yet the policing cost is at least `c(gᵢ/W)` for every person `i` with `0 ≤ gᵢ ≤ W`, and strictly positive if some such `gᵢ > 0` and `c 0 = 0` | PROVED |
 | `relational_keeps_iff` | In a relationship worth `b` a period, cheating `b+g` once and ending it, with formal sanction `f` at probability `p`: keeping faith is optimal among all plans iff `g ≤ p·f + δb/(1-δ)` | PROVED |
 | `reputation_substitutes` | If `(1-δ)g ≤ δb` no monitor is needed (`p = 0`); otherwise every feasible policy that secures honesty has `p ≥ (g - δb/(1-δ))/W > 0` and costs strictly more than `c 0` | PROVED |
 
@@ -168,11 +168,12 @@ a breaker may also withhold a payment due.
 | `Keeps` | Member `i` keeps norm `N` with payments `τ` optimally among all plans, violations seen with probability `r` | DEFINITION |
 | `transfers_exist_iff` | Budget-balanced payments leaving everyone strictly above shunning exist iff `∑π < ∑ b N` (nonempty group) | PROVED |
 | `welfare_max_norm_sustainable` | If `N⋆` maximises aggregate welfare and *any* norm is supportable (`∑π < ∑ b N`), then with violations seen (`r = 1`) there are payments `τ` and `δ₀ < 1` such that every member keeps `N⋆` for all `δ ∈ [δ₀, 1)` | PROVED |
-| `inefficient_norm_sustainable` | A norm that does not maximise welfare can also be sustainable | ILLUSTRATION (witness) |
+| `inefficient_norm_sustainable` | Two members, a one-period gain `1` from breaking either norm, no side payments: the lower-welfare norm is kept for `δ ∈ [1/2, 1)` when violations are seen (as is the better norm), broken for `δ < 1/2`, and broken at every `δ` when violations are never seen | ILLUSTRATION (witness) |
 
 THESIS: Ellickson's general hypothesis that close-knit groups develop welfare-maximising norms.
 What is proved is that the welfare-maximising norm is *available* to a close-knit group; the
-witness shows repetition and observation do not by themselves *select* it.
+witness shows that shunning sustains an inefficient norm by the same mechanism, so repetition and
+observation do not by themselves *select* the efficient one.
 
 ## 6. Hold-up after performance (`Holdup`)
 
@@ -181,7 +182,7 @@ A principal (a person commissioning work) owes a contractor `P` after the work i
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `Accepts`, `outlay`, `offerStar`, `discount` | Contractor accepts iff `s ≥ π·P - L`; principal's expected outlay; `max 0 (π·P - L)`; `P - s⋆` | DEFINITION |
-| `optimal_offer` | `s⋆ = max 0 (π·P - L)` is accepted, is the least accepted offer, and minimises the principal's outlay | PROVED |
+| `optimal_offer` | For `π, P, L, Lp ≥ 0`: `s⋆ = max 0 (π·P - L)` is accepted, is the least accepted offer among `s ≥ 0`, and minimises the principal's outlay over `s ≥ 0` | PROVED |
 | `discount_mono`, `discount_strictMono` | The litigation discount rises with the contractor's cost of suing (strictly while `L < π·P`) | PROVED |
 | `aggressive_increment` | A known readiness to litigate that adds `a` to the contractor's cost raises the discount by exactly `min a (max 0 (π·P - L))` | PROVED |
 | `taintedPayoff`, `taintedValue`, `principal`, `FairOptimal` | Tainted-phase payoffs; their best value; the principal's problem; fair dealing optimal among plans of when first to underpay | DEFINITION |
@@ -193,17 +194,19 @@ A principal (a person commissioning work) owes a contractor `P` after the work i
 | `principalOnce` | A principal who underpays once and then pays in full | DEFINITION |
 | `once_then_fair_pays_iff` | Underpaying once and then reforming pays iff `d > δρℓ/(1-δ)` | PROVED |
 | `once_pays_implies_habitual_pays` | For `d > 0`, if the one-shot deviation pays, so does habitual underpaying: the habitual threshold `fair_optimal_iff` is the binding one | PROVED |
+| `habitual_pays_once_does_not` | At `V = 0`, `ℓ = 1`, `d = 2/5`, `ρ = δ = 1/2`: habitual underpaying pays, underpaying once then reforming does not | ILLUSTRATION (witness) |
 | `shared_record_threshold` | With a shared record (`ρ = 1`), underpaying stops paying iff `d ≤ δ(d + ℓ)` | PROVED |
 | `shared_record_dominates` | A principal disciplined at reach `ρ` is disciplined by a shared record | PROVED |
 
 Model note. News of an underpayment reaches each later contractor with probability `ρ`; an
 informed contractor costs the principal `ℓ` (a premium, or a refusal and the surplus lost); an
-uninformed one can be underpaid again, so a tainted principal keeps underpaying. The requested
+uninformed one can be underpaid again, so a tainted principal keeps underpaying. The
 one-shot form, "underpaying pays iff `d > δρℓ/(1-δ)`", is `once_then_fair_pays_iff`: it is the
 condition for a principal who reforms after one underpayment. Because a tainted principal does
 best to keep underpaying the uninformed (`tainted_best`), the binding condition is the habitual
 one, `d(1 - δρ) > δρℓ`, which holds whenever the one-shot one does
-(`once_pays_implies_habitual_pays`) and also for some parameters where it does not. Shame `h` is a private cost per broken promise
+(`once_pays_implies_habitual_pays`) and also for some parameters where it does not
+(`habitual_pays_once_does_not`, a witness). Shame `h` is a private cost per broken promise
 (internalisation, as on the culture branch). A principal with `h = 0` is restrained only by the
 litigation discount (external enforcement, which the contractor pays for) and by reach. THESIS:
 shamelessness is a strategic asset when enforcement is costly. The codes theme: a shared record
@@ -215,7 +218,8 @@ is the discipline it buys.
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `pool`, `avgQ` | Contractors accepting net pay `w` (those with `u ≤ w`); average quality | DEFINITION |
-| `avg_le_of_superset`, `avg_lt_of_superset` | Adding members at least as good as everyone present does not lower (strictly raises) the average | PROVED |
+| `avg_le_of_superset` | Adding members at least as good as everyone present does not lower the average | PROVED |
+| `avg_lt_of_superset` | If moreover some added member is strictly better than everyone present, the average strictly rises | PROVED |
 | `pool_avg_mono` | With quality an increasing function of the outside option, the pool at lower pay has weakly lower average quality | PROVED |
 | `pool_avg_strictMono` | Strictly lower when quality is strictly increasing and some contractor has `w' < u ≤ w` | PROVED |
 | `uniformQ` | Average quality over `[0, w]` for quality `q₀ + κu` | DEFINITION |
@@ -230,7 +234,8 @@ is the discipline it buys.
 | `switch_pays_iff_rate` | It pays iff `δρG > (1-δ)D` | PROVED |
 | `rate_absorbing_low_reach`, `rate_absorbing_low_patience` | It does not pay for `ρ ≤ (1-δ)D/(δG)` or `δ ≤ D/(D+ρG)`, even when `G > 0` | PROVED |
 | `fair_to_fighter_pays_iff_fixed`, `fair_to_fighter_pays_iff_rate` | A fair payer's permanent switch to underpaying pays iff `δᵀ(G+D) < D` / `δρG < (1-δ)D` | PROVED |
-| `symmetric_no_hysteresis` | With one rate for losing and regaining a name, both regimes are stable iff `δρG = (1-δ)D` (knife edge); otherwise exactly one is stable from any start | PROVED |
+| `symmetric_no_hysteresis` | With one rate for losing and regaining a name, both regimes are stable iff `δρG = (1-δ)D` (knife edge) | PROVED |
+| `symmetric_exactly_one` | Off the knife edge, the fair regime is stable iff the fighter regime is not | PROVED |
 | `two_regimes_iff_rate` | With rate `ρL` for losing a fair name and `ρR` for shedding a fighter's, both regimes are stable iff `δρR·G ≤ (1-δ)D ≤ δρL·G` | PROVED |
 | `two_regimes_iff_fixed` | With lags `TL`, `TR`: both stable iff `δ^TR(G+D) ≤ D ≤ δ^TL(G+D)` | PROVED |
 | `nash_settlement` | Symmetric Nash bargaining over a transfer: `t⋆ = (dO - dP)/2` is individually rational and maximises the Nash product | PROVED |
@@ -243,11 +248,13 @@ pool of contractors who expect to be underpaid and price it in), and `G = πN - 
 
 What the two-regime results say. The deviations considered are permanent switches of policy, with
 contractors' beliefs lagging. With **symmetric** updating there is no hysteresis: the same
-inequality decides both switches, so off a knife edge one regime is stable from either start
-(`symmetric_no_hysteresis`); `rate_absorbing_*` then says that fighting is the better long-run
+inequality decides both switches, so off a knife edge exactly one regime is stable
+(`symmetric_no_hysteresis`, `symmetric_exactly_one`); `rate_absorbing_*` then says that fighting is the better long-run
 policy, not that the fighter is trapped. Genuine lock-in (both regimes stable, the outcome set by
-history) holds exactly when a fair name is lost faster than a fighter's name is shed
-(`two_regimes_iff_rate`, `two_regimes_iff_fixed`). NAMED PREMISES: a contractor is always found in
+history) holds exactly when `δρR·G ≤ (1-δ)D ≤ δρL·G` (`two_regimes_iff_rate`; with lags,
+`δ^TR(G+D) ≤ D ≤ δ^TL(G+D)`, `two_regimes_iff_fixed`). For `G > 0` and `δ > 0` the band of `D` is nonempty
+only if a fair name is lost at least as fast as a fighter's is shed (`ρR ≤ ρL`), and has positive
+width iff strictly faster (`width_pos_iff`, §11). NAMED PREMISES: a contractor is always found in
 the pool; beliefs are fixed within a period; contractors accept iff the believed net pay is at
 least their outside option, which is a best response to correct beliefs by construction. THESIS:
 that a reputation for fighting, once established, is in general a stable locked-in strategy.
@@ -285,7 +292,7 @@ to slow contagion). Every infected person's history contains a match that was no
 cooperation, so somebody else is infected (`infected_defect`). The premises of
 `contagion_sequential`: the matching step (NAMED PREMISE), the payoff bound (BRIDGE), the belief
 bound for the infected (NAMED PREMISE) and the one-shot deviation principle (BRIDGE, standard,
-not formalised). Divergence from the request: the result needs the sucker's loss `l` large
+not formalised). Divergence from Kandori's headline statement: the result needs the sucker's loss `l` large
 relative to `g` and `N`, as in Kandori's Theorem 1, not only `δ` close to `1`. Cooperation for all
 payoffs with `δ` near `1` is Ellison (1994) [verify], which uses public randomisation; not
 formalised.
@@ -474,9 +481,9 @@ kept; hence a finite optimal length.
 - Two regimes (§7): with symmetric belief updating the model has no hysteresis
   (`symmetric_no_hysteresis`); lock-in needs asymmetric updating. Only permanent switches of
   policy are considered as deviations, not intermittent ones.
-- Hold-up reach threshold (§6): the requested one-shot threshold is proved
+- Hold-up reach threshold (§6): the one-shot threshold is proved
   (`once_then_fair_pays_iff`) but is not the binding one in this model.
-- Trust (§11): "the expected number of good acts to undo a bad act" is delivered as the
+- Trust (§11): "the expected number of good acts to undo a bad act" is given only as the
   deterministic count `⌈ρL/ρR⌉` plus a condition on expected standing; the expected hitting time of
   the random walk is not proved.
 - Constitution (§10): voters are pivotal by premise; free-riding and the majority rule are not

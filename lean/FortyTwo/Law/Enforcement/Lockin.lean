@@ -48,12 +48,13 @@ switch pays.
 * `fair_to_fighter_pays_iff_rate`, `fair_to_fighter_pays_iff_fixed`: the mirror switch pays iff
   `δ·ρ·G < (1 - δ)·D` (resp. `δ^T (G + D) < D`).
 * `symmetric_no_hysteresis`: with one updating rate for losing and regaining a name, both regimes
-  are stable only on the knife edge `δ·ρ·G = (1 - δ)·D`. Off it, exactly one regime is stable,
-  whatever the starting point. This is the result for symmetric updating; it is not lock-in.
+  are stable only on the knife edge `δ·ρ·G = (1 - δ)·D`; `symmetric_exactly_one`: off it, exactly
+  one regime is stable. This is the result for symmetric updating; it is not lock-in.
 * `two_regimes_iff_rate`, `two_regimes_iff_fixed`: with a rate `ρL` (or lag `TL`) at which a fair
   name is lost and `ρR` (or `TR`) at which a fighter's name is shed, both regimes are stable iff
-  `δ·ρR·G ≤ (1 - δ)·D ≤ δ·ρL·G` (resp. `δ^TR (G + D) ≤ D ≤ δ^TL (G + D)`). Hysteresis and lock-in
-  need reputations to be lost faster than they are regained.
+  `δ·ρR·G ≤ (1 - δ)·D ≤ δ·ρL·G` (resp. `δ^TR (G + D) ≤ D ≤ δ^TL (G + D)`). For `G > 0` and
+  `δ > 0` the set of `D` meeting the rate condition is nonempty only if `ρR ≤ ρL`, and has
+  positive length iff `ρR < ρL` (`Trust.width_pos_iff`).
 
 ## 3. Deterrence benefit in bargaining
 
@@ -361,7 +362,8 @@ theorem fair_to_fighter_pays_iff_rate {πN πF D ρ δ : ℝ} (hρ0 : 0 ≤ ρ) 
 
 /-- **PROVED. With symmetric updating there is no hysteresis.** If a fair name is lost and a
 fighter's name is shed at the same rate `ρ`, both regimes are stable (no permanent switch pays from
-either) iff `δ·ρ·G = (1 - δ)·D`; off that knife edge exactly one is stable. -/
+either) iff `δ·ρ·G = (1 - δ)·D`. Off that knife edge exactly one is stable:
+`symmetric_exactly_one`. -/
 theorem symmetric_no_hysteresis {πN πF D ρ δ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hδ0 : 0 ≤ δ)
     (hδ1 : δ < 1) :
     (¬ dval δ (fun _ => πN) < dval δ (switchRate πF πN (-D) ρ) ∧
@@ -373,8 +375,20 @@ theorem symmetric_no_hysteresis {πN πF D ρ δ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 
   · rintro ⟨h1, h2⟩; linarith
   · intro h; exact ⟨h.ge, h.le⟩
 
-/-- **PROVED. Two stable regimes iff names are lost faster than they are regained.** With a rate
-`ρL` at which a fair payer who starts underpaying loses the fair name and a rate `ρR` at which a
+/-- **PROVED. Off the knife edge exactly one regime is stable.** With symmetric updating at rate
+`ρ` and `δ·ρ·G ≠ (1 - δ)·D`, the fair regime is stable (no permanent switch to underpaying pays)
+iff the fighter regime is not (a fighter's permanent switch to full pay pays). -/
+theorem symmetric_exactly_one {πN πF D ρ δ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hδ0 : 0 ≤ δ)
+    (hδ1 : δ < 1) (hne : δ * ρ * (πN - πF) ≠ (1 - δ) * D) :
+    ¬ dval δ (fun _ => πN) < dval δ (switchRate πF πN (-D) ρ) ↔
+      dval δ (fun _ => πF) < dval δ (switchRate πN πF D ρ) := by
+  rw [fair_to_fighter_pays_iff_rate hρ0 hρ1 hδ0 hδ1, switch_pays_iff_rate hρ0 hρ1 hδ0 hδ1, not_lt]
+  constructor
+  · intro h; exact lt_of_le_of_ne h (Ne.symm hne)
+  · intro h; exact h.le
+
+/-- **PROVED. When both regimes are stable, with separate rates for losing and shedding a name.**
+With a rate `ρL` at which a fair payer who starts underpaying loses the fair name and a rate `ρR` at which a
 fighter who starts paying sheds the fighter's name, both regimes are stable iff
 `δ·ρR·G ≤ (1 - δ)·D ≤ δ·ρL·G`. -/
 theorem two_regimes_iff_rate {πN πF D ρL ρR δ : ℝ} (hL0 : 0 ≤ ρL) (hL1 : ρL ≤ 1) (hR0 : 0 ≤ ρR)

@@ -17,8 +17,9 @@ Suing costs the contractor `L ≥ 0` and recovers `P` with probability `π`, so 
 an offer `s` iff `s ≥ π·P - L` (`Accepts`, DEFINITION). A rejected offer leads to suit, costing the
 principal `π·P` plus their own legal cost `Lp ≥ 0`.
 
-* `optimal_offer`: the offer `s⋆ = max 0 (π·P - L)` is accepted, every accepted offer is at least
-  `s⋆`, and `s⋆` minimises the principal's expected outlay over all offers `s ≥ 0`. The principal
+* `optimal_offer`: the offer `s⋆ = max 0 (π·P - L)` is accepted, is the least accepted offer
+  among `s ≥ 0`, and minimises the principal's expected outlay over all offers `s ≥ 0`. (When
+  `π·P < L`, negative offers down to `π·P - L` are also accepted; they are not considered.) The principal
   keeps the *litigation discount* `P - s⋆`.
 * `discount_mono`, `discount_strictMono`: the discount rises with `L` (strictly while
   `L < π·P`).
@@ -286,6 +287,18 @@ theorem once_pays_implies_habitual_pays {V ℓ d ρ δ : ℝ} (hV : 0 ≤ V) (h�
     apply mul_le_mul_of_nonneg_left _ hd.le
     nlinarith
   linarith
+
+/-- **ILLUSTRATION (witness). The habitual threshold is strictly weaker than the one-shot one.**
+At `V = 0`, `ℓ = 1`, `d = 2/5`, `ρ = δ = 1/2`, habitual underpaying beats fair dealing
+(`d(1 - δρ) = 3/10 > 1/4 = δρℓ`) although underpaying once and then reforming does not pay
+(`d = 2/5 ≤ 1/2 = δρℓ/(1 - δ)`). -/
+theorem habitual_pays_once_does_not :
+    ¬ FairOptimal 0 1 (2 / 5) (1 / 2) (1 / 2) ∧
+      ¬ (principalOnce 0 1 (2 / 5) (1 / 2) (1 / 2)).value Problem.keepAlways <
+          (principalOnce 0 1 (2 / 5) (1 / 2) (1 / 2)).value Problem.breakOnce := by
+  rw [fair_optimal_iff le_rfl zero_le_one (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+    once_then_fair_pays_iff le_rfl (by norm_num) (by norm_num)]
+  norm_num
 
 /-! ### 4. A shared record -/
 

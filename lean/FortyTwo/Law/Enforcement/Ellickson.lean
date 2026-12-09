@@ -35,8 +35,10 @@ proved is a stylised exact version.
   patience threshold `δ₀ < 1` such that, with violations seen (`r = 1`), keeping `N⋆` with `τ` is
   optimal among all plans for every member whenever `δ₀ ≤ δ < 1`.
 * `inefficient_norm_sustainable` (ILLUSTRATION, witness): a norm that does not maximise welfare can
-  also be sustainable. Repetition and observation select *a* sustainable norm, not the best one;
-  that is why the broad hypothesis stays THESIS.
+  also be sustainable, and by the same mechanism: breaking it pays one period, shunning deters
+  that only for patient members and only when violations are seen. Where the inefficient norm is
+  kept, so is the welfare-superior one. Repetition and observation make *a* norm sustainable, not
+  only the best one; that is why the broad hypothesis stays THESIS.
 
 With partial observation (`r < 1`) the threshold rises (`Dixit.community_sustainable_iff`): close
 knit is what makes the welfare-maximising norm enforceable without law.
@@ -117,19 +119,36 @@ theorem welfare_max_norm_sustainable {b g : Norm → ι → ℝ} {π : ι → �
 
 /-- **ILLUSTRATION (witness). A norm that does not maximise welfare can also be sustainable.**
 Two members, two norms: under norm `false` each gets `1`, under norm `true` each gets `2`;
-nobody gains from breaking either (`g = 0`); shunning pays `0`. Norm `false` has lower welfare
-and is kept optimally by both members at every patience `δ ∈ [0, 1)`, without side payments. -/
+breaking either gains `1` for one period; shunning pays `0`; no side payments. Norm `false` has
+lower welfare. With violations seen (`r = 1`) both members keep it optimally for every
+`δ ∈ [1/2, 1)`, where the welfare-superior norm `true` is kept as well; for `δ < 1/2` they break
+it; and if violations are never seen (`r = 0`) they break it at every patience. -/
 theorem inefficient_norm_sustainable :
     let b : Bool → Fin 2 → ℝ := fun N _ => if N then 2 else 1
-    let g : Bool → Fin 2 → ℝ := fun _ _ => 0
+    let g : Bool → Fin 2 → ℝ := fun _ _ => 1
     (∑ i, b false i < ∑ i, b true i) ∧
-      ∀ δ, 0 ≤ δ → δ < 1 → ∀ i, Keeps b g (fun _ => 0) (fun _ => 0) δ 1 false i := by
+      (∀ δ, 1 / 2 ≤ δ → δ < 1 → ∀ i, Keeps b g (fun _ => 0) (fun _ => 0) δ 1 false i ∧
+        Keeps b g (fun _ => 0) (fun _ => 0) δ 1 true i) ∧
+      (∀ δ, 0 ≤ δ → δ < 1 / 2 → ∀ i, ¬ Keeps b g (fun _ => 0) (fun _ => 0) δ 1 false i) ∧
+      (∀ δ, 0 ≤ δ → δ < 1 → ∀ i, ¬ Keeps b g (fun _ => 0) (fun _ => 0) δ 0 false i) := by
   intro b g
-  refine ⟨by simp [b], fun δ hδ0 hδ1 i => ?_⟩
-  unfold Keeps
-  rw [community_sustainable_iff (by simp [b]) hδ0 hδ1 zero_le_one le_rfl]
-  simp [b, g]
-  positivity
+  refine ⟨by simp [b], fun δ hδ hδ1 i => ⟨?_, ?_⟩, fun δ hδ0 hδ i => ?_, fun δ hδ0 hδ1 i => ?_⟩
+  · unfold Keeps
+    rw [community_sustainable_iff (by simp [b]) (by linarith) hδ1 zero_le_one le_rfl]
+    simp [b, g]
+    linarith
+  · unfold Keeps
+    rw [community_sustainable_iff (by simp [b]) (by linarith) hδ1 zero_le_one le_rfl]
+    simp [b, g]
+    linarith
+  · unfold Keeps
+    rw [community_sustainable_iff (by simp [b]) hδ0 (by linarith) zero_le_one le_rfl]
+    simp [b, g]
+    linarith
+  · unfold Keeps
+    rw [community_sustainable_iff (by simp [b]) hδ0 hδ1 le_rfl zero_le_one]
+    simp [b, g]
+    linarith
 
 end
 

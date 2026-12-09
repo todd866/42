@@ -58,7 +58,8 @@ Economy* 78(3), 526–536 [verify] for marginal deterrence):
   the detection probability is common and the greater offence is to carry an extra expected
   sanction of at least `Δ > 0`, the lesser fine must sit at least `Δ/p` below `W`; and
   `marginal_deterrence_cost`: deterring the lesser offence to level `D` *and* keeping a marginal
-  deterrent `Δ` needs `p ≥ (D + Δ)/W`, strictly more than the `D/W` that deterrence alone needs.
+  deterrent `Δ` needs `p ≥ (D + Δ)/W` (in place of the `D/W` of `becker_maximal_fine`), and that
+  bound is attained.
 
 The monitored-sanction window for a commons with monitoring error (the participation side of
 wrongful sanctions) is in the `Anthro.Commons.Ostrom` module (`workable_iff`); it is not repeated
@@ -290,7 +291,7 @@ theorem uniform_sanction_no_marginal_deterrence (g₁ g₂ p W : ℝ) :
 
 /-- PROVED. Under a common detection probability `p > 0`, if the greater offence is to carry at
 least `Δ` more expected sanction than the lesser (`p·f₁ + Δ ≤ p·f₂`) and `f₂ ≤ W`, then the lesser
-fine is at most `W - Δ/p`; for `Δ > 0` it is strictly below the maximal fine. -/
+fine is at most `W - Δ/p`. -/
 theorem marginal_deterrence_forces {p f₁ f₂ W Δ : ℝ} (hp : 0 < p) (hf₂ : f₂ ≤ W)
     (hΔ : p * f₁ + Δ ≤ p * f₂) : f₁ ≤ W - Δ / p := by
   have h1 : p * f₁ + Δ ≤ p * W := hΔ.trans (mul_le_mul_of_nonneg_left hf₂ hp.le)
