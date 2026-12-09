@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Anthro.Scaling.FlatBound
+import Anthro.Scaling.Codes
 
 /-!
 # Scaling: group size under time budgets, hierarchy and codes

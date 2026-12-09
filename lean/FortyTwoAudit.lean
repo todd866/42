@@ -77,6 +77,7 @@ run_cmd do
     `Anthro.KinshipAlgebra.Sections,
     `Anthro.KinshipAlgebra.Exchange,
     `Anthro.Scaling.FlatBound,
+    `Anthro.Scaling.Codes,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
