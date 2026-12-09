@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import FortyTwo.Primitives
 import Signalling.Games.CrawfordSobel
+import Anthro.Property.Inheritance
 
 /-!
 # *King Lear*: the Love Test as Cheap Talk
@@ -35,13 +36,23 @@ supposes that a third of a kingdom makes it large.
 
 ## Where the formal reading stops
 
+5. **Division creates nothing (`lear_division_creates_nothing`).** Splitting the kingdom
+   into `k` equal shares (`Anthro.Property.Inheritance`) leaves the total unchanged and gives
+   each heir `1/k` of it: the bidding in Act I decides only who holds which part.
+6. **Edmund is the landless son (`edmund_is_the_landless_son`).** Under primogeniture with two
+   sons, one estate passes intact and exactly one son is left without land, the
+   position Edmund names in Act I, Scene 2: *"Legitimate Edgar, I must have your land."*
+
+## Where the formal reading stops
+
 The model has one sender, a uniform prior and quadratic losses; the play has three daughters
 bidding against each other, a father who wants flattery as much as information, and a
 daughter (Cordelia) who refuses to play rather than sending the pooled message. The
-partible-inheritance half of the plot (Lear's division, Edmund's *"Legitimate Edgar, I must
-have your land"*) is read here only in prose: it rests on the premise that dividing an
-estate before death gives away the holder's leverage over heirs, which this module does not
-prove.
+inheritance model counts estates and their sizes; it does not model Lear's real error in
+dividing before death, which is that he gives away the leverage that secured his own keep
+(the Fool's *"thou hadst little wit in thy bald crown when thou gav'st thy golden one away"*).
+That premise, and the reading of Edmund's bastardy as exclusion by an inheritance rule rather
+than by birth order, are stated here in prose and not proved.
 -/
 
 namespace FortyTwo.Literature.KingLear
@@ -50,6 +61,7 @@ noncomputable section
 
 open FortyTwo.Primitives
 open Unification.Signalling.GameTheory.CrawfordSobel
+open Unification.Anthro.Property.Inheritance
 
 /-- Epistemic tag: identifying the love test with uniform-quadratic cheap talk is a
 conjecture. -/
@@ -97,6 +109,20 @@ theorem small_stake_two_messages {b : ℝ} (hb : 0 < b) (hb4 : b < 1 / 4) :
   rw [partitionEq_exists_iff hb (by norm_num)]
   push_cast
   linarith
+
+/-- **Division creates nothing:** splitting an estate `W₀` once among `k ≥ 1` heirs gives `k`
+shares of `W₀ / k` each (with no growth, `g = 1`), and the shares sum to `W₀` (`total_equal`). -/
+theorem lear_division_creates_nothing (W₀ : ℝ) {k : ℕ} (hk : 1 ≤ k) :
+    partibleCount k 1 = k ∧ partibleSize W₀ 1 k 1 = W₀ / k ∧
+      (partibleCount k 1 : ℝ) * partibleSize W₀ 1 k 1 = W₀ := by
+  have ht := (total_equal W₀ 1 k hk 1).1
+  refine ⟨by simp [partible_count], by rw [partible_size]; ring, ?_⟩
+  simpa using ht
+
+/-- **Edmund is the landless son:** with two sons and one generation of primogeniture, one
+estate passes and exactly one son is left without land (`primo_landless`). -/
+theorem edmund_is_the_landless_son : partibleCount 2 1 - primoCount 1 = 1 :=
+  by simpa using (primo_landless (k := 2) (by norm_num) 1).1
 
 /-- **The love test in one statement:** under a large bounty (`b ≥ 1/4`) the test pools every
 daughter into a single message and Lear's best division ignores what is said; under a modest
