@@ -353,3 +353,66 @@ itself but seeds its neighbours, and on a cycle of `3` it still takes over.
 | `single_seed_reverts` | A single `A` among `B`s plays `B` next period: `2` is the smallest persisting block. | PROVED |
 | `three_cycle_takeover` | On a cycle of `3` a single seed still takes over within four periods. | ILLUSTRATION |
 | (reading) | Local contact lets the risk-dominant convention spread from a seed of two, so the selection runs fast on a network. | THESIS |
+
+## 16. The chain-store paradox (`Signalling.Games.ChainStore`)
+
+Source: R. Selten, *The chain store paradox*, Theory and Decision 9 (1978), 127–159. One
+incumbent, `N` entrants in sequence, complete information; strategies depend on the whole
+history; subgame perfection is stated through the one-shot deviation principle.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Outcome`, `Payoffs`, `Profile`, `incPay`, `entPay`, `resp`, `outcome`, `U`, `IsSPE`, `accommodate` | Round outcomes; stage payoffs; history-dependent strategies; continuation payoff; subgame perfection; the accommodating profile. | DEFINITION |
+| `chain_store` | If fighting pays less than accommodating in the round and accommodated entry pays the entrant, then in every subgame-perfect profile, at every history, the entrant enters and the incumbent accommodates, for any finite `N`. | BRIDGE |
+| `accommodate_spe` | That profile is subgame perfect. | PROVED |
+
+## 17. Reputation in the finite chain store (`Signalling.Games.KrepsWilson`)
+
+Sources: D. M. Kreps & R. Wilson, J. Econ. Theory 27 (1982), 253–279; P. Milgrom & J. Roberts,
+J. Econ. Theory 27 (1982), 280–312. Prior `μ` that the incumbent is a tough type that always
+fights; normal incumbent `a > 1` out, `0` accommodate, `−1` fight; entrant `0` out, `b` accommodated,
+`b − 1` fought, `0 < b < 1`. The key lemmas of the sequential equilibrium are proved; the full
+construction (the entrants' mixing in the last rounds and the normal type's indifference there)
+is not.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `fightProb`, `postFight`, `postAcc`, `entryPay`, `beta`, `kwFight`, `K` | Fight probability; Bayes posteriors; entrant's payoff; the normal type's mixing; equilibrium fight probability; number of final entry rounds. | DEFINITION |
+| `entryPay_eq` | Entering pays `b − f`, `f` the fight probability. | PROVED |
+| `posterior_acc` | After an accommodation the belief in toughness is `0`; the rest is the chain store of section 16. | BRIDGE |
+| `fightProb_beta`, `posterior_hits` | If the normal type fights with probability `β(p, q)`, a fight has probability `p/q` and the posterior after it is `q`. | BRIDGE |
+| `beta_lt_one_iff` | The normal type mixes iff `p < q`; with `q = b^(k−1)` it fights early entrants for certain. | PROVED |
+| `deterred_iff` | The entrant stays out iff the belief is at least `b^k`. | BRIDGE |
+| `entry_rounds` | Starting from prior `μ`, entry can occur only in the final `K(μ, b) = ⌈log μ / log b⌉ − 1` rounds, whatever the length of the chain. | BRIDGE |
+| `mimic_pays` | Arithmetic step of the normal type's mimicking incentive: fighting is worth `−1 + a + c > 0` when `a > 1`; the continuation values are premises. | CONDITIONAL |
+
+## 18. The Fudenberg–Levine reputation bound (`Signalling.Games.FudenbergLevine`)
+
+Source: D. Fudenberg & D. K. Levine, Econometrica 57 (1989), 759–778. A long-run player against
+short-run opponents, prior `μ₀ > 0` on a commitment type playing the Stackelberg action `a*`, along
+any history on which `a*` is always played.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `pred`, `post`, `badCount` | Predicted probability of `a*`; Bayes posterior along the history; number of periods with prediction at most `1 − ε`. | DEFINITION |
+| `pred_ge`, `pred_le_one`, `post_mem`, `prior_le_prod` | Beliefs stay in `(0, 1]`; the prior is at most the product of the predictions. | PROVED |
+| `count_bound` | The number of periods in which the prediction of `a*` is at most `1 − ε` is at most `log μ₀ / log (1 − ε)`, for every horizon. | BRIDGE |
+| `StackelbergPremise` | In periods where the prediction exceeds `1 − ε`, the opponent's reply gives at least the Stackelberg payoff `v`. | NAMED PREMISE |
+| `payoff_bound` | Under the premise, the normalised discounted payoff over `T` periods is at least `(1 − δ^T) v − (1 − δ) L (v − m)`, `L = log μ₀ / log (1 − ε)`. | BRIDGE |
+| `bound_tendsto_T`, `bound_tendsto_delta` | The bound tends to `v − (1 − δ) L (v − m)` as `T → ∞`, and that tends to `v` as `δ → 1`. | PROVED |
+| (reading) | A reputation for toughness pays: a patient player needs only a small prior of being committed to get close to the Stackelberg payoff. | THESIS |
+
+## 19. The cost of toughness (`Signalling.Games.ToughPartners`)
+
+A partner chooses between a tough individual (leaving the partner `uT`), a fair one (`uF > uT`)
+and its outside option `w`. No adverse-selection result about counterparties is in the `law`
+branch at `f050585`, so the selection result is stated here minimally.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Choice`, `choose` | The partner's best available option, ties against dealing. | DEFINITION |
+| `avoid_tough_if_fair` | With a fair individual available, nobody deals with the tough one. | PROVED |
+| `tough_clients_desperate` | With only the tough one available, a partner deals with it iff `w < uT`. | PROVED |
+| `tough_clientele_subset`, `lost_partner` | The tough one's clients would all deal with a fair one; partners with `uT ≤ w < uF` deal only with the fair one. | PROVED |
+| `tough_mean_outside` | The mean outside option of the tough one's clients is below `uT`. | PROVED |
+| (reading) | A reputation for fighting is a locked-in strategy: opponents concede, and only partners without alternatives deal with you. | THESIS |
