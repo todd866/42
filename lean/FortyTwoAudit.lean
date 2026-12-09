@@ -62,6 +62,7 @@ run_cmd do
     `Signalling.Games.RubinsteinSPE,
     `Signalling.Games.WarOfAttrition,
     `Signalling.Games.OutsideOption,
+    `Signalling.Games.KeyPlayer,
     `Signalling.Games.Contagion,
     `Signalling.Games.WeakTies,
     `Signalling.ByResolution,
