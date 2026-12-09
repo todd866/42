@@ -39,6 +39,8 @@ run_cmd do
     `Anthro.SocialStructure.NonlinearCompetition,
     `Anthro.SocialStructure.SecularCycles,
     `Anthro.SocialStructure.StructuralDemographic,
+    `Anthro.States,
+    `Anthro.States.Olson,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
