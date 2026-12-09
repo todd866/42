@@ -17,8 +17,8 @@ time, and someone with a record deciding whether to offend again.
 A person with a record who can gain `y` per period from offending, facing expected sanction `σ`
 per period, reoffends iff `y > w - r + σ` (DEFINITION).
 
-* `recid_threshold_strictAnti` (PROVED): the threshold `w - r + σ` strictly falls as `r` rises.
-* `recid_uniform` (PROVED): with gains spread uniformly on `[0, Y]` and the threshold inside, the
+* `recid_threshold_strictAnti` (ILLUSTRATION, algebra): the threshold `w - r + σ` strictly falls as `r` rises.
+* `recid_uniform` (ILLUSTRATION, algebra): with gains spread uniformly on `[0, Y]` and the threshold inside, the
   share who reoffend is `1 - (w - r + σ)/Y`, rising in `r` with slope `1/Y`.
 
 ## Record length
@@ -26,9 +26,9 @@ per period, reoffends iff `y > w - r + σ` (DEFINITION).
 Keep a record for `T ≥ 0` years (DEFINITION). Two effects, both NAMED PREMISES of the stated
 model:
 
-* deterrence: first offences prevented are proportional to the present value of the record's wage
-  loss, `r(1 - e^{-λT})/λ` at discount rate `λ > 0`; write `α` for the deterrence benefit per unit
-  of that present value times `r/λ`, so the benefit is `α(1 - e^{-λT})`;
+* deterrence: the benefit from first offences prevented is `θ` times the present value of the
+  record's wage loss, `θ·r(1 - e^{-λT})/λ` at discount rate `λ > 0`; writing `α = θr/λ`, the
+  benefit is `α(1 - e^{-λT})`;
 * reintegration: each year a person carries a record costs `β > 0` in extra reoffending.
 
 Social loss `L(T) = -α(1 - e^{-λT}) + βT` (the rate `λ` is written `ν` in Lean).
@@ -52,7 +52,7 @@ open Real
 /-- **DEFINITION. Reoffending.** -/
 def Reoffends (w r σ y : ℝ) : Prop := w - r + σ < y
 
-/-- **PROVED. The recidivism threshold falls as the record's wage penalty rises.** -/
+/-- **ILLUSTRATION (algebra). The recidivism threshold falls as the record's wage penalty rises.** -/
 theorem recid_threshold_strictAnti {w σ r r' : ℝ} (h : r < r') : w - r' + σ < w - r + σ := by
   linarith
 
@@ -61,7 +61,7 @@ theorem reoffends_mono {w σ y r r' : ℝ} (h : r ≤ r') (hy : Reoffends w r σ
     Reoffends w r' σ y := by
   unfold Reoffends at *; linarith
 
-/-- **PROVED. Uniform gains.** With gains uniform on `[0, Y]` (`Y > 0`) and threshold
+/-- **ILLUSTRATION (algebra). Uniform gains.** With gains uniform on `[0, Y]` (`Y > 0`) and threshold
 `x = w - r + σ ∈ [0, Y]`, the share who reoffend is `(Y - x)/Y = 1 - (w - r + σ)/Y`. -/
 theorem recid_uniform {w r σ Y : ℝ} (hY : 0 < Y) :
     (Y - (w - r + σ)) / Y = 1 - (w - r + σ) / Y := by

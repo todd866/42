@@ -366,6 +366,102 @@ NAMED PREMISE: the belief-updating rates of §7 are identified with the per-act 
 At fixed `ρR` the width of the hysteresis band is proportional to the undo ratio minus one. THESIS: asymmetry
 in how fast trust is lost and regained is enough on its own to make a bad reputation sticky.
 
+## 12. Corruptible enforcers (`Corruption`)
+
+Becker and Stigler (1974) [verify]; Mookherjee and Png (1995) [verify]; stylised. An offender
+caught by an enforcer pays the fine `F` if reported or a bribe `B` if the enforcer takes it. The
+enforcer earns `w` against an outside wage `u`; a bribe-taker is found out with probability `q`
+per period and dismissed. NAMED PREMISE: a bribe `B` is on offer every period. His problem is the
+captain's problem of §10 with gain `B`, so his reservation bribe is `k = δq(w-u)/(1-δ)`.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `reservation`, `Takes` | Reservation bribe; the enforcer takes `B` if refusing for ever is not optimal | DEFINITION |
+| `takes_iff` | He takes `B` iff `k < B` | PROVED |
+| `Agreeable` | `k < B ≤ F`: the enforcer takes it and the offender prefers it to the fine | DEFINITION |
+| `range_nonempty_iff` | Bribery occurs iff the bribe range is nonempty, iff `k < F` | PROVED |
+| `nashBribe` | The equal-split bribe `B* = (k+F)/2` | DEFINITION |
+| `nash_bribe` | `B*` maximises `(B-k)(F-B)` | PROVED |
+| `nash_bribe_mem` | For `0 ≤ k < F`, `B*` is agreeable and lies in `[0, F)` | PROVED |
+| `Deterred`, `payment` | Deterred iff gain `≤ p·payment`; payment `B*` under bribery, else `F` | DEFINITION |
+| `deterred_corrupt_iff` | When bribery occurs, deterrence under corruption equals deterrence by an honest fine `B*` | PROVED |
+| `corruption_dilutes` | With `p > 0` and `k < F`, some offender deterred by an honest fine `F` is not deterred under corruption | PROVED |
+| `efficiency_wage_iff` | The enforcer refuses every bribe in `[0, F]` iff `(1-δ)F ≤ δq(w-u)` | PROVED |
+| `efficiency_wage_form` | With `δq > 0`, iff `w ≥ u + (1-δ)F/(δq)` | PROVED |
+
+The bribe range is half-open because an enforcer indifferent between taking and refusing is
+taken to refuse. THESIS: a premium enforcers stand to lose substitutes for watching them, and the
+premium needed scales with the fine they collect.
+
+## 13. Crackdowns and displacement (`Displacement`)
+
+Two sites; total enforcement `E` split `e` and `1-e`. With `n_i` offenders at site `i` the
+marginal return is `a - c·n_i - d·E_i`, `c, d > 0`; offenders are mobile with outside option `u`;
+`A = a - u`. NAMED PREMISE: both sites are active (interior equilibrium).
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Equilibrium` | The marginal return equals `u` at both sites | DEFINITION |
+| `equilibrium_iff` | `n_i = (A - d·E_i)/c` | PROVED |
+| `gap` | `n_1 - n_2 = dE(1-2e)/c` | PROVED |
+| `more_at_less_enforced` | `n_1 > n_2` iff `e < 1/2` | PROVED |
+| `share` | Site 1's share of offending is `(A - d·e·E)/(2A - dE)` | PROVED |
+| `share_strictAnti` | The share strictly falls as `e` rises (when `2A > dE`) | PROVED |
+| `full_displacement` | Moving share `Δ` of enforcement to site 1 lowers its offending by `dEΔ/c` and raises site 2's by the same | PROVED |
+| `total` | Total offending is `(2A - dE)/c`, independent of `e` | PROVED |
+| `total_falls_iff` | Total offending falls iff total enforcement `E` rises | PROVED |
+
+Displacement is complete here because the return falls linearly and offenders move freely; with
+imperfect mobility or site-specific opportunities it would be partial. THESIS: a crackdown that
+only reallocates officers moves offending without reducing it.
+
+## 14. Plea bargaining as screening (`Plea`)
+
+After the screening literature, e.g. Grossman and Katz (1983) [verify]; stylised. Offer `s`
+against trial sentence `S > 0`; conviction probability `π_g` (guilty) and `π_i` (innocent),
+`π_i < π_g`; risk-neutral defendants accept iff `s ≤ π·S` (ties accept). The prosecutor is a
+person; NAMED PREMISE: his payoff is the expected sentence imposed less `κ ≥ 0` per trial, with a
+share `θ` of defendants guilty.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Accepts` | A defendant accepts iff `s ≤ π·S` | DEFINITION |
+| `separates_iff` | The guilty accept and the innocent reject iff `π_i S < s ≤ π_g S` | PROVED |
+| `separating_offer_exists` | That region is nonempty when `S > 0`, `π_i < π_g` | PROVED |
+| `innocent_pleads` | For `s ≤ π_i S` both types accept: false convictions by plea | PROVED |
+| `payoff` | The prosecutor's expected payoff per defendant from offer `s` | DEFINITION |
+| `payoff_pool`, `payoff_sep` | Pooling offer `π_i S` earns `π_i S`; separating offer `π_g S` earns `θπ_g S + (1-θ)(π_i S - κ)` | PROVED |
+| `prosecutor_best` | No offer earns more than the better of the two | PROVED |
+| `pooling_preferred_iff` | Pooling earns strictly more iff `θ(π_g - π_i)S < (1-θ)κ` | PROVED |
+
+THESIS: when trials are costly relative to the evidential gap between guilty and innocent
+defendants, a prosecutor who weighs sentences against trial costs is drawn to offers innocent
+people accept. Risk aversion, which would widen the pooling region, is not modelled.
+
+## 15. The cost of a criminal record (`Record`)
+
+A stated model. A record lowers legal wages by `r`. A person with a record and per-period gain `y`
+from offending, facing expected sanction `σ`, reoffends iff `y > w - r + σ`. A record kept `T`
+years gives social loss `L(T) = -α(1 - e^{-λT}) + βT`. NAMED PREMISES: the deterrence benefit is
+`θ` times the present value of the record's wage loss, so `α = θr/λ`; each year of record costs
+`β > 0` in extra reoffending.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Reoffends` | Reoffend iff `y > w - r + σ` | DEFINITION |
+| `recid_threshold_strictAnti` | The threshold strictly falls as `r` rises | ILLUSTRATION (algebra) |
+| `reoffends_mono` | Anyone who reoffends at penalty `r` also reoffends at a larger one | PROVED |
+| `recid_uniform` | With gains uniform on `[0, Y]`, the share who reoffend is `1 - (w - r + σ)/Y` | ILLUSTRATION (algebra) |
+| `loss`, `optLength` | `L(T)`; `T* = log(αλ/β)/λ` | DEFINITION |
+| `record_optimum` | If `β < αλ`, `T* > 0` and `L(T*) ≤ L(T)` for every `T` | PROVED |
+| `record_corner` | If `β ≥ αλ`, no record (`T = 0`) is optimal among `T ≥ 0` | PROVED |
+| `optimum_rises_with_r` | With `α = θr/λ`, `T* = log(θr/β)/λ`, strictly increasing in `r` at fixed `β` | PROVED |
+
+In this model `β` itself rises with `r` (more people with records reoffend), which pulls `T*` the
+other way; the net effect of `r` on `T*` is not settled. THESIS: a record deters only through a
+loss that discounting caps, while the cost of blocked reintegration grows with every year it is
+kept; hence a finite optimal length.
+
 ---
 
 ## Failures and limits
@@ -385,4 +481,9 @@ in how fast trust is lost and regained is enough on its own to make a bad reputa
   the random walk is not proved.
 - Constitution (§10): voters are pivotal by premise; free-riding and the majority rule are not
   modelled.
+- Corruption (§12): one enforcer and one superior; collusion between levels and the superior's
+  own incentives are not modelled.
+- Displacement (§13): interior equilibria only; displacement is complete by the linear form.
+- Plea (§14): risk-neutral defendants; the prosecutor's objective is a premise.
+- Record (§15): the record length model is a stated one, not drawn from the literature.
 - Citations marked `[verify]` have not been checked against the primary source.
