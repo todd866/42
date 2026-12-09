@@ -81,6 +81,7 @@ run_cmd do
     `FortyTwo.Economics.Matching,
     `FortyTwo.Economics.MatchingIncentives,
     `FortyTwo.Economics.May,
+    `FortyTwo.Economics.NashBargaining,
     `FortyTwo.Economics.PublicGood,
     `FortyTwo.Economics.Reputation,
     `FortyTwo.Economics.RevenueEquivalence,

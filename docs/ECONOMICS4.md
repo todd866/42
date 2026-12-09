@@ -109,3 +109,26 @@ no lemma that a finitely generated cone is closed, and no finite-dimensional LP 
 `closed_of_fg`, `IsClosed` with `FG`: no hits). So the LP route was out of reach in this round.
 Prior art: no Mathlib result on cores or balancedness (`grep -ri "Bondareva\|balanced game"`: no
 hits).
+
+## 5. Nash bargaining, two bargainers (`FortyTwo.Economics.NashBargaining`)
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Problem` | A compact convex feasible set `U ⊆ ℝ²`, a disagreement point `d ∈ U`, and some agreement strictly better than `d` for both bargainers. | DEFINITION | Nash (1950) |
+| `gain`, `IsNash` | The Nash product `(u₁-d₁)(u₂-d₂)`; `z` maximises it over feasible `u ≥ d`. | DEFINITION | |
+| `exists_nash` | A maximiser exists. | PROVED | extreme value theorem |
+| `nash_pos` | At a maximiser both gain strictly. | PROVED (helper) | |
+| `nash_unique` | The maximiser is unique. | PROVED | |
+| `nash_support` | At the maximiser `z`, every feasible `u` satisfies `(u₁-d₁)/(z₁-d₁) + (u₂-d₂)/(z₂-d₂) ≤ 2`. | PROVED | standard step |
+| `aff`, `Problem.map` | Positive affine rescaling of each bargainer's utility, and the rescaled problem. | DEFINITION | |
+| `Axioms` | Feasibility; strong Pareto efficiency; symmetry; scale invariance; independence of irrelevant alternatives. | DEFINITION | Nash (1950) |
+| `triangle` | The symmetric comparison problem `v₁ + v₂ ≤ 2`, `v ≥ (-C,-C)`, `d = 0`. | DEFINITION | |
+| `nash_characterization` | Any solution satisfying the axioms picks the maximiser of the Nash product in every problem. | BRIDGE | Nash (1950) |
+| `solution_unique` | Any two solutions satisfying the axioms agree everywhere. | BRIDGE | Nash (1950) |
+
+Not proved: that the Nash product maximiser itself satisfies the four axioms (the existence
+half). Only the two-bargainer case is done, as asked.
+
+Prior art. No bargaining results in Mathlib (`grep -ri "bargain"`: no hits in Mathlib, Archive
+or Counterexamples). The proof follows the textbook route: rescale to `d = 0`, `z = (1,1)`,
+embed in a symmetric problem, then apply symmetry, Pareto and IIA.
