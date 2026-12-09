@@ -97,8 +97,8 @@ probabilities of the two defended regions.
 | `ratchet` | `β_U = 0`, `0 ≤ β_L ≤ 1`: the expected store never falls and has risen by exactly `(β_L/2) ∑_{s<t} probLe s L` | PROVED-WEAKER | — |
 | `ratchet_strict` | Moreover `β_L > 0` and positive initial mass at or below `L`: a strict rise in the first period | PROVED | — |
 
-`ratchet` is PROVED-WEAKER because it assumes no upper defence at all, where the brief asks
-for weak defence. With `β_U > 0` the expected store can fall (start at `U`). The exact
+`ratchet` is PROVED-WEAKER because it assumes no upper defence at all, where a weak upper
+defence would be the more general statement. With `β_U > 0` the expected store can fall (start at `U`). The exact
 account for any strengths is `mean_total`: the store drifts up while the lower defence is
 engaged more, weighted by strength, than the upper.
 
@@ -129,7 +129,7 @@ expenditure, fading at rate `λ`. With `c = s − λ` and `Φ_c(t) = (e^{ct} −
 | `traj` | `e^{−st}(−D + A Φ_c(t))` | DEFINITION | — |
 | `hasDerivAt_Φ` | `Φ_c′(t) = e^{ct}` | PROVED (helper) | — |
 | `Φ_strictMono` | `Φ_c` is strictly increasing | PROVED (helper) | — |
-| `Φ_zero` | `Φ_c(0) = 0` | PROVED (helper) | — |
+| `Φ_zero` | `Φ_c(0) = 0` (unfolds the definition) | DEFINITION | — |
 | `traj_solves` | `traj` starts at `−D` and solves the equation | PROVED | — |
 | `traj_pos_iff` | `y(t) > 0 ↔ D < A Φ_c(t)` | PROVED (helper) | — |
 | `traj_neg_iff` | `y(t) < 0 ↔ A Φ_c(t) < D` | PROVED (helper) | — |
@@ -141,8 +141,9 @@ expenditure, fading at rate `λ`. With `c = s − λ` and `Φ_c(t) = (e^{ct} −
 | `overshoot_iff` | The store ever rises above `E*` iff `λ ≤ s` or `D(λ − s) < A` | PROVED | — |
 | `overshoot_every_deficit_iff` | It overshoots after every deficit `D > 0` iff `λ ≤ s` | PROVED | — |
 
-The brief's condition, that the rebound overshoots iff the adaptive saving fades more slowly
-than intake recovers, is exact in the form `overshoot_every_deficit_iff`. For one given
+The common reading, that the rebound overshoots when the adaptive saving fades no faster
+than intake recovers (`λ ≤ s`), is exact in the form `overshoot_every_deficit_iff`: the
+rebound overshoots after every deficit iff `λ ≤ s`, equal rates included. For one given
 deficit the exact condition is `overshoot_iff`, which also allows faster fading with a large
 enough amplitude. Every return to `E*` overshoots, because the saving is still positive when
 the store gets back.
@@ -174,9 +175,9 @@ assumed, not derived, so the cycle period is `T + τ` by construction.
 | `hunger_eq` | `hunger = (r − (r − κh₀) e^{−κt})/κ` | PROVED (helper) | — |
 | `no_binge` | `r ≤ κθ`, `h₀ < θ`: hunger stays below threshold for all `t ≥ 0` | PROVED | — |
 | `hunger_lt_iff` | `κθ < r`, `h₀ < θ`: hunger is below threshold iff `t < T` | PROVED | — |
-| `hunger_at_T` | Hunger reaches the threshold at exactly `T > 0` | PROVED | — |
+| `hunger_at_T` | `0 < κ`, `h₀ < θ`, `κθ < r`: hunger reaches the threshold at exactly `T > 0` | PROVED | — |
 | `T_strictAnti` | `κθ < r₁ < r₂`: `T(r₂) < T(r₁)` | PROVED | — |
-| `hasDerivAt_T` | `dT/dr = (1/(r − κh₀) − 1/(r − κθ))/κ < 0` | PROVED | — |
+| `hasDerivAt_T` | `0 < κ`, `h₀ < θ`, `κθ < r`: `dT/dr = (1/(r − κh₀) − 1/(r − κθ))/κ < 0` | PROVED | — |
 | `period_strictAnti` | The period falls strictly as `r` rises (adds `τ` to `T_strictAnti`) | ILLUSTRATION | — |
 
 A binge happens at all iff restriction outpaces relaxation at the threshold, `r > κθ`. Past
@@ -190,6 +191,32 @@ that applies to a person is a clinical question the model does not settle.
 
 ---
 
+## Where this runs counter to the program's ontology
+
+What the source gets right: body energy stores are regulated, not simply passive; intake
+responds to the state of the store with a lag; restriction can raise later drive; and an
+asymmetric defence (stronger against loss than gain) predicts an upward drift. These are the
+content of the set-point, ratchet, rebound and binge-cycle results, which are exact for the
+stated models.
+
+Where it runs counter. (i) The store is one scalar `E` with a feedback law around a set
+point. Appetite and body composition are high-dimensional: hormonal, neural, social and
+environmental processes interact, and `E` is a low-dimensional record of them. The proved
+dynamics bind the proxy; any transfer to a person is THESIS. (ii) The ratchet is stated in
+discrete steps with fixed defence strengths; real regulation is continuous and its strengths
+change with context and with the history of the individual. (iii) Feedback gains, thresholds
+and adaptive fading rates are constants. Natural variation in them between people and within
+one person over time is not modelled. (iv) The binge-restrict cycle treats restraint and
+hunger as two coupled quantities with one threshold; it omits what a person does and
+experiences around eating that is not captured by those two numbers. (v) A set point is a
+modelling device: the model has a fixed point because it was built with one, and whether the
+body has a literal target value is a separate question the theorems do not settle.
+
+None of this makes the theorems false. It limits what they say about real eating behaviour,
+and nothing here is a claim about a treatment.
+
+---
+
 ## Counts
 
 | Module | Theorems | Definitions |
@@ -200,5 +227,5 @@ that applies to a person is a clinical question the model does not settle.
 | `BingeCycle` | 8 | 3 |
 
 Theorem counts include helper lemmas. Labels on the rows of this document: PROVED 24,
-PROVED (helper) 16, PROVED-WEAKER 1, ILLUSTRATION 1, DEFINITION 13, plus four THESIS
+PROVED (helper) 15, PROVED-WEAKER 1, ILLUSTRATION 1, DEFINITION 14, plus four THESIS
 paragraphs.

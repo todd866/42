@@ -69,7 +69,7 @@ lemma hasDerivAt_Φ (c t : ℝ) : HasDerivAt (Φ c) (exp (c * t)) t := by
 lemma Φ_strictMono (c : ℝ) : StrictMono (Φ c) :=
   strictMono_of_deriv_pos fun t => by rw [(hasDerivAt_Φ c t).deriv]; exact exp_pos _
 
-/-- PROVED (helper). `Φ_c(0) = 0`. -/
+/-- DEFINITION (unfolds `Φ`). `Φ_c(0) = 0`. -/
 lemma Φ_zero (c : ℝ) : Φ c 0 = 0 := by simp [Φ]
 
 /-- PROVED. `traj` starts at `−D` and solves `dy/dt = −s y + A e^{−λt}`. -/
