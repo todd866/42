@@ -34,10 +34,13 @@ internalisation gain is the difference in rent; enforcing exclusive rights costs
 * `internalisation_gain_eq`: the gain is exactly `(K²/(4b))·((n-1)/(n+1))²`.
 * `sole_user_no_gain`: with one user there is nothing to internalise.
 * `gain_mono`: the gain rises with the number of users.
-* `rights_emerge_iff`: rights pay iff `F` is below the gain (the Demsetz condition), and
-  `rights_eventually_iff`: some number of users makes them pay iff `F < K²/(4b)`, the whole
-  optimal rent. A larger `K` (a higher price for the product, as in Demsetz's fur-trade
-  example) raises that bound.
+* `rights_emerge_iff`: rights pay iff `F` is below the gain (the Demsetz condition, an
+  unfolding), and `rights_eventually_iff`: rights pay for every large enough number of users
+  iff `F < K²/(4b)`, the whole optimal rent.
+
+NAMED PREMISES: the cultivator is risk-neutral (expected return is what counts); in the
+emergence model the users share the gain and the enforcement cost, so comparing totals is
+comparing each user's share.
 
 Readings (that titling programmes raise investment where expropriation risk was the binding
 constraint, and that rights appear where rising value or rising numbers of users make the gain
@@ -142,12 +145,15 @@ theorem rights_emerge_iff {K b F : ℝ} (hb : 0 < b) (n : ℕ) :
     RightsPay K b F n ↔ F < K ^ 2 / (4 * b) * (((n : ℝ) - 1) / (n + 1)) ^ 2 := by
   rw [RightsPay, internalisation_gain_eq hb]
 
-/-- **Some number of users makes rights pay iff `F` is below the whole optimal rent.** -/
+/-- **Rights pay for all large enough numbers of users iff `F` is below the whole optimal
+rent.** -/
 theorem rights_eventually_iff {K b F : ℝ} (hb : 0 < b) :
-    (∃ n : ℕ, RightsPay K b F n) ↔ F < K ^ 2 / (4 * b) := by
+    (∃ N : ℕ, ∀ n, N ≤ n → RightsPay K b F n) ↔ F < K ^ 2 / (4 * b) := by
   have hR : 0 ≤ K ^ 2 / (4 * b) := by positivity
   constructor
-  · rintro ⟨n, h⟩
+  · rintro ⟨N, hN⟩
+    have h := hN N le_rfl
+    set n := N
     rw [rights_emerge_iff hb] at h
     have hn : (0 : ℝ) < n + 1 := by positivity
     have hle : (((n : ℝ) - 1) / (n + 1)) ^ 2 ≤ 1 := by
@@ -167,8 +173,8 @@ theorem rights_eventually_iff {K b F : ℝ} (hb : 0 < b) :
       field_simp
       ring
     simp only [mul_zero, sub_zero, one_pow, mul_one] at hlim
-    obtain ⟨n, hn⟩ := (hlim.eventually (lt_mem_nhds h)).exists
-    exact ⟨n, (rights_emerge_iff hb n).2 hn⟩
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (hlim.eventually (lt_mem_nhds h))
+    exact ⟨N, fun n hn => (rights_emerge_iff hb n).2 (hN n hn)⟩
 
 end
 

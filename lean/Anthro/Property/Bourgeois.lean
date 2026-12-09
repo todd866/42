@@ -29,7 +29,7 @@ the resource first) and the other the intruder, each role equally likely. A stra
 * `conventions_payoff_equal`: both conventions give each person `V/2`, the same as no fighting.
 
 So the payoffs do not pick which convention holds; the role cue lets either one be stable. Both
-are classical (Maynard Smith 1982, ch. 8) and re-proved here (BRIDGE).
+are classical (Maynard Smith 1982 [verify chapter]) and re-proved here (BRIDGE).
 -/
 
 namespace Unification.Anthro.Property.Bourgeois

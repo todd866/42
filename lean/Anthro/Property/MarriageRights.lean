@@ -8,8 +8,8 @@ import Mathlib.Tactic
 /-!
 # Bridewealth and bride service as payment for the rights a marriage transfers
 
-J. Goody and S. J. Tambiah (1973), *Bridewealth and Dowry*, Cambridge University Press. The
-rights-transfer view: a marriage moves a bundle of rights from the bride's kin to the groom's
+See J. Goody and S. J. Tambiah (1973), *Bridewealth and Dowry*, Cambridge University Press. The
+rights-transfer view used here: a marriage moves a bundle of rights from the bride's kin to the groom's
 kin (her labour, her residence, the lineage membership of her children, and so on). The groom's
 side pays for what it receives; the bride's kin accept only if compensated for what they lose.
 
@@ -19,9 +19,9 @@ the rights, the bride's kin value the marriage itself (the alliance, a daughter 
 A payment `t` passes from the groom's side to the bride's kin (negative `t` would be a payment
 the other way).
 
-This complements the market model of the demography branch's `MarriagePayments` (not imported
-here): there the stable payment is set by scarcity, here the range of payments both sides
-accept is set by what is transferred.
+This complements a market model of marriage payments, in which the stable payment is set by the
+scarcity of brides or of marriage positions: here the range of payments both sides accept is set
+by what is transferred.
 
 ## Results
 
@@ -103,11 +103,16 @@ theorem bride_service_mono (c : ι → ℝ) (hc : ∀ i, 0 ≤ c i) (w : ℝ) {T
 
 /-- Witness: two rights (labour, and the children's lineage membership), each costing the
 bride's kin 2 and worth 3 to the groom's side, `w = 1`: transferring only labour, the floor is 1;
-transferring both, it is 3; payments in `[3, 6]` are accepted. -/
+transferring both, it is 3, and payments `3` and `6` are accepted by both sides while `2.9` is
+refused by the bride's kin. -/
 theorem witness :
     floor (fun _ : Fin 2 => (2 : ℝ)) 1 {0} = 1 ∧ floor (fun _ : Fin 2 => (2 : ℝ)) 1 univ = 3 ∧
-      ∑ _i : Fin 2, (3 : ℝ) = 6 := by
-  simp [floor]; norm_num
+      (GroomAccepts (fun _ : Fin 2 => (3 : ℝ)) univ 3 ∧
+        KinAccept (fun _ : Fin 2 => (2 : ℝ)) 1 univ 3) ∧
+      (GroomAccepts (fun _ : Fin 2 => (3 : ℝ)) univ 6 ∧
+        KinAccept (fun _ : Fin 2 => (2 : ℝ)) 1 univ 6) ∧
+      ¬ KinAccept (fun _ : Fin 2 => (2 : ℝ)) 1 univ (29 / 10) := by
+  simp [floor, GroomAccepts, KinAccept]; norm_num
 
 end
 

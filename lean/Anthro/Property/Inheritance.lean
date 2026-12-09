@@ -160,6 +160,12 @@ theorem primo_elite_share (t : ℕ) :
     (primoCount t : ℝ) / (partibleCount k t : ℝ) = 1 / (k : ℝ) ^ t := by
   simp [primo_count, partible_count]
 
+/-- **... and the other `k^t - 1` descendants hold none** (`k ≥ 1`). -/
+theorem primo_landless (hk : 1 ≤ k) (t : ℕ) :
+    partibleCount k t - primoCount t = k ^ t - 1 ∧ 1 ≤ k ^ t := by
+  rw [partible_count, primo_count]
+  exact ⟨rfl, Nat.one_le_pow _ _ (by omega)⟩
+
 end
 
 end Unification.Anthro.Property.Inheritance
