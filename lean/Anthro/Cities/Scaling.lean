@@ -15,7 +15,7 @@ doi 10.1073/pnas.0610172104; L. M. A. Bettencourt (2013), "The origins of scalin
 *Science* 340(6139):1438–1441, doi 10.1126/science.1235823.
 
 Geometric model. A city of `N > 0` residents has population density `ρ = k·N^d` (`k > 0`; the
-requested case is `d = 1/3`), so land area `A = N/ρ`. Three assumptions, each giving one exponent:
+case usually quoted is `d = 1/3`), so land area `A = N/ρ`. Three assumptions, each giving one exponent:
 
 * (A1) **Interaction over land**: each resident interacts with everyone within a fixed area `a`
   of land, i.e. with `a·ρ` persons. Total interactions `N·a·ρ`.

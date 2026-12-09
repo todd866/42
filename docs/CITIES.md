@@ -28,6 +28,7 @@ takes finitely many values `γ i > 0` with probabilities `p i`. Above the barrie
 
 | Declaration | Statement | Label |
 |---|---|---|
+| (premise) | Above the barrier the tail of a stationary distribution satisfies `G(s) = ∑ p i · G(s/γ i)` | NAMED PREMISE |
 | (premise) | Under the barrier a stationary distribution exists and its tail is a power law `C·s^(-ζ)` far above the barrier (Kesten 1973; Gabaix 1999) | NAMED PREMISE |
 | (premise) | Normalising by the total makes the mean growth factor `∑ p i · γ i = 1` | NAMED PREMISE |
 | `moment` | `∑ p i · γ i ^ ζ` | DEFINITION |
@@ -35,7 +36,7 @@ takes finitely many values `γ i > 0` with probabilities `p i`. Above the barrie
 | `bernoulli_ge`, `bernoulli_le` | Bernoulli's inequality for real exponents, `ζ > 1` and `0 < ζ < 1` | BRIDGE (Bernoulli) |
 | `zipf_exponent_unique` | Mean growth `1` and non-degenerate growth: for `ζ > 0`, `∑ p i · γ i ^ ζ = 1` iff `ζ = 1` | BRIDGE (Gabaix 1999) |
 | `zipf` | Hence the only stationary Pareto tail has exponent exactly `1`, and `C/s` is stationary | CONDITIONAL |
-| `witness` | Growth `1/2` or `3/2` with equal chance: mean `1`, non-degenerate | ILLUSTRATION |
+| `witness` | Growth `1/2` or `3/2` with equal chance meets every hypothesis of `zipf_exponent_unique` | ILLUSTRATION |
 | `no_barrier_spreads` | Without a barrier, the variance of log size grows without bound (restates `log_wealth_variance_unbounded` from `Anthro/Commons/MultiplicativeLuck.lean`) | BRIDGE (Commons) |
 | (reading) | The rank–size regularity of real city systems comes from proportional growth | THESIS |
 
@@ -45,7 +46,7 @@ be `1`.
 
 ## 2. Urban scaling (`Scaling.lean`)
 
-A city of `N` residents has density `ρ = k·N^d` (requested case `d = 1/3`). Each exponent comes
+A city of `N` residents has density `ρ = k·N^d` (the case usually quoted is `d = 1/3`). Each exponent comes
 from one stated assumption:
 
 - (A1) each resident interacts with everyone within a fixed area of land;
@@ -57,7 +58,7 @@ from one stated assumption:
 |---|---|---|
 | `density`, `landInteractions`, `networkLength`, `networkInteractions` | The model quantities under (A1)–(A3) | DEFINITION |
 | `land_interactions` | (A1): total interactions `a·k·N^(1+d)` | PROVED |
-| `land_interactions_third` | (A1), `d = 1/3`: `N^(4/3)`, not the requested `N^(7/6)` | PROVED-WEAKER |
+| `land_interactions_third` | (A1), `d = 1/3`: `N^(4/3)`, not the often-quoted `N^(7/6)` | PROVED-WEAKER |
 | `network_length` | (A2): network length `k^(-1/2)·N^(1-d/2)` | PROVED |
 | `network_length_third` | (A2), `d = 1/3`: `N^(5/6)` | BRIDGE (Bettencourt 2013) |
 | `network_per_capita_anti` | For `d > 0`, network length per resident falls strictly with size: sublinear infrastructure | PROVED |
@@ -77,19 +78,24 @@ move if `same < 2θ`. Stable: nobody wants to move.
 | Declaration | Statement | Label |
 |---|---|---|
 | `same`, `Stable` | Same-type neighbours; no one wants to move | DEFINITION |
-| `same_le_two` | At most two same-type neighbours | PROVED |
 | `stable_mild_iff` | For `0 < θ ≤ 1/2` (content when half one's neighbours are of the other type): stable iff nobody is surrounded by the other type | PROVED |
 | `mild_block_two` | Then every block has at least two members | PROVED-WEAKER |
 | `const_of_succ` | If each person matches the next, everyone matches person `0` | PROVED |
 | `stable_strict_iff` | For `1/2 < θ ≤ 1`: stable iff everyone is of one type, so the ring is a single block | PROVED |
 | `strict_mixed_unstable` | For `1/2 < θ ≤ 1`, with both types present someone wants to move | PROVED |
 | `twoBlocks`, `witness` | Four homes in two blocks of two: stable at `θ = 1/2`, not at `θ = 3/4` | ILLUSTRATION |
+| `sameW`, `StableW` | Same-type neighbours within distance `w` on either side (`2w` neighbours); stability at radius `w` | DEFINITION |
+| `ind_pair`, `shift_le` | Counting lemmas: a home matches at most one of two different types; shifting an indicator sum that starts at `1` does not increase it | PROVED |
+| `boundary_bound` | Two adjacent persons of different types have at most `2w` same-type neighbours between them | PROVED |
+| `stableW_strict_iff` | At any radius `w ≥ 1`, for `1/2 < θ ≤ 1`: stable iff the ring is a single block | PROVED |
 | (reading) | Mild individual preferences produce marked residential sorting | THESIS |
 
-Divergence: only neighbourhoods of radius 1 are treated. With `θ > 1/2` this forces a single
-block (stronger than a size bound). With mild preferences the exact bound is blocks of at least
-two; Schelling's result that mild preferences under moving dynamics produce large blocks, and wider
-neighbourhoods, are not proved.
+Divergence: with `θ > 1/2` nobody accepts being in a local minority, so the clause "even when
+each person would accept being a minority" cannot hold together with `θ > 1/2`. For `θ > 1/2`
+the result is stronger than a block-size bound: at every radius the only stable configurations
+are single blocks (`stableW_strict_iff`). For minority-accepting preferences (`θ ≤ 1/2`) only the
+radius-1 bound, blocks of at least two, is proved; Schelling's finding that mild preferences under
+moving dynamics produce large blocks is not proved.
 
 ## 4. The kula ring is forced (`KulaCycle.lean`)
 
@@ -99,9 +105,9 @@ Completes `Anthro/Gifts/Kula.lean`, where "must pass on" and no accumulation gav
 | Declaration | Statement | Label |
 |---|---|---|
 | `period_eq_card` | A bijection on `n` partners under which every valuable reaches everyone returns each valuable after exactly `n` steps and not before: a single `n`-cycle | BRIDGE (cyclic permutations) |
-| `ring_relabelling` | Then a relabelling of the partners by `ZMod n` turns the rule into the ring step `k ↦ k + 1` | PROVED |
+| `ring_relabelling` | Then a relabelling of the partners by `ZMod n` turns the rule into the necklace step `Kula.necklace k 1 = k + 1` | PROVED |
 
 ## Label counts
 
-Counted by table row: PROVED 10 · PROVED-WEAKER 2 · BRIDGE 7 · CONDITIONAL 1 · NAMED PREMISE 2 ·
-DEFINITION 3 · ILLUSTRATION 2 · THESIS 3
+Counted by table row: PROVED 12 · PROVED-WEAKER 2 · BRIDGE 7 · CONDITIONAL 1 · NAMED PREMISE 3 ·
+DEFINITION 4 · ILLUSTRATION 2 · THESIS 3

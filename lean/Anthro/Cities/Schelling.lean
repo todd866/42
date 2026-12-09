@@ -26,8 +26,13 @@ their type, i.e. if `same < 2θ`. A configuration is stable if nobody wants to m
   the whole ring is one block. `strict_mixed_unstable`: if both types are present, some person
   wants to move.
 * `witness`: on four homes, two blocks of two are stable at `θ = 1/2` and unstable at `θ = 3/4`.
+* `sameW`, `boundary_bound`, `stableW_strict_iff`: with neighbourhoods of any radius `w ≥ 1`
+  (`2w` neighbours), two neighbours of different types have at most `2w` same-type neighbours
+  between them; so for `1/2 < θ ≤ 1` a configuration is stable iff the ring is one block.
 
-Wider neighbourhoods (radius `w > 1`) are not treated here.
+With `θ > 1/2` nobody accepts being in a local minority, so the result for that range says
+nothing about minority-accepting preferences; for those (`θ ≤ 1/2`) only the radius-1 bound
+(blocks of at least two) is proved.
 -/
 
 namespace Unification.Anthro.Cities.Schelling
@@ -40,9 +45,6 @@ def same (t : ZMod n → Bool) (i : ZMod n) : ℕ :=
 
 /-- Nobody wants to move. -/
 def Stable (θ : ℝ) (t : ZMod n → Bool) : Prop := ∀ i, 2 * θ ≤ (same t i : ℝ)
-
-theorem same_le_two (t : ZMod n → Bool) (i : ZMod n) : same t i ≤ 2 := by
-  unfold same; split_ifs <;> norm_num
 
 /-- **Mild preferences: stable iff nobody is surrounded.** -/
 theorem stable_mild_iff {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ 1 / 2) (t : ZMod n → Bool) :
@@ -105,6 +107,98 @@ theorem witness : Stable (1 / 2) twoBlocks ∧ ¬ Stable (3 / 4) twoBlocks := by
   · rw [stable_strict_iff (by norm_num) (by norm_num)]
     intro h
     exact absurd (h 2) (by decide)
+
+/-! ## Neighbourhoods of radius `w` -/
+
+/-- Same-type neighbours within distance `w` on either side. -/
+def sameW (w : ℕ) (t : ZMod n → Bool) (i : ZMod n) : ℕ :=
+  (∑ d ∈ Finset.range w, if t (i - ((d + 1 : ℕ) : ZMod n)) = t i then 1 else 0) +
+    ∑ d ∈ Finset.range w, if t (i + ((d + 1 : ℕ) : ZMod n)) = t i then 1 else 0
+
+/-- Nobody wants to move (radius `w`). -/
+def StableW (θ : ℝ) (w : ℕ) (t : ZMod n → Bool) : Prop :=
+  ∀ i, 2 * w * θ ≤ (sameW w t i : ℝ)
+
+theorem ind_pair {a b c : Bool} (h : a ≠ b) :
+    (if c = a then 1 else 0) + (if c = b then 1 else 0) ≤ 1 := by
+  split_ifs with h1 h2 <;> first | omega | exact absurd (h1.symm.trans h2) h
+
+/-- Shifting an indicator sum that starts at `1` does not increase it. -/
+theorem shift_le (f : ℕ → ℕ) (h0 : f 0 = 1) (hle : ∀ d, f d ≤ 1) (w : ℕ) :
+    ∑ d ∈ Finset.range w, f (d + 1) ≤ ∑ d ∈ Finset.range w, f d := by
+  have e1 := Finset.sum_range_succ' f w
+  have e2 := Finset.sum_range_succ f w
+  have := hle w
+  omega
+
+/-- **At a boundary, two neighbours of different types have at most `2w` same-type neighbours
+between them.** -/
+theorem boundary_bound (w : ℕ) (t : ZMod n → Bool) (i : ZMod n) (h : t (i - 1) ≠ t i) :
+    sameW w t i + sameW w t (i - 1) ≤ 2 * w := by
+  have ind_le : ∀ (x : ZMod n) (c : Bool), (if t x = c then 1 else 0) ≤ 1 := by
+    intro x c; split_ifs <;> omega
+  -- right side
+  set a : ℕ → ℕ := fun d => if t (i + ((d : ℕ) : ZMod n)) = t i then 1 else 0 with ha
+  set b : ℕ → ℕ := fun d => if t (i + ((d : ℕ) : ZMod n)) = t (i - 1) then 1 else 0 with hb
+  have hR1 : (∑ d ∈ Finset.range w, if t (i - 1 + ((d + 1 : ℕ) : ZMod n)) = t (i - 1) then 1 else 0)
+      = ∑ d ∈ Finset.range w, b d := by
+    refine Finset.sum_congr rfl fun d _ => ?_
+    simp only [hb]
+    congr 3
+    push_cast; ring
+  have hR0 : ∑ d ∈ Finset.range w, a (d + 1) ≤ ∑ d ∈ Finset.range w, a d :=
+    shift_le a (by simp [ha]) (fun d => ind_le _ _) w
+  have hRp : ∑ d ∈ Finset.range w, (a d + b d) ≤ w := by
+    calc ∑ d ∈ Finset.range w, (a d + b d) ≤ ∑ d ∈ Finset.range w, 1 :=
+          Finset.sum_le_sum fun d _ => ind_pair (Ne.symm h)
+      _ = w := by simp
+  -- left side
+  set c : ℕ → ℕ := fun d => if t (i - 1 - ((d : ℕ) : ZMod n)) = t (i - 1) then 1 else 0 with hc
+  set e : ℕ → ℕ := fun d => if t (i - 1 - ((d : ℕ) : ZMod n)) = t i then 1 else 0 with he
+  have hL0 : (∑ d ∈ Finset.range w, if t (i - ((d + 1 : ℕ) : ZMod n)) = t i then 1 else 0)
+      = ∑ d ∈ Finset.range w, e d := by
+    refine Finset.sum_congr rfl fun d _ => ?_
+    simp only [he]
+    congr 3
+    push_cast; ring
+  have hL1 : (∑ d ∈ Finset.range w, if t (i - 1 - ((d + 1 : ℕ) : ZMod n)) = t (i - 1) then 1 else 0)
+      ≤ ∑ d ∈ Finset.range w, c d :=
+    shift_le c (by simp [hc]) (fun d => ind_le _ _) w
+  have hLp : ∑ d ∈ Finset.range w, (e d + c d) ≤ w := by
+    calc ∑ d ∈ Finset.range w, (e d + c d) ≤ ∑ d ∈ Finset.range w, 1 :=
+          Finset.sum_le_sum fun d _ => ind_pair (Ne.symm h)
+      _ = w := by simp
+  rw [Finset.sum_add_distrib] at hRp hLp
+  unfold sameW
+  rw [hL0, hR1]
+  have hRa : (∑ d ∈ Finset.range w, if t (i + ((d + 1 : ℕ) : ZMod n)) = t i then 1 else 0)
+      = ∑ d ∈ Finset.range w, a (d + 1) := rfl
+  rw [hRa]
+  omega
+
+/-- **Strict preferences at any radius: stable iff the ring is one block.** -/
+theorem stableW_strict_iff [NeZero n] {θ : ℝ} (h0 : 1 / 2 < θ) (h1 : θ ≤ 1) {w : ℕ} (hw : 1 ≤ w)
+    (t : ZMod n → Bool) : StableW θ w t ↔ ∀ i, t i = t 0 := by
+  constructor
+  · intro hs
+    apply const_of_succ
+    intro i
+    by_contra hb
+    have hbd : t (i + 1 - 1) ≠ t (i + 1) := by rw [add_sub_cancel_right]; exact Ne.symm hb
+    have hsum := boundary_bound w t (i + 1) hbd
+    rw [add_sub_cancel_right] at hsum
+    have a1 := hs (i + 1)
+    have a2 := hs i
+    have hw' : (1 : ℝ) ≤ w := by exact_mod_cast hw
+    have : ((sameW w t (i + 1) + sameW w t i : ℕ) : ℝ) ≤ 2 * w := by exact_mod_cast hsum
+    push_cast at this
+    nlinarith
+  · intro hc i
+    unfold sameW
+    simp only [hc (i - _), hc (i + _), hc i, ↓reduceIte, Finset.sum_const, Finset.card_range,
+      smul_eq_mul]
+    push_cast
+    nlinarith
 
 end Unification.Anthro.Cities.Schelling
 

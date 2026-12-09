@@ -20,7 +20,7 @@ valuable reaches every partner is added.
   everyone, then every valuable returns to its starting partner after exactly `n` steps and not
   before, where `n` is the number of partners: `f` is a single `n`-cycle.
 * `ring_relabelling`: then there is a relabelling `e` of the partners by `ZMod n` under which `f`
-  is the ring step `k ↦ k + 1`, the necklace rule of `Kula.necklace`.
+  is the necklace step of `Kula.necklace` (`k ↦ k + 1`).
 -/
 
 namespace Unification.Anthro.Cities.KulaCycle
@@ -49,7 +49,7 @@ theorem period_eq_card {f : α → α} (hf : Bijective f) (hreach : ∀ i j : α
 /-- **The rule is the ring, relabelled.** -/
 theorem ring_relabelling {n : ℕ} [NeZero n] (hn : Fintype.card α = n) {f : α → α}
     (hf : Bijective f) (hreach : ∀ i j : α, ∃ t, f^[t] j = i) (x : α) :
-    ∃ e : ZMod n → α, Bijective e ∧ ∀ k, f (e k) = e (k + 1) := by
+    ∃ e : ZMod n → α, Bijective e ∧ ∀ k, f (e k) = e (Unification.Anthro.Gifts.Kula.necklace k 1) := by
   have hper : minimalPeriod f x = n := (period_eq_card hf hreach x).trans hn
   refine ⟨fun k => f^[k.val] x, ?_, ?_⟩
   · have hinj : Injective fun k : ZMod n => f^[k.val] x := by
@@ -59,7 +59,7 @@ theorem ring_relabelling {n : ℕ} [NeZero n] (hn : Fintype.card α = n) {f : α
       exact ZMod.val_injective n hv
     exact (Fintype.bijective_iff_injective_and_card _).2 ⟨hinj, by rw [ZMod.card, hn]⟩
   · intro k
-    simp only
+    simp only [Unification.Anthro.Gifts.Kula.necklace, Nat.cast_one]
     rw [← iterate_succ_apply' f k.val x, ← iterate_mod_minimalPeriod_eq (n := k.val.succ), hper,
       ZMod.val_add, ZMod.val_one_eq_one_mod, Nat.add_mod_mod]
 

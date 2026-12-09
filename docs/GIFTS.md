@@ -56,13 +56,13 @@ spent: an all-pay auction.
 | `cap_rich_indifferent`, `cap_rich_no_better` | Every bid in `[0, W]` earns the richer rival `V − W`, and no bid earns more | CONDITIONAL |
 | `poorWinProb` | Poorer rival's win probability: `∫₀^W (1/V)(1 − poorCDF b) db` | DEFINITION |
 | `poor_above` | On `[0, W]`, the chance the poorer bids above `b` is `(W − b)/V` | PROVED |
-| `cap_poor_win_prob` | The poorer rival wins with probability exactly `W²/(2V²)`; the richer with `1 − W²/(2V²)`, not the requested `1 − W/(2V)` | PROVED-WEAKER |
+| `cap_poor_win_prob` | The poorer rival wins with probability exactly `W²/(2V²)`; the richer with `1 − W²/(2V²)`, not `1 − W/(2V)` | PROVED-WEAKER |
 | `naive_poor_win` | Uniform bids on `[0, W]` against uniform bids on `[0, V]` give the poorer `W/(2V)`: the source of `1 − W/(2V)`, not an equilibrium | ILLUSTRATION |
 | `cap_expected_gifts` | Expected gifts `W − W²/(2V)` (richer) and `W²/(2V)` (poorer); their sum is `W` | PROVED |
 | `cap_symmetric_limit` | At `W = V` the poorer wins with probability `1/2` | PROVED |
 | (reading) | Potlatch rivalry turned wealth into rank, and a cap on one side's giving hands rank to the other | THESIS |
 
-Divergence: the requested formula `1 − W/(2V)` does not hold in this model. It is what the pairing
+Divergence: the formula `1 − W/(2V)` does not hold in this model. It is what the pairing
 of uniform bids on `[0, W]` with uniform bids on `[0, V]` gives, but that pairing is not an
 equilibrium: against it, any bid `b ∈ (W, V]` earns the richer `V − b < V − W`. The proved
 equilibrium gives `1 − W²/(2V²)`. Uniqueness of the capped equilibrium is not proved.
@@ -85,10 +85,11 @@ received must be passed on; each partner starts with one of each.
 | `partners_card` | For `n ≥ 3` each partner has exactly two partners | PROVED |
 | (reading) | The ring binds island communities through partnership rather than trade | THESIS |
 
-Divergence: the requested uniqueness does not hold as posed. "Must pass on" plus no accumulation
+Divergence: uniqueness does not hold as first posed. "Must pass on" plus no accumulation
 forces only a bijection (`no_accumulation_iff_bijective`), and `twoPairs_counterexample` is a
 bijection that is not a ring. Adding "every valuable reaches everyone" makes the rule a single
-`n`-cycle, and so a relabelling of the ring; that step is not proved here.
+`n`-cycle, and so a relabelling of the ring: proved in `Anthro/Cities/KulaCycle.lean`
+(`ring_relabelling`, see `docs/CITIES.md`).
 
 ## 4. Generalised versus balanced reciprocity (`Reciprocity.lean`)
 

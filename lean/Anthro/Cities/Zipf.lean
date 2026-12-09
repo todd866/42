@@ -34,8 +34,8 @@ the total makes the mean growth factor `∑ p i · γ i = 1`.
 * `zipf`: hence, under the premises, the only Pareto tail of a stationary distribution has
   exponent exactly `1`: Zipf's law.
 * `no_barrier_spreads`: without a barrier, the variance of log size grows without bound (from
-  `Anthro/Commons/MultiplicativeLuck.lean`), so no stationary distribution of log sizes exists;
-  the barrier does the work.
+  `Anthro/Commons/MultiplicativeLuck.lean`): Gibrat's law alone does not keep sizes from
+  spreading.
 -/
 
 namespace Unification.Anthro.Cities.Zipf
@@ -126,11 +126,15 @@ theorem zipf {p γ : ι → ℝ} (hp : ∀ i, 0 ≤ p i) (hsum : ∑ i, p i = 1)
     ∑ i, p i * (C * (s / γ i) ^ (-ζ)) = C * s ^ (-ζ) ↔ ζ = 1 := by
   rw [pareto_stationary_iff hγ hC hs, zipf_exponent_unique hp hsum hγ hmean hdeg hζ]
 
-/-- Witness: growth `1/2` or `3/2` with equal chance has mean `1` and is not degenerate. -/
+/-- Witness: growth `1/2` or `3/2` with equal chance meets every hypothesis of
+`zipf_exponent_unique`. -/
 theorem witness :
-    (∑ i : Fin 2, ![1/2, 1/2] i * ![1/2, 3/2] i = (1 : ℝ)) ∧
+    (∀ i : Fin 2, (0 : ℝ) ≤ ![1/2, 1/2] i) ∧ (∑ i : Fin 2, ![1/2, 1/2] i = (1 : ℝ)) ∧
+      (∀ i : Fin 2, (0 : ℝ) < ![1/2, 3/2] i) ∧
+      (∑ i : Fin 2, ![1/2, 1/2] i * ![1/2, 3/2] i = (1 : ℝ)) ∧
       ∃ i : Fin 2, (0 : ℝ) < ![1/2, 1/2] i ∧ ![1/2, 3/2] i ≠ (1 : ℝ) := by
-  refine ⟨by simp [Fin.sum_univ_two]; norm_num, 0, by simp, by simp⟩
+  refine ⟨fun i => ?_, by simp [Fin.sum_univ_two]; norm_num, fun i => ?_,
+    by simp [Fin.sum_univ_two]; norm_num, 0, by simp, by simp⟩ <;> fin_cases i <;> simp
 
 /-- **Without a barrier, log size spreads without bound** (Gibrat's law alone): a restatement of
 `MultiplicativeLuck.log_wealth_variance_unbounded` for city sizes. -/
