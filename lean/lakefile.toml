@@ -4,7 +4,7 @@ defaultTargets = ["Signalling", "Anthro", "Ethics", "FortyTwo", "Throughline", "
 [[require]]
 name = "whole"
 git = "https://github.com/todd866/nine-fourths.git"
-rev = "v2026.12.07-42"
+rev = "094c15ccb593c1104a89ef4ec34a12501c901742"
 subDir = "lean/mathlib"
 
 [[lean_lib]]
@@ -24,3 +24,6 @@ name = "FortyTwoAudit"
 
 [[lean_lib]]
 name = "Throughline"
+
+[[lean_lib]]
+name = "Games"

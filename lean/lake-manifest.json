@@ -7,10 +7,10 @@
       "type": "git",
       "subDir": "lean/mathlib",
       "scope": "",
-      "rev": "d55788e4db03d2ca3f7cf1e850d541fd51106468",
+      "rev": "094c15ccb593c1104a89ef4ec34a12501c901742",
       "name": "whole",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "v2026.12.07-42",
+      "inputRev": "094c15ccb593c1104a89ef4ec34a12501c901742",
       "inherited": false,
       "configFile": "lakefile.toml"
     },
