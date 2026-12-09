@@ -9,7 +9,8 @@ import Mathlib
 # Bank runs as a coordination failure (Diamond and Dybvig 1983)
 
 A continuum (measure one) of depositors, each an individual, deposits one unit at date 0 in a
-bank that the depositors jointly own. The bank's asset returns `R > 1` at date 2 per unit kept
+bank that the depositors jointly own (the bank is their arrangement, not an agent). The pooled
+asset returns `R > 1` at date 2 per unit kept
 invested, or `1` per unit liquidated at date 1. A fraction `λ ∈ (0, 1)` of depositors turn
 out to be *impatient* (they value only date-1 consumption) and always withdraw at date 1; the
 others are *patient* and choose between withdrawing at date 1 and waiting until date 2 (a
@@ -21,7 +22,7 @@ who waited. When a fraction `f` of all depositors withdraws at date 1:
 
 * if `f r₁ ≤ 1` every withdrawer receives `r₁`, and each who waited receives
   `R (1 - f r₁) / (1 - f)`;
-* if `f r₁ > 1` the bank liquidates everything; a withdrawer's expected receipt, over a random
+* if `f r₁ > 1` the whole asset is liquidated; a withdrawer's expected receipt, over a random
   place in the queue, is `1 / f`, and those who waited receive nothing.
 
 ## Main results
@@ -34,7 +35,7 @@ who waited. When a fraction `f` of all depositors withdraws at date 1:
 * `no_run_pressure`: if `r₁ ≤ 1`, at every partial run `f ∈ [λ, 1)` waiting is strictly better,
   so a run cannot be sustained: `r₁ > 1` (liquidity insurance) is exactly what opens the door
   to runs.
-* `suspension_eliminates_run`: if the bank suspends payment once a fraction `λ` has withdrawn,
+* `suspension_eliminates_run`: if the deposit contract suspends payment once a fraction `λ` has withdrawn,
   and `r₁ < R (1 - λ r₁)/(1 - λ)`, waiting is strictly better for a patient depositor whatever
   others do; the run equilibrium disappears.
 * `insurance_eliminates_run`: under deposit insurance, modelled (as in Diamond–Dybvig) as a
@@ -75,7 +76,7 @@ variable (B : Bank)
 noncomputable def early (f : ℝ) : ℝ := if f * B.r₁ ≤ 1 then B.r₁ else 1 / f
 
 /-- DEFINITION. Date-2 receipt of a depositor who waits when a fraction `f < 1` withdraws
-(zero once the bank has failed). -/
+(zero once the assets are exhausted). -/
 noncomputable def late (f : ℝ) : ℝ := if f * B.r₁ ≤ 1 then B.R * (1 - f * B.r₁) / (1 - f) else 0
 
 /-- DEFINITION. The no-run outcome (only the impatient withdraw) is an equilibrium: patient
@@ -101,7 +102,7 @@ theorem noRun_iff' (h : B.lam * B.r₁ ≤ 1) :
   constructor <;> intro hh <;> nlinarith
 
 /-- BRIDGE (Diamond and Dybvig 1983), proved here. If the contract promises more than the
-liquidation value (`r₁ > 1`), everyone withdrawing is an equilibrium: the bank fails, waiting
+liquidation value (`r₁ > 1`), everyone withdrawing is an equilibrium: the assets run out, waiting
 yields nothing, withdrawing yields `1` in expectation. -/
 theorem run_equilibrium (hr : 1 < B.r₁) : B.RunEq := by
   have : ¬ (1 : ℝ) * B.r₁ ≤ 1 := by linarith

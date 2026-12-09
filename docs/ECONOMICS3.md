@@ -98,3 +98,60 @@ theorems in search of the truth", *Theory and Decision* 15(3), 261–278 [verify
 (1992), "The Condorcet jury theorem, free speech, and correlated votes", *American Journal of
 Political Science* 36(3), 617–634 [verify]. Prior art (searched 9 Dec 2026, Mathlib and web): see
 the note at the end of this document.
+
+## 4. Money as a convention: Kiyotaki and Wright, model A (`FortyTwo.Economics.KiyotakiWright`)
+
+Setting. Three types of trader in equal numbers and three goods. Type `i` consumes good `i` and on
+consuming produces good `i + 1` (mod 3); each always holds one unit of a good other than her own.
+Storing good `j` costs `c j` per period with `c 0 < c 1 < c 2` (common to all types); consuming
+yields `u > 0`. Traders meet in random pairs and swap when both accept. (The paper's goods 1, 2, 3
+and types I, II, III are indices 0, 1, 2 here.)
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Profile`, `fund`, `spec`, `after`, `next`, `Admissible`, `Stationary`, `mkt`, `Equilibrium`, `mk` | Strategy profiles; the fundamental and speculative profiles; the result of a meeting; one period of random matching; distributions of holdings; steady states; marketability (chance of meeting a holder of one's consumption good who accepts what one holds); steady-state equilibrium; coordinates. | DEFINITION | Kiyotaki and Wright (1989) |
+| `BestResponse` | A trader accepts a good she does not consume iff its extra storage cost is below its marketability gain times `u`. | NAMED PREMISE | Kiyotaki and Wright (1989), the undiscounted decision rule [verify] |
+| `eq_mk`, `mk_admissible`, `stationary_fund_mk`, `stationary_spec_mk`, `bestResponse_iff` | Coordinates for distributions; the steady-state equations of each profile, computed from the matching dynamics; reduction of best responses to six choices. | PROVED (helper) | |
+| `stationary_fund_iff` | Under fundamental strategies the steady state is unique: all of type 0 hold good 1, half of type 1 hold good 2, all of type 2 hold good 0. | PROVED | matches Kiyotaki and Wright (1989) [verify] |
+| `stationary_spec_iff` | Under speculative strategies the steady state is unique, with shares `√2/2`, `√2 - 1` and `1`. | PROVED | matches Kiyotaki and Wright (1989) [verify] |
+| `fundamental_iff` | The fundamental profile is an equilibrium iff `c 2 - c 1 > u/6`. | BRIDGE | Kiyotaki and Wright (1989), model A [verify: threshold] |
+| `speculative_iff` | The speculative profile is an equilibrium iff `c 2 - c 1 < (√2 - 1) u/3`. | BRIDGE | Kiyotaki and Wright (1989), model A [verify: threshold] |
+| `medium_of_exchange_iff` | Good 2, the costliest to store, is accepted by type-0 traders who do not consume it, in an equilibrium of the speculative profile, iff `c 2 - c 1 < (√2 - 1) u/3`. | PROVED | corollary of `speculative_iff` |
+
+What is proved and what is assumed. The steady states are derived from the random-matching
+dynamics (both existence and uniqueness), and every best-response condition is checked for all
+six choices of all three types. What is assumed is the decision rule itself (`BestResponse`):
+the paper obtains it from each trader's Bellman equation; that derivation is not formalised. Not
+covered: type-specific storage costs, discounting, model B, mixed-strategy equilibria (for
+`(√2 - 1)u/3 ≤ c 2 - c 1 ≤ u/6` neither pure profile is an equilibrium; at `c 2 - c 1 = u/6` the
+fundamental profile fails because the rule requires a strict gain to accept), and fiat money.
+
+Source: N. Kiyotaki and R. Wright (1989), "On money as a medium of exchange", *Journal of
+Political Economy* 97(4), 927–954. Prior art: see below.
+
+## Prior art (searched 9 Dec 2026)
+
+Local Mathlib (including `Archive/` and `Counterexamples/`) contains none of these results. Web
+searches found no Lean formalisation of the Coase theorem, Diamond–Dybvig, Kiyotaki–Wright or the
+Condorcet jury theorem (one query per topic; not exhaustive). Related: D. Lü, "The Coase theorem
+and ideal exchanges" (arXiv 2504.11484) gives a set-theoretic formal proof of a Coase theorem under
+"ideal exchanges" and shows some common versions fail under the simplest bargaining protocol,
+which is why the version here is stated through Pareto efficiency and individual rationality
+rather than a protocol [verify]. The Lean 4 libraries EconCSLib (two independent projects, arXiv
+2606.13306 and 2606.16144) cover auctions, matching and mechanism design, not these topics
+[verify]. All proofs here are independent.
+
+## Label counts (this document)
+
+Headline results: BRIDGE 9 (`coase_theorem`, `noRun_iff`, `run_equilibrium`, `two_equilibria`,
+`suspension_eliminates_run`, `condorcet_strictMono`, `condorcet_tendsto_one`, `fundamental_iff`,
+`speculative_iff`); PROVED 11 (`split_payoffs`, `efficient_of_surplus_gt_cost`,
+`inefficiency_persists`, `noRun_iff'`, `no_run_pressure`, `insurance_eliminates_run`,
+`majAcc_succ_sub`, `correlated_accuracy`, `stationary_fund_iff`, `stationary_spec_iff`,
+`medium_of_exchange_iff`); NAMED PREMISE 1 (`BestResponse`, on which `fundamental_iff`,
+`speculative_iff` and `medium_of_exchange_iff` rest). Helpers and definitions as labelled in the
+tables.
+
+Not done: the Kiyotaki–Wright decision rule from the Bellman equations, type-specific costs,
+model B and mixed equilibria; Diamond–Dybvig contract optimality and the tax financing of
+insurance; the Coase knife edge `S = k`; the jury theorem for even `n` or heterogeneous competence.

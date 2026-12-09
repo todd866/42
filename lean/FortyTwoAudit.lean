@@ -75,6 +75,7 @@ run_cmd do
     `FortyTwo.Economics.Coase,
     `FortyTwo.Economics.Condorcet,
     `FortyTwo.Economics.GibbardSatterthwaite,
+    `FortyTwo.Economics.KiyotakiWright,
     `FortyTwo.Economics.Lemons,
     `FortyTwo.Economics.Matching,
     `FortyTwo.Economics.MatchingIncentives,
