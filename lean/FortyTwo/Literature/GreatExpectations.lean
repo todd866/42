@@ -8,7 +8,7 @@ import FortyTwo.GraeberWengrow.Debt
 /-!
 # Charles Dickens, *Great Expectations*: the Gift that Cannot be Returned
 
-**CONJECTURE (`greatExpectationsConjecture`):** Reading Magwitch's hidden gift to Pip through
+**THESIS (`greatExpectationsConjecture`, tagged `ClaimStatus.conjecture`):** the reading below is a thesis; each cited theorem is PROVED or BRIDGE only in the model it states, as labelled. Reading Magwitch's hidden gift to Pip through
 the record logics of `FortyTwo.GraeberWengrow.Debt`. A gift met with a counter-gift closes the
 account, and both parties are free to walk away (exchange); a gift that builds precedent and
 cannot be cancelled binds the recipient (hierarchy). Jaggers's condition (*"the name of the
@@ -22,10 +22,12 @@ has done it!"*, Ch. XXXIX) he burns the two one-pound notes Pip offers in repaym
    for any open balance between two people there is a counter-transfer that brings it to zero.
    That is what Pip attempts with the notes.
 2. **A record that only grows cannot be closed
-   (`an_obligation_that_only_grows_cannot_be_closed`).** No record with a positive entry can be
-   both always reducible to zero and never decreasing. The obligation Magwitch's gift creates
-   in his own account of it (*"I lived rough, that you should live smooth"*) is of the second
-   kind.
+   (`an_obligation_that_only_grows_cannot_be_closed`).** PROVED (cf.
+   `right_reducibility_to_zero_incompatible_with_monotone_weight`): in a record algebra whose
+   zero has weight `0` and in which no operation lowers weight, if some record has positive
+   weight then not every record can be reduced to zero. That the obligation Magwitch's gift
+   creates in his own account of it (*"I lived rough, that you should live smooth"*) is of this
+   kind is THESIS.
 3. **Each act of giving adds to the record (`each_gift_adds_precedent`).** In a hierarchy
    ledger, recording another gift from giver to recipient never lowers any entry.
 4. **Money cannot name what is owed (`money_cannot_name_the_debt`).** Pricing an obligation of
@@ -38,8 +40,7 @@ has done it!"*, Ch. XXXIX) he burns the two one-pound notes Pip offers in repaym
 The ledgers are static; the novel is about Pip learning that his debts to Joe and Biddy, which
 keep no account, mattered more than his expectations. The model does not capture shame at
 Magwitch's coarseness, the Miss Havisham plot that Pip mistook for his benefactor, or the
-change in Pip as he cares for Magwitch in his last weeks. The task's preferred pairing,
-Mauss's gift exchange (a return that is unequal keeps the relationship open, and a gift that
+change in Pip as he cares for Magwitch in his last weeks. Mauss's gift exchange (a return that is unequal keeps the relationship open, and a gift that
 cannot be returned subordinates the recipient), is stated here as a NAMED PREMISE in prose
 until the gift-exchange module is available.
 -/
@@ -63,8 +64,9 @@ theorem an_exchange_can_be_closed {α : Type*} [DecidableEq α] (L : ExchangeLed
       (L.transfer pip magwitch δ).bal magwitch pip = 0 :=
   L.exchange_closure_exists h
 
-/-- **An obligation that only grows cannot be closed:** a record algebra in which every record
-can be reduced to zero and no operation lowers the weight has no record of positive weight
+/-- PROVED. **An obligation that only grows cannot be closed:** in a record algebra with
+`weight zero = 0` in which no operation lowers the weight, if some record has positive weight
+then it is not the case that every record can be reduced to zero
 (`right_reducibility_to_zero_incompatible_with_monotone_weight`). -/
 theorem an_obligation_that_only_grows_cannot_be_closed {R : Type*} (op : R → R → R) (zero : R)
     (weight : R → ℕ) (hzero : weight zero = 0) (hmono : ∀ r δ : R, weight r ≤ weight (op r δ))

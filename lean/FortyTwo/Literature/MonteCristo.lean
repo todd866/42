@@ -9,7 +9,7 @@ import Anthro.Honour.Feud
 /-!
 # Alexandre Dumas, *The Count of Monte Cristo*: Vengeance where the Magistrate is the Wrongdoer
 
-**CONJECTURE (`monteCristoConjecture`):** Reading Edmond Dantès's choice between law and
+**THESIS (`monteCristoConjecture`, tagged `ClaimStatus.conjecture`):** the reading below is a thesis; each cited theorem is PROVED or BRIDGE only in the model it states, as labelled. Reading Edmond Dantès's choice between law and
 private vengeance through the honour-versus-rule parameters of `FortyTwo.PoliticalEconomy`
 (`HonourParams`). Danglars and Fernand denounce him anonymously (Ch. 4); the deputy
 procureur Villefort, who could clear him, buries him in the Château d'If to protect himself

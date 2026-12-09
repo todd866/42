@@ -10,7 +10,7 @@ import Anthro.Power.Lanchester
 /-!
 # Thucydides, the Melian Dialogue: Bargaining under Asymmetric Power
 
-**CONJECTURE (`melianDialogueConjecture`):** Reading the conference of *History* V.84–116
+**THESIS (`melianDialogueConjecture`, tagged `ClaimStatus.conjecture`):** the reading below is a thesis; each cited theorem is PROVED or BRIDGE only in the model it states, as labelled. Reading the conference of *History* V.84–116
 (Crawley 1874) between the Athenian envoys and the Melian commissioners as alternating-offers
 bargaining (`Signalling.Games.Rubinstein`) in which the besieged commissioners discount the
 future far more heavily than the envoys, backed by a square-law military contest
@@ -20,18 +20,22 @@ Melian commissioners who receive them.
 
 ## What the formal model proves
 
-1. **Impatience moves the split to the stronger side
-   (`envoys_share_rises_as_melians_grow_impatient`).** In the Rubinstein shares, the first
+1. **Impatience moves the split to the first proposer
+   (`first_proposer_share_rises_with_responder_impatience`).** PROVED (cf. `share₁`): the first
    proposer's share `(1 - δ₂)/(1 - δ₁δ₂)` strictly rises as the responder's discount factor
-   `δ₂` falls. Under siege the commissioners' `δ₂` falls.
-2. **At the limit the strong take everything (`strong_do_what_they_can`).** If the
-   commissioners put no weight on the future (`δ₂ = 0`), every stationary profile gives the
-   envoys the whole surplus: *"the strong do what they can and the weak suffer what they
+   `δ₂` falls. That under siege the commissioners' `δ₂` falls, and that the envoys are the first
+   proposer, is THESIS.
+2. **At the limit the first proposer takes everything (`strong_do_what_they_can`).** PROVED
+   (cf. `isStationaryEq_iff`): if the responder puts no weight on the future (`δ₂ = 0`), every
+   stationary equilibrium gives the first proposer the whole surplus. Reading this as the
+   envoys' position: *"the strong do what they can and the weak suffer what they
    must"* (V.89).
-3. **Hope needs a squared edge (`melian_hope_needs_squared_edge`,
-   `no_victory_without_squared_edge`).** Against an attacking force `k` times larger, the
-   defenders' square-law winning condition holds iff their per-fighter effectiveness exceeds
-   `k²` times the attackers'; without it they cannot eliminate the attackers while surviving.
+3. **Hope needs a squared edge (`square_law_win_iff_squared_edge`,
+   `no_elimination_without_squared_edge`).** PROVED (cf. `square_law_size_vs_quality`,
+   `square_law_winner_converse`): against an attacking force `k` times larger, the first
+   inequality `b·(k·x₀)² < a·x₀²` (the defenders' square-law winning condition) holds iff
+   `k²·b < a`; and if `a ≤ k²·b` there is no time at which the attackers are eliminated while
+   defenders remain. Reading `a` and `b` as the Melians' and Athenians' effectiveness is THESIS.
    The envoys' *"your strongest arguments depend upon hope and the future, and your actual
    resources are too scanty"* (V.111) is this condition stated in prose.
 
@@ -60,9 +64,9 @@ open Unification.Anthro.Power
 square law is a conjecture. -/
 def melianDialogueConjecture : ClaimStatus := .conjecture
 
-/-- **The envoys' share rises as the commissioners grow impatient:** for `0 ≤ δ₁ < 1` and
-`0 ≤ δ₂ < δ₂' < 1`, `share₁ δ₁ δ₂' < share₁ δ₁ δ₂`. -/
-theorem envoys_share_rises_as_melians_grow_impatient {δ₁ δ₂ δ₂' : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1)
+/-- PROVED. **The first proposer's share rises as the responder grows impatient:** for
+`0 ≤ δ₁ < 1` and `0 ≤ δ₂ < δ₂' < 1`, `share₁ δ₁ δ₂' < share₁ δ₁ δ₂`. -/
+theorem first_proposer_share_rises_with_responder_impatience {δ₁ δ₂ δ₂' : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1)
     (h2 : 0 ≤ δ₂) (h22 : δ₂ < δ₂') (h2' : δ₂' < 1) :
     share₁ δ₁ δ₂' < share₁ δ₁ δ₂ := by
   have hD : 0 < 1 - δ₁ * δ₂ := one_sub_mul_pos h1 h1' h2 (by linarith)
@@ -71,9 +75,9 @@ theorem envoys_share_rises_as_melians_grow_impatient {δ₁ δ₂ δ₂' : ℝ} 
   rw [div_lt_div_iff₀ hD' hD]
   nlinarith
 
-/-- **The strong do what they can:** if the commissioners put no weight on the future
-(`δ₂ = 0`), every profile meeting the stationary conditions gives the envoys the whole
-surplus and the commissioners nothing as responders (`isStationaryEq_iff`). -/
+/-- PROVED (cf. `isStationaryEq_iff`). If the responder puts no weight on the future
+(`δ₂ = 0`), every stationary equilibrium (`IsStationaryEq`) gives the first proposer the whole
+surplus and the responder nothing as responder. -/
 theorem strong_do_what_they_can {δ₁ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1) (s : Stationary)
     (hs : IsStationaryEq δ₁ 0 s) : s.x₁ = 1 ∧ s.r₂ = 0 := by
   obtain ⟨hx1, -, -, hr2⟩ := (isStationaryEq_iff h1 h1' le_rfl one_pos s).mp hs
@@ -81,34 +85,34 @@ theorem strong_do_what_they_can {δ₁ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 
   · rw [hx1]; unfold share₁; simp
   · rw [hr2]; simp
 
-/-- **Hope needs a squared edge:** against an attacking force `k` times the defenders' size
-(`y₀ = k·x₀`), the defenders' square-law winning condition `b·y₀² < a·x₀²` holds iff
-`k²·b < a` (`square_law_size_vs_quality`). -/
-theorem melian_hope_needs_squared_edge {a b k x₀ : ℝ} (hx₀ : x₀ ≠ 0) :
+/-- PROVED (cf. `square_law_size_vs_quality`). Against an attacking force `k` times the
+defenders' size (`y₀ = k·x₀`), `b·y₀² < a·x₀²` holds iff `k²·b < a`. -/
+theorem square_law_win_iff_squared_edge {a b k x₀ : ℝ} (hx₀ : x₀ ≠ 0) :
     b * (k * x₀) ^ 2 < a * x₀ ^ 2 ↔ k ^ 2 * b < a :=
   square_law_size_vs_quality hx₀
 
-/-- **No victory without the edge:** under the square law, if the defenders' effectiveness is
-at most `k²` times the attackers' against a force `k` times larger, there is no time at which
-the attackers are eliminated while defenders remain (`square_law_winner_converse`). -/
-theorem no_victory_without_squared_edge {a b k : ℝ} {x y : ℝ → ℝ} (ha : 0 < a)
+/-- PROVED (cf. `square_law_winner_converse`). Under the square law, if `a ≤ k²·b` against a
+force `k` times larger, there is no time at which the attackers are eliminated while defenders
+remain. -/
+theorem no_elimination_without_squared_edge {a b k : ℝ} {x y : ℝ → ℝ} (ha : 0 < a)
     (hx : ∀ t, HasDerivAt x (-b * y t) t) (hy : ∀ t, HasDerivAt y (-a * x t) t)
     (hsize : y 0 = k * x 0) (hx0 : x 0 ≠ 0) (hedge : a ≤ k ^ 2 * b) :
     ¬ ∃ T, y T = 0 ∧ 0 < x T := by
   rintro ⟨T, hyT, hxT⟩
   have hwin := square_law_winner_converse ha hx hy hyT hxT
   rw [hsize] at hwin
-  have := (melian_hope_needs_squared_edge (a := a) (b := b) hx0).mp hwin
+  have := (square_law_win_iff_squared_edge (a := a) (b := b) hx0).mp hwin
   linarith
 
-/-- **V.89 and V.111 in one statement:** with no weight on the future the commissioners get
-nothing at the table, and without a `k²` edge in quality they cannot win in the field. -/
-theorem melian_position {δ₁ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1) (s : Stationary)
+/-- PROVED (combines the two results above). With `δ₂ = 0` every stationary equilibrium gives
+the first proposer the whole surplus, and with `a ≤ k²·b` the attackers are never eliminated
+while defenders remain. Reading these as V.89 and V.111 is THESIS. -/
+theorem zero_weight_split_and_square_law_edge {δ₁ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1) (s : Stationary)
     (hs : IsStationaryEq δ₁ 0 s) {a b k : ℝ} {x y : ℝ → ℝ} (ha : 0 < a)
     (hx : ∀ t, HasDerivAt x (-b * y t) t) (hy : ∀ t, HasDerivAt y (-a * x t) t)
     (hsize : y 0 = k * x 0) (hx0 : x 0 ≠ 0) (hedge : a ≤ k ^ 2 * b) :
     s.x₁ = 1 ∧ ¬ ∃ T, y T = 0 ∧ 0 < x T :=
-  ⟨(strong_do_what_they_can h1 h1' s hs).1, no_victory_without_squared_edge ha hx hy hsize hx0 hedge⟩
+  ⟨(strong_do_what_they_can h1 h1' s hs).1, no_elimination_without_squared_edge ha hx hy hsize hx0 hedge⟩
 
 end
 

@@ -11,30 +11,35 @@ import Anthro.Mating.Secretary
 /-!
 # Jane Austen, *Pride and Prejudice*: a Marriage Market with Men Proposing
 
-**CONJECTURE (`prideAndPrejudiceConjecture`):** Reading the Meryton and Longbourn marriage
-market through two landed modules. Courtship in the novel runs one way: men propose, women
-accept or refuse, and a refused proposal can be renewed or redirected (Mr. Collins proposes to
-Elizabeth, then to Charlotte Lucas within three days; Darcy proposes twice). That is the
-deferred-acceptance procedure of `FortyTwo.Economics.Matching`, with men as proposers. And the
-neighbourhood has more daughters of small fortune than eligible men (*"It is a truth
-universally acknowledged..."*), the scarce-positions case of
-`Anthro.Demography.MarriagePayments`, in which the bride's side pays.
+**THESIS (`prideAndPrejudiceConjecture`, tagged `ClaimStatus.conjecture`):** the reading below is a thesis; each cited theorem is PROVED or BRIDGE only in the model it states, as labelled. Reading the Meryton and Longbourn marriage
+market through two landed modules that model two different markets. Courtship in the novel
+runs one way: men propose, women accept or refuse, and a refused proposal can be renewed or
+redirected (Mr. Collins proposes to Elizabeth, then to Charlotte Lucas within three days; Darcy
+proposes twice). That is the deferred-acceptance procedure of `FortyTwo.Economics.Matching`,
+with men as proposers, which needs equally many men and women. Separately, the neighbourhood has
+more daughters of small fortune than eligible men (*"It is a truth universally
+acknowledged..."*), the scarce-positions case of `Anthro.Demography.MarriagePayments`, in which
+the bride's side pays. The matching model has no scarcity, and the payment model has no
+deferred acceptance; they are not one market.
 
 ## What the formal model proves
 
-1. **A stable set of marriages exists (`a_stable_set_of_marriages_exists`).** With equal
-   numbers on each side and strict preferences, the deferred-acceptance outcome is stable: no
-   man and woman both prefer each other to their partners.
+1. **A stable set of marriages exists (`a_stable_set_of_marriages_exists`).** BRIDGE (Gale and
+   Shapley 1962), with equally many men and women and strict preferences: the
+   deferred-acceptance outcome is stable, so no man and woman both prefer each other to their
+   partners.
 2. **Proposing pays (`proposers_get_their_best_stable_partner`,
-   `receivers_get_their_worst_stable_partner`).** When men propose, every man gets his best
-   partner among all stable matchings and every woman her worst. Elizabeth's two refusals are
-   the receiver's only defence in this procedure: refusing an acceptable offer to keep a better
-   one possible.
+   `receivers_get_their_worst_stable_partner`).** BRIDGE (Gale and Shapley 1962; McVitie and
+   Wilson 1971 [verify]), same market: when men propose, every man gets his best partner among
+   all stable matchings and every woman her worst. That Elizabeth's two refusals are the
+   receiver's only defence is THESIS; nothing here proves it.
 3. **Scarce husbands mean the bride's side pays (`scarce_husbands_dowry`,
-   `wickham_takes_the_whole_surplus`).** If women seeking marriage outnumber positions, every
-   stable payment is a dowry, and the stable payment is exactly the bride's side's whole
-   surplus. Mr. Bennet's *"Wickham's a fool if he takes her with a farthing less than ten
-   thousand pounds"* (Ch. XLIX) is that payment, made in secret by Darcy.
+   `wickham_takes_the_whole_surplus`).** PROVED (cf. `dowry_iff`,
+   `stable_of_scarce_positions`), in the separate payment market: with positive surpluses, a
+   stable payment exists and every stable payment is a dowry iff positions are fewer than women
+   seeking marriage (`M.D < M.S`), and then the stable payment is exactly `-S_f`, the bride's
+   side's whole surplus. Reading Mr. Bennet's *"Wickham's a fool if he takes her with a farthing
+   less than ten thousand pounds"* (Ch. XLIX) as that payment is THESIS.
 
 ## Where the formal reading stops
 
@@ -42,9 +47,11 @@ Gale–Shapley assumes complete, fixed, strict rankings known to each person; th
 rankings that change as Elizabeth and Darcy learn what they mistook (*pride* and *prejudice*).
 The marriage-payment model treats partners as interchangeable; Wickham is not. Charlotte
 Lucas's acceptance of Mr. Collins (Ch. XXII) is read through the secretary problem of
-`Anthro.Mating.Secretary` (`the_best_cutoff_rule`): among rules that pass over the first `m`
-suitors and then accept the first who beats them all, the cutoff `m*` is optimal, and at
-twenty-seven Charlotte reads her observation period as spent. The model assumes she can rank
+`Anthro.Mating.Secretary` (`the_best_cutoff_rule`, BRIDGE, Lindley 1961 [verify], given the
+NAMED PREMISE that `P n m` is the success probability of the rule, whose derivation is not
+formalised): among rules that pass over the first `m` suitors and then accept the first who
+beats them all, the cutoff `m*` is optimal. That at twenty-seven Charlotte reads her
+observation period as spent is THESIS. The model assumes she can rank
 suitors only against each other and values nothing but the best; her *"comfortable home"* is
 a different objective, so the reading is loose. One pairing is stated as a NAMED PREMISE in
 prose, because the landed `Anthro.Mating.Assortative` module models the inflation of heritable
@@ -72,8 +79,9 @@ section Matching
 variable {Men Women : Type*} [Fintype Men] [Fintype Women] [DecidableEq Men]
   [DecidableEq Women] (P : Market Men Women)
 
-/-- **A stable set of marriages exists:** the men-proposing deferred-acceptance matching is
-stable (`daMatching_stable`, `exists_stable_matching`). -/
+/-- BRIDGE (Gale and Shapley 1962). **A stable set of marriages exists:** with equally many men
+and women (`Men ≃ Women`), the men-proposing deferred-acceptance matching is stable
+(`daMatching_stable`, `exists_stable_matching`). -/
 theorem a_stable_set_of_marriages_exists : P.Stable P.daMatching ∧ ∃ μ, P.Stable μ :=
   ⟨P.daMatching_stable, P.exists_stable_matching⟩
 
@@ -91,7 +99,7 @@ theorem receivers_get_their_worst_stable_partner (ν : Men ≃ Women) (hν : P.S
 
 end Matching
 
-/-- **Scarce husbands mean the bride's side pays:** with positive surpluses, every stable
+/-- PROVED (cf. `dowry_iff`). **Scarce husbands mean the bride's side pays:** with positive surpluses, every stable
 payment is a dowry (and one exists) iff positions are fewer than women seeking marriage
 (`dowry_iff`). -/
 theorem scarce_husbands_dowry (M : Anthro.Demography.MarriagePayments.Market) (hm : 0 < M.Sm)
@@ -107,7 +115,8 @@ theorem wickham_takes_the_whole_surplus (M : Anthro.Demography.MarriagePayments.
     Stable M t ↔ t = -M.Sf :=
   stable_of_scarce_positions M h hm hf t
 
-/-- **The best cutoff rule:** with `n ≥ 2` suitors in sequence, passing over the first
+/-- BRIDGE (Lindley 1961 [verify]), given the NAMED PREMISE that `P` is the success probability
+of the cutoff rule. **The best cutoff rule:** with `n ≥ 2` suitors in sequence, passing over the first
 `mstar n` and then taking the first who beats them all succeeds at least as often as any other
 cutoff `m ≤ n - 1` (`Anthro.Mating.Secretary.mstar_isMax`). -/
 theorem the_best_cutoff_rule {n : ℕ} (hn : 2 ≤ n) {m : ℕ} (hm : m ≤ n - 1) :

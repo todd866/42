@@ -9,7 +9,7 @@ import Anthro.Power.ReverseDominance
 /-!
 # *Julius Caesar*: the Conspiracy as a Minimal Winning Coalition
 
-**CONJECTURE (`juliusCaesarConjecture`):** Reading the conspiracy of Acts I–III as the
+**THESIS (`juliusCaesarConjecture`, tagged `ClaimStatus.conjecture`):** the reading below is a thesis; each cited theorem is PROVED or BRIDGE only in the model it states, as labelled. Reading the conspiracy of Acts I–III as the
 reverse-dominance coalition of `Anthro.Power.ReverseDominance`: a would-be dominant (Caesar,
 who *"doth bestride the narrow world / Like a Colossus"*) is checked only if enough of his
 peers join a coalition whose summed strength exceeds his. The players are persons: Cassius,
@@ -18,18 +18,22 @@ Brutus, Casca, Cinna and the rest, not "the Senate".
 ## What the formal model proves
 
 1. **Every member of a minimal coalition is pivotal (`cassius_needs_brutus`).** A coalition
-   of exactly `kmin` members wins and loses if any one member leaves. Cassius cannot move
-   without Brutus, which is why he forges letters to recruit him; *"Et tu, Brute?"* names the
-   member whose defection decided the outcome.
+   of exactly `kmin` members wins and loses if any one member leaves (PROVED, cf.
+   `kmin_pivotal`). Reading this as Cassius needing Brutus (THESIS) is why *"Et tu, Brute?"*
+   can name the member whose defection decided the outcome.
 2. **A stable conspiracy is no larger than it must be (`stable_conspiracy_is_minimal`).**
    Any stable winning coalition has exactly `kmin` members: a member who is not pivotal would
-   do better to stay out. Brutus's refusal to recruit Cicero fits this.
+   do better to stay out (PROVED, cf. `stable_winning_eq_kmin`). Brutus's refusal to recruit
+   Cicero fits this (THESIS).
 3. **Doing nothing is also stable (`doing_nothing_is_also_stable`).** When at least two
    members are needed, the empty coalition is an equilibrium of the participation game: no one
-   starts alone. Cassius's recruiting in Act I is the work of moving from one equilibrium to
-   the other.
+   starts alone (PROVED, cf. `empty_coalition_stable`; `two_equilibria` states that both a
+   minimal winning coalition and the empty coalition are stable). That Cassius's recruiting,
+   including the forged letters, moves the senators from one equilibrium to the other is THESIS:
+   no theorem here has recruitment or letters in it.
 4. **When a conspiracy can exist (`conspiracy_exists_iff`).** A stable winning coalition exists
-   iff `kmin ≤ n` and the cost of joining is at most the loss from being dominated.
+   iff `kmin ≤ n` and the cost of joining is at most the loss from being dominated (PROVED,
+   cf. `stable_winning_iff`).
 
 ## Where the formal reading stops
 

@@ -11,7 +11,7 @@ import Anthro.Honour.Compensation
 /-!
 # Homer, *Odyssey*: Xenia and the Suitors' Missing Continuation Stake
 
-**CONJECTURE (`odysseyConjecture`):** Reading *xenia*, the host–guest code, as a repeated
+**THESIS (`odysseyConjecture`, tagged `ClaimStatus.conjecture`):** the reading below is a thesis; each cited theorem is PROVED or BRIDGE only in the model it states, as labelled. Reading *xenia*, the host–guest code, as a repeated
 exchange kept honest by the prospect of future dealings, and the suitors in Ithaca as guests
 who break it because they believe the host will never return (*"Ye dogs, ye said in your
 hearts that I should never more come home"*, Book XXII). The repeated exchange is the
@@ -29,15 +29,17 @@ as the weight they put on a future in which Odysseus is home to settle accounts.
 3. **The same guests keep the code when they expect him home (`expected_return_sustains_code`).**
    At `δ ≥ (T - R)/(T - P)` grim trigger is subgame perfect. Telemachus's line in Book I, that
    the suitors would pray for swifter feet if they saw him return, says the same thing.
-4. **Raising the stake restores the code (`code_threshold_monotone`).** Any weight on the
-   future above one that sustains the code also sustains it.
+4. **Raising the weight on the future preserves the code (`code_threshold_monotone`).** PROVED:
+   any weight on the future above one that sustains the code also sustains it.
 5. **A guest with no stake in the host's good opinion takes the most (`stakeless_guest_takes_the_most`).**
    In the host-meal model of `Anthro.Honour.HostMeal`, a guest who gains nothing from being
    thought considerate (`V = 0`) does best by ordering the most the table offers, whatever
    threshold the host uses.
-6. **Twenty oxen cannot settle it (`twenty_oxen_do_not_settle`).** In `Anthro.Honour.Compensation`,
-   a payment settles a killing only if it is at least what retaliation is worth to the victim's
-   side; an offer below that value is refused in equilibrium.
+6. **A payment below the value of retaliation never settles
+   (`payment_below_retaliation_value_never_settles`).** PROVED (cf. `settles_iff`, in
+   `Anthro.Honour.Compensation`): a payment settles a killing only if it is at least what
+   retaliation is worth to the victim's side. That Eurymachus's offer of twenty oxen is below
+   that value is a NAMED PREMISE (the poem gives no value for it).
 
 ## Where the formal reading stops
 
@@ -84,8 +86,8 @@ theorem expected_return_sustains_code {δ T R P S : ℝ} (hδ0 : 0 ≤ δ) (hδ1
     IsSPE T R P S δ grim grim :=
   (grim_isSPE_iff hδ0 hδ1 hSP hPR hRT).mpr hhigh
 
-/-- **Raising the stake never breaks the code:** if the code holds at `δ` it holds at every
-`δ' ∈ [δ, 1)`. -/
+/-- PROVED. **Raising the weight on the future never breaks the code:** if the code holds at `δ`
+it holds at every `δ' ∈ [δ, 1)`. -/
 theorem code_threshold_monotone {δ δ' T R P S : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
     (hδδ' : δ ≤ δ') (hδ'1 : δ' < 1) (hSP : S < P) (hPR : P < R) (hRT : R < T)
     (h : IsSPE T R P S δ grim grim) : IsSPE T R P S δ' grim grim := by
@@ -112,10 +114,10 @@ theorem stakeless_guest_takes_the_most {vE X xbar x : ℝ} (hE : 0 ≤ vE) (hx :
   simp only [ite_self, add_zero]
   exact mul_le_mul_of_nonneg_left hx hE
 
-/-- **Twenty oxen do not settle it:** a payment `t` below the value `R` of retaliation to the
-victim's side is never a settlement, whatever the feud would cost the offender's side
-(`Anthro.Honour.Compensation.settles_iff`). -/
-theorem twenty_oxen_do_not_settle {R F t : ℝ} (ht : t < R) :
+/-- PROVED (cf. `Anthro.Honour.Compensation.settles_iff`). A payment `t` below the value `R` of
+retaliation to the victim's side is never a settlement, whatever the feud would cost the
+offender's side. No oxen appear in the statement; the offer's size is a NAMED PREMISE. -/
+theorem payment_below_retaliation_value_never_settles {R F t : ℝ} (ht : t < R) :
     ¬ Unification.Anthro.Honour.Compensation.Settles R F t := by
   rw [Unification.Anthro.Honour.Compensation.settles_iff]
   exact fun h => absurd h.1 (not_le.2 ht)
