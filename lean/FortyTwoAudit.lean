@@ -79,6 +79,7 @@ run_cmd do
     `FortyTwo.GraeberWengrow.WengrowMonsters,
     `FortyTwo.Guardrails,
     `FortyTwo.Law.Enforcement.Becker,
+    `FortyTwo.Law.Enforcement.Community,
     `FortyTwo.Law.Enforcement.Dixit,
     `FortyTwo.Law.Enforcement.Reputation,
     `FortyTwo.Law.GuardrailBridge,

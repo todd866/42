@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import FortyTwo.Law.Enforcement.Reputation
 import FortyTwo.Law.Enforcement.Becker
+import FortyTwo.Law.Enforcement.Community
 import FortyTwo.Law.Enforcement.Dixit
 
 /-!
