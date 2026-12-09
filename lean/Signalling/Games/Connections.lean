@@ -16,6 +16,51 @@ import Mathlib.Tactic.Ring
 
 set_option linter.unusedSectionVars false
 
+/-!
+# The connections model: efficient and pairwise stable networks
+
+Jackson and Wolinsky's connections model. `n` individuals (a finite type `V`) form links. A link
+costs each of its two ends `c`; an individual gets `δ^d` from every individual at distance `d`
+(`0` if unreachable), with `0 < δ < 1`. So `i`'s payoff is `u G i = ∑ⱼ (b G i j - c [ij ∈ G])`
+(`b`, `t`, `u`), and the value of a network is the sum of the payoffs (`value`).
+
+Efficiency (`Efficient`: no network has a larger value), for `n ≥ 3`:
+
+* `efficient_top_iff` (BRIDGE): the complete network is efficient iff `c ≤ δ - δ²`.
+* `efficient_star_iff` (BRIDGE): the star is efficient iff `δ - δ² ≤ c ≤ δ + (n - 2) δ² / 2`.
+* `efficient_bot_iff` (BRIDGE): the empty network is efficient iff `c ≥ δ + (n - 2) δ² / 2`.
+
+The key bound (`value_le_max`): when `c ≥ δ - δ²`, every network is worth at most the larger of
+`0` and the star's value. It rests on two facts: a linked pair is worth `2(δ - c)` and an
+unlinked connected pair at most `2δ²` (`t_le`); and a network with `k` links has at most
+`k (k + 1)` connected ordered pairs (`R_le`, via the components and the bound
+`edges ≥ vertices - 1` for each connected component).
+
+Pairwise stability (`PairwiseStable`: no individual gains by cutting a link, and no two
+unlinked individuals both gain, one strictly, by linking):
+
+* `pairwiseStable_iff_top` (BRIDGE): if `c < δ - δ²`, the complete network is the only pairwise
+  stable network.
+* `star_pairwiseStable_iff` (BRIDGE): for `n ≥ 3`, the star is pairwise stable iff
+  `δ - δ² ≤ c ≤ δ`. Above `δ` the centre gains `c - δ` by cutting a leaf
+  (`u_star_center_cut`).
+* `star_efficient_not_stable_iff` (PROVED-WEAKER, for the star): the star is efficient but not
+  pairwise stable exactly when `δ < c ≤ δ + (n - 2) δ² / 2`. In that band a network that
+  maximises the total is one that its own centre will not keep.
+* `top_unique_efficient` (BRIDGE): if `c < δ - δ²`, every other network is worth strictly less
+  than the complete network.
+
+Scope. Uniqueness of the efficient network is proved only in the low band
+(`top_unique_efficient`); that every efficient network in the middle band is a star, and that
+the empty network is the only efficient one in the high band, are not formalised. So "no
+efficient network is pairwise stable" on the middle band is proved for the star only. The full set of pairwise stable networks for `c > δ - δ²` is not
+characterised.
+
+## Reference
+* M. O. Jackson & A. Wolinsky, *A strategic model of social and economic networks*, Journal of
+  Economic Theory 71 (1996), 44–74. [verify: proposition numbers]
+-/
+
 namespace Unification.Signalling.GameTheory.Connections
 
 open Classical Finset SimpleGraph
@@ -398,7 +443,7 @@ theorem value_le_max (hδ : 0 < δ ∧ δ < 1) (hc : δ - δ ^ 2 ≤ c) (v₀ : 
 
 /-! ### Efficiency -/
 
-/-- BRIDGE (Jackson & Wolinsky 1996, Proposition 1(i)). With at least three individuals, the
+/-- BRIDGE (Jackson & Wolinsky 1996 [verify: Proposition 1]). With at least three individuals, the
 complete network is efficient iff `c ≤ δ - δ²`. -/
 theorem efficient_top_iff (hδ : 0 < δ ∧ δ < 1) (h3 : 3 ≤ Fintype.card V) :
     Efficient δ c (⊤ : SimpleGraph V) ↔ c ≤ δ - δ ^ 2 := by
@@ -436,7 +481,51 @@ theorem efficient_top_iff (hδ : 0 < δ ∧ δ < 1) (h3 : 3 ≤ Fintype.card V) 
           simp_rw [sum_ne_const, Finset.sum_const, card_univ, nsmul_eq_mul]
           ring
 
-/-- BRIDGE (Jackson & Wolinsky 1996, Proposition 1(ii)). With at least three individuals, the
+/-- PROVED. Auxiliary step: when `c ≤ δ - δ²`, each ordered pair contributes at most what it
+contributes in the complete network. -/
+theorem t_le_top (hδ : 0 < δ ∧ δ < 1) (hc : c ≤ δ - δ ^ 2) (G : SimpleGraph V) (i j : V) :
+    t δ c G i j ≤ if i ≠ j then δ - c else 0 := by
+  have hd : 0 < δ ^ 2 := pow_pos hδ.1 2
+  have := t_le hδ (c := c) G i j
+  by_cases ha : G.Adj i j
+  · have hij := G.ne_of_adj ha
+    rw [ite_eq_left ha, ite_eq_left ⟨hij, ha.reachable⟩] at this
+    rw [ite_eq_left hij]; linarith
+  · rw [ite_eq_right ha, zero_add] at this
+    by_cases hij : i ≠ j
+    · rw [ite_eq_left hij]
+      have : t δ c G i j ≤ δ ^ 2 := by
+        split_ifs at this <;> linarith
+      linarith
+    · rw [ite_eq_right hij]
+      rwa [ite_eq_right (fun h => hij h.1)] at this
+
+/-- BRIDGE (Jackson & Wolinsky 1996 [verify: Proposition 1]). If `c < δ - δ²`, the complete
+network is the unique efficient network: every other network is worth strictly less. -/
+theorem top_unique_efficient (hδ : 0 < δ ∧ δ < 1) (hc : c < δ - δ ^ 2) {G : SimpleGraph V}
+    (hG : G ≠ ⊤) : value δ c G < value δ c (⊤ : SimpleGraph V) := by
+  obtain ⟨i, j, hij, hna⟩ : ∃ i j, i ≠ j ∧ ¬ G.Adj i j := by
+    by_contra h
+    push Not at h
+    exact hG (SimpleGraph.ext (funext fun i => funext fun j =>
+      propext ⟨fun ha => G.ne_of_adj ha, fun hij => h i j hij⟩))
+  have hd : 0 < δ ^ 2 := pow_pos hδ.1 2
+  have key : value δ c G < ∑ a : V, ∑ b : V, (if a ≠ b then δ - c else 0) := by
+    apply Finset.sum_lt_sum
+    · intro a _; exact Finset.sum_le_sum fun b _ => t_le_top hδ hc.le G a b
+    · refine ⟨i, mem_univ _, Finset.sum_lt_sum (fun b _ => t_le_top hδ hc.le G i b) ⟨j, mem_univ _, ?_⟩⟩
+      rw [ite_eq_left hij]
+      unfold t
+      rw [ite_eq_right hna, sub_zero]
+      have := b_le_sq hδ hij hna
+      linarith
+  calc value δ c G < _ := key
+    _ = value δ c (⊤ : SimpleGraph V) := by
+        rw [value_top hδ]
+        simp_rw [sum_ne_const, Finset.sum_const, card_univ, nsmul_eq_mul]
+        ring
+
+/-- BRIDGE (Jackson & Wolinsky 1996 [verify: Proposition 1]). With at least three individuals, the
 star is efficient iff `δ - δ² ≤ c ≤ δ + (n - 2) δ² / 2`. -/
 theorem efficient_star_iff (hδ : 0 < δ ∧ δ < 1) (h3 : 3 ≤ Fintype.card V) (v₀ : V) :
     Efficient δ c (star v₀) ↔
@@ -468,7 +557,7 @@ theorem efficient_star_iff (hδ : 0 < δ ∧ δ < 1) (h3 : 3 ≤ Fintype.card V)
       nlinarith
     rwa [max_eq_right hS] at this
 
-/-- BRIDGE (Jackson & Wolinsky 1996, Proposition 1(iii)). With at least three individuals, the
+/-- BRIDGE (Jackson & Wolinsky 1996 [verify: Proposition 1]). With at least three individuals, the
 empty network is efficient iff `c ≥ δ + (n - 2) δ² / 2`. -/
 theorem efficient_bot_iff (hδ : 0 < δ ∧ δ < 1) (h3 : 3 ≤ Fintype.card V) :
     Efficient δ c (⊥ : SimpleGraph V) ↔ δ + (Fintype.card V - 2) * δ ^ 2 / 2 ≤ c := by
@@ -540,7 +629,7 @@ theorem u_addE_gt (hδ : 0 < δ ∧ δ < 1) (hc : c < δ - δ ^ 2) {G : SimpleGr
     have := b_le_sq hδ hij hna
     linarith
 
-/-- BRIDGE (Jackson & Wolinsky 1996, Proposition 2(i)). If `c < δ - δ²`, the complete network
+/-- BRIDGE (Jackson & Wolinsky 1996 [verify: Proposition 2]). If `c < δ - δ²`, the complete network
 is the unique pairwise stable network. -/
 theorem pairwiseStable_iff_top (hδ : 0 < δ ∧ δ < 1) (hc : c < δ - δ ^ 2) (G : SimpleGraph V) :
     PairwiseStable δ c G ↔ G = ⊤ := by
@@ -617,7 +706,7 @@ theorem u_star_center_cut (hδ : 0 < δ ∧ δ < 1) {v₀ ℓ : V} (hℓ : ℓ �
       ring
   · intro h; exact absurd (mem_univ ℓ) h
 
-/-- BRIDGE (Jackson & Wolinsky 1996, Proposition 2(ii)–(iii)). With at least three individuals,
+/-- BRIDGE (Jackson & Wolinsky 1996 [verify: Proposition 2]). With at least three individuals,
 the star is pairwise stable iff `δ - δ² ≤ c ≤ δ`. -/
 theorem star_pairwiseStable_iff (hδ : 0 < δ ∧ δ < 1) (h3 : 3 ≤ Fintype.card V) (v₀ : V) :
     PairwiseStable δ c (star v₀) ↔ δ - δ ^ 2 ≤ c ∧ c ≤ δ := by
@@ -701,8 +790,9 @@ theorem star_pairwiseStable_iff (hδ : 0 < δ ∧ δ < 1) (h3 : 3 ≤ Fintype.ca
             have := b_le_sq hδ hil hna'
             linarith
 
-/-- BRIDGE (Jackson & Wolinsky 1996). Efficiency and stability part exactly on
-`δ < c ≤ δ + (n - 2) δ² / 2`: there the star is efficient but not pairwise stable. -/
+/-- PROVED-WEAKER (Jackson & Wolinsky 1996, for the star only). The star is efficient but not
+pairwise stable exactly on `δ < c ≤ δ + (n - 2) δ² / 2`. The source's statement is about every
+efficient network; uniqueness of the efficient network is not formalised. -/
 theorem star_efficient_not_stable_iff (hδ : 0 < δ ∧ δ < 1) (h3 : 3 ≤ Fintype.card V) (v₀ : V) :
     (Efficient δ c (star v₀) ∧ ¬ PairwiseStable δ c (star v₀)) ↔
       δ < c ∧ c ≤ δ + (Fintype.card V - 2) * δ ^ 2 / 2 := by
@@ -724,6 +814,7 @@ end Unification.Signalling.GameTheory.Connections
 #print axioms Unification.Signalling.GameTheory.Connections.R_le
 #print axioms Unification.Signalling.GameTheory.Connections.value_le_max
 #print axioms Unification.Signalling.GameTheory.Connections.efficient_top_iff
+#print axioms Unification.Signalling.GameTheory.Connections.top_unique_efficient
 #print axioms Unification.Signalling.GameTheory.Connections.efficient_star_iff
 #print axioms Unification.Signalling.GameTheory.Connections.efficient_bot_iff
 #print axioms Unification.Signalling.GameTheory.Connections.pairwiseStable_iff_top

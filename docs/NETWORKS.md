@@ -27,15 +27,17 @@ network is the sum of the payoffs. Results are for every network on `n ≥ 3` in
 | `value_top`, `value_star`, `value_bot` | The complete network is worth `n(n-1)(δ-c)`, the star `2(n-1)(δ-c) + (n-1)(n-2)δ²`, the empty network `0`. | PROVED |
 | `value_le_max` | If `c ≥ δ - δ²`, every network is worth at most `max 0 (value of the star)`. | PROVED |
 | `efficient_top_iff` | The complete network is efficient iff `c ≤ δ - δ²`. | BRIDGE |
+| `top_unique_efficient` | If `c < δ - δ²`, every other network is worth strictly less than the complete one. | BRIDGE |
 | `efficient_star_iff` | The star is efficient iff `δ - δ² ≤ c ≤ δ + (n-2)δ²/2`. | BRIDGE |
 | `efficient_bot_iff` | The empty network is efficient iff `c ≥ δ + (n-2)δ²/2`. | BRIDGE |
 | `pairwiseStable_iff_top` | If `c < δ - δ²`, the complete network is the only pairwise stable network. | BRIDGE |
 | `u_star_center_cut` | Cutting a leaf changes the centre's payoff by exactly `c - δ`. | PROVED |
 | `star_pairwiseStable_iff` | The star is pairwise stable iff `δ - δ² ≤ c ≤ δ`. | BRIDGE |
-| `star_efficient_not_stable_iff` | The star is efficient and not pairwise stable iff `δ < c ≤ δ + (n-2)δ²/2`. | BRIDGE |
+| `star_efficient_not_stable_iff` | The star is efficient and not pairwise stable iff `δ < c ≤ δ + (n-2)δ²/2`. | PROVED-WEAKER (star only) |
 
-Scope: that every efficient network in the middle band is a star (uniqueness) is not
-formalised, so on `δ < c ≤ δ + (n-2)δ²/2` the divergence of efficiency and stability is proved
+Scope: uniqueness of the efficient network is proved only in the low band; that every
+efficient network in the middle band is a star, and that the empty network is the only
+efficient one in the high band, are not formalised, so on `δ < c ≤ δ + (n-2)δ²/2` the divergence of efficiency and stability is proved
 for the star, not for every efficient network. The complete list of pairwise stable networks
 for `c ≥ δ - δ²` is not formalised. At the band edges the efficient network is not unique (ties),
 which is why the bounds are non-strict.
@@ -46,7 +48,7 @@ Source: S. Morris, *Contagion*, Rev. Econ. Stud. 67 (2000), 57–78.
 
 Model: an individual adopts the new convention once at least a fraction `q` of its neighbours
 have (`q` is the basin size of the old convention; `q < 1/2` iff the new one is risk
-dominant). Adoption is cumulative (`lineStep`, `treeStep`), as in Morris's contagion operator.
+dominant). Adoption is cumulative (`lineStep`, `treeStep`), as in Morris's contagion operator [verify].
 A finite seed spreads if every individual eventually adopts.
 
 | Declaration | Statement | Label |
@@ -54,7 +56,7 @@ A finite seed spreads if every individual eventually adopts.
 | `lineStep`, `LineSpreads`, `treeStep`, `TreeSpreads`, `Valid`, `nbrs` | The line `ℤ`; the `k`-regular tree as reduced words over `k` letters. | DEFINITION |
 | `nbrs_card` | Every vertex of the tree model has exactly `k` neighbours. | PROVED |
 | `line_contagion` | On the line some finite seed spreads iff `q ≤ 1/2`. | BRIDGE |
-| `tree_contagion` | On the `k`-regular tree (`k ≥ 2`) some finite seed spreads iff `q ≤ 1/k`. | BRIDGE |
+| `tree_contagion` | On the `k`-regular tree (`k ≥ 2`) some finite seed spreads iff `q ≤ 1/k` [verify: the source's value for the tree]. | BRIDGE |
 
 Both proofs turn on one fact: far enough from the seed, an individual has at most one neighbour
 nearer to it, so the seed can offer at most a fraction `1/degree`.
@@ -78,12 +80,12 @@ efforts unrestricted reals, any number of individuals.
 |---|---|---|
 | `deviation_gap` | The best reply `1 + φ(Gx)ᵢ` beats any other effort `y` by `(y - best)²/2`. | PROVED |
 | `isNash_iff` | `x` is a Nash equilibrium iff `(I - φG)x = 1`. | PROVED |
-| `nash_eq_bonacich` | If `1` is not an eigenvalue of `φG` (implied by `φ ρ(G) < 1`), the unique equilibrium is `(I - φG)⁻¹ 1`. | BRIDGE |
+| `nash_eq_bonacich` | If `1` is not an eigenvalue of `φG` (implied by `|φ| ρ(G) < 1`; the implication is not formalised), the unique equilibrium is `(I - φG)⁻¹ 1`. | BRIDGE |
 | `bonacich_series` | If `‖φG‖ < 1` in the max-row-sum norm, the equilibrium is `(∑ₖ (φG)ᵏ) 1`, the walk-count form. | PROVED-WEAKER |
 | `line3_effort` | On the line of three, efforts are `(1+φ)/(1-2φ²)`, `(1+2φ)/(1-2φ²)`, `(1+φ)/(1-2φ²)`. | ILLUSTRATION |
 
 `nash_eq_bonacich` uses a hypothesis weaker than the source's spectral-radius condition, so it
-covers the source's case. The series form uses the row-sum norm, which bounds the spectral
+covers the source's case (the implication from `|φ| ρ(G) < 1` is standard but not formalised). The series form uses the row-sum norm, which bounds the spectral
 radius but can exceed it; hence the weaker label there. The key-player result proper
 (intercentrality) is not formalised.
 

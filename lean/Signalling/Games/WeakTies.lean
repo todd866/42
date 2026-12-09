@@ -22,10 +22,6 @@ Strong triadic closure (`StrongTriadicClosure`): if `u` has strong ties to `v` a
   under strong triadic closure, if `u` has at least two strong ties, every local bridge at `u`
   is weak. `bridge_weak`: the same for bridges.
 
-Author's reading (THESIS, not proved here): the ties that join otherwise separate parts of a
-network carry the low-bandwidth record between them; the dense strong-tie clusters are where
-the high-dimensional exchange happens.
-
 ## References
 * M. S. Granovetter, *The strength of weak ties*, American Journal of Sociology 78 (1973),
   1360–1380.

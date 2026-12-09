@@ -26,7 +26,7 @@ threshold of a network is the largest `q` for which some finite set spreads.
 
 * `line_contagion` (BRIDGE, Morris 2000): on the line `ℤ` (two neighbours each), some finite set
   spreads iff `q ≤ 1/2`. The threshold is `1/2`.
-* `tree_contagion` (BRIDGE, Morris 2000): on the infinite `k`-regular tree (`k ≥ 2`), some
+* `tree_contagion` (BRIDGE, Morris 2000 [verify: the `1/k` value for the regular tree]): on the infinite `k`-regular tree (`k ≥ 2`), some
   finite set spreads iff `q ≤ 1/k`. The threshold is `1/k`. The tree is modelled as reduced
   words over `k` letters (`Valid`); `nbrs_card` checks every individual has `k` neighbours.
 
@@ -38,7 +38,7 @@ Relation to `LocalConventions`: on a cycle with simultaneous revision, the risk-
 convention (`q < 1/2`) spreads from two neighbours; `line_contagion` gives the exact threshold
 for the line, with ties (`q = 1/2`) resolved towards `A`.
 
-Scope. `step` is Morris's cumulative best-reply operator: an individual who has adopted `A`
+Scope. `step` is Morris's cumulative best-reply operator [verify]: an individual who has adopted `A`
 keeps it. Morris shows the threshold is the same for the best-reply dynamics in which
 individuals may switch back [verify: his Lemma on the equivalence]; that equivalence is not
 formalised here.
