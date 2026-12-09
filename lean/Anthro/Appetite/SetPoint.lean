@@ -13,8 +13,8 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 
 Speakman et al. (2011, *Set points, settling points and some alternative models:
 theoretical options to understand how genes and environments combine to regulate body
-adiposity*, Disease Models & Mechanisms 4, 733–745 [verify]); Kennedy (1953, *The role of fat
-depot in the hypothalamic control of food intake in the …* [title abridged], Proceedings of
+adiposity*, Disease Models & Mechanisms 4, 733–745 [verify]); Kennedy (1953, *The role of depot
+fat in the hypothalamic control of food intake in the …* [title abridged], Proceedings of
 the Royal Society B 140, 578–592 [verify]).
 
 ## Model (DEFINITION)
@@ -32,12 +32,14 @@ the store on intake (`s = 0`). The *loop gain* is `G = s / k`.
 
 * `exists_unique_eq` (PROVED): under the general form there is exactly one equilibrium in
   `[a, b]`; `stable_sign` (PROVED): below it the store rises, above it the store falls.
-* `eq_strictAnti_gain` (PROVED): if raising `s` strictly lowers intake at every store, the
-  equilibrium falls strictly.
+* `eq_strictAnti_gain` (PROVED): if raising `s` strictly lowers intake at every store in
+  `[a, b]`, the equilibrium falls strictly. The exact derivative below is for the linear
+  form only.
 * `Estar` (DEFINITION) `= (α + e − c)/(s + k)`, with `Estar_eq` (PROVED) and
   `hasDerivAt_Estar_gain` (PROVED): `dE*/ds = −E*/(s + k)`.
-* `settling_shift` (PROVED): with `s = 0` the equilibrium moves by exactly `Δ = (e₂ − e₁)/k`,
-  one-for-one with the environment measured in store units.
+* `settling_shift` (PROVED): with `s = 0` the equilibrium moves by exactly `Δ = (e₂ − e₁)/k`.
+  Measuring the environmental change in store units (`Δ`), as a convention, this is
+  one-for-one.
 * `feedback_attenuation` (PROVED): with feedback it moves by exactly `Δ / (1 + G)`.
 * `trajectory_solves`, `trajectory_tendsto` (PROVED): the store approaches `E*` as
   `E* + (E₀ − E*) e^{−(s+k)t}`.
@@ -68,15 +70,16 @@ theorem stable_sign {g : ℝ → ℝ} {a b E E' : ℝ} (hd : StrictAntiOn g (Icc
   · intro h; have := hd hE' hE h; linarith
   · intro h; have := hd hE hE' h; linarith
 
-/-- PROVED. If raising the gain from `s₁` to `s₂` strictly lowers intake at every store,
+/-- PROVED. If raising the gain from `s₁` to `s₂` strictly lowers intake at every store in
+`[a, b]`,
 the equilibrium falls strictly (both equilibria in `[a, b]`, `g₂` strictly decreasing). -/
 theorem eq_strictAnti_gain {I : ℝ → ℝ → ℝ} {X : ℝ → ℝ} {s₁ s₂ a b E₁ E₂ : ℝ}
-    (hI : ∀ E, I E s₂ < I E s₁) (hd : StrictAntiOn (fun E => I E s₂ - X E) (Icc a b))
+    (hI : ∀ E ∈ Icc a b, I E s₂ < I E s₁) (hd : StrictAntiOn (fun E => I E s₂ - X E) (Icc a b))
     (hE₁ : E₁ ∈ Icc a b) (hE₂ : E₂ ∈ Icc a b) (h₁ : I E₁ s₁ - X E₁ = 0)
     (h₂ : I E₂ s₂ - X E₂ = 0) : E₂ < E₁ := by
   by_contra hc
   push Not at hc
-  have hlt : I E₁ s₂ - X E₁ < 0 := by linarith [hI E₁]
+  have hlt : I E₁ s₂ - X E₁ < 0 := by linarith [hI E₁ hE₁]
   rcases hc.lt_or_eq with h | h
   · have := hd hE₁ hE₂ h; simp only at this; linarith
   · rw [h] at hlt; linarith

@@ -19,7 +19,8 @@ disorders: a "transdiagnostic" theory and treatment*, Behaviour Research and The
 During restriction a hunger drive `h` builds at rate `r > 0` (stricter restriction, larger
 `r`) and relaxes at rate `κ > 0`: `dh/dt = r − κ h`, starting from `h₀` after the last
 binge. A binge starts when `h` reaches the threshold `θ > h₀`, lasts a fixed time `τ`, and
-resets hunger to `h₀`. The cycle period is the time to threshold plus `τ`.
+resets hunger to `h₀`. The binge duration and the reset are assumed, not derived, so the
+cycle period is the time to threshold plus `τ` by construction.
 
 ## Main results
 
@@ -28,7 +29,8 @@ resets hunger to `h₀`. The cycle period is the time to threshold plus `τ`.
 * `hunger_lt_iff`, `hunger_at_T` (PROVED): if `r > κθ`, hunger is below threshold exactly
   before `T(r) = (log(r − κh₀) − log(r − κθ))/κ` and reaches it at `T(r)`.
 * `T_strictAnti`, `hasDerivAt_T` (PROVED): `T` falls strictly as restriction tightens, with
-  `dT/dr = (1/(r − κh₀) − 1/(r − κθ))/κ < 0`; so does the period `T(r) + τ`.
+  `dT/dr = (1/(r − κh₀) − 1/(r − κθ))/κ < 0`; hence so does the period `T(r) + τ`
+  (`period_strictAnti`, ILLUSTRATION).
 -/
 
 namespace Anthro.Appetite.BingeCycle
@@ -136,7 +138,8 @@ theorem hasDerivAt_T {r κ h₀ θ : ℝ} (hκ : 0 < κ) (hh : h₀ < θ) (hr : 
     rw [sub_neg]
     exact one_div_lt_one_div_of_lt hb (by nlinarith)
 
-/-- PROVED. The cycle period falls strictly as restriction tightens. -/
+/-- ILLUSTRATION (adds the constant `τ` to `T_strictAnti`). The cycle period falls strictly
+as restriction tightens. -/
 theorem period_strictAnti {r₁ r₂ κ h₀ θ τ : ℝ} (hκ : 0 < κ) (hh : h₀ < θ) (hr : κ * θ < r₁)
     (h12 : r₁ < r₂) : period r₂ κ h₀ θ τ < period r₁ κ h₀ θ τ := by
   unfold period

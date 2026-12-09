@@ -36,6 +36,11 @@ With `c = s − λ` and `Φ_c(t) = (e^{ct} − 1)/c` (`= t` when `c = 0`), the s
   `t* = log(1 + c D / A) / c` (`= D / A` when `λ = s`), is below `E*` before `t*` and above
   after it. So every return overshoots.
 * `no_return` (PROVED): otherwise the store stays below `E*` for ever.
+* `overshoot_every_deficit_iff` (PROVED): the rebound overshoots after every deficit `D > 0`
+  iff `λ ≤ s`. For a single deficit the exact condition is `overshoot_iff`, which also
+  allows `λ > s` with a large enough amplitude.
+
+Here `s` is the store's whole relaxation rate; in `Anthro.Appetite.SetPoint` it is `s + k`.
 -/
 
 namespace Anthro.Appetite.Rebound
@@ -191,5 +196,18 @@ theorem overshoot_iff {s l D A : ℝ} (hA : 0 < A) (hD : 0 < D) :
   · intro hq
     obtain ⟨-, hpos, -, hafter⟩ := return_time hA hD hq
     exact ⟨tReturn (s - l) D A + 1, by linarith, hafter _ (by linarith)⟩
+
+/-- PROVED. The rebound overshoots after every deficit `D > 0` iff `λ ≤ s`. -/
+theorem overshoot_every_deficit_iff {s l A : ℝ} (hA : 0 < A) :
+    (∀ D, 0 < D → ∃ t, 0 ≤ t ∧ 0 < traj s l D A t) ↔ l ≤ s := by
+  constructor
+  · intro h
+    by_contra hc; push Not at hc
+    have hD : 0 < A / (l - s) := div_pos hA (by linarith)
+    rcases (overshoot_iff hA hD).mp (h _ hD) with h1 | h1
+    · linarith
+    · rw [div_mul_cancel₀ _ (by linarith)] at h1; linarith
+  · intro h D hD
+    exact (overshoot_iff hA hD).mpr (Or.inl h)
 
 end Anthro.Appetite.Rebound
