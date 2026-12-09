@@ -35,7 +35,7 @@ conditions.
 * `min_monitoring_iff`: with sanction `s > 0`, the rule is kept iff `μ ≥ ε + (G - h)/s`.
   `monitoring_saving` (ILLUSTRATION, algebra): internalisation lowers the monitoring needed by
   exactly `h/s`.
-* `window_iff`: for `0 < ε < μ`, the workable sanctions are exactly
+* `window_iff`: for `0 < ε < μ`, the workable sanctions are exactly those with `0 ≤ s` and
   `(G - h)/(μ - ε) ≤ s ≤ B/ε`; internalisation moves the lower end down by `h/(μ - ε)`.
 * `regime_exists_iff`: for `h ≤ G`, some workable sanction exists iff
   `ε (G - h) ≤ (μ - ε) B`. With `h = 0` this is the external-only condition `ε G ≤ (μ - ε) B`.
@@ -67,8 +67,8 @@ theorem monitoring_saving (G h ε s : ℝ) :
     (ε + (G - 0) / s) - (ε + (G - h) / s) = h / s := by
   ring
 
-/-- PROVED. For `0 < ε < μ`, the workable sanctions are exactly
-`(G - h)/(μ - ε) ≤ s ≤ B/ε` (and `s ≥ 0`). -/
+/-- PROVED. For `0 < ε < μ`, the workable sanctions are exactly those with `0 ≤ s` and
+`(G - h)/(μ - ε) ≤ s ≤ B/ε`. -/
 theorem window_iff {G h μ ε s B : ℝ} (hε : 0 < ε) (hεμ : ε < μ) :
     Workable G h μ ε s B ↔ 0 ≤ s ∧ (G - h) / (μ - ε) ≤ s ∧ s ≤ B / ε := by
   unfold Workable Comply

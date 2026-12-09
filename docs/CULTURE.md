@@ -36,16 +36,17 @@ of skill `z_h`. A learner's skill is `z_h − α + ε`, with `ε` Gumbel-distrib
 |---|---|---|---|
 | `gumbelCDF`, `deltaZ`, `nstar` | Gumbel distribution function; expected change in top skill; critical size `N* = exp(α/β − γ)` | DEFINITION | Henrich 2004 [verify] |
 | `gumbel_max_cdf` | For `β > 0` and `N ≥ 1`, the maximum of `N` independent `Gumbel(μ, β)` draws is `Gumbel(μ + β log N, β)`: `G_{μ,β}(x)^N = G_{μ+β log N, β}(x)` | BRIDGE | extreme-value theory (Gumbel 1958 [verify]) |
-| `gumbelMean` | The mean of `Gumbel(μ, β)` is `μ + βγ`, `γ` the Euler–Mascheroni constant (recorded as a definition; the integral is not proved here) | NAMED PREMISE | — |
-| `deltaZ_eq` | Given the premise, `Δz = −α + β(γ + log N)` | CONDITIONAL | Henrich 2004 [verify] |
-| `deltaZ_pos_iff` | For `β > 0`, `N ≥ 1`: skill rises iff `N > N*` | CONDITIONAL | Henrich 2004 [verify] |
-| `deltaZ_neg_iff` | For `β > 0`, `N ≥ 1`: skill declines iff `N < N*` | CONDITIONAL | Henrich 2004 [verify] |
-| `deltaZ_strictMono` | For `β > 0`: a larger population strictly raises `Δz` | CONDITIONAL | — |
+| `gumbelMean` | `μ + βγ`, `γ` the Euler–Mascheroni constant. That this is the mean of `Gumbel(μ, β)` is a standard fact not proved here; no proof uses it | DEFINITION | — |
+| `deltaZ_eq` | Unfolding the definition: `Δz = −α + β(γ + log N)` | DEFINITION | Henrich 2004 [verify] |
+| `deltaZ_pos_iff` | For `β > 0`, `N ≥ 1`: `Δz > 0` (skill rises) iff `N > N*` | PROVED | Henrich 2004 [verify] |
+| `deltaZ_neg_iff` | For `β > 0`, `N ≥ 1`: `Δz < 0` (skill declines) iff `N < N*` | PROVED | Henrich 2004 [verify] |
+| `deltaZ_strictMono` | For `β > 0`: a larger population strictly raises `Δz` | PROVED | — |
 | `nstar_strictMono` | `N*` rises strictly with the difficulty ratio `α/β` | PROVED | — |
 | `nstar_add` | For `β > 0`: raising `α/β` by `d` multiplies `N*` by `e^d` (harder skills need exponentially larger populations) | PROVED | — |
 
 The extreme-value step is proved in full: the maximum of the draws is again Gumbel, shifted by
-`β log N`. Only the value of the Gumbel mean is a premise.
+`β log N`. The theorems about `Δz` are proved about the defined quantity. Reading `Δz` as the
+expected change in top skill also needs the Gumbel mean `μ + βγ`, which is not proved here.
 
 THESIS (not proved): Henrich's reading that the loss of complex technologies in Tasmania after
 its separation from mainland Australia followed from the smaller connected population.
@@ -77,9 +78,10 @@ Model (DEFINITION): a code has `K` components, each held or lost independently. 
 | `threshold_n_iff` | For `0 < s < 1`, `λ > 0`: `λ < (1 − s)^n` iff `n < log λ / log(1 − s)` | PROVED | — |
 
 So the exact collapse threshold is `n* = log λ / log(1 − s)`: with fewer teachers per learner
-a cumulative code tends to `0`; with more it grows until some other limit binds. In Model A,
-with independent re-invention, the repertoire never collapses to `0` when `μ > 0`; it settles
-at `Kμ/(μ + (1 − s)^n)`.
+(`n < n*`) a cumulative code tends to `0`; at `n = n*` it stays at its start; with more
+(`n > n*`) a positive repertoire grows without bound in the model. In Model A, when `|ρ − μ| < 1`, the holding
+probability converges to `p*` and the expected repertoire to `Kμ/(μ + (1 − s)^n)`, which is
+positive when `K > 0` and `μ > 0`.
 
 ## 3. Ethnic markers as coordination codes — `Anthro.Culture.Markers`
 
@@ -128,7 +130,7 @@ commons branch's Ostrom model.
 | `internal_alone` | If `G ≤ h`, the rule is kept with no sanction, at any monitoring | PROVED | — |
 | `min_monitoring_iff` | With `s > 0`, the rule is kept iff `μ ≥ ε + (G − h)/s` | PROVED | — |
 | `monitoring_saving` | Internalisation lowers the monitoring threshold by exactly `h/s` | ILLUSTRATION | — |
-| `window_iff` | For `0 < ε < μ`, the workable sanctions are exactly `(G − h)/(μ − ε) ≤ s ≤ B/ε` | PROVED | — |
+| `window_iff` | For `0 < ε < μ`, the workable sanctions are exactly those with `0 ≤ s` and `(G − h)/(μ − ε) ≤ s ≤ B/ε` | PROVED | — |
 | `regime_exists_iff` | For `0 < ε < μ` and `h ≤ G`: a workable sanction exists iff `ε(G − h) ≤ (μ − ε)B` | PROVED | — |
 | `internalisation_rescues` | For `0 < ε < μ`, `0 ≤ G`: if `(μ − ε)B < εG` (external sanctions alone cannot work) and `G − (μ − ε)B/ε ≤ h ≤ G`, a workable regime exists with internalisation and none without it | PROVED | — |
 
@@ -151,5 +153,5 @@ sanctions alone because most members have internalised the relevant norms.
 | `Markers` | 5 | 3 |
 | `Internalisation` | 6 | 2 |
 
-Labels on the rows of this document: PROVED 19, CONDITIONAL 4, ILLUSTRATION 5, BRIDGE 1,
-NAMED PREMISE 1, DEFINITION 4, plus four THESIS paragraphs.
+Labels on the rows of this document: PROVED 22, ILLUSTRATION 5, BRIDGE 1, DEFINITION 6,
+plus four THESIS paragraphs.

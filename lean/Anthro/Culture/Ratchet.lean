@@ -37,10 +37,12 @@ limit on the repertoire.
 * `retention_strictMono`, `repertoire_strictMono`: retention and the stationary repertoire rise
   strictly with the number of teachers.
 * `no_invention_collapse`: in Model A without re-invention (`μ = 0`) and `ρ < 1`, the
-  repertoire tends to `0` for any number of teachers. Re-invention alone keeps Model A off 0.
+  repertoire tends to `0` for any number of teachers. With re-invention (`μ > 0`) and
+  `|ρ - μ| < 1`, Model A tends to `p* > 0` instead (`holding_tendsto`).
 * `cumulative_collapse_iff`: in Model B, a positive repertoire tends to `0` iff
   `ρ(n) + λ < 1`, iff `λ < (1 - s)^n` (`threshold_iff`, ILLUSTRATION), iff `n < log λ / log (1 - s)`
-  (`threshold_n_iff`). `cumulative_grows`: if `ρ(n) + λ > 1` it grows without bound.
+  (`threshold_n_iff`). `cumulative_grows`: if `ρ(n) + λ > 1` a positive repertoire grows without bound. At
+  `ρ(n) + λ = 1` it stays at its start.
 -/
 
 namespace Anthro.Culture.Ratchet
@@ -157,7 +159,7 @@ theorem cumulative_grows {a x₀ : ℝ} (ha : 1 < a) (hx : 0 < x₀) :
 theorem threshold_iff (s l : ℝ) (n : ℕ) : retention s n + l < 1 ↔ l < (1 - s) ^ n := by
   unfold retention; constructor <;> intro h <;> linarith
 
-/-- PROVED. For `0 < s < 1` and `0 < λ < 1`, collapse happens iff `n < log λ / log (1 - s)`. -/
+/-- PROVED. For `0 < s < 1` and `λ > 0`: `λ < (1 - s)^n` iff `n < log λ / log (1 - s)`. -/
 theorem threshold_n_iff {s l : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (hl0 : 0 < l) (n : ℕ) :
     l < (1 - s) ^ n ↔ (n : ℝ) < log l / log (1 - s) := by
   have h1 : 0 < 1 - s := by linarith
