@@ -19,10 +19,10 @@ the incumbent gets `pOut` if the entrant stays out, `pAcc` if it accommodates an
 fights, with `pFight < pAcc`; the entrant gets `0` out, `eAcc > 0` if accommodated, `eFight < 0` if
 fought. Each entrant cares only about its own round; the incumbent sums its stage payoffs.
 
-Strategies are functions of the whole history. A profile is subgame perfect (`IsSPE`) when, at
-every history before the last round, neither player gains by deviating once, against the
-profile's own continuation (the one-shot deviation principle, which characterises subgame
-perfection in finite games).
+Strategies are functions of the whole history. `IsSPE` here is the one-shot condition: at every
+history before the last round, neither player gains by deviating once, against the profile's own
+continuation. Its equivalence with the standard definition, and the result on the standard
+definition, are in `OneShotDeviation`.
 
 * `chain_store`: in every subgame-perfect profile, at every history, the entrant enters and the
   incumbent accommodates. Fighting to deter later entrants never pays, however many there are.
@@ -78,7 +78,10 @@ def U (σ : Profile) : ℕ → List Outcome → ℝ
   | 0, _ => 0
   | r + 1, h => incPay P (outcome σ h) + U σ r (h ++ [outcome σ h])
 
-/-- DEFINITION. Subgame perfection, by the one-shot deviation principle: at every history `h`
+/-- DEFINITION. The one-shot form of subgame perfection (the standard form, any number of
+deviations at every history, is `OneShotDeviation.IsSPE`; the two are equivalent by
+`OneShotDeviation.oneShot_iff`, and `OneShotDeviation.chain_store_spe` proves this module's
+conclusion on the standard definition). At every history `h`
 before the last round (`r = N − |h|` rounds remain), the incumbent's response after entry is
 at least as good as the other response, each followed by the profile; and the entrant enters
 only if that is at least as good as staying out, and stays out only if that is. -/

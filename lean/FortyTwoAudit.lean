@@ -55,6 +55,7 @@ run_cmd do
     `Signalling.Games.KrepsWilson,
     `Signalling.Games.FudenbergLevine,
     `Signalling.Games.ToughPartners,
+    `Signalling.Games.OneShot,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
