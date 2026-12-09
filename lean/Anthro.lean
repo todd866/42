@@ -9,6 +9,7 @@ import Anthro.Cities
 import Anthro.Commons
 import Anthro.Gifts
 import Anthro.Honour
+import Anthro.KinshipAlgebra
 import Anthro.Legibility
 import Anthro.PoliticalEconomy.AuthorityGradient
 import Anthro.PoliticalEconomy.ChannelSaturation

@@ -73,6 +73,7 @@ run_cmd do
     `Anthro.Assemblies.MedianVoter,
     `Anthro.Assemblies.Sortition,
     `Anthro.Assemblies.Insurance,
+    `Anthro.KinshipAlgebra.Weil,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
