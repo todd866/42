@@ -7,6 +7,7 @@ import Anthro.Badge
 import Anthro.Behaviour
 import Anthro.Codes
 import Anthro.Culture
+import Anthro.Epidemics
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Foraging
