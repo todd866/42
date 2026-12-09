@@ -52,7 +52,8 @@ everyone is infected (payoff `0` forever).
 
 * `contagion4_value`: that deviation is worth `(b + g)(3 + δ)/(3 - δ)`.
 * `contagion4_unprofitable_iff`: it does not pay iff `(b + g)(3 + δ)(1 - δ) ≤ b(3 - δ)`.
-* `contagion4_patient`: this holds whenever `δ ≥ 1 - b/(2(b + g))`.
+* `contagion4_patient`: this holds whenever `δ ≥ 1 - b/(2(b + g))` (a sufficient bound, not the
+  exact boundary).
 
 Missing for Kandori's theorem: other deviations by the first defector (for instance, cooperating
 with an uninfected partner to slow contagion) and the incentive of infected people to spread

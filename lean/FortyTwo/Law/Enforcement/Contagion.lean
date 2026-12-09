@@ -45,8 +45,10 @@ kernels `K t` satisfying these two conditions (`Kernel`).
   all, is worth no more than cooperating for ever (`b/(1 - δ)`) whenever
   `(b + g)(1 + δ(N - 1)(N - 2))(1 - δ) ≤ b`.
 * `contagion_nash_threshold`: in particular whenever `δ ≥ 1 - b/((b + g)(1 + (N - 1)(N - 2)))`.
-  For `N = 4` this is `1 - b/(7(b + g))`, weaker than the exact four-person threshold
-  `1 - b/(2(b + g))` (`Community.contagion4_patient`), as a uniform bound must be.
+  For `N = 4` this is `1 - b/(7(b + g))`, weaker than the sufficient four-person bound
+  `1 - b/(2(b + g))` proved in `Community.contagion4_patient`. Neither is exact: the four-person
+  boundary is the root of `(b + g)(3 + δ)(1 - δ) = b(3 - δ)`
+  (`Community.contagion4_unprofitable_iff`).
 
 The history before the first defection is all mutual cooperation, so the problem at the first
 defection is the same as at time `0`; the result therefore covers a first defection at any date.

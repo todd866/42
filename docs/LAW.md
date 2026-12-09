@@ -150,7 +150,7 @@ population for patient players. This section is a four-person witness; the gener
 | `contagion4_value` | That deviation is worth `(b+g)(3+δ)/(3-δ)` | PROVED |
 | `coop_value` | Cooperation forever is worth `b/(1-δ)` | PROVED |
 | `contagion4_unprofitable_iff` | The deviation does not pay iff `(b+g)(3+δ)(1-δ) ≤ b(3-δ)` | PROVED (one deviation, four people; the general case is §8) |
-| `contagion4_patient` | This holds for all `δ ≥ 1 - b/(2(b+g))` | PROVED |
+| `contagion4_patient` | This holds for all `δ ∈ [1 - b/(2(b+g)), 1)` (`b > 0`, `g ≥ 0`): a sufficient bound, not the exact boundary (for `b = g = 1` the boundary is about `0.686`, the bound `0.75`) | PROVED |
 
 The four-person result checks the on-path calculation against one deviation only. The
 general-`N` treatment is in §8 (`Contagion`), which supersedes this witness for every deviation
@@ -280,7 +280,7 @@ incomplete.
 | `exposure_from_two`, `uniform_bound` | From at least two infected people the bound is `(N-2)/p = (N-1)(N-2)` | PROVED |
 | `exposure_value` | A stream with `-l ≤ x_t ≤ (b+g)P(k_t<N)` is worth at most `(b+g)(N-1)(N-2)` for every `δ < 1` | PROVED |
 | `contagion_nash` | A first defection followed by any behaviour is worth at most `b/(1-δ)` whenever `(b+g)(1+δ(N-1)(N-2))(1-δ) ≤ b` | PROVED |
-| `contagion_nash_threshold` | That holds for every `δ ≥ 1 - b/((b+g)(1+(N-1)(N-2)))` (sufficient; for `N = 4` it gives `1 - b/(7(b+g))` against the exact `1 - b/(2(b+g))` of §4) | PROVED |
+| `contagion_nash_threshold` | That holds for every `δ ≥ 1 - b/((b+g)(1+(N-1)(N-2)))` (sufficient; for `N = 4` it gives `1 - b/(7(b+g))` against the sufficient bound `1 - b/(2(b+g))` proved in `contagion4_patient`, §4) | PROVED |
 | `infected_defect` | An infected person who puts probability `π ≥ 1/(N-1)` on their partner being infected (NAMED PREMISE) does better defecting now and for ever than by any plan that cooperates now, whenever `l ≥ (b+g)(N-1)²(N-2)`, for every `δ < 1` | PROVED |
 | `contagion_sequential` | Both incentive constraints together, for `l ≥ (b+g)(N-1)²(N-2)` and `δ ≥ 1 - b/((b+g)(1+(N-1)(N-2)))` | CONDITIONAL |
 
