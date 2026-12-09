@@ -7,6 +7,7 @@ import Signalling.ByResolution
 import Signalling.Games
 import Signalling.PhysicsLinks.Honesty
 import Signalling.Resolution
+import Signalling.Games.Coordination.SaturationThreshold
 
 /-!
 # Signalling
