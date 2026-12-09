@@ -28,13 +28,12 @@ the path: show-off ⇒ believed `H`, ordinary ⇒ believed `L`.
 
 ## Main results
 
-* `separating_iff` (PROVED): the honest separating profile (high shows off, low does not) is an
-  equilibrium iff `C_H ≤ B ≤ C_L`.
-* `separating_iff_of_free` (PROVED): if showing off is free for a high-skill hunter
-  (`C_H = 0`), this is `C_L - C_H ≥ B`: the cost difference covers the benefit of being
-  believed.
-* `reverse_impossible` (PROVED): with `C_H < C_L`, the reversed profile (low shows off, high does
-  not) is never an equilibrium.
+* `separating_iff` (PROVED): the incentive inequalities for the honest separating profile
+  (high shows off, low does not) hold iff `C_H ≤ B ≤ C_L`.
+* `separating_iff_of_free` (PROVED): if `C_H = 0` and `0 ≤ B`, they hold iff
+  `B ≤ C_L - C_H`: the cost difference covers the benefit of being believed.
+* `reverse_impossible` (PROVED): with `C_H < C_L`, the incentive inequalities for the reversed
+  profile (low shows off, high does not) never hold.
 * `single_crossing_iff` (PROVED; the linear two-type incentive lemma): with `0 < B` and signal
   intensity `s ≥ 0` costing `c θ · s` (`0 < c_H`, `0 < c_L`), an intensity `s` separates iff
   `B / c_L ≤ s ≤ B / c_H`; some separating intensity exists iff `c_H ≤ c_L`, i.e. iff the
@@ -57,16 +56,16 @@ def IsReverseSeparating (B CH CL : ℝ) : Prop := 0 ≤ B - CL ∧ B - CH ≤ 0
 theorem separating_iff (B CH CL : ℝ) : IsSeparating B CH CL ↔ CH ≤ B ∧ B ≤ CL := by
   unfold IsSeparating; constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
 
-/-- PROVED. When showing off costs a high-skill hunter nothing, honest separation holds iff
-the cost difference `C_L - C_H` is at least the benefit `B` of being believed (`B ≥ 0`). -/
+/-- PROVED. If `C_H = 0` and `0 ≤ B`, the honest-separation inequalities hold iff the cost
+difference `C_L - C_H` is at least the benefit `B` of being believed. -/
 theorem separating_iff_of_free {B CH CL : ℝ} (hB : 0 ≤ B) (hCH : CH = 0) :
     IsSeparating B CH CL ↔ B ≤ CL - CH := by
   rw [separating_iff, hCH]; constructor
   · rintro ⟨-, h⟩; linarith
   · intro h; exact ⟨hB, by linarith⟩
 
-/-- PROVED. If showing off is cheaper for the skilled (`C_H < C_L`), the reversed profile is
-never an equilibrium. -/
+/-- PROVED. If showing off is cheaper for the skilled (`C_H < C_L`), the reversed profile
+never satisfies its incentive inequalities. -/
 theorem reverse_impossible {B CH CL : ℝ} (hc : CH < CL) : ¬ IsReverseSeparating B CH CL := by
   unfold IsReverseSeparating; rintro ⟨h1, h2⟩; linarith
 
