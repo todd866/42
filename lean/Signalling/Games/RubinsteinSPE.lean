@@ -47,7 +47,7 @@ player gains from any deviation at any number of its own nodes.
 ## References
 * A. Rubinstein, *Perfect equilibrium in a bargaining model*, Econometrica 50 (1982), 97–109.
 * A. Shaked & J. Sutton, *Involuntary unemployment as a perfect equilibrium in a bargaining
-  model*, Econometrica 52 (1984), 1351–1364.
+  model*, Econometrica 52 (1984), 1351–1364 [verify: the sup/inf argument].
 -/
 
 open Set Filter Topology
@@ -477,7 +477,8 @@ theorem upper {h : List ℝ} {p : Bool} (hp : prop h = p) :
     have e2 : δ (!p) * sInf (vals δ σ (!p)) ≤ sInf (vals δ σ (!p)) := by nlinarith
     linarith
 
-/-- BRIDGE (Rubinstein 1982; the argument of Shaked–Sutton 1984). In every subgame-perfect
+/-- BRIDGE (Rubinstein 1982; the argument of Shaked–Sutton 1984 [verify: the sup/inf
+argument]). In every subgame-perfect
 profile, at every history, the proposer's payoff is `xs p = (1 − δ_q)/(1 − δ_p δ_q)`. -/
 theorem spe_value {h : List ℝ} {p : Bool} (hp : prop h = p) : U δ σ p h = xs δ p := by
   have bounds : ∀ p : Bool,
@@ -698,8 +699,7 @@ omit hδ
 /-- DEFINITION. The first proposer's share as a function of the two discount factors. -/
 def x1 (d1 d2 : ℝ) : ℝ := (1 - d2) / (1 - d1 * d2)
 
-/-- PROVED. `x1` is the first proposer's equilibrium share: `xs δ false = x1 (δ false) (δ true)`,
-so by `spe_value` it is the first proposer's payoff in every subgame-perfect profile. -/
+/-- DEFINITION. `xs δ false = x1 (δ false) (δ true)` by definition. -/
 theorem xs_false_eq_x1 : xs δ false = x1 (δ false) (δ true) := rfl
 
 /-- BRIDGE (Rubinstein 1982). The first proposer's share rises with its own patience. -/

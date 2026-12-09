@@ -38,7 +38,7 @@ principle of `Signalling.Games.OneShot` covers finite horizons only, so it is no
 | `spe_unique` | The SPE is unique: `σ = stationary δ`. | BRIDGE |
 | `stationary_isSPE` | `stationary` is subgame perfect (existence). | BRIDGE |
 | `x1_strictMono_left`, `x1_strictAnti_right` | The first proposer's share rises with its own patience and falls with the other's. | BRIDGE |
-| `xs_false_eq_x1` | `x1 (δ false) (δ true)` is the first proposer's equilibrium share `xs δ false`. | PROVED |
+| `xs_false_eq_x1` | `xs δ false = x1 (δ false) (δ true)` by definition. | DEFINITION |
 | `x1_equal`, `x1_equal_tendsto` | With equal discounting the first proposer gets `1/(1 + δ)`, which tends to `1/2` as `δ → 1`. | BRIDGE |
 
 ## 2. The war of attrition (`Signalling.Games.WarOfAttrition`)
@@ -59,7 +59,7 @@ derivation from the opponent's distribution is not formalised.
 | `expected_payoff_zero` | So does every mixed strategy, the exponential included: the prize is fully dissipated. | BRIDGE |
 | `exp_mean` | The exponential persistence time has mean `V/c`. | PROVED |
 | `equalizer_unique` | [verify: attribution of this step] A continuous survival function with `G 0 = 1` against which all persistence times earn the same payoff is the exponential one. | BRIDGE |
-| `beats_pure_mutant` | Against every pure-time mutant `s`, the exponential strategy does strictly better than the mutant does against itself: `V(2e^{−cs/V} − 1) > V/2 − cs`. | PROVED-WEAKER |
+| `beats_pure_mutant` | Against every pure-time mutant `s ≥ 0`, the exponential strategy does strictly better than the mutant does against itself: `V(2e^{−cs/V} − 1) > V/2 − cs`. (The Lean inequality holds for every real `s`; only `s ≥ 0` is a persistence time.) | PROVED-WEAKER |
 
 Scope: the symmetric ESS claim is PROVED-WEAKER. Stability against mixed mutants and the
 exclusion of atoms in an equilibrium strategy are not formalised.
@@ -76,12 +76,12 @@ Source: V. P. Crawford & J. Sobel, *Strategic information transmission*, Econome
 (1982), 1431–1451.
 
 The module was already in place with the partition characterisation and the bound
-`maxIntervals b = ⌈−1/2 + ½√(1 + 2/b)⌉₊` (`partitionEq_exists_iff_le_max`, BRIDGE-grade but
-labelled PROVED there). This round adds:
+`maxIntervals b = ⌈−1/2 + ½√(1 + 2/b)⌉₊` (`partitionEq_exists_iff_le_max`, BRIDGE). This round
+adds:
 
 | Declaration | Statement | Label |
 |---|---|---|
-| `informative_iff` | A partition equilibrium with at least two intervals exists iff `b < 1/4`; for `b ≥ 1/4` only babbling remains. | BRIDGE |
+| `informative_iff` | A partition equilibrium with at least two intervals exists iff `b < 1/4`. (A one-interval equilibrium exists for every `b > 0` by `partitionEq_exists_iff` at `N = 1`; that `N = 0` is impossible is not stated.) | BRIDGE |
 | `two_le_maxIntervals_iff` | `maxIntervals b ≥ 2 ↔ b < 1/4`. | BRIDGE |
 
 Scope: partition equilibria only. That every equilibrium is partitional (Crawford and Sobel's

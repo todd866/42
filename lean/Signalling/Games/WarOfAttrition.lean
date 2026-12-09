@@ -165,9 +165,10 @@ theorem two_exp_neg_ge (u : ℝ) : 1 - u + log 2 ≤ 2 * exp (-u) := by
   rw [div_eq_mul_inv] at h
   linarith
 
-/-- PROVED-WEAKER (the Bishop & Cannings 1978 ESS condition [verify], against pure-time mutants only). Stability against pure-time mutants. A mutant that always persists exactly `s` (the inequality holds for every real `s`)
-earns `V/2 - c s` against itself (a tie splits the prize) and the exponential strategy earns
-`V G(s) - c ∫₀ˢ G` against it; the latter is strictly larger. -/
+/-- PROVED-WEAKER (the Bishop & Cannings 1978 ESS condition [verify], against pure-time mutants only). Stability against pure-time mutants. A mutant that always persists exactly `s` earns `V/2 - c s` against itself (a tie splits the prize) and the exponential strategy earns
+`V G(s) - c ∫₀ˢ G` against it; the latter is strictly larger. Only `s ≥ 0` is a persistence
+time; the inequality is stated, and holds, for every real `s`, and for `s < 0` it is algebra with
+no game reading. -/
 theorem beats_pure_mutant {V c : ℝ} (hV : 0 < V) (hc : 0 < c) (s : ℝ) :
     V / 2 - c * s < V * expG V c s - c * ∫ x in (0 : ℝ)..s, expG V c x := by
   rw [integral_expG hV hc]

@@ -35,7 +35,7 @@ uniquely minimises the receiver's loss integrated over the interval
   `1, …, maxIntervals b`, where `maxIntervals b = ⌈(√(1 + 2/b) - 1) / 2⌉₊`, the
   closed form `N(b) = ⌈-1/2 + (1/2)(1 + 2/b)^{1/2}⌉` of the source.
 * `informative_iff`, `two_le_maxIntervals_iff`: a partition equilibrium with two or more
-  intervals exists iff `b < 1/4`; for `b ≥ 1/4` only babbling remains.
+  intervals exists iff `b < 1/4`.
 
 Scope. The theorem quantifies over partition profiles. Crawford and Sobel also prove
 that every equilibrium of the game is partitional (their Theorem 1 [verify]); that step is not
@@ -275,7 +275,8 @@ theorem feasible_iff_lt_root {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N) :
 /-- DEFINITION. The Crawford–Sobel bound `N(b) = ⌈-1/2 + (1/2)√(1 + 2/b)⌉`. -/
 def maxIntervals (b : ℝ) : ℕ := ⌈(√(1 + 2 / b) - 1) / 2⌉₊
 
-/-- PROVED. For `b > 0`, a partition equilibrium with `N ≥ 1` intervals exists iff
+/-- BRIDGE (Crawford & Sobel 1982, uniform-quadratic case). For `b > 0`, a partition equilibrium
+with `N ≥ 1` intervals exists iff
 `N ≤ maxIntervals b`; and `maxIntervals b ≥ 1`. -/
 theorem partitionEq_exists_iff_le_max {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N) :
     (∃ a, IsPartitionEq b N a) ↔ N ≤ maxIntervals b := by
@@ -306,8 +307,7 @@ theorem maxIntervals_antitone {b b' : ℝ} (hb : 0 < b) (hbb' : b ≤ b') :
   nlinarith
 
 /-- BRIDGE (Crawford & Sobel 1982, uniform-quadratic case). Informative communication,
-a partition equilibrium with at least two intervals, exists iff `b < 1/4`. Equivalently, for
-`b ≥ 1/4` every partition equilibrium is babbling (one interval). -/
+a partition equilibrium with at least two intervals, exists iff `b < 1/4`. -/
 theorem informative_iff {b : ℝ} (hb : 0 < b) :
     (∃ N, 2 ≤ N ∧ ∃ a, IsPartitionEq b N a) ↔ b < 1 / 4 := by
   constructor
