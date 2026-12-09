@@ -142,20 +142,23 @@ for nursing time by assumption, and the length of childhood after weaning is not
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `R`, `wstar`, `Rstar` | The rate; `w* = √h·√(c − f) − f`; `1/(√h + √(c − f))²` | DEFINITION | — |
+| `R`, `wstar`, `Rstar` | The rate; the critical point `w* = √h·√(c − f) − f`; the upper bound `R* = 1/(√h + √(c − f))²` | DEFINITION | — |
 | `key` | `(w + f)(√h + √(c − f))² = (w + f + h)(w + c) − (w + f − √h·√(c − f))²` | PROVED (helper) | — |
 | `R_le` | For `0 ≤ f < c`, `h > 0`, `w ≥ 0`: `R(w) ≤ 1/(√h + √(c − f))²` | PROVED | — |
 | `R_lt` | Same conditions and `w ≠ w*`: strictly below | PROVED | — |
 | `R_wstar` | For `f < c`, `h > 0`: `R(w*)` equals the bound | PROVED | — |
 | `wstar_nonneg_iff` | For `0 ≤ f < c`, `h > 0`: `w* ≥ 0` iff `f² ≤ h (c − f)` (otherwise the optimum is a corner, not formalised) | PROVED | — |
-| `wstar_strictAnti` | For `f₁ < f₂`: `w*(f₂) < w*(f₁)`: the optimal weaning age falls as food sharing rises | PROVED | — |
-| `interval_strictAnti` | The optimal interbirth interval `w* + c` falls likewise | PROVED | — |
-| `Rstar_strictMono` | For `h > 0`, `f₁ < f₂ < c`: the best attainable rate rises with food sharing | PROVED | — |
+| `wstar_strictAnti` | For `f₁ < f₂`: `w*(f₂) < w*(f₁)`. A fact about the expression `w*`; it is the optimal weaning age only when `w* ≥ 0` | PROVED | — |
+| `interval_strictAnti` | `w* + c` falls likewise (the optimal interbirth interval only when `w* ≥ 0`) | PROVED | — |
+| `Rstar_strictMono` | For `h > 0`, `f₁ < f₂ < c`: the upper bound `R*` rises with food sharing; it is the maximum on `w ≥ 0` only when `w* ≥ 0` | PROVED | — |
+| `optimum_falls` | For `0 ≤ f₁ < f₂ < c`, `h > 0`, `f₂² ≤ h (c − f₂)`: both `w*` are feasible and maximise `R` on `w ≥ 0`; the optimal weaning age and interbirth interval are strictly lower at `f₂`, and the best attainable rate strictly higher | PROVED | — |
 
 THESIS (not proved): that food from others is how human mothers combine early weaning with a
 long childhood: children are weaned young because others feed them, and remain dependent
-long after weaning because that feeding continues. The model shows only the first half: more
-food from others lowers the optimal weaning age and the interbirth interval. Childhood length
+long after weaning because that feeding continues. The model shows only the first half, and only in the interior case
+(`f² ≤ h (c − f)`, `optimum_falls`): more food from others lowers the optimal weaning age and
+the interbirth interval. When food sharing is large enough that `w* < 0`, the optimum is to
+wean at once, and that corner is not formalised. Childhood length
 after weaning is not modelled.
 
 ---
@@ -167,9 +170,9 @@ after weaning is not modelled.
 | `SecretaryDerived` | 13 | 5 |
 | `Alloparenting` | 9 | 3 |
 | `Charnov` | 10 | 3 |
-| `Weaning` | 8 | 3 |
+| `Weaning` | 9 | 3 |
 
 Theorem counts include helper lemmas (`E_eq_biUnion`, `B_disjoint`, `mul_swap_swap` and
-`sum_fin_filter` are not tabled). Labels on the rows of this document: BRIDGE 2, PROVED 21,
+`sum_fin_filter` are not tabled). Labels on the rows of this document: BRIDGE 2, PROVED 22,
 PROVED (helper) 3, CONDITIONAL 1, ILLUSTRATION 5, NAMED PREMISE 1, DEFINITION 4, plus two
 THESIS paragraphs.

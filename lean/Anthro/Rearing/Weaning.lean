@@ -35,9 +35,14 @@ receives in addition to milk. The mother's rate of producing surviving children 
   is the unique optimum when it is feasible.
 * `wstar_nonneg_iff` (PROVED): `w* ≥ 0` iff `f² ≤ h (c − f)`; otherwise the optimum is a
   corner (wean at once) that is not formalised here.
-* `wstar_strictAnti` (PROVED): the optimal weaning age falls strictly as alloparental food
-  sharing `f` rises; so does the optimal interbirth interval `w* + c` (`interval_strictAnti`).
-* `Rstar_strictMono` (PROVED): the best attainable rate rises strictly with `f`.
+* `wstar_strictAnti` (PROVED): the critical point `w*` falls strictly as alloparental food
+  sharing `f` rises; so does `w* + c` (`interval_strictAnti`). These concern the expression
+  `w*`, which is the optimum only when `w* ≥ 0`.
+* `Rstar_strictMono` (PROVED): the upper bound `R*` rises strictly with `f`; it is the maximum
+  of `R` on `w ≥ 0` only when `w* ≥ 0`.
+* `optimum_falls` (PROVED): for `0 ≤ f₁ < f₂ < c`, `h > 0` and `f₂² ≤ h (c − f₂)`, both critical
+  points are feasible and are optima on `w ≥ 0`; the optimal weaning age and interbirth
+  interval fall strictly from `f₁` to `f₂`, and the best attainable rate rises strictly.
 -/
 
 namespace Anthro.Rearing.Weaning
@@ -47,10 +52,12 @@ open Real
 /-- DEFINITION. Rate of producing surviving children when weaning at `w`. -/
 noncomputable def R (c f h w : ℝ) : ℝ := (w + f) / (w + f + h) / (w + c)
 
-/-- DEFINITION. The optimal weaning age `w* = √h·√(c − f) − f`. -/
+/-- DEFINITION. The critical point `w* = √h·√(c − f) − f` (the optimal weaning age when
+`w* ≥ 0`). -/
 noncomputable def wstar (c f h : ℝ) : ℝ := √h * √(c - f) - f
 
-/-- DEFINITION. The best attainable rate `1/(√h + √(c − f))²`. -/
+/-- DEFINITION. The upper bound `1/(√h + √(c − f))²` on the rate (attained on `w ≥ 0` only
+when `w* ≥ 0`). -/
 noncomputable def Rstar (c f h : ℝ) : ℝ := 1 / (√h + √(c - f)) ^ 2
 
 /-- PROVED (helper). The key inequality in cross-multiplied form. -/
@@ -106,7 +113,8 @@ theorem wstar_nonneg_iff {c f h : ℝ} (hf : 0 ≤ f) (hfc : f < c) (hh : 0 < h)
   unfold wstar
   rw [← sqrt_mul hh.le, sub_nonneg, le_sqrt hf (by nlinarith)]
 
-/-- PROVED. The optimal weaning age falls strictly as alloparental food sharing rises. -/
+/-- PROVED. The critical point `w*` falls strictly as alloparental food sharing rises. For
+the feasible optimum see `optimum_falls`. -/
 theorem wstar_strictAnti {c h f₁ f₂ : ℝ} (h12 : f₁ < f₂) :
     wstar c f₂ h < wstar c f₁ h := by
   unfold wstar
@@ -114,12 +122,14 @@ theorem wstar_strictAnti {c h f₁ f₂ : ℝ} (h12 : f₁ < f₂) :
   have := mul_le_mul_of_nonneg_left this (sqrt_nonneg h)
   linarith
 
-/-- PROVED. The optimal interbirth interval `w* + c` falls strictly as food sharing rises. -/
+/-- PROVED. `w* + c` falls strictly as food sharing rises (it is the optimal interbirth
+interval only when `w* ≥ 0`; see `optimum_falls`). -/
 theorem interval_strictAnti {c h f₁ f₂ : ℝ} (h12 : f₁ < f₂) :
     wstar c f₂ h + c < wstar c f₁ h + c := by
   linarith [wstar_strictAnti (c := c) (h := h) h12]
 
-/-- PROVED. The best attainable rate rises strictly with food sharing. -/
+/-- PROVED. The upper bound `R*` rises strictly with food sharing. It is the best attainable
+rate on `w ≥ 0` only when `w* ≥ 0`; see `optimum_falls`. -/
 theorem Rstar_strictMono {c h f₁ f₂ : ℝ} (hh : 0 < h) (h12 : f₁ < f₂) (h2c : f₂ < c) :
     Rstar c f₁ h < Rstar c f₂ h := by
   unfold Rstar
@@ -128,5 +138,25 @@ theorem Rstar_strictMono {c h f₁ f₂ : ℝ} (hh : 0 < h) (h12 : f₁ < f₂) 
   have h0 : 0 ≤ √(c - f₂) := sqrt_nonneg _
   apply one_div_lt_one_div_of_lt (by positivity)
   apply pow_lt_pow_left₀ (by linarith) (by positivity) (by norm_num)
+
+/-- PROVED. If `0 ≤ f₁ < f₂ < c`, `h > 0` and `f₂² ≤ h (c − f₂)`, both critical points are
+feasible (`w* ≥ 0`) and are optima of `R` on `w ≥ 0`; the optimal weaning age and the optimal
+interbirth interval are strictly lower at `f₂`, and the best attainable rate strictly higher. -/
+theorem optimum_falls {c h f₁ f₂ : ℝ} (hf₁ : 0 ≤ f₁) (h12 : f₁ < f₂) (h2c : f₂ < c)
+    (hh : 0 < h) (hfeas : f₂ ^ 2 ≤ h * (c - f₂)) :
+    0 ≤ wstar c f₁ h ∧ 0 ≤ wstar c f₂ h ∧
+    (∀ w, 0 ≤ w → R c f₁ h w ≤ R c f₁ h (wstar c f₁ h)) ∧
+    (∀ w, 0 ≤ w → R c f₂ h w ≤ R c f₂ h (wstar c f₂ h)) ∧
+    wstar c f₂ h < wstar c f₁ h ∧
+    wstar c f₂ h + c < wstar c f₁ h + c ∧
+    R c f₁ h (wstar c f₁ h) < R c f₂ h (wstar c f₂ h) := by
+  have hf₂ : 0 ≤ f₂ := by linarith
+  have h1c : f₁ < c := by linarith
+  have hfeas₁ : f₁ ^ 2 ≤ h * (c - f₁) := by nlinarith
+  refine ⟨(wstar_nonneg_iff hf₁ h1c hh).mpr hfeas₁, (wstar_nonneg_iff hf₂ h2c hh).mpr hfeas,
+    fun w hw => ?_, fun w hw => ?_, wstar_strictAnti h12, interval_strictAnti h12, ?_⟩
+  · rw [R_wstar h1c hh]; exact R_le hf₁ h1c hh hw
+  · rw [R_wstar h2c hh]; exact R_le hf₂ h2c hh hw
+  · rw [R_wstar h1c hh, R_wstar h2c hh]; exact Rstar_strictMono hh h12 h2c
 
 end Anthro.Rearing.Weaning
