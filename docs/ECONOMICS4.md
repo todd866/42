@@ -36,21 +36,21 @@ belong to the owners and the managers they hire.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `sum_mul_choose` | `∑ k C(n,k) x^k y^(n-k) = n x (x+y)^(n-1)`. | PROVED (helper) | binomial identity |
+| `sum_mul_choose` | `∑_k k · C(n,k) x^k y^(n-k) = n x (x+y)^(n-1)`. | PROVED (helper) | binomial identity |
 | `postMean`, `expMean`, `threshold`, `repairTime`, `recordA`, `recordB` | Posterior mean; its expectation; the repair threshold; first period the expected mean exceeds `m`; prior after a record of length `L`. | DEFINITION | |
 | `expected_posterior_mean` | If reliability is now `θ'`, the expected posterior mean after `n` periods is exactly `(a + θ' n)/(a + b + n)`. | BRIDGE | binomial mean, standard (`postMean` is the Beta–Bernoulli posterior mean by definition) |
 | `repair_iff` | With prior mean at most `m < θ'`, the expected posterior mean exceeds `m` iff `n ≥ ⌊((a+b)m - a)/(θ'-m)⌋ + 1`. | PROVED-WEAKER (asked: expected time until the random posterior mean exceeds `m`; proved: first period the expected posterior mean does) | |
 | `repair_threshold_scales` | With prior mean `μ₀` and strength `s`, the threshold is `s (m - μ₀)/(θ' - m)`: proportional to prior strength. | PROVED | |
 | `threshold_record` | A record of `L` periods with success share `θb` adds `L (m - θb)/(θ' - m)` to the threshold. | PROVED (helper) | |
 | `repairTime_mono_record` | With `θb ≤ m < θ'`, the repair time is monotone in the length of the bad record. | PROVED | |
-| `repairTime_ge_record` | The repair time is at least `L (m - θb)/(θ' - m)`: linear in the record length. | PROVED | |
-| `premiumPV`, `premiumPV_eq` | Present value of `π` per period from `T` on; equals `δ^T π/(1-δ)`. | DEFINITION; PROVED (helper) | |
-| `pays_iff` | Investment `I` now, premium `π` from period `T`: pays iff `I < δ^T π/(1-δ)`. | BRIDGE | delayed perpetuity, standard |
-| `pays_iff_record` | The same with `T` the repair time after a bad record of length `L`. | PROVED | |
-| `managerPV`, `manager_pv` | Tenure-`H` manager's value `∑_{t=T}^{H-1} δ^t π`, equal to `π(δ^T - δ^H)/(1-δ)` if `T ≤ H`, else 0. | DEFINITION; PROVED | |
+| `repairTime_ge_record` | With prior mean at most `m` (`a₀ ≤ (a₀+b₀) m`) and `m < θ'`, the repair time after a record of length `L` is at least `L (m - θb)/(θ' - m)` (a lower bound only). | PROVED | |
+| `premiumPV`, `premiumPV_eq` | Present value of `π` per period from `T` on; for `0 ≤ δ < 1` it equals `δ^T π/(1-δ)`. | DEFINITION; PROVED (helper) | |
+| `pays_iff` | For `0 ≤ δ < 1`: investment `I` now, premium `π` from period `T`, pays iff `I < δ^T π/(1-δ)`. | BRIDGE | delayed perpetuity, standard |
+| `pays_iff_record` | For `0 ≤ δ < 1`: `pays_iff` at `T` = the repair time after a bad record of length `L`. | PROVED | |
+| `managerPV`, `manager_pv` | Tenure-`H` manager's value `∑_{t=T}^{H-1} δ^t π`; for `δ < 1`, equal to `π(δ^T - δ^H)/(1-δ)` if `T ≤ H`, else 0. | DEFINITION; PROVED | |
 | `manager_never_invests` | If `H ≤ T` the manager declines any investment with `I > 0`. | PROVED | |
-| `horizon_gap` | Owners' value minus the manager's is exactly `δ^{max T H} π/(1-δ)`. | PROVED | |
-| `underinvestment` | If `H ≤ T` and `0 < I < δ^T π/(1-δ)`, the owners gain but the manager declines. | PROVED | |
+| `horizon_gap` | For `0 ≤ δ < 1`: owners' value minus the manager's is exactly `δ^{max T H} π/(1-δ)`. | PROVED | |
+| `underinvestment` | For `0 ≤ δ < 1`: if `H ≤ T` and `0 < I < δ^T π/(1-δ)`, the owners gain but the manager declines. | PROVED | |
 | `rename_threshold` | A rename linked with weight `λ` (prior `Beta(λa, λb)`) scales the threshold by `λ`: effective strength `λ(a+b)`. | CONDITIONAL (on the NAMED PREMISE below) | |
 | `rename_full_link` | A fully linked rename leaves the posterior and the repair time unchanged. | ILLUSTRATION (immediate from `1 * a = a`) | |
 | `rename_mono` | After a bad record, the repair time is monotone in the link weight: a rename helps only as far as the link is broken. | CONDITIONAL (on the NAMED PREMISE below) | |
@@ -195,6 +195,31 @@ ratio of the thresholds and the steady states agree. The factor-`1/3` normalisat
 | NAMED PREMISE | 1 in the doc (the discounted-prior model of a partial rename link); `BestResponse` at undiscounted `u` remains a NAMED PREMISE |
 | THESIS | 1 in the doc (names as tradable reputation assets) |
 | DEFINITION | 37 |
+
+## Where this runs counter to the program's ontology
+
+The frameworks formalised here are the standard ones, and each makes simplifications that the
+program does not share. They are stated plainly so that a reader does not take the theorems as
+support for them.
+
+* **Characteristic functions and fixed utility sets.** Shapley, Bondareva–Shapley and Nash
+  bargaining summarise what persons can do together by one number per coalition, or by a fixed
+  feasible set. What a group can achieve depends on how its members interact, not only on who
+  is in it, and the feasible set changes as the persons bargain. What these frameworks get
+  right: given such a summary, the axioms pin down the division exactly, and the theorems say
+  which axioms carry the weight.
+* **Clocked rounds and random pairwise meetings.** Kiyotaki–Wright has traders meet one other
+  trader at a time, at random, in discrete periods, with fixed storage costs; Diamond–Dybvig
+  has two dates. Trade among people is structured by who knows and trusts whom, and runs
+  continuously. What these models get right: a medium of exchange and a self-fulfilling run
+  can each arise from individual best responses alone.
+* **A fixed reliability parameter.** The reputation model gives a product one reliability `θ`
+  and buyers a Beta belief over it, updated once per period. Reliability comes from the work
+  of many persons and changes with them; the variation in outcomes is part of the record
+  buyers read, not a draw around a fixed true value. What it gets right: a belief worth many
+  past outcomes moves slowly, and repair time scales with prior strength.
+
+None of these counter-points is formalised in this round.
 
 ## Not done
 

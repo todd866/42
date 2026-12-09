@@ -26,15 +26,16 @@ hire; "the seller" below is shorthand for them.
   exactly from period `repairTime = ⌊((a + b) m - a)/(θ' - m)⌋₊ + 1` on.
 * `repair_threshold_scales`: the threshold equals `(a + b)(m - μ₀)/(θ' - m)` for prior mean
   `μ₀`: proportional to prior strength.
-* `repairTime_mono_record`, `repairTime_ge_record`: after a bad record of `L` periods (expected
-  success share `θ_bad < m`), the repair time is monotone in `L` and at least
-  `L (m - θ_bad)/(θ' - m)`.
-* `pays_iff`: an investment costing `I` now, which yields a premium `π` in every period from `T`
-  on, has positive present value iff `I < δ^T π / (1 - δ)`; `pays_iff_record` combines this with
+* `repairTime_mono_record`: after a bad record of `L` periods with expected success share
+  `θ_bad ≤ m < θ'`, the repair time is monotone in `L`.
+* `repairTime_ge_record`: with prior mean at most `m < θ'`, the repair time after a record of
+  length `L` is at least `L (m - θ_bad)/(θ' - m)`.
+* `pays_iff`: for `0 ≤ δ < 1`, an investment costing `I` now, which yields a premium `π` in
+  every period from `T` on, has positive present value iff `I < δ^T π / (1 - δ)`; `pays_iff_record` combines this with
   the repair time.
 * `manager_pv`, `manager_never_invests`, `horizon_gap`: a manager whose tenure is `H` periods
   values the premium at `∑_{t=T}^{H-1} δ^t π`, zero when `H ≤ T`; the gap from the owners'
-  valuation is exactly `δ^{max T H} π / (1 - δ)`.
+  valuation is exactly `δ^{max T H} π / (1 - δ)` (for `0 ≤ δ < 1`; `manager_pv` needs `δ < 1`).
 * `rename_*`: with a rename that buyers link to the old record with weight `λ` (a discounted
   prior, `Beta(λ a, λ b)`), the repair time is that of prior strength `λ (a + b)`: unchanged
   at `λ = 1`, monotone in `λ`.
@@ -171,9 +172,9 @@ theorem repairTime_mono_record {a₀ b₀ θb θ' m : ℝ} (hθ : θb ≤ m) (hm
   have := div_le_div_of_nonneg_right this hd.le
   linarith
 
-/-- PROVED. After a record of `L` periods with success share `θb < m`, starting from a prior
-with mean at most `m`, the repair time is at least `L (m - θb)/(θ' - m)`: it grows linearly
-with the length of the bad record. -/
+/-- PROVED. After a record of `L` periods with success share `θb`, starting from a prior with
+mean at most `m` (`a₀ ≤ (a₀ + b₀) m`) and with `m < θ'`, the repair time is at least
+`L (m - θb)/(θ' - m)`. This is a lower bound only. -/
 theorem repairTime_ge_record {a₀ b₀ θb θ' m : ℝ} (hμ : a₀ ≤ (a₀ + b₀) * m) (hm : m < θ')
     (L : ℕ) :
     (L : ℝ) * (m - θb) / (θ' - m) ≤ repairTime (recordA a₀ θb L) (recordB b₀ θb L) θ' m := by
@@ -208,8 +209,7 @@ theorem pays_iff {δ π I : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) (T : ℕ) :
 
 /-- PROVED. Combined with the repair time: after a bad record of length `L`, investing (which
 raises reliability to `θ'` and earns `π` once the expected reputation exceeds `m`) pays iff
-`I < δ^{repairTime L} π / (1 - δ)`, where `repairTime L` is increasing in `L` and at least
-`L (m - θb)/(θ' - m)`. -/
+`I < δ^{repairTime L} π / (1 - δ)`. This is `pays_iff` at `T = repairTime L`. -/
 theorem pays_iff_record {δ π I a₀ b₀ θb θ' m : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) (L : ℕ) :
     0 < premiumPV δ π (repairTime (recordA a₀ θb L) (recordB b₀ θb L) θ' m) - I ↔
       I < δ ^ repairTime (recordA a₀ θb L) (recordB b₀ θb L) θ' m * π / (1 - δ) :=
