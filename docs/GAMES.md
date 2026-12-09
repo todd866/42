@@ -6,8 +6,7 @@ Lean library: `lean/Signalling/Games/`, aggregator `lean/Signalling/Games.lean`,
 `IsESS`, `ReplicatorTrajectory`, `ess_invasion_barrier`) and on
 `Unification.Signalling.SelfOpaque`.
 
-Classical results are BRIDGE results: they are stated faithfully and proved in Lean where the
-label says PROVED. The author's reading (high-dimensional individuals who see only
+Classical results that are re-proved here are labelled BRIDGE. The author's reading (high-dimensional individuals who see only
 low-dimensional records of each other) is attached only where a theorem carries it; elsewhere it
 is labelled THESIS.
 
@@ -18,6 +17,12 @@ classical published result, re-proved here and stated faithfully; source in the 
 Every module ends in `#print axioms` lines for its main declarations; each of those depends only
 on `propext`, `Classical.choice` and `Quot.sound`. The aggregator and its seven modules
 (eight entries) are registered in the per-module audit list of `lean/FortyTwoAudit.lean`.
+Labels: BRIDGE (a classical result, stated faithfully and re-proved in Lean in the model
+stated) / PROVED (a new statement; the Lean statement is the claim) / PROVED-WEAKER (what is missing is stated) /
+CONDITIONAL (premises listed) / DEFINITION / ILLUSTRATION / NAMED PREMISE / THESIS.
+
+Every module ends in `#print axioms` lines for its main declarations; each of those depends only
+on `propext`, `Classical.choice` and `Quot.sound`. Every module is listed in `exportedModules` in `lean/FortyTwoAudit.lean`.
 
 ## 1. Evolutionary stability (`Signalling.Games.ESS`)
 
@@ -36,6 +41,7 @@ proposition number].
 | `isUninvadable_isSymmetricNash` | Every uninvadable strategy is a symmetric Nash equilibrium (derived from the barrier, not assumed). | BRIDGE |
 | `isESS_iff_isUninvadable` | The two-condition ESS and the population definition are equivalent. (The forward direction is upstream `ess_invasion_barrier`.) | BRIDGE |
 | `notESS_of_alternative_best_reply` | A symmetric Nash strategy is not an ESS if a distinct alternative best reply does at least as well against itself as the resident does against it. | BRIDGE |
+| `notESS_of_alternative_best_reply` | A symmetric Nash strategy is not an ESS if a distinct alternative best reply does at least as well against itself as the resident does against it. | PROVED |
 | `weakGame` | The symmetric game with payoffs `[[0,0],[0,1]]`. | DEFINITION |
 | `nash_not_ess` | The converse (Nash ⇒ ESS) fails: in `weakGame` the first pure strategy is a symmetric Nash equilibrium and not an ESS. (Upstream `cyclicRPS_divergent_not_isESS` with `cyclicRPS_center_isSymmetricNash` gives a second, interior example.) | PROVED |
 | `hawkDove V C` | Hawk–Dove: two individuals contest a resource of value `V`; two Hawks split it and risk injury cost `C`. Payoffs `(V-C)/2, V; 0, V/2`. | DEFINITION |
@@ -77,6 +83,7 @@ State `θ ~ U[0,1]`; receiver loss `(y-θ)²`; sender loss `(y-θ-b)²`, bias `b
 |---|---|---|
 | `mid`, `IsPartitionEq b N a` | Boundaries `0 = a₀ < … < a_N = 1`; receiver answers interval `i` with its midpoint; every type in interval `i` weakly prefers the action of `i` to that of every other interval. | DEFINITION |
 | `integral_sq_loss`, `receiver_midpoint_optimal` | On `[l, r]`, `∫(y-θ)² = ∫(m-θ)² + (r-l)(y-m)²`: the midpoint is the receiver's unique best reply. | PROVED |
+| `integral_sq_loss`, `receiver_midpoint_optimal` | On `[l, r]`, `∫(y-θ)² = ∫(m-θ)² + (r-l)(y-m)²`: the midpoint is the receiver's unique best reply. | BRIDGE |
 | `boundary_arbitrage` | At an interior boundary the boundary type is indifferent, which forces `a_{k+2} - a_{k+1} = a_{k+1} - a_k + 4b`. | BRIDGE |
 | `boundary_closed_form` | `a_k = k a₁ + 2k(k-1)b` for `k ≤ N`. | BRIDGE |
 | `partitionEq_condition` | A partition equilibrium with `N ≥ 1` intervals forces `2N(N-1)b < 1`. | BRIDGE |
@@ -106,7 +113,7 @@ one-shot deviation principle.
 | `disc_split`, `disc_mono`, `disc_const` | Discounted-sum algebra. | PROVED |
 | `first_defection_bound` | A path paying `R` before period `k`, `T` at `k` and at most `P` after is worth at most `R/(1-δ)` when `T - R ≤ δ(T - P)`. | PROVED |
 | `grim_value` | Grim against grim pays `R/(1-δ)` after a clean history and `P/(1-δ)` after a dirty one. | PROVED |
-| `no_profitable_deviation₀` | If `T - R ≤ δ(T - P)` and `S ≤ P`, no strategy of individual 0 beats grim trigger against grim trigger after any history. | PROVED |
+| `no_profitable_deviation₀` | If `T - R ≤ δ(T - P)` and `S ≤ P`, no strategy of individual 0 beats grim trigger against grim trigger after any history. | BRIDGE |
 | `alwaysDefect_value` | "Always defect" against grim from the empty history earns `T + δP/(1-δ)`. | PROVED |
 | `swapH`, `hist_swap`, `V₁_eq_V₀_swap` | Individual 1's deviation problem is individual 0's in the mirrored record. | PROVED |
 | `grim_isSPE_iff` | Grim trigger against grim trigger is a subgame-perfect equilibrium iff `(T - R)/(T - P) ≤ δ`. | BRIDGE |
@@ -188,3 +195,75 @@ it.
 | `cheap_signal_silent` | The same draw sent without pricing it in (`c = 0`) is independent of the action. | PROVED |
 | `commitment_beats_forecast_cap` | For one action (the action law of `bondLaw T c`): an opaque forecast has `I(A; ι) = 0`, every randomised cheap-talk message read off it has `I(A; M) = 0`, and the priced bond has `I(A; bond) > 0`. | PROVED |
 | (reading) | Honest signalling between high-dimensional individuals works through commitments that change what the sender will do, not through reports of what it knows about itself. | THESIS |
+
+## 8. Zero-sum cycles: a conserved quantity and no convergence (`Signalling.Games.ZeroSumCycles`)
+
+Source: J. Hofbauer & K. Sigmund, *Evolutionary Games and Population Dynamics*, Cambridge
+University Press (1998) [verify: section]. Upstream already proves, for zero-sum rock–paper–scissors,
+that `D(x* ‖ x(t))` and the product `x₀x₁x₂` are conserved (`zeroSumRPS_klDiv_conserved`,
+`zeroSumRPS_product_conserved`). This section proves the general statement and the
+non-convergence corollary. Existence of global interior solutions is not formalised; the theorems
+hold for every solution that exists.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `IsZeroSum` | A symmetric game whose payoff matrix is antisymmetric. | DEFINITION |
+| `expectedPayoff_antisymm`, `expectedPayoff_self_zero` | `u(p,q) = -u(q,p)`; hence `u(x,x) = 0`. | PROVED |
+| `payoff_against_interior_nash` | Every strategy earns `0` against an interior symmetric Nash equilibrium of a zero-sum game. | PROVED |
+| `klDiv_conserved` | Zero-sum symmetric game, interior symmetric Nash `x*`: `D(x* ‖ x(t))` is constant along every interior replicator trajectory. | BRIDGE |
+| `klDiv_stays_positive` | Zero-sum symmetric game, interior symmetric Nash `x*`, interior replicator trajectory with `x(0) ≠ x*`: `D(x* ‖ x(t)) > 0` at every `t` (constant by `klDiv_conserved`). | PROVED |
+| `no_convergence` | Zero-sum symmetric game, interior symmetric Nash `x*`, interior replicator trajectory with `x(0) ≠ x*`: the trajectory does not converge to `x*` (coordinatewise, `t → ∞`). | BRIDGE |
+| `zeroSumRPS_isZeroSum`, `rpsCenter_isSymmetricNash` | Zero-sum RPS is zero-sum; the uniform mixture is its symmetric Nash equilibrium. | PROVED |
+| `rps_no_convergence` | In zero-sum RPS every interior trajectory not starting at the centre has `D(center ‖ x(t)) > 0` at every `t` and does not converge to the centre (constancy of `D` is `klDiv_conserved`). | PROVED |
+| (reading) | When every gain is another individual's loss, play orbits the equilibrium rather than settling on it. | THESIS |
+
+## 9. Predictable means exploitable (`Signalling.Games.Exploitable`)
+
+Source: J. von Neumann, *Zur Theorie der Gesellschaftsspiele*, Math. Ann. 100 (1928), 295–320
+(minimax, upstream `ZeroSumGame.minimax`). The exploitation lemma is a standard consequence; no
+source is claimed for its exact form.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `exploitable` | Finite zero-sum game with equilibrium `(p*, q*)` and value `v`; if every equilibrium has player-1 strategy `p*`, then every `p ≠ p*` has a pure column `j` that is a best reply to `p` (among all mixed replies) and gives `pᵀMeⱼ < v`. | PROVED |
+| `pure_exploitable` | If moreover `p*` is completely mixed and player 1 has at least two actions, the same holds for every pure strategy. | PROVED |
+| `u₁_eq`, `u₂_eq` | Player 1's payoff is `M`, player 2's is `−M`, in mixed strategies (unpacking the definition). | ILLUSTRATION |
+| `ge_of_forall_pure` | A row strategy that earns at least `w` against every pure column earns at least `w` against every mixed column. | PROVED |
+| `rpsZS` | Zero-sum RPS as a two-player zero-sum game. | DEFINITION |
+| `rps_col` | Its column payoffs: `p₁ − p₂`, `p₂ − p₀`, `p₀ − p₁`. | PROVED |
+| `rps_value` | The uniform strategy guarantees `0` and the uniform column holds every row to `0`. | PROVED |
+| `rps_exploitable` | In zero-sum RPS every row strategy other than uniform, in particular every pure one, has a pure reply pushing it strictly below `0`. | PROVED |
+| `rps_nash_center` | (uniform, uniform) is a Nash equilibrium of zero-sum RPS. | PROVED |
+| `rps_nash_unique` | Every Nash equilibrium of zero-sum RPS has player-1 strategy uniform, so the uniqueness hypothesis of `exploitable` is met. | PROVED |
+| `rps_pure_exploitable` | `pure_exploitable` applied to RPS: every pure strategy has a pure best reply holding it strictly below the value. | PROVED |
+| (reading) | A high-dimensional individual whose next action the opponent cannot read off its record is, for that opponent, effectively mixed without randomising; any predictable rule other than the equilibrium mixture is exploitable. The theorem carries the second clause only. | THESIS |
+
+## 10. Costly signalling: Spence's interval and a Grafen-style condition (`Signalling.Games.CostlySignals`)
+
+Sources: M. Spence, *Job market signaling*, Q. J. Econ. 87 (1973), 355–374; J. G. Riley,
+*Informational equilibrium*, Econometrica 47 (1979), 331–359 [verify]; A. Grafen, *Biological
+signals as handicaps*, J. Theor. Biol. 144 (1990), 517–546. Upstream
+`Unification.Signalling.Classical.SpenceGrafen` is a two-message version; this module uses a
+continuum of signal levels.
+
+Spence model: types `y_L < y_H`, education `e ≥ 0` at linear cost `c_t e` (`c_t > 0`), wages
+`w(e) ∈ [y_L, y_H]`, on-path wages equal to productivity, no profitable deviation to any `e ≥ 0`.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `IsSeparatingEq` | Separating equilibrium of the two-type Spence model, as above. | DEFINITION |
+| `separating_low_zero` | In every separating equilibrium the low type chooses `e_L = 0`. | BRIDGE |
+| `spence_separating_iff` | A separating equilibrium with high education `e_H` exists iff `(y_H − y_L)/c_L ≤ e_H ≤ (y_H − y_L)/c_H`. | BRIDGE |
+| `spence_exists_iff` | Some separating equilibrium exists iff `c_H ≤ c_L`. | BRIDGE |
+| `riley_least_cost` | When `c_H ≤ c_L`, `e_H = (y_H − y_L)/c_L` is a separating equilibrium, every separating equilibrium has at least this much education, and it gives the high type its highest separating payoff. The refinement that selects it (Cho–Kreps Intuitive Criterion) is not formalised. | BRIDGE |
+| `IsHonestEq` | Qualities `0 … k`, signal cost `c_q · s`; four conditions: signals `s_q ≥ 0`, receiver response in `[w_0, w_k]`, response equal to `w_q` at `s_q`, no profitable deviation to any `s ≥ 0`. | DEFINITION |
+| `antitone_of_honest` | With `w` strictly increasing and `c > 0`: if an honest equilibrium exists, marginal cost is weakly decreasing in quality. | PROVED |
+| `idx`, `S` | Clamped index into the qualities; cumulative least-cost signal `S m = Σ_{l<m} (w_{l+1} − w_l)/c_l`. | DEFINITION |
+| `idx_mono`, `idx_val` | Clamping is monotone and is the identity below `k` (unpacking `min`). | ILLUSTRATION |
+| `S_bounds` | With `w` monotone, `c > 0` and `c` antitone, for `i ≤ j` at clamped indices `idx k ·`: `w_j − w_i ≤ c_i (S_j − S_i)` and `c_j (S_j − S_i) ≤ w_j − w_i`. | PROVED |
+| `honest_exists_iff` | With `w` strictly increasing and `c > 0`, an honest equilibrium exists iff `c` is weakly decreasing in quality. | PROVED |
+
+What `honest_exists_iff` is not: Grafen's theorem with general cost and benefit functions and
+marginal rates of substitution. It is the linear-cost, benefit-of-revealed-quality case, with
+the weak inequality (equal marginal costs still admit honest signalling, with equal incentive
+constraints binding in both directions).
