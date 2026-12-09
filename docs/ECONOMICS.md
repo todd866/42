@@ -168,9 +168,7 @@ Setting. Finitely many voters `ι` (individuals) and finitely many alternatives 
 Each voter has a strict linear order (`Linear`); a social welfare function maps every profile of
 strict linear orders to a social weak order (`Weak`: complete, transitive, ties allowed). So `arrow`
 is the theorem for strict individual orders and weak social orders. Allowing social ties makes it
-cover the strict-output version. It does not prove the version on weak individual orders: a rule
-on weak profiles restricted to strict profiles keeps weak Pareto and IIA, but a dictator of the
-restriction need not dictate on weak profiles.
+cover the strict-output version. The version on weak individual orders is not proved here.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|

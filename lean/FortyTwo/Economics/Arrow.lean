@@ -27,9 +27,7 @@ transitive, ties allowed). The domain is every profile of strict linear orders.
   function satisfies weak Pareto, IIA and non-dictatorship.
 
 Individual strict orders and social weak orders. Weak social orders cover the strict-output
-version. The version with weak individual orders is not proved: a rule on weak profiles
-restricted to strict ones keeps weak Pareto and IIA, but a dictator of the restriction need
-not dictate on weak profiles.
+version. The version with weak individual orders is not proved here.
 
 The proof follows Geanakoplos's first proof (extremal lemma, pivotal voter, dictatorship off
 the pivot alternative, then on it).
