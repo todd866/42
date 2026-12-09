@@ -14,6 +14,9 @@ import Anthro.Medicine
 import Anthro.Mind
 import Anthro.Ageing
 import Anthro.Appetite
+import Anthro.Multilevel
+import Anthro.Scaling
+import Anthro.SocialBrain
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Decisions
@@ -21,12 +24,12 @@ import Anthro.Foraging
 import Anthro.LifeHistory
 import Anthro.Assemblies
 import Anthro.Cities
-import Anthro.Multilevel
 import Anthro.Commons
 import Anthro.Gifts
 import Anthro.Honour
 import Anthro.KinshipAlgebra
 import Anthro.Legibility
+import Anthro.Pleistocene
 import Anthro.PoliticalEconomy.AuthorityGradient
 import Anthro.PoliticalEconomy.ChannelSaturation
 import Anthro.PoliticalEconomy.DebtCodeLayer
@@ -49,7 +52,6 @@ import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
 import Anthro.Religion.UndefinedGood
 import Anthro.Ritual
-import Anthro.Scaling
 import Anthro.SocialStructure
 import Anthro.States
 import Anthro.Selectorate

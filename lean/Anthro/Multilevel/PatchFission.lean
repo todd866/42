@@ -13,6 +13,7 @@ The hypothesis (sources in `docs/MULTILEVEL.md`): a band splits into foraging pa
 patches are too small to feed the whole band, and re-forms when patches are large or when the
 benefits of cohesion dominate; the tiers of a multilevel society are a response to the
 distribution of food. Every actor is an individual person; parties and bands are cells of partitions
+distribution of food. Every actor is an individual; parties and bands are cells of partitions
 of individuals.
 
 ## Model (DEFINITION, a stated model)
@@ -29,6 +30,8 @@ dilution and the like); apart, it is `q`.
 * `fission_threshold_mono_band` (PROVED): for `0 < q` and `β ≤ q`, the threshold patch size
   rises with band size, so larger bands split at larger patches. If `β > q` the threshold
   `N (1 - β/q)` is negative and falls with `N`.
+* `fission_threshold_mono_band` (PROVED): the threshold patch size rises with band size, so
+  larger bands split at larger patches.
 
 ## Link to nested partitions and the badge threshold
 

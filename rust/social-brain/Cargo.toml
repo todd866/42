@@ -1,0 +1,21 @@
+[package]
+name = "social-brain"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Reproducible regression, prediction-interval, confound, and layer-ratio audit of the social brain hypothesis checked against Lean."
+license = "MIT"
+
+[[bin]]
+name = "social-brain"
+path = "src/main.rs"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
