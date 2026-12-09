@@ -366,6 +366,16 @@ theorem winner_prob_tendsto :
   push_cast
   field_simp
 
+/-- PROVED. The probability `N / 2^(N−1)` strictly decreases from `N = 2` on. -/
+theorem winner_prob_strictAnti {N : ℕ} (hN : 2 ≤ N) :
+    ((N + 1 : ℕ) : ℝ) * (1 / 2 : ℝ) ^ N < (N : ℝ) * (1 / 2 : ℝ) ^ (N - 1) := by
+  obtain ⟨k, rfl⟩ : ∃ k, N = k + 1 := ⟨N - 1, by omega⟩
+  have hk : (1 : ℝ) ≤ k := by exact_mod_cast (show 1 ≤ k by omega)
+  simp only [Nat.add_sub_cancel, pow_succ]
+  push_cast
+  have hp : (0 : ℝ) < (1 / 2) ^ k := by positivity
+  nlinarith
+
 end Tournament
 
 end Unification.Signalling.GameTheory.MultiSelection
@@ -374,3 +384,4 @@ end Unification.Signalling.GameTheory.MultiSelection
 #print axioms Unification.Signalling.GameTheory.MultiSelection.cycle_example
 #print axioms Unification.Signalling.GameTheory.MultiSelection.winner_prob
 #print axioms Unification.Signalling.GameTheory.MultiSelection.winner_prob_tendsto
+#print axioms Unification.Signalling.GameTheory.MultiSelection.winner_prob_strictAnti
