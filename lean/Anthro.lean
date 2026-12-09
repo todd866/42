@@ -60,6 +60,7 @@ import Anthro.Swarm.CertifiedCompression
 import Anthro.Swarm.MissionCommand
 import Anthro.Swarm.Readout
 import Anthro.Swarm.Veto
+import Anthro.Ecology.TrophicAnchor
 
 /-!
 # Anthro
