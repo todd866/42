@@ -28,10 +28,12 @@ and record which of those are tied: the census of ties `G` on `S` is `G ∩ S`.
 * `count_indistinguishable`: of the `C((n+1)n/2, s)` samples of `s` pairs, exactly `C(n, s)`
   read as flat. Under uniform sampling of `s` pairs that ratio is the probability that the
   hierarchy is recorded as flat.
+* `measured_flat`: the headline. For `n ≥ 2` every hierarchy differs from the flat group and
+  reads as flat on some nonempty sample of `n` pairs.
 * `hier_ne_flat`: for `n ≥ 2` the hierarchy is not the flat group, so the condition is not
   vacuous. `star` (one person tied to all) is an example of a superior map.
 
-The Codes modules on the public 42 main tree (measured flatness) prove the companion result for
+The measured-flatness module of the 42 main tree proves the companion result for
 status: a measurement that ignores a coordinate cannot tell a strict order from a tie. This
 module is the sampling version for ties.
 
@@ -127,6 +129,13 @@ theorem hier_ne_flat {p : Fin n → Fin (n + 1)} (hp : IsSuperior p) (hn : 2 ≤
   rw [h, flat_card, Nat.choose_two_right, Nat.add_sub_cancel] at h1
   have : n + 1 ≤ (n + 1) * n / 2 := (Nat.le_div_iff_mul_le two_pos).2 (by nlinarith)
   omega
+
+/-- **Measured-flat is not flat.** -/
+theorem measured_flat {p : Fin n → Fin (n + 1)} (hp : IsSuperior p) (hn : 2 ≤ n) :
+    hier p ≠ flat n ∧ ∃ S, S.Nonempty ∧ S ⊆ flat n ∧ S.card = n ∧
+      census (hier p) S = census (flat n) S := by
+  obtain ⟨S, h1, h2, h3⟩ := exists_indistinguishable hp
+  exact ⟨hier_ne_flat hp hn, S, card_pos.1 (by omega), h1, h2, h3⟩
 
 end Unification.Anthro.Scaling.MeasuredFlat
 

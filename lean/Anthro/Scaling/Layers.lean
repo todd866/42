@@ -11,7 +11,7 @@ import Mathlib.Tactic
 W.-X. Zhou, D. Sornette, R. A. Hill and R. I. M. Dunbar (2005), "Discrete hierarchical
 organization of social group sizes", *Proceedings of the Royal Society B* 272:439–444, report
 nested circles of acquaintance whose cumulative sizes grow by a roughly constant factor (about
-3). This module derives a constant ratio from a time-budget model; the empirical comparison is
+3; the abstract gives a preferred scaling ratio close to three). This module derives a constant ratio from a time-budget model; the empirical comparison is
 not proved here.
 
 ## Model (DEFINITION)
@@ -28,6 +28,8 @@ per tie (geometric cost decay). The size of layer `k` is the most ties (as a rea
 * `cumulative_closed`: the circle up to layer `k` has `(B/τ₀)(r^(k+1) - 1)/(r - 1)`.
 * `cumulative_ratio`: successive circles have ratio exactly `(r^(k+2) - 1)/(r^(k+1) - 1)`;
   `cumulative_ratio_gt`: this always exceeds `r`; `cumulative_ratio_tendsto`: it tends to `r`.
+
+* `nested_ratio`: the three together.
 
 So the constant ratio is exact for layer increments and holds for cumulative circles (what Zhou
 et al. measure) only in the limit, approached from above.
@@ -121,6 +123,14 @@ theorem cumulative_ratio_tendsto (hτ : 0 < τ₀) (hr : 1 < r) (hB : 0 < B) :
       ((tendsto_pow_atTop_atTop_of_one_lt hr).comp (tendsto_add_atTop_nat 1))
   have := (tendsto_const_nhds (x := r - 1)).div_atTop hpow
   simpa using (tendsto_const_nhds (x := r)).add this
+
+/-- **Nested layers from a per-layer time budget.** Layer increments have ratio exactly `r`;
+cumulative circles have ratio above `r`, tending to `r`. -/
+theorem nested_ratio (hτ : 0 < τ₀) (hr : 1 < r) (hB : 0 < B) :
+    (∀ k, layer B τ₀ r (k + 1) / layer B τ₀ r k = r) ∧
+      (∀ k, r < circle B τ₀ r (k + 1) / circle B τ₀ r k) ∧
+      Tendsto (fun k => circle B τ₀ r (k + 1) / circle B τ₀ r k) atTop (𝓝 r) :=
+  ⟨layer_ratio hτ hr hB, cumulative_ratio_gt hτ hr hB, cumulative_ratio_tendsto hτ hr hB⟩
 
 end Unification.Anthro.Scaling.Layers
 

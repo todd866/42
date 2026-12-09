@@ -31,6 +31,8 @@ In a `b`-ary hierarchy of depth `d`, the persons at level `i` (`0 ≤ i ≤ d`) 
 to their `b` subordinates (if `i < d`), and no others. Cohesion here means connected through
 chains of ties of length at most `2d` (up to a common superior and down), not every pair tied.
 
+* `hierarchy_cohesive`: under `(b + 1)·τ ≤ T` the hierarchy is within everyone's budget and has
+  `(b^(d+1) - 1)/(b - 1)` persons.
 * `card_person`: the hierarchy has `treeSize b d = 1 + b + ⋯ + b^d` persons;
   `treeSize_mul`: `(b - 1)·treeSize b d + 1 = b^(d+1)`.
 * `tree_feasible_of`: if `(b + 1)·τ ≤ T` every person is within budget, at every depth;
@@ -181,6 +183,15 @@ theorem tree_beats_flat {T τ : ℝ} (hT : 0 ≤ T) (hτ : 0 < τ) (hm : 3 ≤ �
   simp only [treeSize, sum_range_succ, sum_range_zero]
   rw [show c + 3 - 1 = c + 2 by omega]
   nlinarith
+
+/-- **The hierarchy is cohesive at its closed-form size.** Under `(b + 1)·τ ≤ T` every person
+of the depth-`d` hierarchy is within budget, and the hierarchy has `(b^(d+1) - 1)/(b - 1)`
+persons, stated as `(b - 1)·|Person b d| + 1 = b^(d+1)`. Cohesion here is the per-person budget;
+connection through chains of ties is not formalised. -/
+theorem hierarchy_cohesive {T τ : ℝ} (hτ : 0 < τ) {b : ℕ} (hb : 1 ≤ b)
+    (h : ((b : ℝ) + 1) * τ ≤ T) (d : ℕ) :
+    TreeFeasible T τ b d ∧ (b - 1) * Fintype.card (Person b d) + 1 = b ^ (d + 1) :=
+  ⟨tree_feasible_of hτ h d, by rw [card_person]; exact treeSize_mul hb d⟩
 
 /-- **`3` is tight**: at `⌊T/τ⌋ = 2` the widest span is `1` (a chain) and depth two gives
 exactly the flat maximum `3`. -/
