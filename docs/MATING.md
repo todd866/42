@@ -46,9 +46,11 @@ than all before" succeeds with probability `P(m) = (m/n) · T(m)`, where
 | `mstar_div_tendsto` | `m*/n → 1/e` as `n → ∞` | BRIDGE | Lindley 1961 [verify] |
 | `rstar_div_tendsto` | `r*/n → 1/e` with `r* = m* + 1` | BRIDGE | — |
 | `Pstar_tendsto` | The optimal success probability `P(m*)` tends to `1/e` | BRIDGE | Lindley 1961 [verify] |
-| `accept_scales` | If the chosen candidate accepts with probability `a > 0`, independent of rank, success is `a · P(m)` and `m*` is still optimal | ILLUSTRATION | — |
+| `accept_scales` | For `a > 0`: `a · P(m) ≤ a · P(m*)` | ILLUSTRATION | — |
 
-Two-sided search. `accept_scales` covers only the case in which a refusal ends the search.
+Two-sided search. The reading of `accept_scales` is unformalised: if the chosen candidate accepts
+with probability `a`, independently of rank, and a refusal ends the search, then success is
+`a · P(m)` and `m*` is still optimal. Only the scaled inequality is proved.
 When candidates also choose, a refused searcher continues, the chance of acceptance depends on
 how the candidate ranks the searcher, and each candidate runs a stopping rule of their own.
 The problem becomes a game between searchers on both sides, and its equilibria depend on the
@@ -59,8 +61,7 @@ above make no claim about it.
 
 Bateman 1948, *Intra-sexual selection in …* [title abridged], Heredity 2, 349–368 [verify];
 Arnold 1994, *Bateman's principles and the measurement of sexual selection in …* [title
-abridged], American Naturalist 144, S126–S149; Arnold & Duffy 1994 [title not located;
-verify].
+abridged], American Naturalist 144, S126–S149.
 
 Model (DEFINITION): a finite set of people of one sex. Person `i` has mating success `x i`
 (number of mates) and reproductive success `y i` (offspring summed over mates). With
@@ -71,12 +72,12 @@ gradient on mating success is the same slope computed on relative fitness `y/ȳ`
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `mean`, `dev`, `S`, `grad`, `resid`, `RS`, `MS`, `selGrad` | Mean, deviation, sums of products, gradient, residual, reproductive success as a sum over mates, mating success as the number of mates, selection gradient | DEFINITION | — |
-| `var_decomp` | If `Sxx ≠ 0`: `Syy = β²·Sxx + ∑ e²` and `∑ dx·e = 0`, exactly, in any finite population | BRIDGE | Arnold & Duffy 1994 [verify] |
+| `var_decomp` | If `Sxx ≠ 0`: `Syy = β²·Sxx + ∑ e²` and `∑ dx·e = 0`, exactly, in any finite population | BRIDGE | standard least-squares variance decomposition |
 | `var_decomp_mean` | The same identity divided by the population size (variance form) | PROVED | — |
 | `dev_mul` | Scaling a variable scales its deviations | PROVED (helper) | — |
 | `constant_fecundity` | If every mating yields `c` offspring and mating success varies, `β = c` and every residual is `0` | PROVED | — |
 | `selGrad_eq` | The selection gradient on mating success equals `β/ȳ` | PROVED | — |
-| `steeper_stronger` | Two sexes with equal total offspring (each child has one parent in each), equal numbers and positive total offspring: the sex with the steeper Bateman gradient has the strictly larger selection gradient on mating success | BRIDGE | Arnold 1994 |
+| `steeper_stronger` | Two sexes with equal total offspring (each child has one parent in each), equal numbers and positive total offspring: the sex with the steeper Bateman gradient has the strictly larger selection gradient on mating success. The gradients are slopes only where mating success varies (`Sxx ≠ 0`) in each sex; otherwise `grad` is `0` by Lean's division convention and the comparison carries no biological content | BRIDGE | Arnold 1994 |
 
 ## 3. Fisherian runaway, linearised — `Anthro.Mating.Runaway`
 
@@ -125,7 +126,7 @@ model it moves with `V`, which changes the transient.
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `step`, `traj`, `Vstar` | The recursion, `t` generations, and `V* = V₀/(1 − h²ρ)` | DEFINITION | — |
-| `stationary_eq` | For `h²ρ ≠ 1`: `V` is a fixed point iff `V = V₀/(1 − h²ρ)`, an inflation by `1/(1 − h²ρ)` over random mating | BRIDGE | Fisher 1918; Crow & Felsenstein 1968 [verify] |
+| `stationary_eq` | For `h²ρ ≠ 1`: `V` is a fixed point iff `V = V₀/(1 − h²ρ)` | BRIDGE | Fisher 1918; Crow & Felsenstein 1968 [verify] |
 | `iter_eq` | For `h²ρ ≠ 1`: `V_t − V* = ((1 + h²ρ)/2)^t · (V_0 − V*)` | PROVED | — |
 | `tendsto_stationary` | For `−1 < h²ρ < 1`: `V_t → V*` from any start | PROVED | — |
 | `inflates_iff` | For `0 < h² ≤ 1`, `V₀ > 0` and `ρ < 1`: `V* > V₀` iff `ρ > 0` | PROVED | — |

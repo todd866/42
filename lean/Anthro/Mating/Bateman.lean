@@ -16,8 +16,7 @@ import Mathlib.Tactic.LinearCombination
 
 Classical sources: Bateman (1948, *Intra-sexual selection in …* [title abridged], Heredity 2,
 349–368 [verify]); Arnold (1994, *Bateman's principles and the measurement of sexual selection
-in …* [title abridged], American Naturalist 144, S126–S149); Arnold & Duffy (1994 [title
-not located; verify]). Applied to human societies only.
+in …* [title abridged], American Naturalist 144, S126–S149). Applied to human societies only.
 
 ## Model
 
@@ -28,7 +27,7 @@ the least-squares slope `β = Sxy / Sxx` and the residual is `e = dy - β·dx`.
 
 ## Main results
 
-* `var_decomp` (BRIDGE): `Syy = β²·Sxx + ∑ e²` and `∑ dx·e = 0`: the variance in reproductive
+* `var_decomp` (BRIDGE, the standard least-squares decomposition): `Syy = β²·Sxx + ∑ e²` and `∑ dx·e = 0`: the variance in reproductive
   success is the mating-success variance times the squared gradient, plus an uncorrelated
   residual. Exact in any finite population.
 * `var_decomp_mean` (PROVED): the same identity divided by the population size.
@@ -37,7 +36,8 @@ the least-squares slope `β = Sxy / Sxx` and the residual is `e = dy - β·dx`.
   fitness `y / ȳ`, equals `β / ȳ`.
 * `steeper_stronger` (BRIDGE, Arnold 1994): if each child has one mother and one father
   (equal total offspring) and the sexes are equally numerous, the sex with the steeper Bateman
-  gradient has the larger selection gradient on mating success.
+  gradient has the larger selection gradient on mating success. The gradients are slopes only
+  where mating success varies (`Sxx ≠ 0`); otherwise `grad` is `0` by Lean's convention.
 -/
 
 namespace Anthro.Mating.Bateman
@@ -133,11 +133,12 @@ theorem selGrad_eq (s : Finset ι) (x y : ι → ℝ) :
     unfold S; rw [mul_sum]; exact sum_congr rfl fun i _ => by rw [dev_mul]; ring
   rw [hS]; ring
 
-/-- BRIDGE (Arnold 1994; Arnold & Duffy 1994). Two sexes, `s` (one sex) and `t` (the other).
+/-- BRIDGE (Arnold 1994). Two sexes, `s` (one sex) and `t` (the other).
 Each child has one parent in each, so total reproductive success is equal (`htot`); the sexes
 are equally numerous (`hcard`).
 Then the sex with the steeper Bateman gradient has the larger selection gradient on mating
-success. -/
+success. The gradients are slopes only where `Sxx ≠ 0`; otherwise `grad` is `0` by Lean's
+division convention and the comparison carries no biological content. -/
 theorem steeper_stronger {κ : Type*} (s : Finset ι) (t : Finset κ)
     (x y : ι → ℝ) (x' y' : κ → ℝ)
     (htot : ∑ i ∈ s, y i = ∑ j ∈ t, y' j) (hcard : s.card = t.card)

@@ -29,8 +29,8 @@ the transient; the classical stationary result is read with the stationary `h²`
 
 ## Main results
 
-* `stationary_eq` (BRIDGE): the stationary additive variance is `V₀ / (1 - h²ρ)`, an inflation
-  by the factor `1 / (1 - h²ρ)` over random mating.
+* `stationary_eq` (BRIDGE): for `h²ρ ≠ 1`, `V` is a fixed point of the recursion iff
+  `V = V₀ / (1 - h²ρ)`. Whether that is an inflation is `inflates_iff` / `deflates_iff`.
 * `iter_eq` (PROVED): `V_t - V* = ((1 + r)/2)^t · (V_0 - V*)`.
 * `tendsto_stationary` (PROVED): for `-1 < h²ρ < 1` the variance converges to `V*` from any start.
 * `inflates_iff` (PROVED): for `0 < h² ≤ 1`, `0 < V₀` and `ρ < 1`, assortative mating

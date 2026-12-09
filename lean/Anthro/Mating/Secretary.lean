@@ -36,8 +36,9 @@ not formalised here. Everything below is proved about it.
 * `tail_ge_log`, `tail_le_log` (PROVED): `log(n/m) ≤ T(m) ≤ log((n-1)/(m-1))`.
 * `mstar_div_tendsto` (BRIDGE): `m*/n → 1/e`; `rstar_div_tendsto`: the same for `r* = m* + 1`.
 * `Pstar_tendsto` (BRIDGE): the optimal success probability tends to `1/e`.
-* `accept_scales` (ILLUSTRATION): if the chosen candidate accepts the single offer with
-  probability `a`, success is `a · P(m)`, so the optimal rule is unchanged. A genuinely
+* `accept_scales` (ILLUSTRATION): for `a > 0`, `a · P(m) ≤ a · P(m*)`. Unformalised reading: if
+  the chosen candidate accepts the single offer with probability `a`, independently of rank,
+  and a refusal ends the search, success is `a · P(m)` and the optimal rule is unchanged. A genuinely
   two-sided search, where a refused searcher continues and candidates run their own stopping
   rules, is a game between searchers; its equilibrium is not formalised here.
 -/
@@ -284,9 +285,9 @@ theorem Pstar_tendsto : Tendsto (fun n : ℕ => P n (mstar n)) atTop (𝓝 (exp 
       mul_le_of_le_one_right (by positivity) h2
     linarith
 
-/-- ILLUSTRATION. If the chosen candidate accepts the single offer with probability `a`
-(independently of rank), the success probability is `a · P(m)`; for `a > 0` the maximising rule
-is unchanged. -/
+/-- ILLUSTRATION. For `a > 0`, `a · P(m) ≤ a · P(m*)`. Read (unformalised) as: if the chosen
+candidate accepts with probability `a`, independently of rank, and a refusal ends the search,
+success is `a · P(m)` and the maximising rule is unchanged. -/
 theorem accept_scales {n : ℕ} (hn : 2 ≤ n) {a : ℝ} (ha : 0 < a) {m : ℕ} (hm : m ≤ n - 1) :
     a * P n m ≤ a * P n (mstar n) :=
   mul_le_mul_of_nonneg_left (mstar_isMax hn hm) ha.le
