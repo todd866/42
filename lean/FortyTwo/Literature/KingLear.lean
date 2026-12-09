@@ -11,7 +11,7 @@ import Anthro.Property.Inheritance
 # *King Lear*: the Love Test as Cheap Talk
 
 **CONJECTURE (`kingLearConjecture`):** Reading the love test of Act I, Scene 1 (*"Which of you
-shall we say doth love us most, / That we our largest bounty may extend"*) as a
+shall we say doth love us most? / That we our largest bounty may extend"*) as a
 Crawford–Sobel cheap-talk game (`Signalling.Games.CrawfordSobel`). Each daughter knows how
 much she loves her father (the state `θ`); Lear sets her share of the kingdom (the action
 `y`); a daughter gains when her share runs above what her love warrants (bias `b > 0`); and

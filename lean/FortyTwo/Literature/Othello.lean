@@ -34,9 +34,9 @@ the first scene (*"I am not what I am"*). Speech, hesitation and the planted han
 The model says what an equilibrium receiver would do: discount Iago completely. Othello does
 not play the equilibrium. He misjudges Iago's bias (*"honest Iago"*), so the tragedy lies in
 his belief about `b`, which the model takes as common knowledge. The model also leaves out
-race and the Venetian court's use of a Moorish general, Desdemona's *"divided duty"*, Emilia's
-final refusal to keep silent, and the unexplained malice that Coleridge called *"motive-hunting
-of a motiveless malignity"*.
+race and the Duke and senators' reliance on a Moorish general, Desdemona's *"divided duty"*,
+Emilia's final refusal to keep silent, and Iago's malice, for which he offers several motives
+and settles on none.
 -/
 
 namespace FortyTwo.Literature.Othello

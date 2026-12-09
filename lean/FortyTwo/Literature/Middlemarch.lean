@@ -7,14 +7,14 @@ import FortyTwo.Primitives
 import Signalling.Games.IndirectReciprocity
 
 /-!
-# George Eliot, *Middlemarch*: Bulstrode's Buried Record and the Town's Assessment Norm
+# George Eliot, *Middlemarch*: Bulstrode's Buried Record and his Neighbours' Assessment Norm
 
 **CONJECTURE (`middlemarchConjecture`):** Reading the fall of Nicholas Bulstrode (Books VI–VIII)
-through indirect reciprocity (`Signalling.Games.IndirectReciprocity`). Middlemarch helps or
-refuses people according to their reputation, and assesses the helpers in turn. Bulstrode's
+through indirect reciprocity (`Signalling.Games.IndirectReciprocity`). The townspeople of
+Middlemarch help or refuse one another according to reputation, and assess the helpers in turn. Bulstrode's
 standing rested on a record that began only when he arrived (*"five-and-twenty years ago nobody
 had ever heard of a Bulstrode in Middlemarch"*, Ch. XIII). Once Raffles makes the earlier record
-public, Bulstrode's reputation turns bad, and the question becomes how the town judges those who
+public, Bulstrode's reputation turns bad, and the question becomes how his neighbours judge those who
 still help him: Lydgate, who took his loan, and Harriet Bulstrode, who stands by him (*"Look up,
 Nicholas"*, Ch. LXXIV).
 
@@ -25,14 +25,14 @@ Nicholas"*, Ch. LXXIV).
    reputation keeps the refuser's good name, and a discriminator who refuses him does strictly
    better than someone who helps everyone.
 2. **The two leading norms differ only on helping the disgraced
-   (`town_norm_is_standing_or_stern`, `the_norms_part_on_loyalty`).** Among all sixteen
+   (`neighbours_norm_is_standing_or_stern`, `the_norms_part_on_loyalty`).** Among all sixteen
    second-order norms, exactly standing and stern judging have the three key properties; they
    disagree on one case, helping a person of bad reputation, which standing calls good and stern
    judging calls bad.
 3. **Loyalty is costly only under stern judging (`harriet_keeps_standing_only_under_standing`).**
    Harriet's loyalty leaves her good under standing and bad under stern judging. In the novel
    she shares her husband's disgrace and Lydgate is tarred by his loan, which is what stern
-   judging predicts; the reading takes this as evidence that Middlemarch judges loyalty to the
+   judging predicts; the reading takes this as evidence that his neighbours judge loyalty to the
    disgraced sternly, and is not certain of it.
 
 ## Where the formal reading stops
@@ -68,9 +68,9 @@ theorem shunning_pays_under_standing {b c : ℝ} (hc : 0 < c) :
     twoRound standing b c allc false < twoRound standing b c disc false :=
   (standing_disc_beats_allc hc).2.2
 
-/-- **The town's norm is standing or stern judging:** a second-order norm has the three key
+/-- **The neighbours' norm is standing or stern judging:** a second-order norm has the three key
 properties iff it is one of the two (`secondOrder_key_properties_iff`). -/
-theorem town_norm_is_standing_or_stern (N : Norm) :
+theorem neighbours_norm_is_standing_or_stern (N : Norm) :
     KeyProperties N ↔ N = standing ∨ N = sternJudging :=
   secondOrder_key_properties_iff N
 

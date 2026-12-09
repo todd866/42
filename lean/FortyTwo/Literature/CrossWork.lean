@@ -539,9 +539,12 @@ theorem compensation_and_bequest_cross_tradition_identity :
 
 /-- **Epistemic Discipline Audit (All 32 Literary Works + All 224 Literature Passages):**
 every Batch 1, 2 and 3 work-level formal identification and every literature passage in
-`FortyTwo.Corpus` is tagged `ClaimStatus.conjecture`. -/
+`FortyTwo.Corpus` is tagged `ClaimStatus.conjecture`. The first component is the full statement
+of `all_twenty_two_literature_identifications_conjecture` (Batches 1 and 2); the rest add the
+ten Batch 3 works and the Batch 3 passages. -/
 theorem all_thirty_two_literature_identifications_conjecture :
-    FortyTwo.Literature.Macbeth.macbethConjecture = .conjecture ∧
+    (type_of% all_twenty_two_literature_identifications_conjecture) ∧
+      FortyTwo.Literature.Macbeth.macbethConjecture = .conjecture ∧
       FortyTwo.Literature.JuliusCaesar.juliusCaesarConjecture = .conjecture ∧
       FortyTwo.Literature.KingLear.kingLearConjecture = .conjecture ∧
       FortyTwo.Literature.Othello.othelloConjecture = .conjecture ∧
@@ -553,7 +556,8 @@ theorem all_thirty_two_literature_identifications_conjecture :
       FortyTwo.Literature.Odyssey.odysseyConjecture = .conjecture ∧
       (∀ p ∈ literatureBatch3Passages, p.status = .conjecture) ∧
       (∀ p ∈ literaturePassages, p.status = .conjecture) := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_⟩
+  refine ⟨all_twenty_two_literature_identifications_conjecture,
+    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_⟩
   · intro p hp
     exact all_corpus_identifications_conjecture p
       (by simp [allPassages, literaturePassages, hp])

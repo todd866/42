@@ -30,8 +30,8 @@ has done it!"*, Ch. XXXIX) he burns the two one-pound notes Pip offers in repaym
    ledger, recording another gift from giver to recipient never lowers any entry.
 4. **Money cannot name what is owed (`money_cannot_name_the_debt`).** Pricing an obligation of
    two or more dimensions by one number always merges distinct obligations: there are two
-   different debts with the same cash value. Two pounds repay a sum; they do not repay a life
-   saved on the marshes.
+   different debts with the same cash value. Two pounds repay a sum; they do not repay years of
+   a transported man's labour, given in return for a file and some food on the marshes.
 
 ## Where the formal reading stops
 
