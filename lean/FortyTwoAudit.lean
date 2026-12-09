@@ -42,6 +42,7 @@ run_cmd do
     `Signalling.Games.NoEquilibrium,
     `Signalling.Games.Coordination,
     `Signalling.Games.NoisyCommitment,
+    `Signalling.Games.ArgmaxUniform,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
