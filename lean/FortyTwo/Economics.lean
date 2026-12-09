@@ -7,6 +7,7 @@ import FortyTwo.Economics.Arrow
 import FortyTwo.Economics.Auctions
 import FortyTwo.Economics.BankRuns
 import FortyTwo.Economics.BilateralTrade
+import FortyTwo.Economics.Bondareva
 import FortyTwo.Economics.Coase
 import FortyTwo.Economics.Condorcet
 import FortyTwo.Economics.GibbardSatterthwaite
@@ -15,9 +16,12 @@ import FortyTwo.Economics.Lemons
 import FortyTwo.Economics.Matching
 import FortyTwo.Economics.MatchingIncentives
 import FortyTwo.Economics.May
+import FortyTwo.Economics.NashBargaining
 import FortyTwo.Economics.PublicGood
+import FortyTwo.Economics.Reputation
 import FortyTwo.Economics.RevenueEquivalence
 import FortyTwo.Economics.Ricardo
+import FortyTwo.Economics.Shapley
 import FortyTwo.Economics.Welfare
 
 /-!

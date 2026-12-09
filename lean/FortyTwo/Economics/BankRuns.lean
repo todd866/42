@@ -41,6 +41,9 @@ who waited. When a fraction `f` of all depositors withdraws at date 1:
   equilibrium of the suspension game is formalised.
 * `insurance_eliminates_run` (ILLUSTRATION): with deposit insurance modelled as guaranteed
   payoffs, the same conclusion is immediate from the definitions.
+* `tax_insurance_eliminates_run`: with insurance financed by a tax on date-1 withdrawals
+  (withheld at source, so only `λ r₁` is ever liquidated), waiting is strictly better at every
+  `λ ≤ f < 1`, so no self-fulfilling run exists; payoffs are derived from the accounting.
 
 ## Scope
 
@@ -189,6 +192,78 @@ the hypothesis read through the definitions: insurance is modelled here, not der
 tax that finances it. -/
 theorem insurance_eliminates_run (hlt : B.r₁ < B.lateStar) :
     ∀ f, B.earlyIns f < B.lateIns f := fun _ => hlt
+
+/-! ### Deposit insurance financed by a tax on withdrawals
+
+Diamond and Dybvig implement insurance by a tax on date-1 withdrawals that depends on the
+fraction `f` withdrawing. Here the tax is withheld at source: a withdrawer's claim `r₁` is
+reduced by `tax f`, so only the net amount is liquidated, and what is not liquidated stays
+invested for those who wait. The rate is chosen so that, whatever `f ≥ λ`, the amount liquidated
+is the no-run amount `λ r₁`. The payoffs below are computed from this accounting, not assumed. -/
+
+/-- DEFINITION. The withdrawal tax: zero up to the impatient fraction, then
+`r₁ - λ r₁ / f`. -/
+noncomputable def tax (f : ℝ) : ℝ := if f ≤ B.lam then 0 else B.r₁ - B.lam * B.r₁ / f
+
+/-- DEFINITION. After-tax date-1 receipt. -/
+noncomputable def earlyTax (f : ℝ) : ℝ := B.r₁ - B.tax f
+
+/-- DEFINITION. Amount liquidated at date 1: withdrawers times their after-tax receipt. -/
+noncomputable def liquidated (f : ℝ) : ℝ := f * B.earlyTax f
+
+/-- DEFINITION. Date-2 receipt of each depositor who waits: the return on what was not
+liquidated, shared among the `1 - f` who waited. -/
+noncomputable def lateTax (f : ℝ) : ℝ := B.R * (1 - B.liquidated f) / (1 - f)
+
+/-- DEFINITION. A self-fulfilling run under the tax scheme (as `RunEq`, with taxed payoffs). -/
+def RunEqTax : Prop := ∃ f₀ < 1, ∀ f, f₀ < f → f < 1 → B.lateTax f ≤ B.earlyTax f
+
+/-- PROVED (helper). For `f ≥ λ` the amount liquidated is exactly `λ r₁`. -/
+lemma liquidated_eq {f : ℝ} (hf : B.lam ≤ f) : B.liquidated f = B.lam * B.r₁ := by
+  have hf0 : 0 < f := lt_of_lt_of_le B.lam_pos hf
+  unfold liquidated earlyTax tax
+  split_ifs with h
+  · have : f = B.lam := le_antisymm h hf
+    subst this; ring
+  · field_simp; ring
+
+/-- BRIDGE (Diamond and Dybvig 1983, deposit insurance financed by taxation), proved here.
+Suppose `λ r₁ < 1` and the contract satisfies the strict no-run condition
+`r₁ < R (1 - λ r₁)/(1 - λ)`. Under the withdrawal tax, for every fraction `λ ≤ f < 1` of
+withdrawals a patient depositor strictly prefers to wait; hence no self-fulfilling run exists,
+and only-the-impatient-withdraw remains an equilibrium (at `f = λ` nobody is taxed). -/
+theorem tax_insurance_eliminates_run (hl : B.lam * B.r₁ < 1) (hlt : B.r₁ < B.lateStar) :
+    (∀ f, B.lam ≤ f → f < 1 → B.earlyTax f < B.lateTax f) ∧ ¬ B.RunEqTax ∧
+      B.earlyTax B.lam = B.r₁ ∧ B.earlyTax B.lam < B.lateTax B.lam := by
+  have hlam1 : 0 < 1 - B.lam := by linarith [B.lam_lt_one]
+  have key : ∀ f, B.lam ≤ f → f < 1 → B.earlyTax f < B.lateTax f := by
+    intro f hf hf1
+    have hf0 : 0 < f := lt_of_lt_of_le B.lam_pos hf
+    have h1f : 0 < 1 - f := by linarith
+    -- after-tax receipt is at most `r₁`
+    have he : B.earlyTax f ≤ B.r₁ := by
+      unfold earlyTax tax
+      split_ifs
+      · linarith
+      · have : B.lam * B.r₁ / f ≤ B.r₁ := by
+          rw [div_le_iff₀ hf0]; nlinarith [B.r₁_pos]
+        linarith
+    -- waiting pays at least the no-run amount
+    have hl2 : B.lateStar ≤ B.lateTax f := by
+      unfold lateTax lateStar
+      rw [B.liquidated_eq hf]
+      have hpos : 0 ≤ B.R * (1 - B.lam * B.r₁) := by nlinarith [B.R_gt_one]
+      exact div_le_div_of_nonneg_left hpos h1f (by linarith)
+    linarith
+  refine ⟨key, ?_, ?_, ?_⟩
+  · rintro ⟨f₀, hf₀, h⟩
+    set f := (max f₀ B.lam + 1) / 2 with hfd
+    have hm : max f₀ B.lam < 1 := max_lt hf₀ B.lam_lt_one
+    have h1 := h f (by have := le_max_left f₀ B.lam; linarith) (by linarith)
+    have h2 := key f (by have := le_max_right f₀ B.lam; linarith) (by linarith)
+    linarith
+  · simp [earlyTax, tax]
+  · exact key _ le_rfl B.lam_lt_one
 
 end Bank
 
