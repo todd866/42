@@ -45,6 +45,14 @@ import Signalling.Games.RubinsteinSPE
 import Signalling.Games.WarOfAttrition
 import Signalling.Games.OutsideOption
 import Signalling.Games.Axelrod
+import Signalling.Games.EmailGame
+import Signalling.Games.AgreeToDisagree
+import Signalling.Games.FolkTheorem
+import Signalling.Games.CorrelatedEq
+import Signalling.Games.Connections
+import Signalling.Games.KeyPlayer
+import Signalling.Games.Contagion
+import Signalling.Games.WeakTies
 
 /-!
 # Game theory of signalling and stability
