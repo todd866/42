@@ -14,12 +14,12 @@ Psychological Review 82, 1–25 [verify]).
 
 ## Model (DEFINITION)
 
-A person chooses effort `e ≥ 0` toward a goal of value `V > 0`. Success has probability `q(e)`,
+A person chooses effort `e ≥ 0` toward a goal of value `V ≥ 0`. Success has probability `q(e)`,
 concave in effort, with `q(0) = 0` when no effort is spent, and slope `q′(0)` at zero effort.
 Effort costs `k > 0` per unit. The payoff of effort `e` is `U(e) = V q(e) − k e`. An outside
 option (doing something else) is worth `O ≥ 0`.
 
-A downward update of the prospects multiplies the success function by `θ ∈ [0, 1)`: after it,
+A downward update of the prospects multiplies the success function by `θ ≥ 0` (below 1 for a downgrade): after it,
 success has probability `θ q(e)`.
 
 ## Main results
