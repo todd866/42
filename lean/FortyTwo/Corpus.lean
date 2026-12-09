@@ -6454,6 +6454,1058 @@ def benedict_ch73_least_of_beginnings : PassageProjection where
   contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
   status := .conjecture
 
+/-! ## Literature Batch 3 Passage Declarations (70 passages; all tagged `ClaimStatus.conjecture`) -/
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Macbeth, Act I, Scene 3 (the Weird Sisters hail Macbeth as king hereafter) (gutenberg:1533:macbeth_king_hereafter). -/
+def macbeth_king_hereafter : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1533:macbeth_king_hereafter"
+  citation := "William Shakespeare, Macbeth, Act I, Scene 3 (the Weird Sisters hail Macbeth as king hereafter)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "140af2ab9ca3006d998f74da780b36594ab85af53d929770886f5119690d816f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Macbeth, Act I, Scene 7 (Macbeth has no spur but vaulting ambition) (gutenberg:1533:macbeth_vaulting_ambition). -/
+def macbeth_vaulting_ambition : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1533:macbeth_vaulting_ambition"
+  citation := "William Shakespeare, Macbeth, Act I, Scene 7 (Macbeth has no spur but vaulting ambition)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "bda789f5d26825d4f4b25fbe8288c8aff5f2fd3610957faf8601b4e79f441586"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Macbeth, Act III, Scene 1 (a fruitless crown and a barren sceptre) (gutenberg:1533:macbeth_fruitless_crown). -/
+def macbeth_fruitless_crown : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1533:macbeth_fruitless_crown"
+  citation := "William Shakespeare, Macbeth, Act III, Scene 1 (a fruitless crown and a barren sceptre)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "4ccedfe93b5feb6125751873d64b326832cbed775add274134e7c8a07c6063a7"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Macbeth, Act III, Scene 4 (I am in blood stepp'd in so far) (gutenberg:1533:macbeth_in_blood_stepped). -/
+def macbeth_in_blood_stepped : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1533:macbeth_in_blood_stepped"
+  citation := "William Shakespeare, Macbeth, Act III, Scene 4 (I am in blood stepp'd in so far)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle]
+    circumstances := [.bodilyInjuryDispute]
+    rulingKind := .retaliationExit
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "da766a9fb93a511341c80f1f2e219bd192271d4fb09464e8d60128edd150e24b"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Macbeth, Act IV, Scene 3 (Malcolm lists the king-becoming graces) (gutenberg:1533:macbeth_king_becoming_graces). -/
+def macbeth_king_becoming_graces : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1533:macbeth_king_becoming_graces"
+  citation := "William Shakespeare, Macbeth, Act IV, Scene 3 (Malcolm lists the king-becoming graces)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "0d8c9014ccb1b99df0883df13e76dd2e9a134ffe2526fa3818f4d1fb826cfd3d"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Macbeth, Act V, Scene 2 (those he commands move only in command, nothing in love) (gutenberg:1533:macbeth_nothing_in_love). -/
+def macbeth_nothing_in_love : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1533:macbeth_nothing_in_love"
+  citation := "William Shakespeare, Macbeth, Act V, Scene 2 (those he commands move only in command, nothing in love)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "80b4668d8a257f628b91947fc709f8db53aec3bcf6851983ca2e02d00384fbb6"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Macbeth, Act V, Scene 3 (honour, love, obedience, troops of friends) (gutenberg:1533:macbeth_troops_of_friends). -/
+def macbeth_troops_of_friends : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1533:macbeth_troops_of_friends"
+  citation := "William Shakespeare, Macbeth, Act V, Scene 3 (honour, love, obedience, troops of friends)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "62cf45889eb4fff0afb63d5a92825e8aeb348193df02ed0e9cabe277d5e002ba"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Julius Caesar, Act I, Scene 2 (he doth bestride the narrow world like a Colossus) (gutenberg:1522:caesar_bestride_colossus). -/
+def caesar_bestride_colossus : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1522:caesar_bestride_colossus"
+  citation := "William Shakespeare, Julius Caesar, Act I, Scene 2 (he doth bestride the narrow world like a Colossus)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "140af2ab9ca3006d998f74da780b36594ab85af53d929770886f5119690d816f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Julius Caesar, Act II, Scene 1 (let us be sacrificers, but not butchers) (gutenberg:1522:caesar_sacrificers_not_butchers). -/
+def caesar_sacrificers_not_butchers : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1522:caesar_sacrificers_not_butchers"
+  citation := "William Shakespeare, Julius Caesar, Act II, Scene 1 (let us be sacrificers, but not butchers)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation]
+    circumstances := [.bodilyInjuryDispute]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "a2935f5579925a83d9079ee31264e9e440d0df8011f5e69da1c2cf421788e88a"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Julius Caesar, Act III, Scene 1 (Et tu, Brute?) (gutenberg:1522:caesar_et_tu_brute). -/
+def caesar_et_tu_brute : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1522:caesar_et_tu_brute"
+  citation := "William Shakespeare, Julius Caesar, Act III, Scene 1 (Et tu, Brute?)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveCommunity]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "e351c754272441a0c86aaf1eda48fa4b1d8d9dd2a708fb921971d1f8a0e1dffa"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Julius Caesar, Act III, Scene 2 (not that I loved Caesar less, but that I loved Rome more) (gutenberg:1522:caesar_loved_rome_more). -/
+def caesar_loved_rome_more : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1522:caesar_loved_rome_more"
+  citation := "William Shakespeare, Julius Caesar, Act III, Scene 2 (not that I loved Caesar less, but that I loved Rome more)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "049ac16946479931c25f245af59c7f6c9df2dda5d870730c9945e200d8a4ecaa"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Julius Caesar, Act III, Scene 2 (Friends, Romans, countrymen, lend me your ears) (gutenberg:1522:caesar_lend_me_your_ears). -/
+def caesar_lend_me_your_ears : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1522:caesar_lend_me_your_ears"
+  citation := "William Shakespeare, Julius Caesar, Act III, Scene 2 (Friends, Romans, countrymen, lend me your ears)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "62cf45889eb4fff0afb63d5a92825e8aeb348193df02ed0e9cabe277d5e002ba"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Julius Caesar, Act III, Scene 2 (Caesar's will gives every citizen seventy-five drachmas) (gutenberg:1522:caesar_will_seventy_five_drachmas). -/
+def caesar_will_seventy_five_drachmas : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1522:caesar_will_seventy_five_drachmas"
+  citation := "William Shakespeare, Julius Caesar, Act III, Scene 2 (Caesar's will gives every citizen seventy-five drachmas)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.harvestSurplusAndPoverty]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "98b1cc7c42d1914ac761743380efb98b56f1d1235d63f06d1a12129936bbad7a"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Julius Caesar, Act IV, Scene 3 (there is a tide in the affairs of men) (gutenberg:1522:caesar_tide_in_affairs). -/
+def caesar_tide_in_affairs : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1522:caesar_tide_in_affairs"
+  citation := "William Shakespeare, Julius Caesar, Act IV, Scene 3 (there is a tide in the affairs of men)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "cf1ddbc6158ab8756911764417dc68dc840f74b823b1bf49329f96dbcf85dbbe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, King Lear, Act I, Scene 1 (which of you shall we say doth love us most?) (gutenberg:1532:lear_love_test). -/
+def lear_love_test : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1532:lear_love_test"
+  citation := "William Shakespeare, King Lear, Act I, Scene 1 (which of you shall we say doth love us most?)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "5b93141b96b1379490600feb6eb42577cec1c62586853ee37932773bbe347494"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, King Lear, Act I, Scene 1 (Cordelia: Nothing, my lord) (gutenberg:1532:lear_nothing_will_come). -/
+def lear_nothing_will_come : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1532:lear_nothing_will_come"
+  citation := "William Shakespeare, King Lear, Act I, Scene 1 (Cordelia: Nothing, my lord)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice, .subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "040c7137aed0dada8ae19e0c58be5e69f493750c89778c41c1eb66888da5e721"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, King Lear, Act I, Scene 1 (I love your majesty according to my bond) (gutenberg:1532:lear_according_to_my_bond). -/
+def lear_according_to_my_bond : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1532:lear_according_to_my_bond"
+  citation := "William Shakespeare, King Lear, Act I, Scene 1 (I love your majesty according to my bond)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "071b6339a08a618bbef6abd891595d8ef7d9a28017c6063d2991239f8ad8296d"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, King Lear, Act I, Scene 1 (Kent: See better, Lear) (gutenberg:1532:lear_see_better). -/
+def lear_see_better : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1532:lear_see_better"
+  citation := "William Shakespeare, King Lear, Act I, Scene 1 (Kent: See better, Lear)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "629dc8a63bb0481bd4469c64ec14fc6b82cee86230d28c12aa22b5057446bda1"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, King Lear, Act I, Scene 2 (Edmund: Legitimate Edgar, I must have your land) (gutenberg:1532:lear_legitimate_edgar). -/
+def lear_legitimate_edgar : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1532:lear_legitimate_edgar"
+  citation := "William Shakespeare, King Lear, Act I, Scene 2 (Edmund: Legitimate Edgar, I must have your land)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "dbdce93ea6bed9dff1c27c7947271ca9539ceef2f5c3dba28cacccd18d5280ed"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, King Lear, Act I, Scene 4 (the Fool: when thou gav'st thy golden crown away) (gutenberg:1532:lear_fool_golden_crown). -/
+def lear_fool_golden_crown : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1532:lear_fool_golden_crown"
+  citation := "William Shakespeare, King Lear, Act I, Scene 4 (the Fool: when thou gav'st thy golden crown away)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .livelihoodPledgeShield
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "919b30f99cf4bdf4ccd41a139777426d73f5ff01d06126e433e4fe55d4451f24"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, King Lear, Act II, Scene 4 (O, reason not the need) (gutenberg:1532:lear_reason_not_the_need). -/
+def lear_reason_not_the_need : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1532:lear_reason_not_the_need"
+  citation := "William Shakespeare, King Lear, Act II, Scene 4 (O, reason not the need)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "b45fc9a88f26dfe69a4dc09902329e30ab1673b3d0d5754c2e59208bb36ed909"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Othello, Act I, Scene 1 (Iago: I am not what I am) (gutenberg:1531:othello_not_what_i_am). -/
+def othello_not_what_i_am : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1531:othello_not_what_i_am"
+  citation := "William Shakespeare, Othello, Act I, Scene 1 (Iago: I am not what I am)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "edbdfa16fc955949801567daa158b9c1338a228ab5163a4c87620948e0e6c2dd"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Othello, Act III, Scene 3 (who steals my purse steals trash) (gutenberg:1531:othello_good_name). -/
+def othello_good_name : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1531:othello_good_name"
+  citation := "William Shakespeare, Othello, Act III, Scene 3 (who steals my purse steals trash)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveJustice]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "2ed72d7dc3d26667b4b2ce53a751d958daf07c5a51c7cef00679a386aafa5e2e"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Othello, Act III, Scene 3 (O, beware, my lord, of jealousy) (gutenberg:1531:othello_green_eyed_monster). -/
+def othello_green_eyed_monster : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1531:othello_green_eyed_monster"
+  citation := "William Shakespeare, Othello, Act III, Scene 3 (O, beware, my lord, of jealousy)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "ddabaf580482fbd0718b8e1aafc16edab133495a6842019bdff1801c8aee4721"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Othello, Act III, Scene 3 (trifles light as air) (gutenberg:1531:othello_trifles_light_as_air). -/
+def othello_trifles_light_as_air : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1531:othello_trifles_light_as_air"
+  citation := "William Shakespeare, Othello, Act III, Scene 3 (trifles light as air)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "edbdfa16fc955949801567daa158b9c1338a228ab5163a4c87620948e0e6c2dd"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Othello, Act III, Scene 3 (give me the ocular proof) (gutenberg:1531:othello_ocular_proof). -/
+def othello_ocular_proof : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1531:othello_ocular_proof"
+  citation := "William Shakespeare, Othello, Act III, Scene 3 (give me the ocular proof)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "edbdfa16fc955949801567daa158b9c1338a228ab5163a4c87620948e0e6c2dd"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Othello, Act III, Scene 3 (men should be what they seem) (gutenberg:1531:othello_men_should_be_what_they_seem). -/
+def othello_men_should_be_what_they_seem : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1531:othello_men_should_be_what_they_seem"
+  citation := "William Shakespeare, Othello, Act III, Scene 3 (men should be what they seem)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "5b93141b96b1379490600feb6eb42577cec1c62586853ee37932773bbe347494"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of William Shakespeare, Othello, Act V, Scene 2 (one that loved not wisely, but too well) (gutenberg:1531:othello_loved_not_wisely). -/
+def othello_loved_not_wisely : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1531:othello_loved_not_wisely"
+  citation := "William Shakespeare, Othello, Act V, Scene 2 (one that loved not wisely, but too well)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "a22a95eadbc73ed816da1ca087aed9d9f8a67aab3c304ad29a598e74e70e5194"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jane Austen, Pride and Prejudice, Ch. I (it is a truth universally acknowledged) (gutenberg:1342:pride_universally_acknowledged). -/
+def pride_universally_acknowledged : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1342:pride_universally_acknowledged"
+  citation := "Jane Austen, Pride and Prejudice, Ch. I (it is a truth universally acknowledged)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "08660ef79c2ca743a25adfefe4e4b62c491b157a51685961aa65158e1beae204"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jane Austen, Pride and Prejudice, Ch. III (Darcy: she is tolerable, but not handsome enough to tempt me) (gutenberg:1342:pride_tolerable_not_handsome). -/
+def pride_tolerable_not_handsome : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1342:pride_tolerable_not_handsome"
+  citation := "Jane Austen, Pride and Prejudice, Ch. III (Darcy: she is tolerable, but not handsome enough to tempt me)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "140af2ab9ca3006d998f74da780b36594ab85af53d929770886f5119690d816f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jane Austen, Pride and Prejudice, Ch. VI (Charlotte: happiness in marriage is entirely a matter of chance) (gutenberg:1342:pride_happiness_matter_of_chance). -/
+def pride_happiness_matter_of_chance : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1342:pride_happiness_matter_of_chance"
+  citation := "Jane Austen, Pride and Prejudice, Ch. VI (Charlotte: happiness in marriage is entirely a matter of chance)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "20599aeec0fa8416d738ecef6a2164f4f3804374c41df2108c67f5e54debb0fe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jane Austen, Pride and Prejudice, Ch. XXII (marriage the only honourable provision for young women of small fortune) (gutenberg:1342:pride_only_honourable_provision). -/
+def pride_only_honourable_provision : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1342:pride_only_honourable_provision"
+  citation := "Jane Austen, Pride and Prejudice, Ch. XXII (marriage the only honourable provision for young women of small fortune)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "b45fc9a88f26dfe69a4dc09902329e30ab1673b3d0d5754c2e59208bb36ed909"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jane Austen, Pride and Prejudice, Ch. XXII (Charlotte: I am not romantic, you know) (gutenberg:1342:pride_not_romantic). -/
+def pride_not_romantic : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1342:pride_not_romantic"
+  citation := "Jane Austen, Pride and Prejudice, Ch. XXII (Charlotte: I am not romantic, you know)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLivelihood]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "f7999129fcc2b6216abcbc2728bc05649148c625c03a8909b59f41548fdc125e"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jane Austen, Pride and Prejudice, Ch. XLIX (Wickham's a fool if he takes her with a farthing less than ten thousand pounds) (gutenberg:1342:pride_ten_thousand_pounds). -/
+def pride_ten_thousand_pounds : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1342:pride_ten_thousand_pounds"
+  citation := "Jane Austen, Pride and Prejudice, Ch. XLIX (Wickham's a fool if he takes her with a farthing less than ten thousand pounds)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.debtorHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "f95672886a374400714ae61394679b873e6d771939bae44e286dd97b27a922d2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Jane Austen, Pride and Prejudice, Ch. LVI (Elizabeth: he is a gentleman; I am a gentleman's daughter) (gutenberg:1342:pride_gentlemans_daughter). -/
+def pride_gentlemans_daughter : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1342:pride_gentlemans_daughter"
+  citation := "Jane Austen, Pride and Prejudice, Ch. LVI (Elizabeth: he is a gentleman; I am a gentleman's daughter)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveJustice]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .universalInclusion
+  }
+  contentHash := "c2afff7ea5134301d115522fd7469da9cc80b8e7cca895e7609e58f94444b1ce"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Alexandre Dumas, The Count of Monte Cristo, Ch. 4 (Danglars' anonymous denunciation of Dantès) (gutenberg:1184:monte_cristo_denunciation). -/
+def monte_cristo_denunciation : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1184:monte_cristo_denunciation"
+  citation := "Alexandre Dumas, The Count of Monte Cristo, Ch. 4 (Danglars' anonymous denunciation of Dantès)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveJustice]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "392aeffe982f38f674cfa6caf6ecd70073f5fcfdf51d3e62c6096470a2e8b48c"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Alexandre Dumas, The Count of Monte Cristo, Ch. 8 (Villefort destroys the only proof against Dantès) (gutenberg:1184:monte_cristo_only_proof). -/
+def monte_cristo_only_proof : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1184:monte_cristo_only_proof"
+  citation := "Alexandre Dumas, The Count of Monte Cristo, Ch. 8 (Villefort destroys the only proof against Dantès)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "629dc8a63bb0481bd4469c64ec14fc6b82cee86230d28c12aa22b5057446bda1"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Alexandre Dumas, The Count of Monte Cristo, Ch. 17 (Faria: seek the person to whom the bad action was advantageous) (gutenberg:1184:monte_cristo_faria_axiom). -/
+def monte_cristo_faria_axiom : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1184:monte_cristo_faria_axiom"
+  citation := "Alexandre Dumas, The Count of Monte Cristo, Ch. 17 (Faria: seek the person to whom the bad action was advantageous)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.pedagogicalCompression]
+    rulingKind := .pedagogicalNonAttachment
+    overrideKind := .pedagogicalLadder
+  }
+  contentHash := "0678bb0f47b4b260dfe2019ada429421ef4de7ba05fa35d0e032250a5a48dac9"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Alexandre Dumas, The Count of Monte Cristo, Ch. 30 (Heaven's substitute to recompense the good, now the god of vengeance) (gutenberg:1184:monte_cristo_god_of_vengeance). -/
+def monte_cristo_god_of_vengeance : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1184:monte_cristo_god_of_vengeance"
+  citation := "Alexandre Dumas, The Count of Monte Cristo, Ch. 30 (Heaven's substitute to recompense the good, now the god of vengeance)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "719a72c85a34c5b7c7804c7ddb611648408720b7d9d41ba4545adc13f10b34c3"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Alexandre Dumas, The Count of Monte Cristo, Ch. 35 (slow, profound, eternal torture; an eye for an eye) (gutenberg:1184:monte_cristo_eye_for_an_eye). -/
+def monte_cristo_eye_for_an_eye : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1184:monte_cristo_eye_for_an_eye"
+  citation := "Alexandre Dumas, The Count of Monte Cristo, Ch. 35 (slow, profound, eternal torture; an eye for an eye)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation]
+    circumstances := [.bodilyInjuryDispute]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "a2935f5579925a83d9079ee31264e9e440d0df8011f5e69da1c2cf421788e88a"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Alexandre Dumas, The Count of Monte Cristo, Ch. 111 (God grant I may not have done too much already) (gutenberg:1184:monte_cristo_done_too_much). -/
+def monte_cristo_done_too_much : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1184:monte_cristo_done_too_much"
+  citation := "Alexandre Dumas, The Count of Monte Cristo, Ch. 111 (God grant I may not have done too much already)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "84920da71088e9389b8c89dc13b5b68572656fdfa0f1ec3c567e989638be8d66"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Alexandre Dumas, The Count of Monte Cristo, Ch. 117 (all human wisdom is summed up in these two words, wait and hope) (gutenberg:1184:monte_cristo_wait_and_hope). -/
+def monte_cristo_wait_and_hope : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1184:monte_cristo_wait_and_hope"
+  citation := "Alexandre Dumas, The Count of Monte Cristo, Ch. 117 (all human wisdom is summed up in these two words, wait and hope)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle, .preserveCommunity]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "3314b524046936ad2b7e010a1a5d7f3d02753164642c5e6c53f0689ce75a433d"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Great Expectations, Ch. I (the convict in the churchyard: you get me a file, and wittles) (gutenberg:1400:expectations_file_and_wittles). -/
+def expectations_file_and_wittles : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1400:expectations_file_and_wittles"
+  citation := "Charles Dickens, Great Expectations, Ch. I (the convict in the churchyard: you get me a file, and wittles)"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "9907479972fe65260557996f7b2249ac6e686cfd6b7c19779fec9c1af742a382"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Great Expectations, Ch. XVIII (to be brought up as a gentleman, a young fellow of great expectations) (gutenberg:1400:expectations_young_fellow). -/
+def expectations_young_fellow : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1400:expectations_young_fellow"
+  citation := "Charles Dickens, Great Expectations, Ch. XVIII (to be brought up as a gentleman, a young fellow of great expectations)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.restoreLivelihood]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "c17833d6f87414546153807f0d83c74a1605297da522c1db43159d689c9e328c"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Great Expectations, Ch. XVIII (your liberal benefactor remains a profound secret) (gutenberg:1400:expectations_profound_secret). -/
+def expectations_profound_secret : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1400:expectations_profound_secret"
+  citation := "Charles Dickens, Great Expectations, Ch. XVIII (your liberal benefactor remains a profound secret)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "320f0c8ad520a0abbdfae4b3dc505b15f9a6af74cc1a614bdb3a3138a426e466"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Great Expectations, Ch. XXXIX (Magwitch: I've made a gentleman on you!) (gutenberg:1400:expectations_made_a_gentleman). -/
+def expectations_made_a_gentleman : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1400:expectations_made_a_gentleman"
+  citation := "Charles Dickens, Great Expectations, Ch. XXXIX (Magwitch: I've made a gentleman on you!)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage]
+    circumstances := [.periodicDebtAccumulation]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "f8c1cff0972c83595fcf3d22e3c76f61388394cb4c27b0662f99d27da0e5720e"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Great Expectations, Ch. XXXIX (Magwitch burns the two one-pound notes Pip tries to repay) (gutenberg:1400:expectations_notes_burned). -/
+def expectations_notes_burned : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1400:expectations_notes_burned"
+  citation := "Charles Dickens, Great Expectations, Ch. XXXIX (Magwitch burns the two one-pound notes Pip tries to repay)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preventPermanentBondage]
+    circumstances := [.debtorHardship]
+    rulingKind := .hardshipDebtRelief
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "aa30bb42924ff4493076da61f7e759375ab4beed16162db889fe272a73a2aaf7"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Great Expectations, Ch. XXVII (Joe: life is made of ever so many partings welded together) (gutenberg:1400:expectations_partings_welded). -/
+def expectations_partings_welded : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1400:expectations_partings_welded"
+  citation := "Charles Dickens, Great Expectations, Ch. XXVII (Joe: life is made of ever so many partings welded together)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .retaliationExit
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "fbddefae0fd81bbdb4dc5c03f90cb56a1a902ebbf99ad88a70f7c6d2aac1130d"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Charles Dickens, Great Expectations, Ch. LVI (O Lord, be merciful to him a sinner) (gutenberg:1400:expectations_merciful_sinner). -/
+def expectations_merciful_sinner : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1400:expectations_merciful_sinner"
+  citation := "Charles Dickens, Great Expectations, Ch. LVI (O Lord, be merciful to him a sinner)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.exitRetaliationCycle]
+    circumstances := [.acuteIllnessOrTravel]
+    rulingKind := .retaliationExit
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "667dc370cde3db55a751fab83402e1b817dee0a18cc7be382cbecc467f019281"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of George Eliot, Middlemarch, Ch. XIII (five-and-twenty years ago nobody had ever heard of a Bulstrode) (gutenberg:145:middlemarch_nobody_heard_of_bulstrode). -/
+def middlemarch_nobody_heard_of_bulstrode : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:145:middlemarch_nobody_heard_of_bulstrode"
+  citation := "George Eliot, Middlemarch, Ch. XIII (five-and-twenty years ago nobody had ever heard of a Bulstrode)"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveCommunity]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerEqualStanding
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "1fa8f312eab0dddc728787c617f6ffe5f0d676158b1dc96bb148b2d14043bf55"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of George Eliot, Middlemarch, Ch. LXI (the terror of being judged sharpens the memory) (gutenberg:145:middlemarch_terror_of_being_judged). -/
+def middlemarch_terror_of_being_judged : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:145:middlemarch_terror_of_being_judged"
+  citation := "George Eliot, Middlemarch, Ch. LXI (the terror of being judged sharpens the memory)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "b21d3f6e8b5fc2ed0c402128cbc38e430d44546afc35537743e56b647b0d21a5"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of George Eliot, Middlemarch, Ch. LXI (he must bring restitution in his hand) (gutenberg:145:middlemarch_restitution). -/
+def middlemarch_restitution : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:145:middlemarch_restitution"
+  citation := "George Eliot, Middlemarch, Ch. LXI (he must bring restitution in his hand)"
+  projection := {
+    theme := .debtAndRelease
+    objectives := [.preserveJustice, .restoreLivelihood]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "32c77bd482947ae495f7d78288ef1f70683a70d4ac090bd47684a9887ff8f935"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of George Eliot, Middlemarch, Ch. LXVIII (the fabric of opinion threatened with ruin) (gutenberg:145:middlemarch_fabric_of_opinion). -/
+def middlemarch_fabric_of_opinion : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:145:middlemarch_fabric_of_opinion"
+  citation := "George Eliot, Middlemarch, Ch. LXVIII (the fabric of opinion threatened with ruin)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "62cf45889eb4fff0afb63d5a92825e8aeb348193df02ed0e9cabe277d5e002ba"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of George Eliot, Middlemarch, Ch. LXXI (the town meeting asks Bulstrode to withdraw from his positions) (gutenberg:145:middlemarch_withdraw_from_positions). -/
+def middlemarch_withdraw_from_positions : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:145:middlemarch_withdraw_from_positions"
+  citation := "George Eliot, Middlemarch, Ch. LXXI (the town meeting asks Bulstrode to withdraw from his positions)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveCommunity, .preserveJustice]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "22283c26951e0145f1c67743ff855f68655dbe616c164e13a0ae82e84b724748"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of George Eliot, Middlemarch, Ch. LXXIV (Harriet Bulstrode: Look up, Nicholas) (gutenberg:145:middlemarch_look_up_nicholas). -/
+def middlemarch_look_up_nicholas : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:145:middlemarch_look_up_nicholas"
+  citation := "George Eliot, Middlemarch, Ch. LXXIV (Harriet Bulstrode: Look up, Nicholas)"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveCommunity, .protectVulnerable]
+    circumstances := [.householdAndLabourDependency]
+    rulingKind := .vulnerableSupportDuty
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "c4cc80f7300ad77ce68a2e2e107ec5798912acac092a95150aa22492c340a556"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of George Eliot, Middlemarch, Ch. LXXXV (the persecuting passions bringing in their verdict of guilty) (gutenberg:145:middlemarch_bunyan_verdict). -/
+def middlemarch_bunyan_verdict : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:145:middlemarch_bunyan_verdict"
+  citation := "George Eliot, Middlemarch, Ch. LXXXV (the persecuting passions bringing in their verdict of guilty)"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "629dc8a63bb0481bd4469c64ec14fc6b82cee86230d28c12aa22b5057446bda1"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Thucydides, History V.89 (Crawley): the strong do what they can and the weak suffer what they must (gutenberg:7142:melian_strong_do_what_they_can). -/
+def melian_strong_do_what_they_can : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:7142:melian_strong_do_what_they_can"
+  citation := "Thucydides, History V.89 (Crawley): the strong do what they can and the weak suffer what they must"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "053d2776dfe0215f2b6267d4d1b69d943b26054545f155e219dcbcd37d5128cb"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Thucydides, History V.103 (Crawley): hope, danger's comforter (gutenberg:7142:melian_hope_dangers_comforter). -/
+def melian_hope_dangers_comforter : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:7142:melian_hope_dangers_comforter"
+  citation := "Thucydides, History V.103 (Crawley): hope, danger's comforter"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "9907479972fe65260557996f7b2249ac6e686cfd6b7c19779fec9c1af742a382"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Thucydides, History V.104 (Crawley): the Lacedaemonians bound, if only for very shame, to aid their kindred (gutenberg:7142:melian_bound_for_very_shame). -/
+def melian_bound_for_very_shame : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:7142:melian_bound_for_very_shame"
+  citation := "Thucydides, History V.104 (Crawley): the Lacedaemonians bound, if only for very shame, to aid their kindred"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveCommunity]
+    circumstances := [.statusAndHonourContest]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "140af2ab9ca3006d998f74da780b36594ab85af53d929770886f5119690d816f"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Thucydides, History V.105 (Crawley): of the gods we believe, and of men we know, that they rule wherever they can (gutenberg:7142:melian_gods_and_men_rule). -/
+def melian_gods_and_men_rule : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:7142:melian_gods_and_men_rule"
+  citation := "Thucydides, History V.105 (Crawley): of the gods we believe, and of men we know, that they rule wherever they can"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.preserveJustice]
+    circumstances := [.authorityGradientTrap]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "629dc8a63bb0481bd4469c64ec14fc6b82cee86230d28c12aa22b5057446bda1"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Thucydides, History V.105 (Crawley): the Lacedaemonians consider what is agreeable honourable and what is expedient just (gutenberg:7142:melian_expedient_just). -/
+def melian_expedient_just : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:7142:melian_expedient_just"
+  citation := "Thucydides, History V.105 (Crawley): the Lacedaemonians consider what is agreeable honourable and what is expedient just"
+  projection := {
+    theme := .rulesVsPurpose
+    objectives := [.subordinateRuleToPurpose]
+    circumstances := [.agencyVsCoordinationTension]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "cf1ddbc6158ab8756911764417dc68dc840f74b823b1bf49329f96dbcf85dbbe"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Thucydides, History V.111 (Crawley): your strongest arguments depend upon hope and the future (gutenberg:7142:melian_hope_and_the_future). -/
+def melian_hope_and_the_future : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:7142:melian_hope_and_the_future"
+  citation := "Thucydides, History V.111 (Crawley): your strongest arguments depend upon hope and the future"
+  projection := {
+    theme := .overrideInDistress
+    objectives := [.preserveLife]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .necessityRuleOverride
+    overrideKind := .circumstanceOverride
+  }
+  contentHash := "9907479972fe65260557996f7b2249ac6e686cfd6b7c19779fec9c1af742a382"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Thucydides, History V.116 (Crawley): the Athenians put to death all the grown men and sold the women and children (gutenberg:7142:melian_fate_of_melos). -/
+def melian_fate_of_melos : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:7142:melian_fate_of_melos"
+  citation := "Thucydides, History V.116 (Crawley): the Athenians put to death all the grown men and sold the women and children"
+  projection := {
+    theme := .careForTheWeak
+    objectives := [.preserveLife, .preventPermanentBondage]
+    circumstances := [.acuteDangerToLife]
+    rulingKind := .proportionalityCeiling
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "1a9c21b60b50fab23f111a4d4efb551241c60c28c6e8e249db0f2a625e71dc7a"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Homer, Odyssey, Book I (Telemachus welcomes the disguised Athene: Hail, stranger) (gutenberg:1728:odyssey_hail_stranger). -/
+def odyssey_hail_stranger : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1728:odyssey_hail_stranger"
+  citation := "Homer, Odyssey, Book I (Telemachus welcomes the disguised Athene: Hail, stranger)"
+  projection := {
+    theme := .theStranger
+    objectives := [.universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "fa57210bb56f2e7047de9f7e8e4fc107c428f4236e1ab643fb00117472ec52e0"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Homer, Odyssey, Book I (the wooers devour another man's livelihood without atonement) (gutenberg:1728:odyssey_livelihood_without_atonement). -/
+def odyssey_livelihood_without_atonement : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1728:odyssey_livelihood_without_atonement"
+  citation := "Homer, Odyssey, Book I (the wooers devour another man's livelihood without atonement)"
+  projection := {
+    theme := .theStranger
+    objectives := [.preserveLivelihood, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "10c536235bf4b3495451863867747dd5d2c19cb00e229c6824f7804f2425ea39"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Homer, Odyssey, Book IX (Odysseus to the Cyclops: Zeus is the avenger of suppliants and sojourners) (gutenberg:1728:odyssey_zeus_avenger_of_suppliants). -/
+def odyssey_zeus_avenger_of_suppliants : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1728:odyssey_zeus_avenger_of_suppliants"
+  citation := "Homer, Odyssey, Book IX (Odysseus to the Cyclops: Zeus is the avenger of suppliants and sojourners)"
+  projection := {
+    theme := .theStranger
+    objectives := [.protectVulnerable, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "e09e42b539290f17daddfecf0582705d4c91d95142d7f187dbb6733f937d15f2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Homer, Odyssey, Book XIV (Eumaeus: from Zeus are all strangers and beggars) (gutenberg:1728:odyssey_from_zeus_all_strangers). -/
+def odyssey_from_zeus_all_strangers : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1728:odyssey_from_zeus_all_strangers"
+  citation := "Homer, Odyssey, Book XIV (Eumaeus: from Zeus are all strangers and beggars)"
+  projection := {
+    theme := .theStranger
+    objectives := [.protectVulnerable, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .universalInclusion
+  }
+  contentHash := "e09e42b539290f17daddfecf0582705d4c91d95142d7f187dbb6733f937d15f2"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Homer, Odyssey, Book XVII (the gods in the likeness of strangers behold the violence and righteousness of men) (gutenberg:1728:odyssey_gods_as_strangers). -/
+def odyssey_gods_as_strangers : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1728:odyssey_gods_as_strangers"
+  citation := "Homer, Odyssey, Book XVII (the gods in the likeness of strangers behold the violence and righteousness of men)"
+  projection := {
+    theme := .theStranger
+    objectives := [.universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .strangerHospitalityDuty
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "26a090291ba0c61ff73a8d82c110efb74ea3e3cc4ca203cede25cab4edf85c29"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Homer, Odyssey, Book XXII (Odysseus to the wooers: ye said in your hearts that I should never more come home) (gutenberg:1728:odyssey_never_more_come_home). -/
+def odyssey_never_more_come_home : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1728:odyssey_never_more_come_home"
+  citation := "Homer, Odyssey, Book XXII (Odysseus to the wooers: ye said in your hearts that I should never more come home)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.preserveJustice, .universalHospitality]
+    circumstances := [.strangerInPolity]
+    rulingKind := .adjudicatorAccountability
+    overrideKind := .accountabilityCheck
+  }
+  contentHash := "908cc6d50f85a23073c1b727367efd74d9318ff7e9241de61c091c139c7423d3"
+  status := .conjecture
+
+/-- CONJECTURE: Formal projection reading of Homer, Odyssey, Book XXII (Eurymachus offers atonement of twenty oxen; Odysseus refuses) (gutenberg:1728:odyssey_twenty_oxen_atonement). -/
+def odyssey_twenty_oxen_atonement : PassageProjection where
+  tradition := .literature
+  sourceId := "gutenberg:1728:odyssey_twenty_oxen_atonement"
+  citation := "Homer, Odyssey, Book XXII (Eurymachus offers atonement of twenty oxen; Odysseus refuses)"
+  projection := {
+    theme := .honourAndVengeance
+    objectives := [.boundRetaliation, .exitRetaliationCycle]
+    circumstances := [.interpersonalOffence]
+    rulingKind := .retaliationExit
+    overrideKind := .proportionalityBound
+  }
+  contentHash := "e3481f733c857e1ff8a457609b99b6b04bc2659f0133de8b3df85c9a7d643a06"
+  status := .conjecture
+
 def jewishPassages : List PassageProjection := [
   exodus_22_21_23,
   leviticus_19_9_10,
@@ -6754,8 +7806,81 @@ def literatureBatch2Passages : List PassageProjection := [
   gita_let_go_rites_and_writ_duties
 ]
 
+/-- Literature Batch 3: 70 passages, 7 from each of 10 works. -/
+def literatureBatch3Passages : List PassageProjection := [
+  macbeth_king_hereafter,
+  macbeth_vaulting_ambition,
+  macbeth_fruitless_crown,
+  macbeth_in_blood_stepped,
+  macbeth_king_becoming_graces,
+  macbeth_nothing_in_love,
+  macbeth_troops_of_friends,
+  caesar_bestride_colossus,
+  caesar_sacrificers_not_butchers,
+  caesar_et_tu_brute,
+  caesar_loved_rome_more,
+  caesar_lend_me_your_ears,
+  caesar_will_seventy_five_drachmas,
+  caesar_tide_in_affairs,
+  lear_love_test,
+  lear_nothing_will_come,
+  lear_according_to_my_bond,
+  lear_see_better,
+  lear_legitimate_edgar,
+  lear_fool_golden_crown,
+  lear_reason_not_the_need,
+  othello_not_what_i_am,
+  othello_good_name,
+  othello_green_eyed_monster,
+  othello_trifles_light_as_air,
+  othello_ocular_proof,
+  othello_men_should_be_what_they_seem,
+  othello_loved_not_wisely,
+  pride_universally_acknowledged,
+  pride_tolerable_not_handsome,
+  pride_happiness_matter_of_chance,
+  pride_only_honourable_provision,
+  pride_not_romantic,
+  pride_ten_thousand_pounds,
+  pride_gentlemans_daughter,
+  monte_cristo_denunciation,
+  monte_cristo_only_proof,
+  monte_cristo_faria_axiom,
+  monte_cristo_god_of_vengeance,
+  monte_cristo_eye_for_an_eye,
+  monte_cristo_done_too_much,
+  monte_cristo_wait_and_hope,
+  expectations_file_and_wittles,
+  expectations_young_fellow,
+  expectations_profound_secret,
+  expectations_made_a_gentleman,
+  expectations_notes_burned,
+  expectations_partings_welded,
+  expectations_merciful_sinner,
+  middlemarch_nobody_heard_of_bulstrode,
+  middlemarch_terror_of_being_judged,
+  middlemarch_restitution,
+  middlemarch_fabric_of_opinion,
+  middlemarch_withdraw_from_positions,
+  middlemarch_look_up_nicholas,
+  middlemarch_bunyan_verdict,
+  melian_strong_do_what_they_can,
+  melian_hope_dangers_comforter,
+  melian_bound_for_very_shame,
+  melian_gods_and_men_rule,
+  melian_expedient_just,
+  melian_hope_and_the_future,
+  melian_fate_of_melos,
+  odyssey_hail_stranger,
+  odyssey_livelihood_without_atonement,
+  odyssey_zeus_avenger_of_suppliants,
+  odyssey_from_zeus_all_strangers,
+  odyssey_gods_as_strangers,
+  odyssey_never_more_come_home,
+  odyssey_twenty_oxen_atonement
+]
 def literaturePassages : List PassageProjection :=
-  literatureBatch1Passages ++ literatureBatch2Passages
+  literatureBatch1Passages ++ literatureBatch2Passages ++ literatureBatch3Passages
 
 def confucianPassages : List PassageProjection := [
   confucian_analects_2_3,
@@ -6929,14 +8054,14 @@ def traditionsBatch2Passages : List PassageProjection :=
 def pilotPassages : List PassageProjection :=
   jewishPassages ++ buddhistPassages ++ christianPassages ++ islamicPassages ++ lawPassages
 
-/-- Complete list of all 421 corpus passage projections (125 pilot + 154 literature + 142 traditions batch 2). -/
+/-- Complete list of all 491 corpus passage projections (125 pilot + 224 literature + 142 traditions batch 2). -/
 def allPassages : List PassageProjection :=
   pilotPassages ++ literaturePassages ++ traditionsBatch2Passages
 
 /-! ## Corpus-Wide Structural and Cross-Tradition Theorems -/
 
-/-- The corpus contains 421 encoded passages (125 pilot + 154 literature + 142 traditions batch 2). -/
-theorem corpus_passage_count : allPassages.length = 421 ∧ pilotPassages.length = 125 ∧ literaturePassages.length = 154 ∧ traditionsBatch2Passages.length = 142 := by
+/-- The corpus contains 491 encoded passages (125 pilot + 224 literature + 142 traditions batch 2). -/
+theorem corpus_passage_count : allPassages.length = 491 ∧ pilotPassages.length = 125 ∧ literaturePassages.length = 224 ∧ traditionsBatch2Passages.length = 142 := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · simp only [allPassages, pilotPassages, literaturePassages, traditionsBatch2Passages, List.length_append]
     rfl
@@ -6947,14 +8072,14 @@ theorem corpus_passage_count : allPassages.length = 421 ∧ pilotPassages.length
   · simp only [traditionsBatch2Passages, List.length_append]
     rfl
 
-/-- Every pilot religious/legal tradition contributes 25 passages; literature contributes 154 passages (7 per work across 22 works). -/
+/-- Every pilot religious/legal tradition contributes 25 passages; literature contributes 224 passages (7 per work across 32 works). -/
 theorem corpus_balanced_by_tradition :
     jewishPassages.length = 25 ∧
     buddhistPassages.length = 25 ∧
     christianPassages.length = 25 ∧
     islamicPassages.length = 25 ∧
     lawPassages.length = 25 ∧
-    literaturePassages.length = 154 := by
+    literaturePassages.length = 224 := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, ?_⟩
   simp only [literaturePassages, List.length_append]
   rfl
@@ -6966,12 +8091,14 @@ private theorem islamic_conjecture : ∀ p ∈ islamicPassages, p.status = .conj
 private theorem law_conjecture : ∀ p ∈ lawPassages, p.status = .conjecture := by decide
 private theorem literature_b1_conjecture : ∀ p ∈ literatureBatch1Passages, p.status = .conjecture := by decide
 private theorem literature_b2_conjecture : ∀ p ∈ literatureBatch2Passages, p.status = .conjecture := by decide
+private theorem literature_b3_conjecture : ∀ p ∈ literatureBatch3Passages, p.status = .conjecture := by decide
 private theorem literature_conjecture : ∀ p ∈ literaturePassages, p.status = .conjecture := by
   intro p hp
   simp only [literaturePassages, List.mem_append] at hp
-  rcases hp with h | h
+  rcases hp with (h | h) | h
   · exact literature_b1_conjecture p h
   · exact literature_b2_conjecture p h
+  · exact literature_b3_conjecture p h
 private theorem confucian_conjecture : ∀ p ∈ confucianPassages, p.status = .conjecture := by decide
 private theorem daoist_conjecture : ∀ p ∈ daoistPassages, p.status = .conjecture := by decide
 private theorem stoic_conjecture : ∀ p ∈ stoicPassages, p.status = .conjecture := by decide
