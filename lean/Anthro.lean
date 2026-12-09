@@ -21,6 +21,7 @@ import Anthro.Foraging
 import Anthro.LifeHistory
 import Anthro.Assemblies
 import Anthro.Cities
+import Anthro.Multilevel
 import Anthro.Commons
 import Anthro.Gifts
 import Anthro.Honour

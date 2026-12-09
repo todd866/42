@@ -44,6 +44,7 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 - `STRUCTURE_CATALOGUE.md` — Structural motif catalogue and opaque-trial matching analysis.
 - `PRIOR_ART.md` — Comparison with Catala, LogiKEy, LegalRuleML, Akoma Ntoso, and Blawx.
 - `docs/LAW_ONTOLOGY.md`, `docs/LAW_ROADMAP.md` — Legal ontology and medicolegal formalisation roadmap.
+- `docs/MULTILEVEL.md` — Label table, named premises and comparative predictions for the multilevel-society hypotheses (`Anthro.Multilevel.*`).
 - `docs/GRAEBER_WENGROW.md`, `docs/GRAEBER_WENGROW_OVERVIEW.md` — Mathematical anthropology formalisation of David Graeber and David Wengrow's corpus (`FortyTwo.GraeberWengrow.*`), CLAIM → DECLARATION table, and plain-English two-page overview.
 - `data/` — Verified public-domain and openly licensed corpus and guardrail datasets (`guardrails.jsonl` — 24 records; `corpus.jsonl` — 491 records across 13 traditions/corpora and 53 verified sources; `licences.json`; `TANZIL_NOTICE.txt`).
 - `.github/workflows/verify.yml` — Continuous integration building `FortyTwo`, running `FortyTwoAudit.lean`, and running `cargo test --locked --release`.
@@ -61,6 +62,7 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 ### Badges, Political Economy, Religious Law, and Honour Swarm (`Anthro.*`, importing `Unification.Anthro.*` from `nine-fourths`)
 
 - **`Anthro.Badge`** — Cell-level membership badges versus noisy cues on a finite partition: avoided misclassification costs `(1 - q) * e * cFP`, adoption thresholds, Spence–Grafen separating windows, and antitone encounter overlap under partition refinement.
+- **`Anthro.Multilevel.*`** ([`docs/MULTILEVEL.md`](docs/MULTILEVEL.md)) — The field's own hypotheses about multilevel societies as stated models with proved conclusions: bachelor threat (a band of `k` units pays iff `c k < V ρ`; exact integer optimum; coalitional version via `Power.ReverseDominance`), infanticide avoidance and the bodyguard hypothesis (the polygyny threshold with protection as the resource), the socioecological model (contest pays iff patch size `s < n (1 - κ/q)`; Sterck et al. classes by patch size; despotic Landau `h = 1`), aggregation under predation and cold (the optimum rises with seasonality only if `P m ≤ h c₀`; tiers forced above the social-time cap), patch-driven fission–fusion linked to the badge overlap threshold, and Chapais's pair-bond route to a kinship tier on `Unification.Anthro.Nested.MultilevelSociety`.
 - **`Anthro.PoliticalEconomy.*`** (15 modules — `Tiers` + Parts 1–3, modules 1–14; see also [`lean/Anthro/PoliticalEconomy/README.md`](lean/Anthro/PoliticalEconomy/README.md)):
   - `Tiers` — Shared five-tier polity (`individual ≤ unit ≤ band ≤ community ≤ state`) built on `Unification.Anthro.Nested.MultilevelSociety`.
   - `Monopoly` — Enforcement conservation, tier relocation, and exact realized-violence delta `e_state * (κ * v_lower - v_state)`.
