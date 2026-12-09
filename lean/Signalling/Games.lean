@@ -21,6 +21,7 @@ import Signalling.Games.IndirectReciprocity
 import Signalling.Games.RandomGames
 import Signalling.Games.Commitment
 import Signalling.Games.PricedRecord
+import Signalling.Games.NoEquilibrium
 
 /-!
 # Game theory of signalling and stability
