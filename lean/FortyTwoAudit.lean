@@ -234,6 +234,8 @@ run_cmd do
     `FortyTwo.Literature.MelianDialogue,
     `FortyTwo.Literature.Odyssey,
     `FortyTwo.Literature.Othello,
+    `FortyTwo.Literature.JuliusCaesar,
+    `FortyTwo.Literature.Macbeth,
     `FortyTwo.PoliticalEconomy,
     `FortyTwo.Primitives,
     `FortyTwo.Traditions.CrossTradition

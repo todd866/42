@@ -57,6 +57,8 @@ import FortyTwo.Literature.KingLear
 import FortyTwo.Literature.MelianDialogue
 import FortyTwo.Literature.Odyssey
 import FortyTwo.Literature.Othello
+import FortyTwo.Literature.JuliusCaesar
+import FortyTwo.Literature.Macbeth
 import FortyTwo.PoliticalEconomy
 import FortyTwo.Primitives
 import FortyTwo.Traditions.CrossTradition
