@@ -6,7 +6,7 @@ schedules and real numbers, in [`lean/Anthro/LifeHistory/`](../lean/Anthro/LifeH
 faithfully and proved, so that later modules can build on them. None of them carries the
 programme's own thesis; they are the classical layer it starts from.
 
-All declarations in this library (sections 2–6) depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`,
+All declarations in this library (sections 2–8) depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 `admit`, `native_decide` or custom axioms. Citations marked [verify] have not been checked
 against the source for volume, page or exact wording.
 
@@ -223,12 +223,71 @@ What this shows and what it does not:
 
 ---
 
+## 7. Senescence: the force of selection, pleiotropy, the Leslie matrix — `Anthro.LifeHistory.ForceOfSelection`, `Anthro.LifeHistory.Leslie`
+
+Setting as in §4: index `x : Fin n` is age `x + 1`, net maternity `m x = l x · b x`.
+Survivorship is built from survival probabilities, `l x = ∏_{k ≤ x} p k`. `root m` is the
+Euler–Lotka root of an admissible schedule.
+
+THESIS (not proved): this is the formal core of the evolutionary theory of senescence.
+Selection cannot see what happens after the force has fallen to zero, and it weighs late
+effects less than early ones. So genes with late harms accumulate, or are kept for their
+early benefits. Whether human ageing is mostly explained this way is an empirical question.
+The theorems fix the weights, not the genetic architecture.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `root`, `survivorship`, `perturb`, `early`, `tailDisc`, `genTime`, `dW`, `force`, `pleio` | Root of an admissible schedule; `∏_{k ≤ x} p k`; schedule multiplied by `e^h` from index `j`; discounted net fecundity before and from `j`; generation-time sum `∑ (x+1) m x e^{−r(x+1)}`; derivative helper; force `= tailDisc / genTime` at the root; survival pleiotropy | DEFINITION | — |
+| `root_lt_iff`, `root_le_iff` | Roots compare as `∑ₓ (m' − m)ₓ e^{−r(x+1)}` at the old root | PROVED | — |
+| `survivorship_update`, `perturb_survival` | Multiplying `p j` by `e^h` multiplies survivorship from index `j` on by `e^h` | PROVED | — |
+| `hasDerivAt_root_perturb` | `dr/dh` at `h = 0`, for log survival at transition `j`, equals `force m j = ∑_{x ≥ j} m x e^{−r(x+1)} / ∑ₓ (x+1) m x e^{−r(x+1)}`. Proved by inverting `h = log((1 − A(r))/B(r))`, with continuity of the root proved directly; no implicit-function theorem is assumed | BRIDGE | Hamilton 1966, *The moulding of senescence by natural selection*, J. Theor. Biol. 12, 12–45 [verify] |
+| `hasDerivAt_root_survival` | The same derivative stated for survival probabilities `p` and fecundity `b` | BRIDGE | Hamilton 1966 [verify] |
+| `force_antitone` | The force is non-increasing in age | PROVED | Hamilton 1966 [verify] |
+| `force_eq_zero_of` | The force is zero from an index after which net fecundity is zero (after the last reproductive age) | PROVED | Hamilton 1966 [verify] |
+| `force_pos_iff` | The force is positive iff some net fecundity remains from that index on | PROVED | — |
+| `pleiotropy_survival_iff` | Log survival up by `h₁` at transition `j`, down by `h₂` at a later `k`: `r` rises iff `(e^{h₁} − 1) ∑_{j ≤ x < k} m x e^{−r(x+1)} + (e^{h₁−h₂} − 1) ∑_{x ≥ k} m x e^{−r(x+1)} > 0` | PROVED | Williams 1957, Evolution 11, 398–411 [verify] |
+| `medawar_survival` | With `h₁ = h₂ = h > 0` the root never falls, at any growth rate, and rises iff some net fecundity lies in `[j, k)`: the late cost is discounted by the smaller force | PROVED | Medawar 1952, *An Unsolved Problem of Biology* [verify]; Williams 1957 [verify] |
+| `fecundity_change_iff` | A fecundity change `db` raises `r` iff `∑ₓ l x db x e^{−r(x+1)} > 0` | PROVED | — |
+| `survivorship_antitone`, `fecundityWeight_antitone` | With `p ∈ [0, 1]` and `r ≥ 0`, survivorship and the weight `l x e^{−r(x+1)}` are non-increasing in age | PROVED | — |
+| `medawar_fecundity` | With `r ≥ 0` and `p ∈ [0, 1]`, a fecundity gain `β` at index `a` and a loss `0 ≤ γ < β` at a later index raise `r` (if `l a > 0`) | PROVED | Medawar 1952 [verify]; Williams 1957 [verify] |
+| `leslie`, `surv`, `stableVec` | Leslie matrix (fertilities `F` in row 0, survival `P` on the subdiagonal); `ℓ i = ∏_{k < i} P k`; stable vector `ℓ i λ^{−i}` | DEFINITION | Leslie 1945, Biometrika 33, 183–212 [verify] |
+| `leslie_mulVec_stable` | If `λ > 0` solves `∑ⱼ ℓ j F j λ^{−(j+1)} = 1`, then `L v = λ v` for the stable vector | BRIDGE | Leslie 1945 [verify] |
+| `leslie_eigen_of_lotka` | With `m j = ℓ j F j` and Euler–Lotka root `r`, `e^r` is an eigenvalue with the stable vector | BRIDGE | Leslie 1945 [verify]; Caswell 2001 [verify] |
+| `stableVec_pos` | With all `P k > 0` the stable vector is strictly positive | PROVED | — |
+| `eigenvector_eq_stable` | Every eigenvector for an eigenvalue `λ ≠ 0` is `v₀` times the stable vector | PROVED | — |
+| `lotka_of_leslie_eigen`, `positive_eigenvalue_unique` | `L v = λ v` with `λ > 0`, `v ≠ 0` implies `lotka m (log λ) = 1`. So for an admissible schedule, `e^r` is the only positive real eigenvalue | PROVED | — |
+
+Not proved: that `e^r` dominates every complex eigenvalue in modulus (Perron–Frobenius;
+strict dominance needs the matrix to be primitive). The fecundity Medawar result needs
+`r ≥ 0`. With `r < 0` the discount factor grows with age and the weight need not fall. The
+survival form `medawar_survival` holds at any `r`.
+
+---
+
+## 8. Offspring size and number — `Anthro.LifeHistory.SmithFretwell`
+
+Model (DEFINITION): budget `R > 0`, offspring size `s > 0`, `R / s` offspring (continuous
+approximation), each with fitness `f s`. Parental fitness is `R f(s) / s`.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `parentFitness` | `R f(s) / s` | DEFINITION | Smith & Fretwell 1974, Am. Nat. 108, 499–506 [verify] |
+| `optimum_independent_of_budget` | `s*` maximises parental fitness over `s > 0` for budget `R` iff it does for any other positive budget | PROVED | Smith & Fretwell 1974 [verify] |
+| `marginal_value_necessary` | At an interior local maximum where `f` is differentiable, `f'(s*) = f(s*)/s*` (the tangent passes through the origin) | BRIDGE | Smith & Fretwell 1974 [verify] |
+| `marginal_value_sufficient` | If `f` is concave on `(0, ∞)` and the marginal value condition holds at `s* > 0`, then `s*` maximises parental fitness over all `s > 0` | BRIDGE | Smith & Fretwell 1974 [verify] |
+
+Not modelled: integer brood sizes, a minimum viable size, and sibling-dependent offspring
+fitness. Charnov's life-history invariants were not attempted.
+
+---
+
 ## Not attempted, or deferred
 
 * Continuous-time Euler–Lotka (`∫ e^{−ra} l(a) b(a) da = 1`): the discrete form was done; the
   integral form needs a dominated-convergence argument for the limits and was not attempted.
-* Link from the Euler–Lotka root to the dominant eigenvalue `λ = e^r` of the Leslie matrix:
-  not attempted.
+* Leslie matrix: `e^r` is shown to be an eigenvalue, and the only positive real one (§7),
+  but not shown to dominate the complex spectrum (Perron–Frobenius).
+* Charnov's life-history invariants: not attempted.
 * Phenotypic Hamilton's rule with the premise `Cov(residual, g) = 0` derived from a model of
   gene expression: not attempted; it remains a named premise.
 
@@ -241,7 +300,13 @@ What this shows and what it does not:
 | `SexRatio` | 6 | 7 |
 | `Grandmother` | 4 | 1 |
 | `DualInheritance` | 26 | 6 |
+| `ForceOfSelection` | 26 | 9 |
+| `Leslie` | 8 | 3 |
+| `SmithFretwell` | 3 | 1 |
 
+Labels on the rows of this document (sections 2–8, this library only): BRIDGE 11, PROVED 44,
+CONDITIONAL 8, DEFINITION 12 (rows naming several declarations count once). Section 1 lists 6
+upstream BRIDGE rows with no new Lean. Three THESIS statements are in prose (§5, §6, §7).
 Labels on the rows of this document (sections 2–6, this library only): BRIDGE 5, PROVED 30,
 CONDITIONAL 8, DEFINITION 9 (rows naming several declarations count once). Section 1 lists 6
 upstream BRIDGE rows with no new Lean. Two THESIS statements are in prose (§5, §6).
