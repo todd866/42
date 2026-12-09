@@ -21,6 +21,7 @@ Setting. Finitely many voters, finitely many alternatives (at least three), stri
 |---|---|---|---|
 | `StrategyProof`, `Onto`, `IsDictatorial` | No voter gains (by her true order) from misreporting; every alternative is chosen at some profile; some voter always gets her top alternative. | DEFINITION | Gibbard (1973), Satterthwaite (1975) |
 | `liftTop`, `liftP`, `pair`, `swf` | Lifting a set of alternatives to the top of each order (order kept inside and outside); the social weak order induced by `f`. | DEFINITION | |
+| `linear_ext`, `liftTop_P_both`, `liftTop_P_in_out`, `liftP_pair_comm` | Extensionality of strict orders; the lifted order agrees with the original inside and outside the set and puts the set on top; lifting `{a, b}` is symmetric. | PROVED (helper) | |
 | `monotone_one`, `monotone` | Strategy-proofness implies Maskin monotonicity (one voter; then all voters, one at a time). | PROVED (helper) | standard step [verify: Muller–Satterthwaite 1977] |
 | `unanimous`, `pareto_ne`, `pick_lift`, `pick_restrict`, `pick_mem`, `pick_pair`, `nonempty_voters` | Onto + strategy-proof: unanimity; a Pareto-dominated alternative is never chosen; choices survive lifting; an onto rule on three alternatives has a voter. | PROVED (helper) | |
 | `swf_P_iff`, `swf_pareto`, `swf_iia` | The induced social order prefers `a` to `b` iff `f` picks `a` after lifting `{a, b}`; it satisfies weak Pareto and IIA. | PROVED (helper) | |
@@ -121,3 +122,33 @@ which is why the strict half needs some of that good.
 Sources: D. Ricardo (1817), *On the Principles of Political Economy and Taxation*, ch. 7; standard
 textbook treatment, e.g. Krugman, Obstfeld and Melitz, *International Economics* [verify: chapter].
 Prior art: no Lean formalisation found [verify]; the arguments here are elementary linear arithmetic.
+
+## 5. Samuelson's public-good condition, quasi-linear case (`FortyTwo.Economics.PublicGood`)
+
+Setting. Finitely many individuals; a public good at level `G ≥ 0` made at constant marginal cost
+`c` from a private good with total endowment `ω`; individual `i` has utility `x i + v i G`, and
+private consumption may be any real number (unrestricted transfers).
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Feasible`, `ParetoEfficient`, `surplus` | Feasibility; Pareto efficiency; total surplus `∑ v i G - c G`. | DEFINITION | |
+| `pareto_maximises_surplus` | A Pareto-efficient allocation chooses a surplus-maximising level of the public good (otherwise share the extra surplus equally and everyone gains). | PROVED (helper) | standard |
+| `samuelson_condition` | At a Pareto-efficient allocation with positive `G` and differentiable valuations, the sum of marginal valuations equals marginal cost. | BRIDGE | Samuelson (1954) |
+
+Limits. Samuelson's condition is for general utilities, with marginal rates of substitution
+evaluated at the efficient allocation; only the quasi-linear case, where the efficient level does
+not depend on the distribution of private consumption, is proved. The second welfare theorem
+(target 5's alternative) was not attempted.
+
+Source: P. A. Samuelson (1954), "The pure theory of public expenditure", *Review of Economics and
+Statistics* 36(4), 387–389. Prior art: no Lean formalisation found [verify].
+
+## Label counts (this document)
+
+BRIDGE 10 (`gibbard_satterthwaite`, `payment_unique`, `expected_revenue_eq`,
+`firstPrice_equilibrium`, `firstPrice_revenue`, `secondPrice_revenue`,
+`specialisation_weakly_enlarges`, `specialisation_strictly_enlarges`, `gains_from_trade`,
+`samuelson_condition`); PROVED 5 (`dictatorship_onto_strategyproof`,
+`no_dominant_strategy_efficient_trade`, `bayesian_efficient_trade_exists_discrete`,
+`winProb_measure`, `firstPrice_secondPrice_payments_eq`); the rest are helpers and definitions as
+labelled in the tables.

@@ -64,6 +64,7 @@ def util (Q P : ℝ → ℝ) (v : ℝ) : ℝ := v * Q v - P v
 def IsIC (lo hi : ℝ) (Q P : ℝ → ℝ) : Prop :=
   ∀ v ∈ Icc lo hi, ∀ w ∈ Icc lo hi, v * Q w - P w ≤ util Q P v
 
+/-- PROVED (helper). Incentive compatibility sandwiches utility differences between `(v - w) Q w` and `(v - w) Q v`. -/
 lemma util_sandwich {lo hi : ℝ} {Q P : ℝ → ℝ} (h : IsIC lo hi Q P) {v w : ℝ}
     (hv : v ∈ Icc lo hi) (hw : w ∈ Icc lo hi) :
     (v - w) * Q w ≤ util Q P v - util Q P w ∧ util Q P v - util Q P w ≤ (v - w) * Q v := by
@@ -72,6 +73,7 @@ lemma util_sandwich {lo hi : ℝ} {Q P : ℝ → ℝ} (h : IsIC lo hi Q P) {v w 
   unfold util at *
   constructor <;> nlinarith
 
+/-- PROVED (helper). Two IC payment rules with one allocation differ in utility by at most `(v - w)(Q v - Q w)`. -/
 lemma diff_bound {lo hi : ℝ} {Q P₁ P₂ : ℝ → ℝ} (h₁ : IsIC lo hi Q P₁) (h₂ : IsIC lo hi Q P₂)
     {v w : ℝ} (hv : v ∈ Icc lo hi) (hw : w ∈ Icc lo hi) :
     |(util Q P₁ v - util Q P₂ v) - (util Q P₁ w - util Q P₂ w)| ≤ (v - w) * (Q v - Q w) := by
@@ -80,6 +82,7 @@ lemma diff_bound {lo hi : ℝ} {Q P₁ P₂ : ℝ → ℝ} (h₁ : IsIC lo hi Q 
   rw [abs_le]
   constructor <;> nlinarith
 
+/-- PROVED (helper). A real bounded in absolute value by `C / N` for every positive `N` is zero. -/
 lemma eq_zero_of_le_div {x C : ℝ} (h : ∀ N : ℕ, 0 < N → |x| ≤ C / N) : x = 0 := by
   by_contra hx
   have hpos : 0 < |x| := abs_pos.2 hx
@@ -172,9 +175,11 @@ noncomputable def clamp01 (y : ℝ) : ℝ := max 0 (min y 1)
 below `x` (see `winProb_measure`). -/
 noncomputable def winProb (m : ℕ) (x : ℝ) : ℝ := clamp01 (x / c m) ^ m
 
+/-- PROVED (helper). The bid factor is positive. -/
 lemma c_pos {m : ℕ} (hm : 1 ≤ m) : 0 < c m := by
   unfold c; apply div_pos <;> [exact_mod_cast hm; positivity]
 
+/-- PROVED (helper). Lebesgue measure of the set of points below `a` in `[0, 1]`. -/
 lemma volume_Iio_inter (a : ℝ) :
     volume (Iio a ∩ Icc (0 : ℝ) 1) = ENNReal.ofReal (clamp01 a) := by
   unfold clamp01
@@ -213,7 +218,8 @@ theorem winProb_measure {m : ℕ} (hm : 1 ≤ m) (x : ℝ) :
   unfold winProb
   rw [ENNReal.ofReal_pow (by unfold clamp01; exact le_max_left _ _)]
 
-/-- The Bernoulli-type inequality behind the uniform equilibrium. -/
+/-- PROVED (helper). The Bernoulli-type inequality behind the uniform equilibrium:
+`(m + 1) v y^m - m y^(m+1) ≤ v^(m+1)` for nonnegative `v` and `y`. -/
 lemma key_ineq (m : ℕ) {v y : ℝ} (hv : 0 ≤ v) (hy : 0 ≤ y) :
     (m + 1) * v * y ^ m - m * y ^ (m + 1) ≤ v ^ (m + 1) := by
   rcases hy.lt_or_eq with hy | hy
@@ -238,6 +244,7 @@ lemma key_ineq (m : ℕ) {v y : ℝ} (hv : 0 ≤ v) (hy : 0 ≤ y) :
         not_false_eq_true, zero_pow, mul_zero, sub_zero]
       positivity
 
+/-- PROVED (helper). Win probability at the equilibrium bid of value `v` is `v^m`. -/
 lemma winProb_of_mem {m : ℕ} (hm : 1 ≤ m) {v : ℝ} (hv : v ∈ Icc (0 : ℝ) 1) :
     winProb m (c m * v) = v ^ m := by
   unfold winProb clamp01
@@ -290,6 +297,7 @@ below `v`, `∫₀^v t · m t^(m-1) dt` (`m t^(m-1)` is the density of the highe
 uniform values; this density is taken as given, not derived from the product measure). -/
 noncomputable def paySP (m : ℕ) (v : ℝ) : ℝ := ∫ t in (0 : ℝ)..v, t * (m * t ^ (m - 1))
 
+/-- PROVED (helper). Closed form of the second-price interim payment. -/
 lemma paySP_eq {m : ℕ} (hm : 1 ≤ m) (v : ℝ) : paySP m v = c m * v * v ^ m := by
   obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
   unfold paySP c

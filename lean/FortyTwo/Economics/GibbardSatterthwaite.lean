@@ -64,6 +64,7 @@ def IsDictatorial (f : (ι → Linear α) → α) : Prop :=
   ∃ d, ∀ π x, x ≠ f π → (π d).P (f π) x
 
 omit [Fintype α] [DecidableEq α] in
+/-- PROVED (helper). Two strict orders with the same relation are equal. -/
 lemma linear_ext {L L' : Linear α} (h : ∀ x y, L.P x y ↔ L'.P x y) : L = L' := by
   obtain ⟨P, _, _, _⟩ := L
   obtain ⟨P', _, _, _⟩ := L'
@@ -102,6 +103,7 @@ def liftTop (L : Linear α) (S : α → Prop) : Linear α where
       · exact Or.inr (Or.inr ⟨iff_of_false hb ha, h⟩)
 
 omit [Fintype α] [DecidableEq α] in
+/-- PROVED (helper). Inside the lifted set, the lifted order agrees with the original. -/
 lemma liftTop_P_both {L : Linear α} {S : α → Prop} {x y : α} (hx : S x) (hy : S y) :
     (liftTop L S).P x y ↔ L.P x y := by
   show ((S x ∧ ¬ S y) ∨ ((S x ↔ S y) ∧ L.P x y)) ↔ L.P x y
@@ -112,6 +114,7 @@ lemma liftTop_P_both {L : Linear α} {S : α → Prop} {x y : α} (hx : S x) (hy
   · intro h; exact Or.inr ⟨iff_of_true hx hy, h⟩
 
 omit [Fintype α] [DecidableEq α] in
+/-- PROVED (helper). The lifted order puts every member of the set above every non-member. -/
 lemma liftTop_P_in_out {L : Linear α} {S : α → Prop} {x y : α} (hx : S x) (hy : ¬ S y) :
     (liftTop L S).P x y := Or.inl ⟨hx, hy⟩
 
@@ -122,6 +125,7 @@ def liftP (π : ι → Linear α) (S : α → Prop) : ι → Linear α := fun i 
 def pair (a b : α) : α → Prop := fun z => z = a ∨ z = b
 
 omit [Fintype α] [DecidableEq α] [Fintype ι] [DecidableEq ι] in
+/-- PROVED (helper). Lifting `{a, b}` does not depend on the order of `a` and `b`. -/
 lemma liftP_pair_comm (π : ι → Linear α) (a b : α) : liftP π (pair a b) = liftP π (pair b a) := by
   funext i
   apply linear_ext
@@ -134,7 +138,7 @@ lemma liftP_pair_comm (π : ι → Linear α) (a b : α) : liftP π (pair a b) =
 
 variable {f : (ι → Linear α) → α}
 
-/-- PROVED (Maskin monotonicity from strategy-proofness, one voter). -/
+/-- PROVED (helper; Maskin monotonicity from strategy-proofness, one voter). -/
 lemma monotone_one (hsp : StrategyProof f) {π : ι → Linear α} {i : ι} {L : Linear α} {a : α}
     (ha : f π = a) (h : ∀ x, (π i).P a x → L.P a x) : f (Function.update π i L) = a := by
   by_contra hne
@@ -146,7 +150,7 @@ lemma monotone_one (hsp : StrategyProof f) {π : ι → Linear α} {i : ι} {L :
   rw [Function.update_idem, Function.update_eq_self, ha, Function.update_self] at h2
   exact h2 (h b hab)
 
-/-- PROVED (Maskin monotonicity). If `f` picks `a` at `π`, and at `π'` every voter ranks `a`
+/-- PROVED (helper; Maskin monotonicity). If `f` picks `a` at `π`, and at `π'` every voter ranks `a`
 above every alternative she ranked it above at `π`, then `f` picks `a` at `π'`. -/
 lemma monotone (hsp : StrategyProof f) {π π' : ι → Linear α} {a : α} (ha : f π = a)
     (h : ∀ i x, (π i).P a x → (π' i).P a x) : f π' = a := by
@@ -171,7 +175,7 @@ lemma monotone (hsp : StrategyProof f) {π π' : ι → Linear α} {a : α} (ha 
   have := key Finset.univ
   simpa [mix] using this
 
-/-- PROVED. Onto and strategy-proof: if every voter ranks `a` first, `f` picks `a`. -/
+/-- PROVED (helper). Onto and strategy-proof: if every voter ranks `a` first, `f` picks `a`. -/
 lemma unanimous (hon : Onto f) (hsp : StrategyProof f) {π : ι → Linear α} {a : α}
     (h : ∀ i x, x ≠ a → (π i).P a x) : f π = a := by
   obtain ⟨π₀, h₀⟩ := hon a
@@ -179,7 +183,7 @@ lemma unanimous (hon : Onto f) (hsp : StrategyProof f) {π : ι → Linear α} {
   intro i x hx
   exact h i x (fun e => (π₀ i).irrefl a (e ▸ hx))
 
-/-- PROVED. If `f` picks `x` and `x` is lifted (with others) to the top, `f` still picks `x`. -/
+/-- PROVED (helper). If `f` picks `x` and `x` is lifted (with others) to the top, `f` still picks `x`. -/
 lemma pick_lift (hsp : StrategyProof f) {π : ι → Linear α} {S : α → Prop} {x : α}
     (hx : f π = x) (hS : S x) : f (liftP π S) = x := by
   apply monotone hsp hx
@@ -188,7 +192,7 @@ lemma pick_lift (hsp : StrategyProof f) {π : ι → Linear α} {S : α → Prop
   · exact (liftTop_P_both hS hSy).2 hy
   · exact liftTop_P_in_out hS hSy
 
-/-- PROVED. If `f` picks `x ∈ S` after lifting `T ⊇ S`, it picks `x` after lifting `S`. -/
+/-- PROVED (helper). If `f` picks `x ∈ S` after lifting `T ⊇ S`, it picks `x` after lifting `S`. -/
 lemma pick_restrict (hsp : StrategyProof f) {π : ι → Linear α} {S T : α → Prop} {x : α}
     (hx : f (liftP π T) = x) (hSx : S x) (hST : ∀ z, S z → T z) : f (liftP π S) = x := by
   apply monotone hsp hx
@@ -197,7 +201,7 @@ lemma pick_restrict (hsp : StrategyProof f) {π : ι → Linear α} {S T : α �
   · exact (liftTop_P_both hSx hSy).2 ((liftTop_P_both (hST x hSx) (hST y hSy)).1 hy)
   · exact liftTop_P_in_out hSx hSy
 
-/-- PROVED. Onto and strategy-proof: an alternative every voter ranks below another one is
+/-- PROVED (helper). Onto and strategy-proof: an alternative every voter ranks below another one is
 never chosen. -/
 lemma pareto_ne (hon : Onto f) (hsp : StrategyProof f) {π : ι → Linear α} {a b : α}
     (hab : a ≠ b) (h : ∀ i, (π i).P a b) : f π ≠ b := by
@@ -212,13 +216,14 @@ lemma pareto_ne (hon : Onto f) (hsp : StrategyProof f) {π : ι → Linear α} {
     · exact liftTop_P_in_out (Or.inl rfl) (by rintro (e | e) <;> contradiction)
   exact hab (h2.symm.trans h1)
 
-/-- PROVED. After lifting a nonempty `S`, `f` picks an element of `S`. -/
+/-- PROVED (helper). After lifting a nonempty `S`, `f` picks an element of `S`. -/
 lemma pick_mem (hon : Onto f) (hsp : StrategyProof f) (π : ι → Linear α) {S : α → Prop}
     {y : α} (hy : S y) : S (f (liftP π S)) := by
   by_contra hx
   apply pareto_ne hon hsp (π := liftP π S) (a := y) (b := f (liftP π S))
     (fun e => hx (e ▸ hy)) (fun i => liftTop_P_in_out hy hx) rfl
 
+/-- PROVED (helper). After lifting `{a, b}`, an onto, strategy-proof rule picks `a` or `b`. -/
 lemma pick_pair (hon : Onto f) (hsp : StrategyProof f) (π : ι → Linear α) (a b : α) :
     f (liftP π (pair a b)) = a ∨ f (liftP π (pair a b)) = b :=
   pick_mem hon hsp π (S := pair a b) (Or.inl rfl)
@@ -264,6 +269,8 @@ def swf (hon : Onto f) (hsp : StrategyProof f)
           (by rintro z (e | e) <;> simp [T, e])
         exact hbc (h2'.symm.trans this)
 
+/-- PROVED (helper). The induced social order strictly prefers `a` to `b` iff the rule
+picks `a` after lifting `{a, b}`. -/
 lemma swf_P_iff (hon : Onto f) (hsp : StrategyProof f)
     (π : ι → Linear α) {a b : α} (hab : a ≠ b) :
     (swf hon hsp π).P a b ↔ f (liftP π (pair a b)) = a := by
@@ -280,7 +287,8 @@ lemma swf_P_iff (hon : Onto f) (hsp : StrategyProof f)
     · exact hab (h.symm.trans e)
 
 omit [DecidableEq ι] in
-/-- PROVED. An onto social choice function on at least two alternatives has a voter. -/
+/-- PROVED (helper). An onto social choice function on at least three alternatives has a
+voter. -/
 lemma nonempty_voters (hon : Onto f) (h3 : 3 ≤ Fintype.card α) : Nonempty ι := by
   by_contra hne
   rw [not_nonempty_iff] at hne
@@ -292,6 +300,7 @@ lemma nonempty_voters (hon : Onto f) (h3 : 3 ≤ Fintype.card α) : Nonempty ι 
   rw [this, hb] at ha
   exact hba ha
 
+/-- PROVED (helper). The induced social order satisfies weak Pareto. -/
 lemma swf_pareto (hon : Onto f) (hsp : StrategyProof f) (h3 : 3 ≤ Fintype.card α) :
     WeakPareto (swf hon hsp) := by
   intro π a b h
@@ -303,6 +312,8 @@ lemma swf_pareto (hon : Onto f) (hsp : StrategyProof f) (h3 : 3 ≤ Fintype.card
       (liftTop_P_both (L := π i) (S := pair a b) (Or.inl rfl) (Or.inr rfl)).2 (h i))
   exact (pick_pair hon hsp π a b).resolve_right hne
 
+/-- PROVED (helper). The induced social order satisfies independence of irrelevant
+alternatives. -/
 lemma swf_iia (hon : Onto f) (hsp : StrategyProof f) :
     IIA (swf hon hsp) := by
   intro π π' a b h _
@@ -345,6 +356,7 @@ theorem gibbard_satterthwaite (h3 : 3 ≤ Fintype.card α) (hon : Onto f)
 /-! ### The hypotheses are consistent -/
 
 omit [DecidableEq α] in
+/-- PROVED (helper). Every strict order on a finite nonempty set has a top element. -/
 lemma exists_top (L : Linear α) [Nonempty α] : ∃ t, ∀ x, x ≠ t → L.P t x := by
   classical
   obtain ⟨t, -, ht⟩ := Finset.exists_max_image Finset.univ
@@ -366,6 +378,7 @@ lemma exists_top (L : Linear α) [Nonempty α] : ∃ t, ∀ x, x ≠ t → L.P t
 noncomputable def top [Nonempty α] (L : Linear α) : α := Classical.choose (exists_top L)
 
 omit [DecidableEq α] in
+/-- PROVED (helper). The top element is above every other alternative. -/
 lemma top_spec [Nonempty α] (L : Linear α) : ∀ x, x ≠ top L → L.P (top L) x :=
   Classical.choose_spec (exists_top L)
 

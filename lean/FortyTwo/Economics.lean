@@ -10,9 +10,10 @@ import FortyTwo.Economics.GibbardSatterthwaite
 import FortyTwo.Economics.Lemons
 import FortyTwo.Economics.Matching
 import FortyTwo.Economics.MatchingIncentives
+import FortyTwo.Economics.May
+import FortyTwo.Economics.PublicGood
 import FortyTwo.Economics.RevenueEquivalence
 import FortyTwo.Economics.Ricardo
-import FortyTwo.Economics.May
 import FortyTwo.Economics.Welfare
 
 /-!
