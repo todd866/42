@@ -32,10 +32,11 @@ A parent's condition is a real number `c`. A son raised by a parent in condition
   `D c < S c`.
 * `tw_threshold` (BRIDGE): under (A3)–(A4) there is exactly one condition `c₀` with
   `S c₀ = D c₀`. Above it sons are strictly better, below it daughters.
-* `tw_sons_iff` (PROVED): under (A1)–(A4), all-sons investment is the unique optimum iff
-  `c > c₀`.
+* `tw_sons_iff` (PROVED): given the threshold biconditional for `c₀` (supplied by
+  `tw_threshold` under (A3)–(A4)), all-sons investment is the unique optimum iff `c > c₀`.
+  (A2) is not a Lean hypothesis.
 * `tw_linear_threshold` (PROVED): for linear `S c = aₛ + bₛ c`, `D c = a_d + b_d c` with
-  `bₛ > b_d`, the threshold is `c₀ = (a_d - aₛ)/(bₛ - b_d)`.
+  `bₛ > b_d`, `D c < S c` iff `(a_d - aₛ)/(bₛ - b_d) < c`.
 -/
 
 namespace Anthro.Family.TriversWillard
@@ -101,14 +102,15 @@ theorem tw_threshold {S D : ℝ → ℝ} (hmono : StrictMono fun c => S c - D c)
   have : S c' - D c' = S c₀ - D c₀ := by rw [hc₀]; linarith
   exact hmono.injective this
 
-/-- PROVED. Under (A1)–(A4), with `c₀` the threshold of `tw_threshold`, investing only in
-sons is the unique optimum iff `c > c₀`. -/
+/-- PROVED. Given the threshold biconditional `hc₀` for `c₀` (as `tw_threshold` supplies under
+(A3)–(A4)), investing only in sons is the unique optimum iff `c > c₀`. -/
 theorem tw_sons_iff {S D : ℝ → ℝ} {c₀ : ℝ}
     (hc₀ : ∀ c, (D c < S c ↔ c₀ < c) ∧ (S c < D c ↔ c < c₀)) (c : ℝ) :
     (∀ s ∈ Icc (0 : ℝ) 1, s ≠ 1 → grandchildren S D c s < grandchildren S D c 1) ↔ c₀ < c :=
   (allSons_unique_optimum_iff S D c).trans (hc₀ c).1
 
-/-- PROVED. Linear prospects: the threshold is `(a_d - aₛ)/(bₛ - b_d)`. -/
+/-- PROVED. Linear prospects with `b_d < bₛ`: `a_d + b_d c < aₛ + bₛ c` iff
+`(a_d - aₛ)/(bₛ - b_d) < c`. -/
 theorem tw_linear_threshold {as bs ad bd : ℝ} (hb : bd < bs) (c : ℝ) :
     ad + bd * c < as + bs * c ↔ (ad - as) / (bs - bd) < c := by
   rw [div_lt_iff₀ (by linarith)]

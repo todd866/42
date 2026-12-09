@@ -31,10 +31,10 @@ so it values `x` by `B x - r C x`. The parent's valuation is the case `r = 1`.
   `offspring_prefers_more` (the offspring wants strictly more than the parent will give) and
   `half_sibs_want_more` (an offspring whose future siblings are half siblings wants strictly
   more than one whose future siblings are full siblings).
-* `conflict_zone` (PROVED): below the parent's optimum both gain from more investment; between
-  the two optima more investment weakly helps the offspring and weakly hurts the parent;
-  above the offspring's optimum both gain from less. So the conflict zone is exactly
-  `[x_parent, x_offspring]`.
+* `conflict_zone` (PROVED): given `x_parent ≤ x_offspring`, below the parent's optimum both
+  valuations are non-decreasing; between the two optima the offspring's is non-decreasing and
+  the parent's non-increasing; above the offspring's optimum both are non-increasing (weak
+  monotonicity only).
 * `quadratic_witness` (ILLUSTRATION): `B x = 2x - x²`, `C x = x`; the `r` optimum is
   `1 - r/2` (parent `1/2`, offspring with full siblings `3/4`).
 -/
@@ -98,7 +98,7 @@ theorem optimum_decreasing_in_relatedness {B C : ℝ → ℝ} (hB : ConcaveOn �
   rw [hfoc]
   nlinarith
 
-/-- PROVED. The offspring (relatedness `r < 1` to its future siblings) prefers strictly more
+/-- BRIDGE (Trivers 1974). The offspring (relatedness `r < 1` to its future siblings) prefers strictly more
 investment than the parent's optimum, provided the marginal cost to future offspring is
 positive there. -/
 theorem offspring_prefers_more {B C : ℝ → ℝ} (hB : ConcaveOn ℝ (Ioi 0) B)
@@ -129,7 +129,7 @@ lemma antitoneOn_above {g : ℝ → ℝ} (hg : ConcaveOn ℝ (Ioi 0) g) {a : ℝ
   have h := hg.min_le_of_mem_Icc (mem_Ioi.mpr ha.1) (mem_Ioi.mpr hy0) ⟨hx, hxy⟩
   rwa [min_eq_right (ha.2 y hy0)] at h
 
-/-- PROVED. The exact conflict zone. With `B` concave, `C` convex, `0 ≤ r`, parent optimum
+/-- PROVED. The conflict zone, weak form. With `B` concave, `C` convex, `0 ≤ r`, parent optimum
 `xp` and offspring optimum `xo ≥ xp`: on `(0, xp]` both valuations are non-decreasing (both
 want more); on `[xp, xo]` the parent's is non-increasing and the offspring's non-decreasing
 (conflict); on `[xo, ∞)` both are non-increasing (both want less). -/

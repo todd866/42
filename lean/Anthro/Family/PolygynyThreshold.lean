@@ -23,8 +23,8 @@ resources available to her, with `F` strictly increasing. Two forms of the cost 
 ## Main results
 
 * `polygyny_threshold_share` (PROVED): in the share form, co-wife is strictly better iff
-  `q_m - q_u > (1 - φ) q_m`: the resource difference exceeds the resources lost to sharing.
-* `polygyny_threshold_additive` (PROVED): in the additive form, with `q*` the resource level
+  `q_m - q_u > (1 - φ) q_m` (the theorem takes any real `φ`; no range hypothesis).
+* `polygyny_threshold_additive` (BRIDGE, Orians 1969 [verify]): in the additive form, with `q*` the resource level
   at which `F q* = F q_u + σ`, co-wife is strictly better iff `q_m > q*`. The polygyny
   threshold (the resource difference needed) is `q* - q_u`, and it is non-negative.
 * `polygyny_threshold_linear` (PROVED): for `F q = a + b q`, `b > 0`, co-wife is strictly
@@ -35,14 +35,14 @@ namespace Anthro.Family.PolygynyThreshold
 
 noncomputable section
 
-/-- PROVED. Share form: being a co-wife (share `φ` of `q_m`) beats being a sole wife (`q_u`)
-iff the resource difference exceeds the resources lost to sharing, `(1 - φ) q_m`. -/
+/-- PROVED. Share form: being a co-wife (share `φ` of `q_m`, any real `φ`) beats being a
+sole wife (`q_u`) iff `(1 - φ) q_m < q_m - q_u`. -/
 theorem polygyny_threshold_share {F : ℝ → ℝ} (hF : StrictMono F) (φ qu qm : ℝ) :
     F qu < F (φ * qm) ↔ (1 - φ) * qm < qm - qu := by
   rw [hF.lt_iff_lt]
   constructor <;> intro h <;> linarith
 
-/-- PROVED. Additive form with threshold resource level `q*` (`F q* = F q_u + σ`): co-wife
+/-- BRIDGE (Orians 1969 [verify]). Additive form with threshold resource level `q*` (`F q* = F q_u + σ`): co-wife
 is strictly better iff `q_m > q*`. -/
 theorem polygyny_threshold_additive {F : ℝ → ℝ} (hF : StrictMono F) {qu qstar σ : ℝ}
     (hstar : F qstar = F qu + σ) (qm : ℝ) :

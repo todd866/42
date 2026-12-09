@@ -6,7 +6,7 @@ schedules and real numbers, in [`lean/Anthro/LifeHistory/`](../lean/Anthro/LifeH
 faithfully and proved, so that later modules can build on them. None of them carries the
 programme's own thesis; they are the classical layer it starts from.
 
-All declarations in this library (sections 2–6) depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`,
+All declarations in this library (sections 2–8) depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 `admit`, `native_decide` or custom axioms. Citations marked [verify] have not been checked
 against the source for volume, page or exact wording.
 

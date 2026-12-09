@@ -26,7 +26,7 @@ the same `M` appears in both. The operational sex ratio is `A_m / A_f`.
 
 * `osr_male_biased_iff` (PROVED): more men than women are available iff
   `N_f - N_m < M (T_f - T_m)`.
-* `higher_prr_more_available` (PROVED): with an equal adult sex ratio and `M > 0`, men are in
+* `higher_prr_more_available` (BRIDGE): with an equal adult sex ratio, `M > 0`, `T_m > 0` and `T_f > 0`, men are in
   excess in the mating pool iff their potential reproductive rate is higher (`T_m < T_f`).
 * `competition_stronger` (PROVED): then each available man faces more same-sex competitors
   per available partner than each available woman does (`A_f/A_m < 1 < A_m/A_f`).
@@ -48,7 +48,8 @@ theorem osr_male_biased_iff (Nm Nf Tm Tf M : ℝ) :
   unfold available
   constructor <;> intro h <;> linarith
 
-/-- PROVED. Equal adult sex ratio and a positive conception rate: men are in excess in the
+/-- BRIDGE (Clutton-Brock & Parker 1992 [verify]). Equal adult sex ratio, a positive
+conception rate and positive times out `T_m, T_f`: men are in excess in the
 mating pool iff their time out is shorter, that is iff their potential reproductive rate
 `1/T` is higher. -/
 theorem higher_prr_more_available {N Tm Tf M : ℝ} (hM : 0 < M) (hTm : 0 < Tm)
