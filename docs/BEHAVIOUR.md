@@ -35,7 +35,7 @@ show-off reveals `H`.
 | `IsSeparating`, `IsReverseSeparating`, `SeparatesAt` | Incentive conditions for honest separation, reversed separation, and separation at signal intensity `s` | DEFINITION | Hawkes 1991, Ethol. Sociobiol. 12, 29–54 [verify]; Smith & Bliege Bird 2000, Evol. Hum. Behav. 21, 245–261 [verify] |
 | `separating_iff` | The honest-separation inequalities hold iff `C_H ≤ B ≤ C_L` | PROVED | Smith & Bliege Bird 2000 [verify] |
 | `separating_iff_of_free` | If `C_H = 0` and `0 ≤ B`, they hold iff `B ≤ C_L − C_H` | PROVED | — |
-| `reverse_impossible` | With `C_H < C_L`, the reversed profile is never an equilibrium | PROVED | — |
+| `reverse_impossible` | With `C_H < C_L`, the incentive inequalities for the reversed profile never hold | PROVED | — |
 | `single_crossing_iff` | `0 < B`, `0 < c_H`, `0 < c_L`, costs `c θ · s`: intensity `s` separates iff `B/c_L ≤ s ≤ B/c_H`; some separating intensity exists iff `c_H ≤ c_L` (the linear two-type incentive lemma) | PROVED | — |
 
 "The cost difference exceeds the benefit" is the exact condition only
