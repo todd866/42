@@ -27,8 +27,8 @@ The key lemmas of the sequential equilibrium:
 * `beta_lt_one_iff`: the normal type mixes (`β < 1`) iff `p < q`. In the equilibrium
   `q = b^(k−1)`, so with reputation `p ≥ b^(k−1)` the normal type fights for certain: early
   entrants are fought, keeping the reputation intact.
-* `deterred_iff` (CONDITIONAL on that incumbent behaviour): the entrant's best reply is to stay
-  out iff `p ≥ b^k`.
+* `deterred_iff`: against that incumbent behaviour, the entrant's best reply is to stay out iff
+  `p ≥ b^k`.
 * `entry_rounds`: before any entry the belief stays at the prior `μ`, so entry can occur only in
   the final `K(μ, b) = ⌈log μ / log b⌉ − 1` rounds, however long the chain; in every earlier
   round the entrant stays out. `fights_early`: in rounds with at least `K + 2` left, an entrant
@@ -38,9 +38,11 @@ The key lemmas of the sequential equilibrium:
   which deters the next entrant (worth `a`); accommodating sets the belief to `0`, after which
   every later entrant's entry pays `b > 0`. So fighting at cost `1` pays when `a > 1`.
 
-Not formalised: the full sequential-equilibrium construction (optimality of the incumbent's
-rule, the entrants' mixing in the final rounds and the normal type's indifference there). The
-results labelled CONDITIONAL take the incumbent's equilibrium rule as given.
+The equilibrium itself (optimality of the incumbent's rule against arbitrary deviations, the
+entrants' mixing at the threshold, the belief rule) is constructed in `KrepsWilsonEq`, where
+`KrepsWilsonEq.fightProb_βs` shows that `kwFight` is the fight probability the equilibrium
+implies. `K` counts the rounds in which entering is strictly profitable; the rounds in which entry
+has positive probability are counted in `KrepsWilsonEq.entry_prob_pos_iff`.
 
 ## References
 * D. M. Kreps & R. Wilson, *Reputation and imperfect information*, J. Econ. Theory 27 (1982),
@@ -114,8 +116,9 @@ normal type fights for certain if `p ≥ b^(k−1)`, otherwise mixes so the post
 noncomputable def kwFight (b : ℝ) (k : ℕ) (p : ℝ) : ℝ :=
   if b ^ (k - 1) ≤ p then 1 else p / b ^ (k - 1)
 
-/-- CONDITIONAL (on the incumbent's equilibrium rule `kwFight`). Given that behaviour, the
-entrant stays out (entering does not pay) iff `p ≥ b^k`. -/
+/-- BRIDGE (Kreps–Wilson). Against the fight probability `kwFight`, which is the one the
+equilibrium of `KrepsWilsonEq` implies (`KrepsWilsonEq.fightProb_βs`), entering does not pay iff
+`p ≥ b^k`. -/
 theorem deterred_iff {b p : ℝ} (hb : 0 < b) (hb1 : b < 1) {k : ℕ} (hk : 1 ≤ k) :
     entryPay b (kwFight b k p) ≤ 0 ↔ b ^ k ≤ p := by
   rw [entryPay_eq]
@@ -135,7 +138,7 @@ theorem deterred_iff {b p : ℝ} (hb : 0 < b) (hb1 : b < 1) {k : ℕ} (hk : 1 �
 /-- DEFINITION. The number of final rounds in which entry can occur. -/
 noncomputable def K (μ b : ℝ) : ℕ := ⌈Real.log μ / Real.log b⌉₊ - 1
 
-/-- CONDITIONAL (Kreps–Wilson, on the incumbent's equilibrium rule). Before any entry the belief
+/-- BRIDGE (Kreps–Wilson; the equilibrium is `KrepsWilsonEq`). Before any entry the belief
 is the prior `μ`. With `k ≥ 1` rounds
 left, the entrant is deterred iff `k > K(μ, b)`: entry can occur only in the final `K` rounds,
 `K = ⌈log μ / log b⌉ − 1`, whatever the length of the chain. -/
@@ -184,7 +187,9 @@ theorem accommodate_invites {b p β : ℝ} (hb : 0 < b) {j : ℕ} :
   simp only [this, ↓reduceIte, zero_div, sub_zero]
   exact hb
 
-/-- CONDITIONAL. The normal type's incentive to mimic: fighting costs `1` now and, by
+/-- CONDITIONAL (superseded by `KrepsWilsonEq.incumbent_support`, which proves the normal type's
+optimality in the constructed equilibrium; kept as the arithmetic step). The normal type's
+incentive to mimic: fighting costs `1` now and, by
 `fight_keeps_deterrence`, earns `a` next round (plus a continuation `c ≥ 0`); accommodating
 earns `0` now and, by `accommodate_invites`, faces entry in every later round, worth `0` per
 round if the normal type then accommodates (`ChainStore.chain_store` with accommodation

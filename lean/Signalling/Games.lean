@@ -39,6 +39,7 @@ import Signalling.Games.FudenbergLevine
 import Signalling.Games.ToughPartners
 import Signalling.Games.OneShot
 import Signalling.Games.StackelbergReply
+import Signalling.Games.KrepsWilsonEq
 
 /-!
 # Game theory of signalling and stability
