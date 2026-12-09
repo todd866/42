@@ -44,6 +44,7 @@ def PeaceWith (p p' c₁ c₂ δ x : ℝ) : Prop :=
   (p - c₁) / (1 - δ) ≤ x + δ * (p' - c₁) / (1 - δ) ∧
     (1 - p - c₂) / (1 - δ) ≤ (1 - x) + δ * (1 - p' + c₁) / (1 - δ)
 
+/-- **ILLUSTRATION (algebra).** `PeaceWith` cleared of the factor `1/(1 - δ)`. -/
 lemma peaceWith_iff {p p' c₁ c₂ δ x : ℝ} (hδ1 : δ < 1) :
     PeaceWith p p' c₁ c₂ δ x ↔
       (p - c₁) - δ * (p' - c₁) ≤ (1 - δ) * x ∧
