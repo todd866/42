@@ -24,6 +24,7 @@ run_cmd do
     `Anthro.Commons.Tragedy,
     `Anthro.Commons.Ostrom,
     `Anthro.Commons.MultiplicativeLuck,
+    `Anthro.Commons.Gini,
     `Anthro.Power,
     `Anthro.Power.Lanchester,
     `Anthro.Power.ReverseDominance,
