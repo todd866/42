@@ -36,8 +36,9 @@ No integral or derivative is used.
   value maximises expected utility over all bids: `(n-1)/n · v` is a symmetric
   Bayes–Nash equilibrium of the first-price auction.
 * `firstPrice_IC`, `secondPrice_IC`, `firstPrice_secondPrice_payments_eq`: both auctions
-  give the same interim allocation `v^m`, both are incentive compatible, and revenue
-  equivalence (applied, not just computed) gives equal interim payments.
+  give the same interim allocation `v^m` and both are incentive compatible; the equality of
+  interim payments is then an instance of `payment_unique` (an illustration: the closed forms
+  already agree).
 * `firstPrice_revenue`, `secondPrice_revenue`: both expected revenues equal
   `(n-1)/(n+1)`.
 
@@ -309,7 +310,7 @@ lemma paySP_eq {m : ℕ} (hm : 1 ≤ m) (v : ℝ) : paySP m v = c m * v * v ^ m 
   field_simp
   ring
 
-/-- PROVED. The first-price auction with equilibrium bids is incentive compatible as an
+/-- PROVED (helper). The first-price auction with equilibrium bids is incentive compatible as an
 interim mechanism (a consequence of `firstPrice_equilibrium`). -/
 theorem firstPrice_IC {m : ℕ} (hm : 1 ≤ m) : IsIC 0 1 (alloc m) (payFP m) := by
   intro v hv w hw
@@ -318,7 +319,7 @@ theorem firstPrice_IC {m : ℕ} (hm : 1 ≤ m) : IsIC 0 1 (alloc m) (payFP m) :=
   unfold util alloc payFP
   linarith
 
-/-- PROVED. The second-price auction is incentive compatible as an interim mechanism. -/
+/-- PROVED (helper). The second-price auction is incentive compatible as an interim mechanism. -/
 theorem secondPrice_IC {m : ℕ} (hm : 1 ≤ m) : IsIC 0 1 (alloc m) (paySP m) := by
   intro v hv w hw
   unfold util alloc
@@ -334,7 +335,7 @@ theorem secondPrice_IC {m : ℕ} (hm : 1 ≤ m) : IsIC 0 1 (alloc m) (paySP m) :
     rw [e1, e2]; exact hk
   exact le_of_mul_le_mul_right this hm0
 
-/-- PROVED (revenue equivalence applied). First-price and second-price interim payments
+/-- ILLUSTRATION (revenue equivalence instance). First-price and second-price interim payments
 coincide on `[0, 1]`, obtained from `payment_unique` (both incentive compatible, same
 allocation, both pay `0` at value `0`). -/
 theorem firstPrice_secondPrice_payments_eq {m : ℕ} (hm : 1 ≤ m) :

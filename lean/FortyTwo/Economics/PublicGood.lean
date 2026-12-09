@@ -52,7 +52,7 @@ def ParetoEfficient (v : ι → ℝ → ℝ) (c ω : ℝ) (x : ι → ℝ) (G : 
 /-- DEFINITION. Total surplus at public-good level `G`. -/
 def surplus (v : ι → ℝ → ℝ) (c G : ℝ) : ℝ := ∑ i, v i G - c * G
 
-/-- PROVED. With quasi-linear utilities and unrestricted transfers, a Pareto-efficient
+/-- PROVED (helper). With quasi-linear utilities and unrestricted transfers, a Pareto-efficient
 allocation chooses a level of the public good that maximises total surplus over all `G' ≥ 0`. -/
 theorem pareto_maximises_surplus [Nonempty ι] {v : ι → ℝ → ℝ} {c ω : ℝ} {x : ι → ℝ} {G : ℝ}
     (h : ParetoEfficient v c ω x G) : ∀ G', 0 ≤ G' → surplus v c G' ≤ surplus v c G := by
@@ -77,7 +77,7 @@ theorem pareto_maximises_surplus [Nonempty ι] {v : ι → ℝ → ℝ} {c ω : 
     have : 0 < δ / n := div_pos δ0 n0
     linarith
 
-/-- BRIDGE (Samuelson 1954, quasi-linear case), proved here. At a Pareto-efficient allocation
+/-- PROVED-WEAKER (Samuelson 1954, quasi-linear case only). At a Pareto-efficient allocation
 with a positive level `G` of the public good, if each `v i` has derivative `v' i` at `G`, then
 the marginal valuations sum to marginal cost: `∑ i, v' i = c`. -/
 theorem samuelson_condition [Nonempty ι] {v : ι → ℝ → ℝ} {v' : ι → ℝ} {c ω : ℝ}

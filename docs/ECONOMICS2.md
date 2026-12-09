@@ -26,16 +26,20 @@ Setting. Finitely many voters, finitely many alternatives (at least three), stri
 | `unanimous`, `pareto_ne`, `pick_lift`, `pick_restrict`, `pick_mem`, `pick_pair`, `nonempty_voters` | Onto + strategy-proof: unanimity; a Pareto-dominated alternative is never chosen; choices survive lifting; an onto rule on three alternatives has a voter. | PROVED (helper) | |
 | `swf_P_iff`, `swf_pareto`, `swf_iia` | The induced social order prefers `a` to `b` iff `f` picks `a` after lifting `{a, b}`; it satisfies weak Pareto and IIA. | PROVED (helper) | |
 | `gibbard_satterthwaite` | With at least three alternatives, every onto, strategy-proof social choice function is dictatorial. | BRIDGE | Gibbard (1973), Satterthwaite (1975) |
-| `exists_top`, `top`, `top_spec` | Every strict order on a finite nonempty set has a top element. | PROVED (helper) / DEFINITION (`top`) | |
+| `exists_top`, `top_spec` | Every strict order on a finite nonempty set has a top element, above every other alternative. | PROVED (helper) | |
+| `top` | The top alternative of a strict order. | DEFINITION | |
 | `dictatorship_onto_strategyproof` | Every dictatorship is onto and strategy-proof (the hypotheses are consistent). | PROVED | |
 
 Proof route: reduction to `FortyTwo.Economics.Arrow.arrow` (section 5 of `ECONOMICS.md`), not
 Reny's joint proof. Sources: A. Gibbard (1973), "Manipulation of voting schemes: a general result",
 *Econometrica* 41(4), 587–601; M. A. Satterthwaite (1975), "Strategy-proofness and Arrow's conditions",
 *Journal of Economic Theory* 10(2), 187–217; P. J. Reny (2001), "Arrow's theorem and the
-Gibbard–Satterthwaite theorem: a unified approach", *Economics Letters* 70(1), 99–105. Prior art:
-Nipkow's Isabelle/HOL "Social choice theory in HOL" (2009) covers Gibbard–Satterthwaite [verify]; no
-Lean formalisation was checked.
+Gibbard–Satterthwaite theorem: a unified approach", *Economics Letters* 70(1), 99–105. Prior art
+(searched 9 Dec 2026: local Mathlib, its `Archive/` and `Counterexamples/` trees, and the web):
+Isabelle/HOL, Archive of Formal Proofs entry `ArrowImpossibilityGS` (T. Nipkow; "Social choice
+theory in HOL", *J. Automated Reasoning*, 2009), derives Gibbard–Satterthwaite from Arrow; Mathlib
+has nothing; no Lean formalisation of Gibbard–Satterthwaite was found (the Lean 3 Arrow project
+cited in `ECONOMICS.md` section 5 does not cover it [verify]). This is a re-proof.
 
 ## 2. Bilateral trade: discrete counterparts of Myerson–Satterthwaite (`FortyTwo.Economics.BilateralTrade`)
 
@@ -69,7 +73,9 @@ Economic Theory* 42(1), 94–107 [verify].
 Setting. Independent private values; each bidder's problem in an auction is summarised by an
 interim mechanism on values in `[lo, hi]`: win probability `Q v`, expected payment `P v`. `IsIC` is
 Bayesian incentive compatibility of truthful reporting. Types form a real interval (not a discrete
-set): with finitely many types the payment is pinned down only within bounds, so equivalence fails.
+set), unlike the requested discrete-type version: with finitely many types, incentive
+compatibility pins each payment down only within bounds, so equivalence does not hold in general.
+That last claim is standard but **not formalised here**.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
@@ -83,7 +89,7 @@ set): with finitely many types the payment is pinned down only within bounds, so
 | `firstPrice_equilibrium` | With `n = m+1 ≥ 2` uniform bidders, if the others bid `(n-1)/n` times their values, no bid beats `(n-1)/n · v` (symmetric Bayes–Nash equilibrium). | BRIDGE | Vickrey (1961) |
 | `alloc`, `payFP`, `paySP`, `revenue` | Interim allocation `v^m`; first-price interim payment; second-price interim payment as `∫₀^v t · m t^(m-1) dt`; expected revenue `(m+1) ∫₀¹ P`. | DEFINITION | |
 | `paySP_eq`, `firstPrice_IC`, `secondPrice_IC` | Closed form of `paySP`; both auctions are IC as interim mechanisms. | PROVED (helper) | |
-| `firstPrice_secondPrice_payments_eq` | Revenue equivalence applied: the two interim payment rules agree on `[0,1]` (derived from `payment_unique`, not computed). | PROVED | |
+| `firstPrice_secondPrice_payments_eq` | Instance check of `payment_unique`: the two interim payment rules agree on `[0,1]`. Not independent evidence: `secondPrice_IC` is itself proved via the closed form `paySP_eq`, which already equals `payFP`. | ILLUSTRATION | |
 | `firstPrice_revenue`, `secondPrice_revenue` | Both expected revenues equal `(n-1)/(n+1)`. | BRIDGE | Vickrey (1961) |
 
 Limits, stated plainly. (1) `payment_unique` is the interim statement; the passage from an
@@ -96,8 +102,13 @@ equilibrium is not proved.
 Sources: R. B. Myerson (1981), "Optimal auction design", *Mathematics of Operations Research* 6(1),
 58–73; J. G. Riley and W. F. Samuelson (1981), "Optimal auctions", *American Economic Review* 71(3),
 381–392; W. Vickrey (1961), "Counterspeculation, auctions, and competitive sealed tenders",
-*Journal of Finance* 16(1), 8–37. Prior art: no Lean formalisation of revenue equivalence was
-found [verify]; Mathlib has none.
+*Journal of Finance* 16(1), 8–37. Prior art (searched 9 Dec 2026): Mathlib has nothing. Lean 4
+library EconCSLib by X. Bei, Z. G. Tang and co-authors (arXiv 2606.16144) reports verified
+results for the Vickrey auction and Myerson's optimal auction, which rests on the same payment
+identity [verify: whether it states revenue equivalence as such]; a separate Lean 4 EconCSLib
+(N. Garg, arXiv 2606.13306) covers dominant-strategy auctions and VCG. Isabelle/HOL: the ForMaRE
+Auction Theory Toolbox (Vickrey's theorem; results from Maskin's 2004 survey) [verify]. The proofs
+here are independent re-proofs.
 
 ## 4. Ricardo's comparative advantage (`FortyTwo.Economics.Ricardo`)
 
@@ -121,7 +132,8 @@ which is why the strict half needs some of that good.
 
 Sources: D. Ricardo (1817), *On the Principles of Political Economy and Taxation*, ch. 7; standard
 textbook treatment, e.g. Krugman, Obstfeld and Melitz, *International Economics* [verify: chapter].
-Prior art: no Lean formalisation found [verify]; the arguments here are elementary linear arithmetic.
+Prior art (searched 9 Dec 2026, Mathlib and web): none found; the arguments are elementary linear
+arithmetic.
 
 ## 5. Samuelson's public-good condition, quasi-linear case (`FortyTwo.Economics.PublicGood`)
 
@@ -133,7 +145,7 @@ private consumption may be any real number (unrestricted transfers).
 |---|---|---|---|
 | `Feasible`, `ParetoEfficient`, `surplus` | Feasibility; Pareto efficiency; total surplus `∑ v i G - c G`. | DEFINITION | |
 | `pareto_maximises_surplus` | A Pareto-efficient allocation chooses a surplus-maximising level of the public good (otherwise share the extra surplus equally and everyone gains). | PROVED (helper) | standard |
-| `samuelson_condition` | At a Pareto-efficient allocation with positive `G` and differentiable valuations, the sum of marginal valuations equals marginal cost. | BRIDGE | Samuelson (1954) |
+| `samuelson_condition` | At a Pareto-efficient allocation with positive `G` and differentiable valuations, the sum of marginal valuations equals marginal cost (quasi-linear utilities only). | PROVED-WEAKER | Samuelson (1954) |
 
 Limits. Samuelson's condition is for general utilities, with marginal rates of substitution
 evaluated at the efficient allocation; only the quasi-linear case, where the efficient level does
@@ -141,14 +153,18 @@ not depend on the distribution of private consumption, is proved. The second wel
 (target 5's alternative) was not attempted.
 
 Source: P. A. Samuelson (1954), "The pure theory of public expenditure", *Review of Economics and
-Statistics* 36(4), 387–389. Prior art: no Lean formalisation found [verify].
+Statistics* 36(4), 387–389. Prior art (searched 9 Dec 2026, Mathlib and web): none found.
 
 ## Label counts (this document)
 
-BRIDGE 10 (`gibbard_satterthwaite`, `payment_unique`, `expected_revenue_eq`,
+Headline results: BRIDGE 9 (`gibbard_satterthwaite`, `payment_unique`, `expected_revenue_eq`,
 `firstPrice_equilibrium`, `firstPrice_revenue`, `secondPrice_revenue`,
-`specialisation_weakly_enlarges`, `specialisation_strictly_enlarges`, `gains_from_trade`,
-`samuelson_condition`); PROVED 5 (`dictatorship_onto_strategyproof`,
-`no_dominant_strategy_efficient_trade`, `bayesian_efficient_trade_exists_discrete`,
-`winProb_measure`, `firstPrice_secondPrice_payments_eq`); the rest are helpers and definitions as
-labelled in the tables.
+`specialisation_weakly_enlarges`, `specialisation_strictly_enlarges`, `gains_from_trade`);
+PROVED 4 (`dictatorship_onto_strategyproof`, `no_dominant_strategy_efficient_trade`,
+`bayesian_efficient_trade_exists_discrete`, `winProb_measure`); PROVED-WEAKER 1
+(`samuelson_condition`); ILLUSTRATION 1 (`firstPrice_secondPrice_payments_eq`). The rest are
+helpers (PROVED (helper)) and definitions, as labelled in the tables.
+
+Not done: the continuous Myerson–Satterthwaite theorem (section 2 gives two discrete brackets);
+revenue equivalence for discrete types (section 3 is on an interval); the second-price density is
+assumed in `paySP`; Samuelson only in the quasi-linear case; the second welfare theorem.

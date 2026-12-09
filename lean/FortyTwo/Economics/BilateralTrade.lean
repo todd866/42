@@ -92,9 +92,10 @@ theorem no_dominant_strategy_efficient_trade {b₁ b₂ s₁ s₂ : ℝ}
   have q11 := (hE b₁ hb₁ s₁ hs₁).1 h1
   have q21 := (hE b₂ hb₂ s₁ hs₁).1 (by linarith)
   have q22 := (hE b₂ hb₂ s₂ hs₂).1 h3
-  -- the buyer pays the same whether he reports `b₁` or `b₂` when the seller reports `s₁`
+  -- buyer of value `b₂` facing `s₁` does not gain by reporting `b₁`: he pays at most `p(b₁,s₁)`
   have i1 := hB b₂ hb₂ b₁ hb₁ s₁ hs₁
-  -- the seller receives the same whether she reports `s₁` or `s₂` when the buyer reports `b₂`
+  -- seller of value `s₁` facing `b₂` does not gain by reporting `s₂`: she receives at least
+  -- `receipt(b₂,s₂)`
   have i2 := hS s₁ hs₁ s₂ hs₂ b₂ hb₂
   have r1 := (hIR b₁ hb₁ s₁ hs₁).1
   have r2 := (hIR b₂ hb₂ s₂ hs₂).2
