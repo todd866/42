@@ -19,7 +19,7 @@ University Press [verify]).
 A person regulates an energy reserve to a set-point `θ`. The reserve needed to come through
 lean periods, `X`, is uniform on `[μ − w, μ + w]` (`w > 0`). Each unit of shortfall
 (`X > θ`) costs `a > 0`; each unit of surplus carried (`X < θ`) costs `b > 0` (the metabolic
-cost of storage). The stated asymmetry is `a > b`: going short costs more than carrying extra.
+cost of storage). The stated asymmetry is `a ≥ b`: going short costs at least as much as carrying extra.
 The expected loss at `θ ∈ [μ − w, μ + w]` is
 
   `ℓ(θ) = (1/(2w)) · (∫_θ^{μ+w} a (x − θ) dx + ∫_{μ−w}^θ b (θ − x) dx)`.
