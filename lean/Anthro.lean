@@ -12,6 +12,9 @@ import Anthro.Mating
 import Anthro.Rearing
 import Anthro.Medicine
 import Anthro.Mind
+import Anthro.Multilevel
+import Anthro.Scaling
+import Anthro.SocialBrain
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Decisions

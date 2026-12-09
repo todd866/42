@@ -1,0 +1,8 @@
+layer,label,mean_circle_size,reported_ratio_to_prev
+0,ego,1.0,
+1,support_clique,4.6,4.58
+2,sympathy_group,14.3,3.12
+3,band,42.6,2.98
+4,cognitive_group,132.5,3.11
+5,megaband,566.6,4.28
+6,tribe,1728.0,3.05
