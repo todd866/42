@@ -68,8 +68,9 @@ open Classical in
 /-- DEFINITION. Probability of moving from all-`A` to all-`B` in one period. -/
 def qAB (ε : ℝ) : ℝ := ∑ k ∈ (range (N + 1)).filter (ToB a b c d N), binTerm N ε k
 
-/-- DEFINITION. Stationary weights of the two conventions. -/
+/-- DEFINITION. Stationary weight of all-`A`. -/
 def piA (ε : ℝ) : ℝ := qBA a b c d N ε / (qBA a b c d N ε + qAB a b c d N ε)
+/-- DEFINITION. Stationary weight of all-`B`. -/
 def piB (ε : ℝ) : ℝ := qAB a b c d N ε / (qBA a b c d N ε + qAB a b c d N ε)
 
 variable {a b c d N}
@@ -98,6 +99,21 @@ theorem stationary_unique {ε : ℝ} (hpos : 0 < qBA a b c d N ε + qAB a b c d 
       have : pA = 1 - pB := by linarith
       subst this
       linear_combination h2
+
+/-- PROVED. Without ties, with `k ≤ N` individuals playing `A`, exactly one action is the
+strict best reply: `A` (`ToA k`) or `B` (`ToB (N − k)`, counting the `N − k` playing `B`). -/
+theorem noTie_dichotomy (hnt : NoTie a b c d N) {k : ℕ} (hk : k ≤ N) :
+    ToA a b c d N k ↔ ¬ ToB a b c d N (N - k) := by
+  unfold ToA ToB
+  have hc : ((N - k : ℕ) : ℝ) = (N : ℝ) - k := Nat.cast_sub hk
+  rw [hc, show (N : ℝ) - ((N : ℝ) - k) = k by ring]
+  have h := hnt k hk
+  constructor
+  · intro h1 h2; linarith
+  · intro h2
+    rcases lt_or_gt_of_ne h with h3 | h3
+    · exact h3
+    · exact absurd (by linarith) h2
 
 /-! ### Resistances -/
 
@@ -198,6 +214,27 @@ theorem gap_of_large (hbd : b < d) (hac : c < a)
     simp only [s, t] at this ⊢
     nlinarith
 
+/-- PROVED. The gap is exactly a strict difference of resistances. -/
+theorem gap_iff_res (hbd : b < d) (hac : c < a) (hN : 0 < N) :
+    Gap a b c d N ↔ resB (b := b) (d := d) hac hN < resA (a := a) (c := c) hbd hN := by
+  classical
+  refine ⟨res_lt hbd hac hN, fun h => ?_⟩
+  unfold resB resA at h
+  refine ⟨Nat.find ⟨N, toA_N (b := b) (d := d) hac hN⟩, Nat.find_min' _ (toA_N hac hN),
+    Nat.find_spec ⟨N, toA_N (b := b) (d := d) hac hN⟩, ?_⟩
+  exact Nat.find_min ⟨N, toB_N (a := a) (c := c) hbd hN⟩ h
+
+/-- PROVED. The gap forces `A` to be risk dominant. -/
+theorem gap_riskDominant (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) : d - b < a - c := by
+  obtain ⟨k, hkN, hA, hB⟩ := hgap
+  unfold ToA ToB at *
+  have hk : (k : ℝ) ≤ N := by exact_mod_cast hkN
+  have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  by_contra hrd
+  push Not at hrd
+  have hNk : (0 : ℝ) ≤ N - k := by linarith
+  nlinarith [mul_le_mul_of_nonneg_left hrd hk0, mul_le_mul_of_nonneg_left hrd hNk]
+
 /-! ### The limit -/
 
 theorem binTerm_nonneg {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (k : ℕ) : 0 ≤ binTerm N ε k := by
@@ -286,8 +323,8 @@ theorem piB_nonneg {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) : 0 ≤ piB a b c 
     (add_nonneg (Finset.sum_nonneg fun j _ => binTerm_nonneg h0 h1 j)
       (Finset.sum_nonneg fun j _ => binTerm_nonneg h0 h1 j))
 
-/-- BRIDGE (Kandori–Mailath–Rob; Young). If `A` is risk dominant and the basins differ by a
-whole individual, the stationary weight of the risk-dominated convention all-`B` tends to `0`
+/-- BRIDGE (Kandori–Mailath–Rob; Young). If the basins differ by a whole individual (which
+forces `A` to be risk dominant, `gap_riskDominant`), the stationary weight of the risk-dominated convention all-`B` tends to `0`
 as the mutation rate tends to `0`. -/
 theorem piB_tendsto (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) :
     Tendsto (piB a b c d N) (𝓝[>] 0) (𝓝 0) := by
@@ -304,7 +341,7 @@ theorem piB_tendsto (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) :
   · filter_upwards [hev] with ε hε
     exact piB_le hbd hac hgap hε.1 hε.2.le
 
-/-- BRIDGE. Equivalently, the weight of the risk-dominant convention all-`A` tends to `1`. -/
+/-- BRIDGE. Equivalently, the weight of all-`A` tends to `1`. -/
 theorem piA_tendsto (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) :
     Tendsto (piA a b c d N) (𝓝[>] 0) (𝓝 1) := by
   have hB := piB_tendsto hbd hac hgap
@@ -325,6 +362,14 @@ theorem piA_tendsto (hbd : b < d) (hac : c < a) (hgap : Gap a b c d N) :
     simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub hB
   exact this.congr' hsum
 
+/-- BRIDGE (Kandori–Mailath–Rob; Young). The headline: if `A` is risk dominant and
+`N((a − c) − (d − b)) > (a − c) + (d − b)`, the long run selects the risk-dominant convention:
+its stationary weight tends to `1` as `ε → 0`. -/
+theorem selects_riskDominant (hbd : b < d) (hac : c < a)
+    (hlarge : (a - c) + (d - b) < N * ((a - c) - (d - b))) :
+    Tendsto (piA a b c d N) (𝓝[>] 0) (𝓝 1) :=
+  piA_tendsto hbd hac (gap_of_large hbd hac hlarge)
+
 end
 
 end Unification.Signalling.GameTheory.StochasticStability
@@ -334,3 +379,5 @@ end Unification.Signalling.GameTheory.StochasticStability
 #print axioms Unification.Signalling.GameTheory.StochasticStability.gap_of_large
 #print axioms Unification.Signalling.GameTheory.StochasticStability.piB_tendsto
 #print axioms Unification.Signalling.GameTheory.StochasticStability.piA_tendsto
+#print axioms Unification.Signalling.GameTheory.StochasticStability.selects_riskDominant
+#print axioms Unification.Signalling.GameTheory.StochasticStability.gap_iff_res

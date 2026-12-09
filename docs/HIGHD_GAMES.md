@@ -281,15 +281,16 @@ falls in simulation for light tails and rises towards `1` for heavy tails (not f
 exact theorem below covers the special case in which matched payoffs are equal, so payoffs
 select nothing; there risk dominance is a uniformly random tournament.
 
-Why the general case is not pinned down exactly here. For `N = 3` and uniform payoffs the
-agreement probability is a rational number: the agreement event, given a coordination game, is
+Why the general case is not pinned down exactly here (neither option of the brief was achieved).
+For `N = 3` and uniform payoffs the agreement probability should be a rational number (not
+formalised): the agreement event, given a coordination game, is
 cut out of the unit cube in `ℝ⁹` by linear inequalities among sums of payoffs, so the
 probability is a polytope volume (a sum over which action is payoff dominant and over the
 orderings that fix it). It is not ordinal: risk dominance compares sums, so it cannot be
 reduced to counting orderings as in sections 4 and 9. Computing it needs an exact polytope
 volume in nine dimensions, and proving it in Lean needs iterated integrals over that
-polytope; neither is attempted. The monotone statement proved is for the tractable family in
-which payoffs select nothing (`winner_prob_strictAnti`).
+polytope; neither is attempted. `winner_prob_strictAnti` is monotone in `N`, but it holds for
+every law, so it does not settle a tail direction.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
@@ -312,8 +313,8 @@ which payoffs select nothing (`winner_prob_strictAnti`).
 Sources: M. Kandori, G. J. Mailath & R. Rob, Econometrica 61 (1993), 29–56; H. P. Young,
 Econometrica 61 (1993), 57–84. Model: `N` individuals play the symmetric `2 × 2` coordination
 game against the population; each period each mutates (switches action) independently with
-probability `ε`, then all revise simultaneously to the best reply. With no tie state, the
-process observed at conventions is a two-state chain; its transition probabilities are binomial
+probability `ε`, then all revise simultaneously to the best reply. With no tie state
+(`noTie_dichotomy`), the process observed at conventions is a two-state chain; its transition probabilities are binomial
 tail sums. The limit is proved directly for this chain, so no Freidlin–Wentzell premise is
 needed.
 
@@ -321,12 +322,16 @@ needed.
 |---|---|---|
 | `ToA`, `ToB`, `NoTie`, `binTerm`, `qBA`, `qAB`, `piA`, `piB`, `resB`, `resA`, `Gap` | Tipping conditions; no tie state; mutation probabilities; transition probabilities between conventions; stationary weights; resistances (least number of mutations that tips each convention); basins differing by a whole individual. | DEFINITION |
 | `stationary_unique` | `(πA, πB)` is the unique stationary distribution of the two-state chain. | PROVED |
+| `noTie_dichotomy` | Without ties, at every state exactly one action is the strict best reply. | PROVED |
+| `gap_iff_res` | The gap is exactly `resB < resA`. | PROVED |
+| `gap_riskDominant` | The gap forces `A` to be risk dominant. | PROVED |
 | `toA_N`, `toB_N`, `toA_mono`, `toB_mono`, `toB_imp_toA`, `binTerm_nonneg`, `qBA_ge`, `qAB_le`, `piB_nonneg` | Tipping is monotone in the number of mutants; if `A` is risk dominant, whatever tips all-`A` tips all-`B`; binomial bounds. | PROVED |
 | `res_le` | If `A` is risk dominant, leaving all-`B` needs no more mutations than leaving all-`A`. | PROVED |
 | `res_lt` | Strictly fewer, given the gap. | PROVED |
 | `gap_of_large` | The gap holds once `N((a − c) − (d − b)) > (a − c) + (d − b)`. | PROVED |
 | `piB_le` | For `0 < ε ≤ 1/2`, `πB ≤ 4^N ε`. | PROVED |
-| `piB_tendsto`, `piA_tendsto` | As `ε → 0` the stationary distribution concentrates on the risk-dominant convention. | BRIDGE |
+| `piB_tendsto`, `piA_tendsto` | Given the gap, as `ε → 0` the stationary distribution concentrates on all-`A`. | BRIDGE |
+| `selects_riskDominant` | If `A` is risk dominant and `N((a − c) − (d − b)) > (a − c) + (d − b)`, the weight of the risk-dominant convention tends to `1`. | BRIDGE |
 | (reading) | Dynamics act as a selection code: where payoffs leave two conventions, the rare-mutation dynamics select the one that is harder to leave. | THESIS |
 
 ## 15. Conventions on a cycle (`Signalling.Games.LocalConventions`)
@@ -334,8 +339,9 @@ needed.
 Source: G. Ellison, *Learning, local interaction, and coordination*, Econometrica 61 (1993),
 1047–1071. `N ≥ 3` individuals on a cycle, each playing the `2 × 2` coordination game with its
 two neighbours; simultaneous best-reply revision. With two neighbours, one neighbour playing
-`A` already makes `A` the best reply exactly when `A` is risk dominant, so the exact seed size is
-`k* = 2` for simultaneous revision.
+`A` already makes `A` the best reply exactly when `A` is risk dominant. Under simultaneous
+revision `2` is the smallest contiguous block that persists and grows; a single seed reverts
+itself but seeds its neighbours, and on a cycle of `3` it still takes over.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
@@ -344,5 +350,6 @@ two neighbours; simultaneous best-reply revision. With two neighbours, one neigh
 | `block_spread`, `block_iterate` | A block of at least two `A`s grows by one at each end every period. | BRIDGE |
 | `block_all`, `spread_all` | After `N` periods everyone plays `A`. | BRIDGE |
 | `allA_fixed` | All-`A` is absorbing. | PROVED |
-| `single_seed_reverts` | A single `A` among `B`s plays `B` next period, so `k* = 2` is exact. | PROVED |
+| `single_seed_reverts` | A single `A` among `B`s plays `B` next period: `2` is the smallest persisting block. | PROVED |
+| `three_cycle_takeover` | On a cycle of `3` a single seed still takes over within four periods. | ILLUSTRATION |
 | (reading) | Local contact lets the risk-dominant convention spread from a seed of two, so the selection runs fast on a network. | THESIS |

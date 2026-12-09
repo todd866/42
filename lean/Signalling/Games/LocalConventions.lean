@@ -10,6 +10,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.IntervalCases
 
 set_option linter.unusedSectionVars false
 
@@ -27,8 +28,11 @@ actions (`step`; ties keep `B`).
 * `block_spread`: a contiguous block of at least `k* = 2` individuals playing `A` grows by one
   at each end every period; `spread_all`: after `N` periods everyone plays `A`, which is then
   absorbing (`allA_fixed`).
-* `single_seed_reverts`: `k* = 2` is exact. A single `A` among `B`s switches to `B` next period
-  (both its neighbours play `B`), so a seed of size `1` does not persist.
+* `single_seed_reverts`: `2` is the smallest contiguous block that persists and grows: a single
+  `A` among `B`s itself switches to `B` next period (both its neighbours play `B`). Its
+  neighbours switch to `A`, so a single seed need not die out: on a cycle of `3` it takes over
+  (`three_cycle_takeover`). On larger cycles the single-seed pattern alternates (not
+  formalised).
 
 ## References
 * G. Ellison, *Learning, local interaction, and coordination*, Econometrica 61 (1993),
@@ -120,8 +124,8 @@ theorem allA_fixed (hac : c < a) (hbd : b < d) (hrd : d - b < a - c) :
     step a b c d (fun _ : ZMod N => true) = fun _ => true := by
   funext i; rw [step_eq hac hbd hrd]; rfl
 
-/-- PROVED. `k* = 2` is exact: on a cycle of at least `3`, a single `A` among `B`s plays `B`
-next period. -/
+/-- PROVED. `2` is the smallest contiguous block that persists: on a cycle of at least `3`, a
+single `A` among `B`s plays `B` next period. -/
 theorem single_seed_reverts (hbd : b < d) (hN : 3 ≤ N) (j : ZMod N) :
     step a b c d (fun i => decide (i = j)) j = false := by
   have h1 : (j - 1) ≠ j := by
@@ -137,6 +141,17 @@ theorem single_seed_reverts (hbd : b < d) (hN : 3 ≤ N) (j : ZMod N) :
   unfold step
   simp [h1, h2, pay]
   linarith
+
+/-- ILLUSTRATION. On a cycle of `3` a single seed still takes over: after one period its two
+neighbours form an adjacent pair, which spreads. -/
+theorem three_cycle_takeover (hac : c < a) (hbd : b < d) (hrd : d - b < a - c) (i : ZMod 3) :
+    ((step a b c d)^[4] (fun k : ZMod 3 => decide (k = 0))) i = true := by
+  have h1 : Block (step a b c d (fun k : ZMod 3 => decide (k = 0))) 1 2 := by
+    intro t ht
+    rw [step_eq hac hbd hrd]
+    interval_cases t <;> decide
+  rw [show 4 = 3 + 1 from rfl, Function.iterate_add_apply]
+  exact spread_all hac hbd hrd (le_refl 2) h1 i
 
 end Unification.Signalling.GameTheory.LocalConventions
 
