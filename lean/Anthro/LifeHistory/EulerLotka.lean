@@ -6,6 +6,7 @@ Released under MIT license as described in the file LICENSE.
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic
+import Unification.Spine.LeslieMatrix
 
 /-!
 # The discrete Euler–Lotka equation
@@ -57,36 +58,23 @@ structure Admissible (m : Fin n → ℝ) : Prop where
   nonneg : ∀ x, 0 ≤ m x
   total_pos : 0 < netReproductiveRate m
 
-lemma lotka_zero (m : Fin n → ℝ) : lotka m 0 = netReproductiveRate m := by
-  simp [lotka, netReproductiveRate]
+/-- Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_zero` in the upstream package `whole`. -/
+lemma lotka_zero (m : Fin n → ℝ) : lotka m 0 = netReproductiveRate m :=
+  Unification.Spine.LeslieMatrix.charSum_zero m
 
-lemma Admissible.exists_pos {m : Fin n → ℝ} (h : Admissible m) : ∃ x, 0 < m x := by
-  by_contra hc
-  push Not at hc
-  have : netReproductiveRate m ≤ 0 :=
-    Finset.sum_nonpos fun x _ => hc x
-  exact absurd h.total_pos (not_lt.mpr this)
+lemma Admissible.exists_pos {m : Fin n → ℝ} (h : Admissible m) : ∃ x, 0 < m x :=
+  Unification.Spine.LeslieMatrix.AdmissibleWeights.exists_pos ⟨h.nonneg, h.total_pos⟩
 
-lemma continuous_lotka (m : Fin n → ℝ) : Continuous (lotka m) := by
-  unfold lotka
-  fun_prop
+lemma continuous_lotka (m : Fin n → ℝ) : Continuous (lotka m) :=
+  Unification.Spine.LeslieMatrix.continuous_charSum m
 
-/-- PROVED. The Euler–Lotka function is strictly decreasing in `r`. -/
-theorem lotka_strictAnti {m : Fin n → ℝ} (h : Admissible m) : StrictAnti (lotka m) := by
-  intro r₁ r₂ hr
-  obtain ⟨x₀, hx₀⟩ := h.exists_pos
-  unfold lotka
-  apply Finset.sum_lt_sum
-  · intro x _
-    apply mul_le_mul_of_nonneg_left _ (h.nonneg x)
-    apply exp_le_exp.mpr
-    have : (0 : ℝ) < (x : ℝ) + 1 := by positivity
-    nlinarith
-  · refine ⟨x₀, Finset.mem_univ _, ?_⟩
-    apply mul_lt_mul_of_pos_left _ hx₀
-    apply exp_lt_exp.mpr
-    have : (0 : ℝ) < (x₀ : ℝ) + 1 := by positivity
-    nlinarith
+/-- PROVED. The Euler–Lotka function is strictly decreasing in `r`.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_strictAnti` in the upstream package `whole`. -/
+theorem lotka_strictAnti {m : Fin n → ℝ} (h : Admissible m) : StrictAnti (lotka m) :=
+  Unification.Spine.LeslieMatrix.charSum_strictAnti ⟨h.nonneg, h.total_pos⟩
+
+-- Local proofs retained while `charSum_le_of_nonneg`, `one_le_charSum_at`, and
+-- `charSum_le_one_at` remain `private` in `Unification.Spine.LeslieMatrix` (`v2026.12.09-spine`).
 
 lemma lotka_le_of_nonneg {m : Fin n → ℝ} (h : Admissible m) {r : ℝ} (hr : 0 ≤ r) :
     lotka m r ≤ netReproductiveRate m * exp (-r) := by
@@ -124,71 +112,51 @@ lemma lotka_le_one_at {m : Fin n → ℝ} (h : Admissible m) :
     _ = 1 := by rw [exp_neg, exp_log hR]; exact mul_inv_cancel₀ hR.ne'
 
 /-- PROVED (BRIDGE: Euler–Lotka). A non-negative finite maternity schedule with positive total
-has exactly one real growth rate `r` solving `∑ₓ m x · exp (-r (x+1)) = 1`. -/
+has exactly one real growth rate `r` solving `∑ₓ m x · exp (-r (x+1)) = 1`.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_existsUnique` in the upstream package `whole`. -/
 theorem eulerLotka_existsUnique {m : Fin n → ℝ} (h : Admissible m) :
-    ∃! r : ℝ, lotka m r = 1 := by
-  obtain ⟨x₀, hx₀⟩ := h.exists_pos
-  set a := log (m x₀) / ((x₀ : ℝ) + 1)
-  set b := max 0 (log (netReproductiveRate m))
-  have ha := one_le_lotka_at h hx₀
-  have hb := lotka_le_one_at h
-  have hab : a ≤ b := by
-    by_contra hc
-    push Not at hc
-    have := lotka_strictAnti h hc
-    linarith
-  obtain ⟨r, -, hr⟩ := intermediate_value_Icc' hab (continuous_lotka m).continuousOn
-    ⟨hb, ha⟩
-  exact ⟨r, hr, fun r' hr' => (lotka_strictAnti h).injective (hr'.trans hr.symm)⟩
+    ∃! r : ℝ, lotka m r = 1 :=
+  Unification.Spine.LeslieMatrix.charSum_existsUnique ⟨h.nonneg, h.total_pos⟩
 
-/-- PROVED. The Euler–Lotka root is positive iff the net reproductive rate exceeds one. -/
+/-- PROVED. The Euler–Lotka root is positive iff the net reproductive rate exceeds one.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_root_pos_iff` in the upstream package `whole`. -/
 theorem eulerLotka_root_pos_iff {m : Fin n → ℝ} (h : Admissible m) {r : ℝ}
-    (hr : lotka m r = 1) : 0 < r ↔ 1 < netReproductiveRate m := by
-  rw [← lotka_zero, ← hr]
-  exact (lotka_strictAnti h).lt_iff_gt.symm
+    (hr : lotka m r = 1) : 0 < r ↔ 1 < netReproductiveRate m :=
+  Unification.Spine.LeslieMatrix.charSum_root_pos_iff ⟨h.nonneg, h.total_pos⟩ hr
 
-/-- PROVED. The Euler–Lotka root is zero iff the net reproductive rate is one. -/
+/-- PROVED. The Euler–Lotka root is zero iff the net reproductive rate is one.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_root_zero_iff` in the upstream package `whole`. -/
 theorem eulerLotka_root_zero_iff {m : Fin n → ℝ} (h : Admissible m) {r : ℝ}
-    (hr : lotka m r = 1) : r = 0 ↔ netReproductiveRate m = 1 := by
-  rw [← lotka_zero, ← hr]
-  exact (lotka_strictAnti h).injective.eq_iff.symm.trans eq_comm
+    (hr : lotka m r = 1) : r = 0 ↔ netReproductiveRate m = 1 :=
+  Unification.Spine.LeslieMatrix.charSum_root_zero_iff ⟨h.nonneg, h.total_pos⟩ hr
 
-/-- PROVED. The Euler–Lotka root is negative iff the net reproductive rate is below one. -/
+/-- PROVED. The Euler–Lotka root is negative iff the net reproductive rate is below one.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_root_neg_iff` in the upstream package `whole`. -/
 theorem eulerLotka_root_neg_iff {m : Fin n → ℝ} (h : Admissible m) {r : ℝ}
-    (hr : lotka m r = 1) : r < 0 ↔ netReproductiveRate m < 1 := by
-  rw [← lotka_zero, ← hr]
-  exact (lotka_strictAnti h).lt_iff_gt.symm
+    (hr : lotka m r = 1) : r < 0 ↔ netReproductiveRate m < 1 :=
+  Unification.Spine.LeslieMatrix.charSum_root_neg_iff ⟨h.nonneg, h.total_pos⟩ hr
 
 /-- PROVED. Comparison of two admissible schedules `m, m'` with Euler–Lotka roots `r, r'`:
 `r < r'` iff the new schedule, discounted at the old growth rate, exceeds one; equivalently
-iff `∑ₓ (m' x - m x) e^{-r(x+1)} > 0`. -/
+iff `∑ₓ (m' x - m x) e^{-r(x+1)} > 0`.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_root_lt_iff` in the upstream package `whole`. -/
 theorem eulerLotka_root_lt_iff {m m' : Fin n → ℝ} (h' : Admissible m')
     {r r' : ℝ} (hr : lotka m r = 1) (hr' : lotka m' r' = 1) :
-    r < r' ↔ 0 < ∑ x : Fin n, (m' x - m x) * exp (-(r * ((x : ℝ) + 1))) := by
-  have hdiff : ∑ x : Fin n, (m' x - m x) * exp (-(r * ((x : ℝ) + 1))) =
-      lotka m' r - lotka m r := by
-    unfold lotka
-    rw [← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun x _ => by ring
-  rw [hdiff, hr, sub_pos, ← hr']
-  exact (lotka_strictAnti h').lt_iff_gt.symm
+    r < r' ↔ 0 < ∑ x : Fin n, (m' x - m x) * exp (-(r * ((x : ℝ) + 1))) :=
+  Unification.Spine.LeslieMatrix.charSum_root_lt_iff ⟨h'.nonneg, h'.total_pos⟩ hr hr'
 
 /-- PROVED. Two admissible schedules that agree at every age have the same Euler–Lotka root.
 Stated with an explicit support condition so that it applies to survivorship changes at ages
 with zero fecundity: if `m x = l x * b x` and `m' x = l' x * b x`, and `l, l'` agree wherever
-`b x ≠ 0`, the roots coincide. -/
+`b x ≠ 0`, the roots coincide.
+Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_root_eq_of_eq_on_support` in the upstream package `whole`. -/
 theorem eulerLotka_root_eq_of_eq_on_support {l l' b : Fin n → ℝ}
     (hl : ∀ x, b x ≠ 0 → l x = l' x)
     {r r' : ℝ} (h' : Admissible (fun x => l' x * b x))
     (hr : lotka (fun x => l x * b x) r = 1) (hr' : lotka (fun x => l' x * b x) r' = 1) :
-    r = r' := by
-  have hm : (fun x => l x * b x) = (fun x => l' x * b x) := by
-    funext x
-    by_cases hb : b x = 0
-    · simp [hb]
-    · rw [hl x hb]
-  rw [hm] at hr
-  exact (lotka_strictAnti h').injective (hr.trans hr'.symm)
+    r = r' :=
+  Unification.Spine.LeslieMatrix.charSum_root_eq_of_eq_on_support
+    hl ⟨h'.nonneg, h'.total_pos⟩ hr hr'
 
 end
 

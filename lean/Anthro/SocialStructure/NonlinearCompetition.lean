@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.SocialStructure.GroupCompetition
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Games.Contest
 
 /-!
 # Group competition of any shape: the iff with a covariance in place of `β · Var_G(Z)`
@@ -59,23 +60,16 @@ section Support
 variable {G : Finset γ} {Q : γ → ℝ}
 
 omit [DecidableEq γ] in
+/-- Proof: the general lemma `Unification.Anthro.Price.wMean_congr_support` in the upstream package `whole`. -/
 lemma wMean_congr_support {f f' : γ → ℝ} (h : ∀ g ∈ G, Q g ≠ 0 → f g = f' g) :
-    wMean G Q f = wMean G Q f' := by
-  unfold wMean
-  refine sum_congr rfl fun g hg => ?_
-  by_cases hQ : Q g = 0
-  · simp [hQ]
-  · rw [h g hg hQ]
+    wMean G Q f = wMean G Q f' :=
+  Unification.Anthro.Price.wMean_congr_support h
 
 omit [DecidableEq γ] in
+/-- Proof: the general lemma `Unification.Anthro.Price.wCov_congr_support_left` in the upstream package `whole`. -/
 lemma wCov_congr_support {f f' k : γ → ℝ} (h : ∀ g ∈ G, Q g ≠ 0 → f g = f' g) :
-    wCov G Q f k = wCov G Q f' k := by
-  unfold wCov
-  rw [wMean_congr_support h]
-  refine sum_congr rfl fun g hg => ?_
-  by_cases hQ : Q g = 0
-  · simp [hQ]
-  · rw [h g hg hQ]
+    wCov G Q f k = wCov G Q f' k :=
+  Unification.Anthro.Price.wCov_congr_support_left h
 
 end Support
 
@@ -119,7 +113,7 @@ theorem group_benefit_price {s : Finset ι} {G : Finset γ} {grp : ι → γ}
       (withinGroupCov s q grp (groupBenefitFitness grp z w₀ c A) z) =
         -c * wMean G (groupWeight s q grp) (fun g => withinGroupCov s q grp z z g) := by
     rw [← wMean_const_mul]
-    exact wMean_congr_support hwithin_g
+    exact Unification.Anthro.Price.wMean_congr_support hwithin_g
   -- between groups: group-mean fitness is `w₀ - c Z_g + A g`
   have hW : ∀ g ∈ G, groupWeight s q grp g ≠ 0 →
       groupMean s q grp (groupBenefitFitness grp z w₀ c A) g =
@@ -168,51 +162,29 @@ variable {G : Finset γ} {Q : γ → ℝ}
 
 omit [DecidableEq γ] in
 /-- BRIDGE. Double-sum form of a weighted covariance (weights summing to one):
-`2 · Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g - a_h)(b_g - b_h)`. -/
+`2 · Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g - a_h)(b_g - b_h)`.
+Proof: the general lemma `Unification.Anthro.Price.wCov_double_sum` in the upstream package `whole`. -/
 theorem wCov_double_sum (hQ : ∑ g ∈ G, Q g = 1) (a b : γ → ℝ) :
-    2 * wCov G Q a b = ∑ g ∈ G, ∑ h ∈ G, Q g * Q h * ((a g - a h) * (b g - b h)) := by
-  rw [wCov_eq_mean_mul_sub hQ]
-  unfold wMean
-  have e1 : ∑ g ∈ G, ∑ h ∈ G, Q g * Q h * ((a g - a h) * (b g - b h)) =
-      (∑ g ∈ G, Q g * (a g * b g)) * (∑ h ∈ G, Q h) +
-        (∑ g ∈ G, Q g) * (∑ h ∈ G, Q h * (a h * b h)) -
-        (∑ g ∈ G, Q g * a g) * (∑ h ∈ G, Q h * b h) -
-        (∑ g ∈ G, Q g * b g) * (∑ h ∈ G, Q h * a h) := by
-    simp only [sum_mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
-    exact sum_congr rfl fun g _ => sum_congr rfl fun h _ => by ring
-  rw [e1, hQ]
-  ring
+    2 * wCov G Q a b = ∑ g ∈ G, ∑ h ∈ G, Q g * Q h * ((a g - a h) * (b g - b h)) :=
+  Unification.Anthro.Price.wCov_double_sum hQ a b
 
 omit [DecidableEq γ] in
 /-- BRIDGE. **Weighted Chebyshev inequality.** If `φ` is monotone (non-decreasing) and the weights are non-negative and
-sum to one, `Cov_G(φ ∘ Z, Z) ≥ 0`. -/
+sum to one, `Cov_G(φ ∘ Z, Z) ≥ 0`.
+Proof: the general lemma `Unification.Anthro.Price.wCov_comp_monotone_nonneg` in the upstream package `whole`. -/
 theorem wCov_comp_monotone_nonneg (hQ : ∑ g ∈ G, Q g = 1) (hQ0 : ∀ g ∈ G, 0 ≤ Q g)
     {φ : ℝ → ℝ} (hφ : Monotone φ) (Z : γ → ℝ) :
-    0 ≤ wCov G Q (fun g => φ (Z g)) Z := by
-  have h := wCov_double_sum hQ (fun g => φ (Z g)) Z
-  have hnn : 0 ≤ ∑ g ∈ G, ∑ h ∈ G, Q g * Q h * ((φ (Z g) - φ (Z h)) * (Z g - Z h)) := by
-    refine sum_nonneg fun g hg => sum_nonneg fun h hh => ?_
-    refine mul_nonneg (mul_nonneg (hQ0 g hg) (hQ0 h hh)) ?_
-    rcases le_total (Z g) (Z h) with hle | hle
-    · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr (hφ hle)) (sub_nonpos.mpr hle)
-    · exact mul_nonneg (sub_nonneg.mpr (hφ hle)) (sub_nonneg.mpr hle)
-  linarith
+    0 ≤ wCov G Q (fun g => φ (Z g)) Z :=
+  Unification.Anthro.Price.wCov_comp_monotone_nonneg hQ hQ0 hφ Z
 
 omit [DecidableEq γ] in
 /-- BRIDGE. Weighted Chebyshev, for a function monotone (non-decreasing) on a set containing every
-group mean. -/
+group mean.
+Proof: the general lemma `Unification.Anthro.Price.wCov_comp_monotoneOn_nonneg` in the upstream package `whole`. -/
 theorem wCov_comp_monotoneOn_nonneg (hQ : ∑ g ∈ G, Q g = 1) (hQ0 : ∀ g ∈ G, 0 ≤ Q g)
     {φ : ℝ → ℝ} {S : Set ℝ} (hφ : MonotoneOn φ S) (Z : γ → ℝ) (hZ : ∀ g ∈ G, Z g ∈ S) :
-    0 ≤ wCov G Q (fun g => φ (Z g)) Z := by
-  have h := wCov_double_sum hQ (fun g => φ (Z g)) Z
-  have hnn : 0 ≤ ∑ g ∈ G, ∑ h ∈ G, Q g * Q h * ((φ (Z g) - φ (Z h)) * (Z g - Z h)) := by
-    refine sum_nonneg fun g hg => sum_nonneg fun h hh => ?_
-    refine mul_nonneg (mul_nonneg (hQ0 g hg) (hQ0 h hh)) ?_
-    rcases le_total (Z g) (Z h) with hle | hle
-    · exact mul_nonneg_of_nonpos_of_nonpos
-        (sub_nonpos.mpr (hφ (hZ g hg) (hZ h hh) hle)) (sub_nonpos.mpr hle)
-    · exact mul_nonneg (sub_nonneg.mpr (hφ (hZ h hh) (hZ g hg) hle)) (sub_nonneg.mpr hle)
-  linarith
+    0 ≤ wCov G Q (fun g => φ (Z g)) Z :=
+  Unification.Anthro.Price.wCov_comp_monotoneOn_nonneg hQ hQ0 hφ Z hZ
 
 omit [DecidableEq γ] in
 /-- The linear payoff `β (Z_g - c₀)` has covariance `β · Var_G(Z)` with the group means. -/
@@ -248,31 +220,26 @@ section Contest
 variable {G : Finset γ} {Q : γ → ℝ}
 
 /-- Contest share: a prize `R` split among groups in proportion to `Z_g ^ a`.
-DEFINITION. -/
-def contestShare (G : Finset γ) (Q : γ → ℝ) (R a : ℝ) (Z : γ → ℝ) (g : γ) : ℝ :=
-  R * Z g ^ a / ∑ h ∈ G, Q h * Z h ^ a
+DEFINITION. Alias of `Games.Contest.contestShare` in the upstream package `whole`. -/
+abbrev contestShare (G : Finset γ) (Q : γ → ℝ) (R a : ℝ) (Z : γ → ℝ) (g : γ) : ℝ :=
+  Games.Contest.contestShare G Q R a Z g
 
 omit [DecidableEq γ] in
-/-- The contest conserves the prize: its weighted total is `R` (constant-sum between groups). -/
+/-- The contest conserves the prize: its weighted total is `R` (constant-sum between groups).
+Proof: the general lemma `Games.Contest.contestShare_total` in the upstream package `whole`. -/
 theorem contestShare_total (R a : ℝ) (Z : γ → ℝ) (hS : ∑ h ∈ G, Q h * Z h ^ a ≠ 0) :
-    wMean G Q (contestShare G Q R a Z) = R := by
-  unfold wMean contestShare
-  simp_rw [mul_div_assoc', ← sum_div]
-  rw [div_eq_iff hS, mul_sum]
-  exact sum_congr rfl fun g _ => by ring
+    wMean G Q (contestShare G Q R a Z) = R :=
+  Games.Contest.contestShare_total G Q R a Z hS
 
 omit [DecidableEq γ] in
 /-- The contest share is a monotone function of the group's mean trait on `[0, ∞)` when
-`R ≥ 0`, `a ≥ 0` and the denominator is positive; hence `Cov_G(share, Z) ≥ 0`. -/
+`R ≥ 0`, `a ≥ 0` and the denominator is positive; hence `Cov_G(share, Z) ≥ 0`.
+Proof: the general lemma `Games.Contest.contest_cov_nonneg` in the upstream package `whole`. -/
 theorem contest_cov_nonneg (hQ : ∑ g ∈ G, Q g = 1) (hQ0 : ∀ g ∈ G, 0 ≤ Q g) {R a : ℝ}
     (hR : 0 ≤ R) (ha : 0 ≤ a) (Z : γ → ℝ) (hZ : ∀ g ∈ G, 0 ≤ Z g)
     (hS : 0 < ∑ h ∈ G, Q h * Z h ^ a) :
-    0 ≤ wCov G Q (contestShare G Q R a Z) Z := by
-  have hmono : MonotoneOn (fun x : ℝ => R * x ^ a / ∑ h ∈ G, Q h * Z h ^ a) (Set.Ici 0) := by
-    intro x hx y hy hxy
-    apply div_le_div_of_nonneg_right _ hS.le
-    exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hx hxy ha) hR
-  exact wCov_comp_monotoneOn_nonneg hQ hQ0 hmono Z hZ
+    0 ≤ wCov G Q (contestShare G Q R a Z) Z :=
+  Games.Contest.contest_cov_nonneg hQ hQ0 hR ha Z hZ hS
 
 /-- **Rises iff under a contest.** With positive mean fitness, the costly trait rises iff
 `c · Var(z) < Cov_G(share, Z)`; the right-hand side is non-negative when the trait is

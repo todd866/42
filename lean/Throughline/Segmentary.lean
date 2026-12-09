@@ -16,7 +16,8 @@ separately.
 
 * `lineageSociety`: a lineage whose generation-0 ancestor identifies each person and whose
   generation-`D` ancestor is shared by everyone is a `MultilevelSociety` of depth `D`
-  (DEFINITION, built with the upstream `MultilevelSociety.ofSetoidChain`).
+  (DEFINITION, built with the upstream `MultilevelSociety.ofMapChain`, which applies
+  `ofSetoidChain` to `mapKerSetoid`).
 * `part_eq_group`: its level-`l` unit containing `x` is exactly the segment `group L l x`
   (PROVED).
 * `segment_card_le_pow`: hence the branching bound of `NestedLayers` applies to segments:
@@ -31,34 +32,32 @@ open Finset Unification.Anthro.Nested Unification.Anthro.Legibility.Segmentary
 
 variable {P V : Type*} [Fintype P] [DecidableEq P] [DecidableEq V]
 
-/-- DEFINITION. Persons related at level `l`: they share their `l`-th ancestor. -/
-def ancSetoid (L : Lineage P V) (l : ℕ) : Setoid P where
-  r x y := L.anc l x = L.anc l y
-  iseqv := ⟨fun _ => rfl, Eq.symm, Eq.trans⟩
+/-- DEFINITION. Persons related at level `l`: they share their `l`-th ancestor.
+Alias of `Unification.Anthro.Nested.mapKerSetoid` in the upstream package `whole`. -/
+abbrev ancSetoid (L : Lineage P V) (l : ℕ) : Setoid P :=
+  Unification.Anthro.Nested.mapKerSetoid (L.anc l)
 
-instance (L : Lineage P V) (l : ℕ) : DecidableRel (ancSetoid L l).r :=
-  fun x y => inferInstanceAs (Decidable (L.anc l x = L.anc l y))
-
-/-- DEFINITION. A segmentary lineage as a multilevel society of depth `D`. -/
+/-- DEFINITION. A segmentary lineage as a multilevel society of depth `D`.
+Built with `Unification.Anthro.Nested.MultilevelSociety.ofMapChain` in the upstream package
+`whole` (which applies `ofSetoidChain` to `mapKerSetoid`). -/
 def lineageSociety (L : Lineage P V) (D : ℕ)
     (hbot : ∀ x y : P, L.anc 0 x = L.anc 0 y ↔ x = y)
     (htop : ∀ x y : P, L.anc D x = L.anc D y) :
     MultilevelSociety (univ : Finset P) D :=
-  MultilevelSociety.ofSetoidChain univ D (ancSetoid L)
+  MultilevelSociety.ofMapChain univ D L.anc
     (fun x _ y _ => hbot x y) (fun x _ y _ => htop x y)
     (fun l _ x y h => L.nested l x y h)
 
 /-- PROVED. **Units are segments.** The level-`l` unit of `lineageSociety` containing `x`
-is the segment `group L l x` of `Anthro.Legibility.Segmentary`. -/
+is the segment `group L l x` of `Anthro.Legibility.Segmentary`.
+Proof: the general lemma `Unification.Anthro.Nested.MultilevelSociety.ofMapChain_part` in the upstream package `whole`. -/
 theorem part_eq_group (L : Lineage P V) (D : ℕ)
     (hbot : ∀ x y : P, L.anc 0 x = L.anc 0 y ↔ x = y)
     (htop : ∀ x y : P, L.anc D x = L.anc D y) (l : ℕ) (x : P) :
     ((lineageSociety L D hbot htop).level l).part x = group L l x := by
+  rw [lineageSociety, MultilevelSociety.ofMapChain_part univ D L.anc _ _ _ l (mem_univ x)]
   ext y
-  change y ∈ (Finpartition.ofSetSetoid (ancSetoid L l) univ).part x ↔ _
-  rw [Finpartition.mem_part_ofSetSetoid_iff_rel, mem_group]
-  simp only [mem_univ, true_and]
-  exact ⟨Eq.symm, Eq.symm⟩
+  simp [mem_group, eq_comm]
 
 /-- PROVED. **Segment sizes obey the multilevel branching bound.** If every unit one
 level up has at most `b` child units (`childCount` of `NestedLayers`), then every

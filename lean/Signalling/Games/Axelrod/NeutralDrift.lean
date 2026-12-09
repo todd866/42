@@ -56,7 +56,8 @@ Main results:
   91 (1997), 290–307 [verify].
 -/
 
-open Games.Core Games.Replicator Unification.Landauer
+open Games.Core hiding disc summable_disc disc_const disc_mono disc_split
+open Games.Replicator Unification.Landauer
 open Unification.Signalling.GameTheory.GrimTrigger
 open Unification.Signalling.GameTheory.CooperationRules
 open Unification.Signalling.GameTheory.ESS

@@ -28,22 +28,20 @@ open Finset Unification.Anthro.Price Unification.Anthro.Commons.MultiplicativeLu
 variable {N : ℕ}
 
 /-- PROVED. The population mean of `MultiplicativeLuck` is the upstream weighted mean
-with uniform weights. -/
+with uniform weights.
+Proof: the general lemma `Unification.Anthro.Price.wMean_unifWeight` in the upstream package `whole`. -/
 theorem popMean_eq_wMean (x : Fin N → ℝ) :
     popMean x = wMean univ (unifWeight univ) x := by
-  unfold popMean wMean unifWeight
-  rw [card_univ, Fintype.card_fin, ← mul_sum, div_eq_inv_mul]
+  rw [wMean_unifWeight, card_univ, Fintype.card_fin]
+  rfl
 
 /-- PROVED. The population variance of `MultiplicativeLuck` is the upstream weighted
-variance with uniform weights. -/
+variance with uniform weights.
+Proof: the general lemma `Unification.Anthro.Price.wVar_unifWeight` in the upstream package `whole`. -/
 theorem popVar_eq_wVar (x : Fin N → ℝ) :
     popVar x = wVar univ (unifWeight univ) x := by
-  unfold popVar wVar wCov
-  rw [← popMean_eq_wMean]
-  unfold unifWeight
-  rw [card_univ, Fintype.card_fin, div_eq_inv_mul, mul_sum]
-  refine sum_congr rfl fun i _ => ?_
-  ring
+  rw [wVar_unifWeight, card_univ, Fintype.card_fin, ← popMean_eq_wMean]
+  rfl
 
 /-- PROVED. **Pooling bounds the upstream variance of log wealth.** With pooling rate
 `τ ∈ (0, 1]`, positive returns and positive initial wealth, the uniform-weight variance

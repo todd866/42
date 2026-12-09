@@ -6,6 +6,7 @@ Released under MIT license as described in the file LICENSE.
 import Anthro.Badge
 import Anthro.Swarm.Readout
 import Anthro.Swarm.MissionCommand
+import Unification.Anthro.ErrorManagement
 
 /-!
 # The Veto Clause and Commander Accountability
@@ -331,15 +332,22 @@ theorem deniability_incentivizes_skipping_veto (taskValue cReview hUnsup hVeto :
 
 /-- **Exact partial-liability threshold.** Whenever the veto saves positive harm
 (`0 < hUnsup - hVeto`), enforcing the veto is privately optimal for the commander iff
-`liabilityShare ≥ cReview / (hUnsup - hVeto)`. -/
+`liabilityShare ≥ cReview / (hUnsup - hVeto)`.
+Proof: the general lemma `Unification.Anthro.ErrorManagement.affine_threshold_iff` in the upstream package `whole`. -/
 theorem partial_liability_threshold_iff (taskValue cReview liabilityShare hUnsup hVeto : ℝ)
     (hsave : 0 < hUnsup - hVeto) :
     commanderPayoff taskValue 0 liabilityShare hUnsup ≤
         commanderPayoff taskValue cReview liabilityShare hVeto ↔
       cReview / (hUnsup - hVeto) ≤ liabilityShare := by
-  unfold commanderPayoff
-  rw [div_le_iff₀ hsave]
-  constructor <;> intro h <;> linarith
+  have h := Unification.Anthro.ErrorManagement.affine_threshold_iff
+    (slope := hUnsup - hVeto) (cost := cReview) (t := liabilityShare) hsave
+  have hgain : commanderPayoff taskValue cReview liabilityShare hVeto -
+      commanderPayoff taskValue 0 liabilityShare hUnsup =
+      (hUnsup - hVeto) * liabilityShare - cReview := by
+    unfold commanderPayoff
+    ring
+  rw [← hgain, sub_nonneg] at h
+  exact h
 
 /-- Under full accountability (`liabilityShare = 1`), commander payoff equals social payoff. -/
 theorem full_accountability_equals_social_payoff (taskValue reviewCost swarmHarm : ℝ) :
