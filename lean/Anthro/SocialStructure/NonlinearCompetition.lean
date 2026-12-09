@@ -199,7 +199,8 @@ theorem wCov_comp_monotone_nonneg (hQ : ∑ g ∈ G, Q g = 1) (hQ0 : ∀ g ∈ G
   linarith
 
 omit [DecidableEq γ] in
-/-- Same, for a function monotone on a set containing every group mean. -/
+/-- BRIDGE. Weighted Chebyshev, for a function monotone (non-decreasing) on a set containing every
+group mean. -/
 theorem wCov_comp_monotoneOn_nonneg (hQ : ∑ g ∈ G, Q g = 1) (hQ0 : ∀ g ∈ G, 0 ≤ Q g)
     {φ : ℝ → ℝ} {S : Set ℝ} (hφ : MonotoneOn φ S) (Z : γ → ℝ) (hZ : ∀ g ∈ G, Z g ∈ S) :
     0 ≤ wCov G Q (fun g => φ (Z g)) Z := by
