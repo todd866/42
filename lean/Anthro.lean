@@ -16,6 +16,7 @@ import Anthro.Decisions
 import Anthro.Foraging
 import Anthro.LifeHistory
 import Anthro.Commons
+import Anthro.Gifts
 import Anthro.Honour
 import Anthro.Legibility
 import Anthro.PoliticalEconomy.AuthorityGradient
