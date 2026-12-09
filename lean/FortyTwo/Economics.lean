@@ -5,7 +5,9 @@ Released under MIT license as described in the file LICENSE.
 
 import FortyTwo.Economics.Arrow
 import FortyTwo.Economics.Auctions
+import FortyTwo.Economics.BankRuns
 import FortyTwo.Economics.BilateralTrade
+import FortyTwo.Economics.Coase
 import FortyTwo.Economics.GibbardSatterthwaite
 import FortyTwo.Economics.Lemons
 import FortyTwo.Economics.Matching
