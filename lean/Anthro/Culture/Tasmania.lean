@@ -29,20 +29,6 @@ The Gumbel distribution with location `μ` and scale `β` has distribution funct
 
 ## Main results
 
-* `gumbel_max_cdf` (BRIDGE, extreme-value theory): the maximum of `N` independent
-  `Gumbel(μ, β)` draws has distribution function `G_{μ,β}(x)^N = G_{μ + β log N, β}(x)`: it is
-  again Gumbel, shifted by `β log N`.
-* `gumbelMean` (DEFINITION): `μ + β γ`, with `γ` the Euler–Mascheroni constant. That this is
-  the mean of `Gumbel(μ, β)` is a standard fact not proved here (Mathlib does not yet provide
-  the integral) and no proof uses it; it is needed only to read `deltaZ` as the expected change
-  in the top skill.
-* `deltaZ_eq` (DEFINITION, unfolding): `Δz = -α + β (γ + log N)`.
-* `deltaZ_pos_iff`, `deltaZ_neg_iff` (PROVED, about the defined `Δz`): `Δz > 0` iff `N > N*`
-  and `Δz < 0` iff `N < N*`, with `N* = exp(α/β - γ)` (skill rises or declines, on the reading
-  above).
-* `nstar_strictMono`, `nstar_add` (PROVED): `N*` rises strictly with the difficulty `α/β`, and
-  exponentially: raising `α/β` by `d` multiplies `N*` by `e^d`.
-* `deltaZ_strictMono` (PROVED, about the defined `Δz`): a larger population always raises `Δz`.
 * `gumbel_max_cdf` (PROVED, cf. extreme-value theory): the distribution-function identity
   `G_{μ,β}(x)^N = G_{μ + β log N, β}(x)`. Read as the distribution function of the maximum of
   `N` independent `Gumbel(μ, β)` draws (an interpretation; no probability space is formalised),
@@ -82,12 +68,6 @@ theorem gumbel_max_cdf {β : ℝ} (hβ : 0 < β) {N : ℕ} (hN : 1 ≤ N) (μ x 
   rw [e, exp_add, exp_log hN']
   ring
 
-/-- DEFINITION. `μ + β γ`. That this is the mean of `Gumbel(μ, β)` is a standard fact not
-proved here; no proof uses it. -/
-def gumbelMean (μ β : ℝ) : ℝ := μ + β * eulerMascheroniConstant
-
-/-- DEFINITION. Expected change in the top skill: the mean of the new maximum,
-`Gumbel(z_h - α + β log N, β)`, minus `z_h`, read through `gumbelMean`. -/
 /-- DEFINITION. Standard Gumbel density `e^{-x} exp(-e^{-x})`. -/
 def stdDensity (x : ℝ) : ℝ := exp (-x) * exp (-exp (-x))
 
@@ -167,14 +147,11 @@ def deltaZ (α β : ℝ) (N : ℕ) : ℝ := gumbelMean (-α + β * log N) β
 /-- DEFINITION. Critical population size `N* = exp(α/β - γ)`. -/
 def nstar (α β : ℝ) : ℝ := exp (α / β - eulerMascheroniConstant)
 
-/-- DEFINITION (unfolding the definition). `Δz = -α + β (γ + log N)`. -/
-theorem deltaZ_eq (α β : ℝ) (N : ℕ) :
 /-- PROVED. `Δz = -α + β (γ + log N)` (`β > 0`). -/
 theorem deltaZ_eq (α : ℝ) {β : ℝ} (hβ : 0 < β) (N : ℕ) :
     deltaZ α β N = -α + β * (eulerMascheroniConstant + log N) := by
   unfold deltaZ; rw [gumbel_mean_eq hβ]; ring
 
-/-- PROVED. `Δz > 0` (skill rises) iff the population exceeds `N*`. -/
 /-- PROVED. Skill rises iff the population exceeds `N*`. -/
 theorem deltaZ_pos_iff {α β : ℝ} (hβ : 0 < β) {N : ℕ} (hN : 1 ≤ N) :
     0 < deltaZ α β N ↔ nstar α β < N := by
@@ -182,7 +159,6 @@ theorem deltaZ_pos_iff {α β : ℝ} (hβ : 0 < β) {N : ℕ} (hN : 1 ≤ N) :
   rw [deltaZ_eq α hβ, nstar, ← lt_log_iff_exp_lt hN', sub_lt_iff_lt_add, div_lt_iff₀ hβ]
   constructor <;> intro h <;> linarith
 
-/-- PROVED. `Δz < 0` (skill declines) iff the population is below `N*`. -/
 /-- PROVED. Skill declines iff the population is below `N*`. -/
 theorem deltaZ_neg_iff {α β : ℝ} (hβ : 0 < β) {N : ℕ} (hN : 1 ≤ N) :
     deltaZ α β N < 0 ↔ (N : ℝ) < nstar α β := by
