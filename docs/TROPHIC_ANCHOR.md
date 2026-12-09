@@ -320,7 +320,7 @@ optional bounded secondary feedback `α` on `F_nonLand`).
 | `land_share_lt_one` | When `F_land ≤ 0` and `F_orbital + F_ghg + F_ice < 0`, `0 ≤ F_land / F_total < 1` (land cover is strictly a partial share, not 100% of glacial cooling) | PROVED | — |
 | `temp_share_eq_forcing_share` | Under linear climate sensitivity `λ_c > 0`, the land-cover share of temperature change equals its forcing share | PROVED | — |
 | `drying_transition_forcing_drop` | If `F_land` is reduced by `s · (V_wet - V_dry)` with `s > 0`, unpacking `V_wet - V_dry = β` gives a total forcing shift of `-s·β` (magnitude `s·β`) | ILLUSTRATION | Coupled to `DryingFeedback` |
-| `lgm_kohler_split_witness` | Representative LGM split `(0, -2.8, -3.2, -1.3) W m⁻²` (total `-7.3 W m⁻²`) has land + dust share strictly below `1/4` | ILLUSTRATION | Köhler et al. 2010 |
+| `lgm_forcing_split_witness` | Representative LGM split `(0, -2.8, -3.2, -1.3) W m⁻²` (total `-7.3 W m⁻²`) has land + dust share strictly below `1/4` | ILLUSTRATION | Köhler et al. 2010 |
 | Pleistocene human land-cover drying meaningfully amplified the LGM | — | THESIS | — |
 
 ---
@@ -372,7 +372,7 @@ by guild sum `lumpMatrix guild A g h = ∑_{u ∈ g} ∑_{v ∈ h} A u v`.
 | `mem_simplePaths_iff` | Exact characterisation: `p ∈ simplePaths S j i` iff `p` is duplicate-free (`Nodup`), starts at `j`, ends at `i`, and stays in `S` | PROVED | — |
 | `adjugate_step`, `adjugate_submatrix_eq_sum_simplePaths`, `inv_eq_path_sum`, `press_response_path_expansion` | For every invertible `n`-species community matrix `A`, `δx i = A⁻¹ i j = (A.det)⁻¹ · ∑_{p : j → i} (-1)^(len p - 1) · pathWeight A p · compFeedback A univ p` (exact signed sum over simple directed web paths weighted by complementary subweb feedback) | PROVED | cf. Yodzis 1988 |
 | `trophicChain_jacobian_press_neg` | Flat four-species special case: for any viable `TrophicChain.Params`, `J = trophicChainJacobian p` has `J.det > 0` and `(J⁻¹) .veg .pred = -(K_V·g_m)/(r_V·e_P·a·P*) < 0` (single path `pred → midHerb → veg`) | PROVED | Flat special case coupled to `TrophicChain` |
-| `webs_strictly_dissipative`, `webs_same_lumped_matrix`, `yodzis_indeterminacy_same_lumping_opposite_sign` | Two strictly dissipative (stable, `x ⬝ᵥ (A *ᵥ x) < 0` for all `x ≠ 0`) five-species webs (`parallelWeb` vs `mesopredatorWeb`) agree identically on all 16 entries of the `4 × 4` lumped guild matrix, yet have strictly opposite vegetation-response signs both for apex-predator removal (`-2/21 < 0` vs `+11/105 > 0`) and for uniform predator-guild removal (`-4/21 < 0` vs `+4/105 > 0`) | PROVED | cf. Yodzis 1988 |
+| `webs_strictly_dissipative`, `webs_same_lumped_matrix`, `indeterminacy_same_lumping_opposite_sign` | Two strictly dissipative (stable, `x ⬝ᵥ (A *ᵥ x) < 0` for all `x ≠ 0`) five-species webs (`parallelWeb` vs `mesopredatorWeb`) agree identically on all 16 entries of the `4 × 4` lumped guild matrix, yet have strictly opposite vegetation-response signs both for apex-predator removal (`-2/21 < 0` vs `+11/105 > 0`) and for uniform predator-guild removal (`-4/21 < 0` vs `+4/105 > 0`) | PROVED | cf. Yodzis 1988 |
 
 ---
 

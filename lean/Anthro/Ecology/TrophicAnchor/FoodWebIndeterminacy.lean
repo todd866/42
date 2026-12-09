@@ -40,7 +40,7 @@ entry `(A⁻¹) i j` (`press_response_eq_inv`).
   special case `(V, H_m, H_M, P)`, `(J⁻¹) V P = -(K_V * g_m) / (r_V * e_P * a * P*) < 0`
   unconditionally under `Viable`.
 * `webs_strictly_dissipative`, `webs_same_lumped_matrix`,
-  `yodzis_indeterminacy_same_lumping_opposite_sign` (PROVED, cf. Yodzis 1988): exhibits two
+  `indeterminacy_same_lumping_opposite_sign` (PROVED, cf. Yodzis 1988): exhibits two
   strictly dissipative (`x ⬝ᵥ (A *ᵥ x) < 0` for all `x ≠ 0`, hence stable) five-species webs
   (`parallelWeb` vs `mesopredatorWeb`) over the same four trophic guilds `(V, H_m, H_M, P)` that
   agree identically on EVERY entry of the `4 × 4` lumped guild matrix, yet produce **strictly
@@ -732,7 +732,7 @@ removal have **strictly opposite signs** — both for apex-predator removal (`P�
 `(A₁⁻¹) 0 3 = -2/21 < 0` vs `(A₂⁻¹) 0 3 = +11/105 > 0`) and for uniform predator-guild removal
 (`P₁ + P₂`: `-4/21 < 0` vs `+4/105 > 0`). Hence the sign of the vegetation response cannot be
 determined from the lumped four-species coefficients without the internal web structure. -/
-theorem yodzis_indeterminacy_same_lumping_opposite_sign :
+theorem indeterminacy_same_lumping_opposite_sign :
     lumpMatrix guild5 parallelWeb = lumpMatrix guild5 mesopredatorWeb ∧
     parallelWeb.det ≠ 0 ∧ mesopredatorWeb.det ≠ 0 ∧
     parallelWeb⁻¹ 0 3 < 0 ∧ 0 < mesopredatorWeb⁻¹ 0 3 ∧

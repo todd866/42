@@ -32,7 +32,7 @@ The results here are deliberately elementary, honest accounting bounds (labelled
 * `drying_transition_forcing_drop` (ILLUSTRATION): coupling to `DryingFeedback`, if `F_land` is
   reduced by `s * (V_wet - V_dry)` with `s > 0`, unpacking `V_wet f₀ - V_dry f₀ = β` gives a
   total forcing shift of `-s * β` (magnitude `s * β`).
-* `lgm_kohler_split_witness` (ILLUSTRATION): arithmetic check on a representative LGM forcing
+* `lgm_forcing_split_witness` (ILLUSTRATION): arithmetic check on a representative LGM forcing
   split based on Köhler et al. (2010), confirming that the land-cover and dust terms are a
   minority share (`< 1/4` of total LGM cooling forcing).
 -/
@@ -148,7 +148,7 @@ Quaternary Science Reviews 29:129–145, doi `10.1016/j.quascirev.2009.09.026`, 
 estimates in `W m⁻²`): orbital `0`, GHG `-2.8`, land ice `-3.2`, vegetation + direct dust
 `-1.3` (total `-7.3 W m⁻²`). The land + dust share is strictly less than `1/4` of total LGM
 cooling forcing. -/
-theorem lgm_kohler_split_witness :
+theorem lgm_forcing_split_witness :
     let b : ForcingBudget := ⟨0, -2.8, -3.2, -1.3⟩
     b.total = -7.3 ∧ 0 < b.land / b.total ∧ b.land / b.total < 1 / 4 := by
   dsimp only [ForcingBudget.total]
