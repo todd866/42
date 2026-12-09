@@ -44,6 +44,7 @@ import Signalling.Games.ImperfectMonitoring
 import Signalling.Games.RubinsteinSPE
 import Signalling.Games.WarOfAttrition
 import Signalling.Games.OutsideOption
+import Signalling.Games.Axelrod
 
 /-!
 # Game theory of signalling and stability
