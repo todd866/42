@@ -22,7 +22,8 @@ Model: a draw assigns every player a best reply to every profile of the others, 
 equally likely. This is what i.i.d. continuous payoffs induce (unique, uniform, independent
 best replies). Section 4 proves the uniformity for each best reply; section 8 proves, for two
 players, that the whole draw is uniform (independent across profiles and players) and that the
-expected count is `1` from the payoffs directly. The `n`-player count still rests on the model.
+expected count is `1` from the payoffs directly; section 11 does the same for any finite number
+of players, so the model is derived, not assumed.
 Section 5 proves the `1/e` limit for the probability of
 no pure equilibrium.
 
@@ -222,3 +223,19 @@ coordination `Σ pᵢ² ≥ 1/N`, and a pure strategy gives `1`.
 | `code_value` | The code raises the best coordination probability of invariant strategies from `1/N` to `1`. | PROVED |
 | `same_strategy_counterexample` | Without invariance, both picking action `0` coordinates with probability `1 > 1/N`. | ILLUSTRATION |
 | (reading) | Codes are what make selection possible in high-dimensional games; the payoffs alone leave the actions interchangeable. | THESIS |
+
+## 11. Any number of players, from i.i.d. payoffs (`Signalling.Games.ManyPlayerReplies`)
+
+Finitely many players, player `k` with `n k ≥ 1` actions; for every player and every profile of
+the others, the payoffs to that player's actions are entries i.i.d. from a law with no point
+masses.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Act`, `Payoffs`, `law`, `DrawSet`, `IsPureNE`, `NESet`, `numPureNE` | Actions; payoff vectors; the i.i.d. product law; the event that the strict best replies equal a draw; pure Nash equilibrium (weak inequalities); its event; the number of them. | DEFINITION |
+| `law_eval`, `measurableSet_NESet` | Marginal of one payoff vector; measurability. | PROVED |
+| `draw_prob_prod`, `draw_prob` | Each best-reply draw has probability `1/|BR|`: the draw is uniform, the model of section 1. | BRIDGE |
+| `draw_indep` | That probability is the product of the single best-reply probabilities over players and profiles. | BRIDGE |
+| `ne_prob` | Each profile is a pure Nash equilibrium with probability exactly `∏ₖ 1/n k`. | BRIDGE |
+| `expected_numPureNE` | The expected number of pure Nash equilibria is exactly `1`. | BRIDGE |
+| `expected_eq_model` | It equals the model average of `RandomGames.expected_one_real`. | BRIDGE |

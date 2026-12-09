@@ -29,8 +29,8 @@ of them.
 * `expected_numPureNE`: the expected number of pure Nash equilibria is exactly `1`.
 
 This derives, from the payoffs, the uniform independent best-reply model that `RandomGames`
-and `NoEquilibrium` take as given. Only two players are treated here; the `n`-player version
-(`RandomGames.expected_one`) still rests on the model.
+and `NoEquilibrium` take as given. Any finite number of players is treated in
+`ManyPlayerReplies`.
 
 ## References
 * M. Dresher, *Probability of a pure equilibrium point in n-person games*, J. Comb. Theory 8

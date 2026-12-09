@@ -28,6 +28,7 @@ import Signalling.Games.ArgmaxUniform
 import Signalling.Games.IndependentReplies
 import Signalling.Games.Selection
 import Signalling.Games.FocalPoints
+import Signalling.Games.ManyPlayerReplies
 
 /-!
 # Game theory of signalling and stability
