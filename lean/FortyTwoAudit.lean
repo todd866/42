@@ -210,6 +210,10 @@ run_cmd do
     `FortyTwo.Literature.Oresteia,
     `FortyTwo.Literature.ParadiseLost,
     `FortyTwo.Literature.ThePrince,
+    `FortyTwo.Literature.KingLear,
+    `FortyTwo.Literature.MelianDialogue,
+    `FortyTwo.Literature.Odyssey,
+    `FortyTwo.Literature.Othello,
     `FortyTwo.PoliticalEconomy,
     `FortyTwo.Primitives,
     `FortyTwo.Traditions.CrossTradition

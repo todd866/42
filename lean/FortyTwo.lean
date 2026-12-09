@@ -53,6 +53,10 @@ import FortyTwo.Literature.OedipusRex
 import FortyTwo.Literature.Oresteia
 import FortyTwo.Literature.ParadiseLost
 import FortyTwo.Literature.ThePrince
+import FortyTwo.Literature.KingLear
+import FortyTwo.Literature.MelianDialogue
+import FortyTwo.Literature.Odyssey
+import FortyTwo.Literature.Othello
 import FortyTwo.PoliticalEconomy
 import FortyTwo.Primitives
 import FortyTwo.Traditions.CrossTradition
