@@ -28,8 +28,9 @@ tissue damage), with `C` convex. Net value is `W(T) = κ b(T) − C(T)`.
 * `optimum_mono` (PROVED): for `b` strictly increasing and any two maximisers at
   sensitivities `κ₁ < κ₂`, the optimum at `κ₂` is at least the optimum at `κ₁`. No
   differentiability or concavity is needed.
-* `optimum_strictMono` (PROVED): if both optima satisfy the first-order condition and
-  `b′ > 0` there, the optimum rises strictly with thermal sensitivity.
+* `optimum_strictMono` (PROVED): if `b` and `C` are differentiable, both optima lie in the
+  interior of the set, and `b′ > 0` at the lower one, the optimum rises strictly with thermal
+  sensitivity (the first-order conditions are derived, not assumed).
 -/
 
 namespace Anthro.Medicine.Fever
@@ -85,14 +86,25 @@ theorem optimum_mono {b C : ℝ → ℝ} (hb : StrictMono b) {S : Set ℝ} {κ�
   unfold W at e1 e2
   nlinarith
 
-/-- PROVED. Strict rise: if in addition both optima satisfy the first-order condition
-`κᵢ b′(Tᵢ) = C′(Tᵢ)` and `b′ > 0`, then `T₁ < T₂`. -/
+/-- PROVED (helper). At a maximiser interior to `S`, the first-order condition holds. -/
+lemma foc {b C b' C' : ℝ → ℝ} {S : Set ℝ} {κ T : ℝ} (hS : S ∈ nhds T)
+    (hmax : ∀ y ∈ S, W κ b C y ≤ W κ b C T) (hb : HasDerivAt b (b' T) T)
+    (hC : HasDerivAt C (C' T) T) : κ * b' T = C' T := by
+  have hloc : IsLocalMax (W κ b C) T := IsMaxOn.isLocalMax (fun y hy => hmax y hy) hS
+  have := hloc.hasDerivAt_eq_zero ((hb.const_mul κ).sub hC)
+  linarith
+
+/-- PROVED. Strict rise: with `b` strictly increasing and differentiable, `C`
+differentiable, both maximisers interior to `S`, and `b′(T₁) > 0`, `T₁ < T₂`. -/
 theorem optimum_strictMono {b C b' C' : ℝ → ℝ} (hb : StrictMono b) {S : Set ℝ}
-    {κ₁ κ₂ T₁ T₂ : ℝ} (hκ : κ₁ < κ₂) (h₁ : T₁ ∈ S) (h₂ : T₂ ∈ S)
+    {κ₁ κ₂ T₁ T₂ : ℝ} (hκ : κ₁ < κ₂) (h₁ : S ∈ nhds T₁) (h₂ : S ∈ nhds T₂)
     (hmax₁ : ∀ y ∈ S, W κ₁ b C y ≤ W κ₁ b C T₁) (hmax₂ : ∀ y ∈ S, W κ₂ b C y ≤ W κ₂ b C T₂)
-    (hfoc₁ : κ₁ * b' T₁ = C' T₁) (hfoc₂ : κ₂ * b' T₂ = C' T₂) (hb' : 0 < b' T₁) :
-    T₁ < T₂ := by
-  rcases (optimum_mono hb hκ h₁ h₂ hmax₁ hmax₂).lt_or_eq with h | h
+    (hbd : ∀ x, HasDerivAt b (b' x) x) (hCd : ∀ x, HasDerivAt C (C' x) x)
+    (hb' : 0 < b' T₁) : T₁ < T₂ := by
+  have hfoc₁ := foc h₁ hmax₁ (hbd T₁) (hCd T₁)
+  have hfoc₂ := foc h₂ hmax₂ (hbd T₂) (hCd T₂)
+  rcases (optimum_mono hb hκ (mem_of_mem_nhds h₁) (mem_of_mem_nhds h₂) hmax₁
+    hmax₂).lt_or_eq with h | h
   · exact h
   · exfalso
     rw [← h] at hfoc₂

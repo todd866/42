@@ -13,7 +13,7 @@ library and already used by `Anthro.Badge` and `Anthro.Swarm.Readout`. See also
 [`REARING.md`](REARING.md) and [`EPIDEMICS.md`](EPIDEMICS.md).
 
 All theorems depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
-`native_decide` or custom axioms (26 theorems checked with `#print axioms`). Citations marked
+`native_decide` or custom axioms (28 theorems checked with `#print axioms`). Citations marked
 [verify] have not been checked against the source for volume, page or exact wording.
 
 Status legend as in [`LIFE_HISTORY.md`](LIFE_HISTORY.md). Each row carries one label:
@@ -52,6 +52,12 @@ depend on the rule, so error management's optimal rule is the smoke detector's o
 | `falseAlarm_mono` | For `0 < c < L₁ ≤ L₂`, `μ ≥ 0`, `p ≤ 1`: the optimal rule's false-alarm mass is weakly larger at `L₂` | PROVED | — |
 | `falseAlarm_all` | If `c/L ≤ p x` at every cue, the optimal rule alarms in every safe state: false-alarm mass `= ∑ μ x (1 − p x)` | PROVED | — |
 
+The `decisions` branch (`Anthro.Decisions.ErrorManagementSDT`, `sdt_optimal_criterion`)
+places the same cost-weighted criterion on an equal-variance Gaussian cue; with `cFP = c` and
+`cFN = L − c` it gives the smoke detector's criterion on such a cue. That branch is not in this
+branch's history, so it is not imported here; the finite-cue results above stand on
+`Unification.Anthro.ErrorManagement` alone.
+
 When `L` is much larger than `c` the threshold `c/L` is small, so the optimal rule deploys
 even on weak cues; `falseAlarm_mono` and `falseAlarm_all` are the formal content of "the
 optimal false-alarm rate is high".
@@ -71,20 +77,20 @@ Oxford University Press [verify].
 Model (DEFINITION): a person regulates an energy reserve to a set-point `θ`. The reserve
 needed to come through lean periods is uniform on `[μ − w, μ + w]`. Each unit of shortfall
 costs `a > 0` and each unit of surplus carried costs `b > 0`; the stated asymmetry is `a ≥ b`.
-For `θ` in the support, the expected loss is
-`ℓ(θ) = (1/(2w))(∫_θ^{μ+w} a (x − θ) dx + ∫_{μ−w}^θ b (θ − x) dx)`. Scarcity means a higher `μ`.
+The expected loss is `ℓ(θ) = (1/(2w)) ∫_{μ−w}^{μ+w} (a·max(x − θ, 0) + b·max(θ − x, 0)) dx`.
+Scarcity means a higher `μ`. The results concern set-points inside the support.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `loss`, `thetaStar` | The expected loss; `θ* = μ + w (a − b)/(a + b)` | DEFINITION | — |
 | `int_short`, `int_surplus` | `∫_θ^u a (x − θ) dx = a (u − θ)²/2`; `∫_l^θ b (θ − x) dx = b (θ − l)²/2` | PROVED (helper) | — |
-| `loss_eq` | For `w > 0`: `ℓ(θ) = (a (μ + w − θ)² + b (θ − μ + w)²)/(4w)` | PROVED | — |
-| `loss_sub` | For `a, b, w > 0`: `ℓ(θ) − ℓ(θ*) = (a + b)(θ − θ*)²/(4w)` | PROVED | — |
+| `loss_eq` | For `w > 0` and `θ` in the support: `ℓ(θ) = (a (μ + w − θ)² + b (θ − μ + w)²)/(4w)` | PROVED | — |
+| `loss_sub` | For `a, b, w > 0` and `θ` in the support: `ℓ(θ) − ℓ(θ*) = (a + b)(θ − θ*)²/(4w)` | PROVED | — |
 | `thetaStar_mem` | `θ*` lies strictly inside `[μ − w, μ + w]` | PROVED | — |
-| `loss_min` | `ℓ(θ*) < ℓ(θ)` for every `θ ≠ θ*` | PROVED | — |
+| `loss_min` | `ℓ(θ*) < ℓ(θ)` for every `θ ≠ θ*` in the support | PROVED | — |
 | `gap_eq` | `θ*_anc − θ*_mod = (μ_anc − μ_mod) + (w_anc − w_mod)(a − b)/(a + b)`; a pure shift by `Δ` gives a gap of exactly `Δ` | ILLUSTRATION | — |
 | `ancestral_exceeds` | For `0 < b ≤ a`, `μ_anc > μ_mod`, `w_anc ≥ w_mod`: the ancestral optimum is strictly higher | PROVED | — |
-| `mismatch_cost` | Keeping the ancestral set-point in the modern environment costs exactly `(a + b)·gap²/(4 w_mod)` more than the modern optimum | PROVED | — |
+| `mismatch_cost` | If the ancestral set-point lies inside the modern support: keeping it in the modern environment costs exactly `(a + b)·gap²/(4 w_mod)` more than the modern optimum (beyond the support the extra cost grows linearly) | PROVED | — |
 
 THESIS (not proved): that some modern metabolic disease is the cost of reserve regulation
 tuned to past scarcity. The model gives the cost of a set-point that has not moved; whether
@@ -92,21 +98,23 @@ human set-points have failed to move is an empirical question it does not addres
 
 ## 3. Antibiotic resistance as selection — `Anthro.Medicine.Resistance`
 
-Levin, Lipsitch & Bonhoeffer 1999, *Population genetics of antibiotic resistance*, Science
-283, 806–809 [verify]; Andersson & Hughes 2010, *Antibiotic resistance and its cost: is it
-possible to reverse resistance?*, Nature Reviews Microbiology 8, 260–271 [verify].
+Bonhoeffer, Lipsitch & Levin 1997, *Evaluating treatment protocols to prevent antibiotic
+resistance*, PNAS 94, 12106–12111; Andersson & Hughes 2010, *Antibiotic resistance and its
+cost: is it possible to reverse resistance?*, Nature Reviews Microbiology 8, 260–271.
 
 Model (DEFINITION): without the drug the sensitive strain grows at `r > 0`; the drug, present
-a fraction `f` of the time, lowers its rate by the kill differential `k > 0`, so its average
-rate is `g_S = r − f k`. The resistant strain pays a fitness cost `s` and grows at
+a fraction `f` of the time, lowers its rate by `r κ`, with `κ > 0` the kill differential in
+units of `r`, so its average rate is `g_S = r (1 − f κ)`. The resistant strain pays a
+fitness cost `s` and grows at
 `g_R = r (1 − s)` throughout. Each strain grows exponentially from a positive start, and the
 odds of resistance are `R/S`.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `gS`, `gR`, `odds` | `r − f k`; `r (1 − s)`; `R₀ e^{g_R t}/(S₀ e^{g_S t})` | DEFINITION | — |
-| `resistant_wins_iff` | For `k > 0`: `g_R > g_S` iff `f > r s/k` (the cost over the kill differential in units of `r`) | PROVED | — |
+| `gS`, `gR`, `odds` | `r (1 − f κ)`; `r (1 − s)`; `R₀ e^{g_R t}/(S₀ e^{g_S t})` | DEFINITION | — |
+| `resistant_wins_iff` | For `r, κ > 0`: `g_R > g_S` iff `f > s/κ` | ILLUSTRATION | — |
 | `odds_eq` | The odds are `(R₀/S₀) e^{(g_R − g_S) t}` | PROVED | — |
+| `odds_strictMono_iff` | For `R₀, S₀, r, κ > 0`: the resistant strain takes over (its odds rise strictly over time) iff `f > s/κ` | PROVED | — |
 | `diff_no_drug` | With `f = 0`: `g_R − g_S = −r s` | PROVED (helper) | — |
 | `odds_strictAnti_iff` | With no drug, `R₀, S₀, r > 0`: the odds fall strictly over time iff `s > 0` | PROVED | — |
 | `odds_tendsto_zero` | With no drug and `r, s > 0`: the odds tend to `0` | PROVED | — |
@@ -131,7 +139,8 @@ value `W(T) = κ b(T) − C(T)`.
 | `max_of_deriv_zero` | A concave function with zero derivative at a point of a set maximises there on the set | PROVED (helper) | — |
 | `interior_optimum` | `b` concave and `C` convex on `[T₀, T₁]`, both differentiable, `κ ≥ 0`, `W′(T₀) > 0 > W′(T₁)`: some `T* ∈ (T₀, T₁)` has `κ b′ = C′` and maximises `W` on `[T₀, T₁]` | PROVED | — |
 | `optimum_mono` | `b` strictly increasing, `κ₁ < κ₂`, `Tᵢ` maximising `W` at `κᵢ` over a common set: `T₁ ≤ T₂` | PROVED | — |
-| `optimum_strictMono` | In addition, first-order conditions at both optima and `b′(T₁) > 0`: `T₁ < T₂` | PROVED | — |
+| `foc` | At a maximiser interior to the set, with `b`, `C` differentiable there: `κ b′(T) = C′(T)` | PROVED (helper) | — |
+| `optimum_strictMono` | In addition, `b` and `C` differentiable, both optima interior to the set, and `b′(T₁) > 0`: `T₁ < T₂` (first-order conditions derived via `foc`) | PROVED | — |
 
 The interior optimum uses Darboux's theorem for the derivative, so no continuity of `b′` or
 `C′` is assumed. `optimum_mono` needs neither derivatives nor concavity.
@@ -144,8 +153,8 @@ The interior optimum uses Darboux's theorem for the derivative, so no continuity
 |---|---|---|
 | `SmokeDetector` | 7 | 2 |
 | `Mismatch` | 9 | 2 |
-| `Resistance` | 6 | 3 |
-| `Fever` | 4 | 1 |
+| `Resistance` | 7 | 3 |
+| `Fever` | 5 | 1 |
 
 Theorem counts include helper lemmas. Labels on the rows of this document: BRIDGE 1, PROVED 18,
-PROVED (helper) 3, ILLUSTRATION 3, DEFINITION 4, plus two THESIS paragraphs.
+PROVED (helper) 4, ILLUSTRATION 4, DEFINITION 4, plus two THESIS paragraphs.

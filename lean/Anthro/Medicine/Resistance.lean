@@ -10,27 +10,29 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 # Antibiotic resistance as selection
 
 Andersson & Hughes (2010, *Antibiotic resistance and its cost: is it possible to reverse
-resistance?*, Nature Reviews Microbiology 8, 260–271 [verify]); Levin, Lipsitch & Bonhoeffer
-(1999, *Population genetics of antibiotic resistance*, Science 283, 806–809 [verify]). The
+resistance?*, Nature Reviews Microbiology 8, 260–271); Bonhoeffer, Lipsitch & Levin (1997,
+*Evaluating treatment protocols to prevent antibiotic resistance*, PNAS 94, 12106–12111). The
 setting is antibiotic use in human patients and populations.
 
 ## Model (DEFINITION)
 
 Two bacterial strains grow exponentially in a host population. Without the drug the sensitive
 strain grows at rate `r > 0`; the drug, present a fraction `f ∈ [0, 1]` of the time, lowers its
-rate by the kill differential `k > 0`. The resistant strain is unaffected by the drug and pays
-a fitness cost `s`: it grows at `r (1 − s)` throughout. Averaged over exposure the rates are
+rate by `r κ`, where `κ > 0` is the kill differential in units of `r`. The resistant strain is
+unaffected by the drug and pays a fitness cost `s`: it grows at `r (1 − s)` throughout.
+Averaged over exposure the rates are
 
-  `g_S = r − f k`,  `g_R = r (1 − s)`.
+  `g_S = r (1 − f κ)`,  `g_R = r (1 − s)`.
 
 From starting sizes `R₀, S₀ > 0`, the strains are `R₀ e^{g_R t}` and `S₀ e^{g_S t}`, and the odds
 of resistance `R/S` are tracked.
 
 ## Main results
 
-* `resistant_wins_iff` (PROVED): `g_R > g_S` iff `f > r s / k`, i.e. iff the exposure frequency
-  exceeds the cost `s` divided by the kill differential in units of `r`.
+* `resistant_wins_iff` (ILLUSTRATION): `g_R > g_S` iff `f > s/κ`.
 * `odds_eq` (PROVED): the odds are `(R₀/S₀) · e^{(g_R − g_S) t}`.
+* `odds_strictMono_iff` (PROVED): the resistant strain takes over (its odds rise strictly over
+  time) iff the exposure frequency exceeds the cost over the kill differential, `f > s/κ`.
 * `odds_strictAnti_iff` (PROVED): after the drug is removed (`f = 0`) the odds fall strictly
   over time iff `s > 0`.
 * `odds_tendsto_zero` (PROVED): with `s > 0` and no drug, the odds tend to `0`.
@@ -44,8 +46,9 @@ open Real Filter Topology
 
 noncomputable section
 
-/-- DEFINITION. Growth rate of the sensitive strain at exposure frequency `f`. -/
-def gS (r k f : ℝ) : ℝ := r - f * k
+/-- DEFINITION. Growth rate of the sensitive strain at exposure frequency `f`, kill
+differential `κ`. -/
+def gS (r k f : ℝ) : ℝ := r * (1 - f * k)
 
 /-- DEFINITION. Growth rate of the resistant strain with cost `s`. -/
 def gR (r s : ℝ) : ℝ := r * (1 - s)
@@ -53,10 +56,12 @@ def gR (r s : ℝ) : ℝ := r * (1 - s)
 /-- DEFINITION. Odds of resistance at time `t`. -/
 def odds (R₀ S₀ r s k f t : ℝ) : ℝ := R₀ * exp (gR r s * t) / (S₀ * exp (gS r k f * t))
 
-/-- PROVED. The resistant strain grows faster iff `f > r s / k`. -/
-theorem resistant_wins_iff {r s k f : ℝ} (hk : 0 < k) : gS r k f < gR r s ↔ r * s / k < f := by
+/-- ILLUSTRATION (rearrangement). For `r, κ > 0`, the resistant strain grows faster iff
+`f > s/κ`. -/
+theorem resistant_wins_iff {r s k f : ℝ} (hr : 0 < r) (hk : 0 < k) :
+    gS r k f < gR r s ↔ s / k < f := by
   unfold gS gR
-  rw [div_lt_iff₀ hk]
+  rw [div_lt_iff₀ hk, mul_lt_mul_iff_right₀ hr]
   constructor <;> intro h <;> linarith
 
 /-- PROVED. The odds are `(R₀/S₀) e^{(g_R − g_S) t}`. -/
@@ -65,6 +70,23 @@ theorem odds_eq (R₀ S₀ r s k f t : ℝ) :
   unfold odds
   rw [sub_mul, exp_sub]
   field_simp
+
+/-- PROVED. For `R₀, S₀, r, κ > 0`, the odds of resistance rise strictly over time iff
+`f > s/κ`. -/
+theorem odds_strictMono_iff {R₀ S₀ r s k f : ℝ} (hR : 0 < R₀) (hS : 0 < S₀) (hr : 0 < r)
+    (hk : 0 < k) : StrictMono (odds R₀ S₀ r s k f) ↔ s / k < f := by
+  have hc : 0 < R₀ / S₀ := div_pos hR hS
+  rw [← resistant_wins_iff hr hk]
+  simp only [StrictMono, odds_eq]
+  constructor
+  · intro h
+    have := h (show (0 : ℝ) < 1 by norm_num)
+    rw [mul_lt_mul_iff_right₀ hc, exp_lt_exp] at this
+    linarith
+  · intro hg a b hab
+    rw [mul_lt_mul_iff_right₀ hc, exp_lt_exp]
+    have : 0 < gR r s - gS r k f := by linarith
+    nlinarith
 
 /-- PROVED (helper). With no drug, `g_R − g_S = −r s`. -/
 lemma diff_no_drug (r s k : ℝ) : gR r s - gS r k 0 = -(r * s) := by
