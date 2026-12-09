@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Anthro.Gifts.GiftExchange
+import Anthro.Gifts.Potlatch
 
 /-!
 # Gifts: reciprocity, competitive giving and circulating valuables
