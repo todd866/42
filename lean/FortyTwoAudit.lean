@@ -60,6 +60,7 @@ run_cmd do
     `Signalling.Games.KrepsWilsonEq,
     `Signalling.Games.ImperfectMonitoring,
     `Signalling.Games.RubinsteinSPE,
+    `Signalling.Games.WarOfAttrition,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
