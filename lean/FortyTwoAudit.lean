@@ -73,6 +73,7 @@ run_cmd do
     `FortyTwo.Economics.BankRuns,
     `FortyTwo.Economics.BilateralTrade,
     `FortyTwo.Economics.Coase,
+    `FortyTwo.Economics.Condorcet,
     `FortyTwo.Economics.GibbardSatterthwaite,
     `FortyTwo.Economics.Lemons,
     `FortyTwo.Economics.Matching,

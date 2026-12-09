@@ -69,3 +69,32 @@ Insurance is modelled by its guaranteed payoffs, not by the tax that finances it
 Source: D. W. Diamond and P. H. Dybvig (1983), "Bank runs, deposit insurance, and liquidity",
 *Journal of Political Economy* 91(3), 401–419. Prior art (searched 9 Dec 2026, Mathlib and web):
 none found in Lean.
+
+## 3. The Condorcet jury theorem and the correlated-voter caveat (`FortyTwo.Economics.Condorcet`)
+
+Setting. `n` voters, a question with a right answer. An outcome is the set `t` of voters who are
+right; a joint distribution `μ` assigns probabilities to outcomes. The majority is right when
+`n < 2|t|`; majority accuracy is `∑_t [n < 2|t|] μ t`. Independent voters: `μ t = ∏_i (p if i ∈ t
+else 1 - p)`.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `accuracy`, `iidProb`, `tail`, `majAcc`, `perfectlyCorrelated` | Majority accuracy of a joint distribution; the independent distribution (a product); binomial upper tail; accuracy with `2m + 1` independent voters; the perfectly correlated distribution. | DEFINITION | |
+| `iidProb_eq`, `accuracy_iid` | The product probability is `p^|t|(1-p)^(n-|t|)`; with `2m + 1` independent voters the majority accuracy equals the binomial tail `∑_{k ≥ m+1} C(n,k)p^k(1-p)^(n-k)`. | PROVED (helper) | |
+| `tail_succ`, `tail_sub_tail`, `tail_zero`, `term_mono`, `one_sub_majAcc_le`, `perfectlyCorrelated_spec` | Conditioning on the last voter; consecutive tails differ by one binomial term; the full sum is 1; terms increase up to the middle; `1 - accuracy ≤ 2(4p(1-p))^m`; the correlated distribution is a probability distribution with each voter right with probability `p`. | PROVED (helper) | |
+| `majAcc_succ_sub` | Adding two voters raises accuracy by exactly `C(2m+1,m)(p(1-p))^(m+1)(2p - 1)`. | PROVED | the identity is classical [verify: e.g. Grofman, Owen and Feld 1983] |
+| `condorcet_strictMono` | With independent voters and `1/2 < p < 1`, majority accuracy strictly increases in the odd number of voters. | BRIDGE | Condorcet (1785); Grofman, Owen and Feld (1983) [verify] |
+| `condorcet_tendsto_one` | With independent voters and `1/2 < p ≤ 1`, majority accuracy tends to 1. | BRIDGE | Condorcet (1785) |
+| `correlated_accuracy` | If the joint distribution puts all weight on "all right" and "all wrong" and each voter is right with probability `p`, majority accuracy is exactly `p` for every `n ≥ 1`. | PROVED | the caveat discussed by Ladha (1992) |
+
+What the caveat makes exact. Both theorems hold the individual competence `p` fixed; only the
+dependence between voters changes. Under independence accuracy rises to 1; under perfect
+correlation it stays at `p`. The jury theorem is a statement about independence, not about
+numbers.
+
+Sources: Marquis de Condorcet (1785), *Essai sur l'application de l'analyse à la probabilité des
+décisions rendues à la pluralité des voix*; B. Grofman, G. Owen and S. L. Feld (1983), "Thirteen
+theorems in search of the truth", *Theory and Decision* 15(3), 261–278 [verify]; K. K. Ladha
+(1992), "The Condorcet jury theorem, free speech, and correlated votes", *American Journal of
+Political Science* 36(3), 617–634 [verify]. Prior art (searched 9 Dec 2026, Mathlib and web): see
+the note at the end of this document.
