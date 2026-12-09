@@ -90,7 +90,8 @@ large enough to make `a_c` the strict best reply.
 ## 4. Uniform best replies from i.i.d. continuous payoffs (`Signalling.Games.ArgmaxUniform`)
 
 Closes the first gap in section 1, for a single player and a single profile of the others.
-Independence across profiles and players, for two players, is in section 8.
+Independence across profiles and players is in section 8 (two players) and section 11 (any
+finite number).
 
 | Declaration | Statement in words | Label |
 |---|---|---|
@@ -238,7 +239,10 @@ masses.
 | `draw_indep` | That probability is the product of the single best-reply probabilities over players and profiles. | BRIDGE |
 | `ne_prob` | Each profile is a pure Nash equilibrium with probability exactly `∏ₖ 1/n k`. | BRIDGE |
 | `expected_numPureNE` | The expected number of pure Nash equilibria is exactly `1`. | BRIDGE |
-| `expected_eq_model` | It equals the model average of `RandomGames.expected_one_real`. | BRIDGE |
+| `isPureNE_iff_isNE`, `numPureNE_eq` | When the strict best replies are a draw `F`, the payoff game's pure equilibria are exactly `F`'s (`RandomGames.IsNE`), and the counts agree. | PROVED |
+| `measurableSet_drawSet`, `drawSet_disjoint`, `ae_mem_drawSet` | Draw events are measurable, disjoint, and cover almost every payoff. | PROVED |
+| `expected_eq_model` | The expected count equals the model average `(Σ_F numNE F)/|BR|`, the quantity `RandomGames.expected_one` evaluates. | BRIDGE |
+| `expected_one_via_model` | Hence `RandomGames.expected_one` gives `1`, now derived from the payoffs. | BRIDGE |
 
 ## 12. The reach of a code (`Signalling.Games.CodeReach`)
 

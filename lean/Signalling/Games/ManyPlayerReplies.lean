@@ -25,8 +25,10 @@ a law `ν` on `ℝ` that gives every single point probability `0` (`law ν`).
 * `ne_prob`: each profile is a pure Nash equilibrium (weak inequalities) with probability
   exactly `∏ₖ 1/n k`.
 * `expected_numPureNE`: the expected number of pure Nash equilibria is exactly `1`.
-* `expected_eq_model`: it equals the model average `(Σ_F numNE F)/|BR|` of
-  `RandomGames.expected_one_real`, so that result is now derived from the payoffs.
+* `isPureNE_iff_isNE`, `expected_eq_model`: when the strict best replies are a draw `F`, the
+  payoff game's pure equilibria are exactly `F`'s; so the expected count equals the model
+  average `(Σ_F numNE F)/|BR|`, and `expected_one_via_model` recovers `1` from
+  `RandomGames.expected_one`, which is thereby derived from the payoffs.
 * `draw_indep`: the probability of a draw is the product of the single best-reply
   probabilities.
 
@@ -189,14 +191,95 @@ theorem expected_numPureNE (hn : ∀ k, 0 < n k) :
   exact Finset.prod_eq_one fun k _ =>
     ENNReal.mul_inv_cancel (by exact_mod_cast (hn k).ne') (ENNReal.natCast_ne_top _)
 
-/-- BRIDGE. The expectation from the payoffs equals the average over uniformly drawn
-best-reply functions used in `RandomGames`, which is `1` by `RandomGames.expected_one_real`. -/
+/-! ### The link to the best-reply model -/
+
+/-- PROVED. When the strict best replies are the draw `F`, the pure Nash equilibria of the payoff
+game are exactly the equilibria of `F` in the sense of `RandomGames.IsNE`. -/
+theorem isPureNE_iff_isNE {F : BR (Act n)} {ω : Payoffs n} (hω : ω ∈ DrawSet n F)
+    (s : ∀ k, Act n k) : IsPureNE n ω s ↔ IsNE (Act n) F s := by
+  constructor
+  · intro h k
+    by_contra hne
+    have hlt := hω k (restrict (Act n) s k) (s k) (Ne.symm hne)
+    have hle := h k (F k (restrict (Act n) s k))
+    linarith
+  · intro h k a
+    by_cases ha : a = s k
+    · rw [ha]
+    · have hw := hω k (restrict (Act n) s k)
+      rw [h k] at hw
+      exact (hw a ha).le
+
+/-- PROVED. So on that event the two counts agree. -/
+theorem numPureNE_eq {F : BR (Act n)} {ω : Payoffs n} (hω : ω ∈ DrawSet n F) :
+    numPureNE n ω = numNE (Act n) F := by
+  classical
+  unfold numPureNE numNE
+  congr 1
+  ext s
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  exact isPureNE_iff_isNE n hω s
+
+theorem measurableSet_drawSet (F : BR (Act n)) : MeasurableSet (DrawSet n F) := by
+  have : DrawSet n F = univ.pi fun k => univ.pi fun o => Wins (F k o) := by
+    ext ω; simp [DrawSet]
+  rw [this]
+  exact MeasurableSet.univ_pi fun k => MeasurableSet.univ_pi fun o => measurableSet_wins _
+
+theorem drawSet_disjoint : Pairwise (Function.onFun Disjoint (DrawSet n)) := by
+  intro F G hFG
+  obtain ⟨k, hk⟩ := Function.ne_iff.mp hFG
+  obtain ⟨o, ho⟩ := Function.ne_iff.mp hk
+  rw [Function.onFun, Set.disjoint_left]
+  intro ω hF hG
+  exact Set.disjoint_left.mp (wins_disjoint ho) (hF k o) (hG k o)
+
+/-- PROVED. Almost surely the strict best replies form some draw. -/
+theorem ae_mem_drawSet (hn : ∀ k, 0 < n k) : ∀ᵐ ω ∂(law n ν), ω ∈ ⋃ F, DrawSet n F := by
+  rw [ae_iff]
+  refine measure_mono_null (t := ⋃ k, ⋃ o, {ω : Payoffs n | ω k o ∈ Ties}) ?_ ?_
+  · intro ω hω
+    by_contra hT
+    simp only [Set.mem_iUnion, not_exists] at hT
+    apply hω
+    have hw : ∀ k o, ∃ i, ω k o ∈ Wins i := fun k o =>
+      Set.mem_iUnion.mp (compl_ties_subset (hn k) (hT k o))
+    exact Set.mem_iUnion.mpr ⟨fun k o => Classical.choose (hw k o),
+      fun k o => Classical.choose_spec (hw k o)⟩
+  · refine measure_iUnion_null fun k => measure_iUnion_null fun o => ?_
+    rw [law_eval n ν k o IndependentReplies.measurableSet_ties, pi_no_ties]
+
+/-- BRIDGE. The expected number of pure equilibria of the payoff game is the average, over
+uniformly drawn best-reply functions, of the number of equilibria of the draw: the quantity
+`RandomGames.expected_one` evaluates. -/
 theorem expected_eq_model (hn : ∀ k, 0 < n k) :
-    (∫⁻ ω, (numPureNE n ω : ℝ≥0∞) ∂(law n ν)).toReal =
-      (∑ F : BR (Act n), (numNE (Act n) F : ℝ)) / Fintype.card (BR (Act n)) := by
+    ∫⁻ ω, (numPureNE n ω : ℝ≥0∞) ∂(law n ν) =
+      (∑ F : BR (Act n), (numNE (Act n) F : ℝ≥0∞)) * ((Fintype.card (BR (Act n)) : ℝ≥0∞))⁻¹ := by
+  rw [← Measure.restrict_eq_self_of_ae_mem (ae_mem_drawSet n ν hn),
+    lintegral_iUnion (measurableSet_drawSet n) (drawSet_disjoint n), tsum_fintype,
+    Finset.sum_mul]
+  refine Finset.sum_congr rfl fun F _ => ?_
+  rw [setLIntegral_congr_fun (g := fun _ => (numNE (Act n) F : ℝ≥0∞)) (measurableSet_drawSet n F)
+      (fun ω hω => by simp only [numPureNE_eq n hω]),
+    setLIntegral_const]
+  congr 1
+  have h := draw_prob n ν hn F
+  have hc : (Fintype.card (BR (Act n)) : ℝ≥0∞) ≠ 0 := by
+    have : ∀ k, Nonempty (Act n k) := fun k => ⟨⟨0, hn k⟩⟩
+    exact_mod_cast Fintype.card_ne_zero
+  exact ENNReal.eq_inv_of_mul_eq_one_left (by rw [mul_comm]; exact h)
+
+/-- BRIDGE. Hence, by `RandomGames.expected_one`, the expected number is `1` (agreeing with
+`expected_numPureNE`, which computes it directly). -/
+theorem expected_one_via_model (hn : ∀ k, 0 < n k) :
+    ∫⁻ ω, (numPureNE n ω : ℝ≥0∞) ∂(law n ν) = 1 := by
   have : ∀ k, Nonempty (Act n k) := fun k => ⟨⟨0, hn k⟩⟩
-  rw [expected_numPureNE n ν hn, ENNReal.toReal_one]
-  exact (expected_one_real (A := Act n)).symm
+  rw [expected_eq_model n ν hn]
+  have h := expected_one (Act n)
+  have hsum : (∑ F : BR (Act n), (numNE (Act n) F : ℝ≥0∞)) = Fintype.card (BR (Act n)) := by
+    exact_mod_cast h
+  rw [hsum]
+  exact ENNReal.mul_inv_cancel (by exact_mod_cast Fintype.card_ne_zero) (ENNReal.natCast_ne_top _)
 
 end Unification.Signalling.GameTheory.ManyPlayerReplies
 
@@ -205,3 +288,4 @@ end Unification.Signalling.GameTheory.ManyPlayerReplies
 #print axioms Unification.Signalling.GameTheory.ManyPlayerReplies.ne_prob
 #print axioms Unification.Signalling.GameTheory.ManyPlayerReplies.expected_numPureNE
 #print axioms Unification.Signalling.GameTheory.ManyPlayerReplies.expected_eq_model
+#print axioms Unification.Signalling.GameTheory.ManyPlayerReplies.expected_one_via_model
