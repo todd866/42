@@ -21,9 +21,10 @@ comparison of `Anthro/Codes/CodeSubstitution.lean` (not imported here).
 * `code_reach_attained`, `code_reach_le`: with the code (`σ ≤ T`), the best reach is exactly
   `⌊(T-σ)/τ⌋ + N`.
 * `code_reach_unbounded`: if the code is affordable (`σ ≤ T`), for every `M` some group size
-  and feasible plan reach at least `M`, while reach by ties stays at most `⌊T/τ⌋`.
-* `code_beats_ties`: once `N > ⌊T/τ⌋`, the code reaches more persons than any feasible set of
-  ties.
+  and feasible plan with the code reach at least `M` (reach by ties alone is bounded by
+  `ties_reach_le`).
+* `code_beats_ties`: once `N > ⌊T/τ⌋`, one feasible plan with the code reaches more persons
+  than every feasible set of ties.
 
 The Big Gods reading (Norenzayan 2013, *Big Gods: How Religion Transformed Cooperation and
 Conflict*, Princeton University Press): that shared rites and moralising beliefs let large
@@ -41,7 +42,7 @@ def cost (τ σ : ℝ) (t : ℕ) (code : Bool) : ℝ := t * τ + if code then σ
 def reach (N t : ℕ) (code : Bool) : ℕ := t + if code then N else 0
 
 /-- **Ties alone: `t` ties fit iff `t ≤ ⌊T/τ⌋`.** -/
-theorem ties_feasible_iff {T τ : ℝ} (hτ : 0 < τ) (hT : 0 ≤ T) (t : ℕ) :
+theorem ties_feasible_iff {T τ σ : ℝ} (hτ : 0 < τ) (hT : 0 ≤ T) (t : ℕ) :
     cost τ σ t false ≤ T ↔ t ≤ ⌊T / τ⌋₊ := by
   simp only [cost, Bool.false_eq_true, ↓reduceIte, add_zero]
   rw [Nat.le_floor_iff (div_nonneg hT hτ.le), le_div_iff₀ hτ]
@@ -80,13 +81,14 @@ theorem code_reach_unbounded {T τ σ : ℝ} (hτ : 0 < τ) (hσT : σ ≤ T) (M
   refine ⟨M, _, hc, ?_⟩
   rw [hr]; unfold codeReach; omega
 
-/-- **Once the group exceeds what ties can reach, some feasible plan with the code reaches more
-persons than any feasible set of ties** (`σ ≤ T`). -/
+/-- **Once the group exceeds what ties can reach, one feasible plan with the code reaches more
+persons than every feasible set of ties** (`τ > 0`, `0 ≤ T`, `σ ≤ T`). -/
 theorem code_beats_ties {T τ σ : ℝ} (hτ : 0 < τ) (hσT : σ ≤ T) (hT : 0 ≤ T) {N : ℕ}
-    (hN : ⌊T / τ⌋₊ < N) {t : ℕ} (h : cost τ σ t false ≤ T) :
-    ∃ t', cost τ σ t' true ≤ T ∧ reach N t false < reach N t' true := by
+    (hN : ⌊T / τ⌋₊ < N) :
+    ∃ t', cost τ σ t' true ≤ T ∧
+      ∀ t, cost τ σ t false ≤ T → reach N t false < reach N t' true := by
   obtain ⟨hc, hr⟩ := code_reach_attained hτ hσT N
-  refine ⟨_, hc, ?_⟩
+  refine ⟨_, hc, fun t h => ?_⟩
   rw [hr]
   have := ties_reach_le (σ := σ) hτ hT N h
   unfold codeReach

@@ -22,18 +22,19 @@ it less of a sacrifice).
 ## Results
 
 * `separation_iff`: committed persons join and uncommitted persons stay out iff
-  `c_H ≤ B ≤ c_L`. This is the same statement as `separating_iff` in
-  `Anthro/Behaviour/HuntingSignal.lean` (not imported here), restated for ritual.
+  `c_H ≤ B ≤ c_L` (DEFINITION, rearranged). Cf. `separating_iff` in
+  `Anthro/Behaviour/HuntingSignal.lean` (not imported here).
 * `no_reverse_separation`: with `c_H < c_L` the reverse sorting is impossible.
 
 Commitment as a continuum. Person `i` has commitment `θ i`; a ritual of demand `r > 0` costs
 them `r·κ·(1 - θ i)` (`κ > 0`). They stay iff that cost is at most `B`.
 
 * `stays_iff`: person `i` stays iff `θ i ≥ 1 - B/(r·κ)`; `threshold_strictMono`: the
-  threshold strictly rises with the demand `r` (`B > 0`).
-* `stayers_anti`: a costlier ritual keeps a subset of the persons a cheaper one keeps.
+  threshold strictly rises with the demand `r` (`B > 0`, `κ > 0`, `0 < r < r'`).
+* `stayers_anti`: a costlier ritual keeps a subset of the persons a cheaper one keeps
+  (`κ ≥ 0`, `r ≤ r'`, `θ ≤ 1`).
 * `mean_commitment_mono`: the mean commitment of those who stay weakly rises with the demand
-  (when both sets are nonempty).
+  (`κ > 0`, `0 < r ≤ r'`, `θ ≤ 1`, the stayers at the higher demand nonempty).
 
 Readings (that demanding religious communities last longer, as Sosis and Bressler report for
 nineteenth-century communes) are THESIS.
@@ -128,8 +129,8 @@ theorem mean_le_of_split {θ : ι → ℝ} {S S' : Finset ι} {a : ℝ} (hsub : 
   rw [div_le_iff₀ hc, hsplit, hcard, hS']
   nlinarith
 
-/-- **Costlier ritual, more committed stayers on average** (`κ > 0`, `0 < r ≤ r'`,
-both sets of stayers nonempty). -/
+/-- **Costlier ritual, stayers at least as committed on average**: the mean weakly rises
+(`κ > 0`, `0 < r ≤ r'`, `θ ≤ 1`, the stayers at `r'` nonempty). -/
 theorem mean_commitment_mono {B κ r r' : ℝ} (hκ : 0 < κ) (hr : 0 < r)
     (hrr : r ≤ r') (θ : ι → ℝ) (hθ : ∀ i, θ i ≤ 1) (pop : Finset ι)
     (hne : (stayers B κ r' θ pop).Nonempty) :
@@ -145,8 +146,7 @@ theorem mean_commitment_mono {B κ r r' : ℝ} (hκ : 0 < κ) (hr : 0 < r)
     rw [stays_iff hκ hr' θ i] at h2
     exact lt_of_not_ge h2
 
-/-- Witness: `B = 1`, `κ = 2`: demand `1` gives threshold `1/2`, demand `4` gives `7/8` (so of
-commitments `0.2, 0.6, 0.9`, the first keeps two persons and the second one). -/
+/-- Witness: `B = 1`, `κ = 2`: demand `1` gives threshold `1/2`, demand `4` gives `7/8`. -/
 theorem witness :
     threshold 1 2 1 = 1 / 2 ∧ threshold 1 2 4 = 7 / 8 := by
   unfold threshold; norm_num

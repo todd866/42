@@ -40,14 +40,14 @@ statement as `separating_iff` in `Anthro/Behaviour/HuntingSignal.lean`, restated
 | Claim | Declaration | Status |
 |---|---|---|
 | Separation (committed join, uncommitted stay out) and its reverse | `Separates`, `ReverseSeparates` | DEFINITION |
-| **Separation iff `c_H ≤ B ≤ c_L`** | `separation_iff` | BRIDGE (`separating_iff` in `Anthro/Behaviour/HuntingSignal.lean`; separating equilibrium of M. Spence (1973), "Job market signaling" [verify source]) |
-| With `c_H < c_L` the reverse sorting is impossible | `no_reverse_separation` | BRIDGE (`reverse_impossible` in `Anthro/Behaviour/HuntingSignal.lean`) |
+| Separation iff `c_H ≤ B ≤ c_L` | `separation_iff` | DEFINITION (rearranged; cf. `separating_iff` in `Anthro/Behaviour/HuntingSignal.lean` on `main`; costly-signalling tradition: M. Spence (1973), "Job market signaling" [verify source]) |
+| With `c_H < c_L` the reverse sorting is impossible | `no_reverse_separation` | PROVED (cf. `reverse_impossible` in `Anthro/Behaviour/HuntingSignal.lean` on `main`) |
 | Commitment as a continuum: a ritual of demand `r` costs person `i` `r·κ·(1-θ i)`; who stays; threshold `1 - B/(rκ)`; the stayers from a population; mean commitment | `Stays`, `threshold`, `stayers`, `mean` | DEFINITION |
 | **Who stays**: person `i` stays iff `θ i ≥ 1 - B/(rκ)` (`κ, r > 0`) | `stays_iff` | PROVED |
-| **Costlier ritual, higher threshold** (`B > 0`) | `threshold_strictMono` | PROVED |
-| **A costlier ritual keeps a subset of the persons a cheaper one keeps** (`θ ≤ 1`) | `stayers_anti` | PROVED |
+| **Costlier ritual, higher threshold** (`B > 0`, `κ > 0`, `0 < r < r'`) | `threshold_strictMono` | PROVED |
+| **A costlier ritual keeps a subset of the persons a cheaper one keeps** (`κ ≥ 0`, `r ≤ r'`, `θ ≤ 1`) | `stayers_anti` | PROVED |
 | Removing everyone below a cut-off from a set does not lower its mean | `mean_le_of_split` | PROVED |
-| **Costlier ritual, more committed stayers on average** (`0 < r ≤ r'`, the stayers at `r'` nonempty) | `mean_commitment_mono` | PROVED |
+| **Costlier ritual, stayers at least as committed on average**: the mean commitment of those who stay weakly rises (`κ > 0`, `0 < r ≤ r'`, `θ ≤ 1`, the stayers at `r'` nonempty) | `mean_commitment_mono` | PROVED |
 | `B = 1`, `κ = 2`: thresholds `1/2` at demand `1` and `7/8` at demand `4` | `witness` | ILLUSTRATION |
 | Reading: where members ask more of one another, the members who remain cooperate more and their communes last longer, as Sosis and Bressler report for nineteenth-century communes | none | THESIS |
 
@@ -64,13 +64,13 @@ display could be faked) and `π` otherwise; `W` is adopted with probability `π`
 | Claim | Declaration | Status |
 |---|---|---|
 | Parameters, adoption probability, transmission rates `(1-γd)·adoptA` and `π` | `Params`, `adoptA`, `rateA`, `rateW` | DEFINITION |
-| A display below the faking gain `g` carries no credibility; adoption values are probabilities only where `π + βd ≤ 1` (otherwise read them as weights) | `adoptA` | NAMED PREMISE |
-| **The CRED window** (`π, β, γ > 0`, `g ≥ 0`, `d ≥ 0`): `A` out-transmits `W` iff `g < d < 1/γ - π/β` | `rateA_gt_iff` | CONDITIONAL (on the `adoptA` premise; the lower edge is that premise) |
-| **The window exists iff `g < 1/γ - π/β`** | `window_nonempty_iff` | CONDITIONAL (on the `adoptA` premise) |
+| A display below the faking gain `g` carries no credibility (built into `adoptA`); adoption values are probabilities only where `π + βd ≤ 1`, a premise the theorems below do not use (otherwise read the values as weights) | `adoptA` | NAMED PREMISE |
+| **The CRED window** (`π, β, γ > 0`, `g ≥ 0`, `d ≥ 0`): `A` out-transmits `W` iff `g < d < 1/γ - π/β` | `rateA_gt_iff` | PROVED |
+| **The window exists iff `g < 1/γ - π/β`** | `window_nonempty_iff` | PROVED |
 | Replicator step `x' = x·r_A/(x·r_A + (1-x)·r_W)` | `step` | DEFINITION |
-| Change in share: `x(1-x)(r_A - r_W)/(x r_A + (1-x) r_W)` | `replicator_step` | BRIDGE (discrete replicator dynamics, textbook [verify source]) |
+| Change in share: `x(1-x)(r_A - r_W)/(x r_A + (1-x) r_W)` | `replicator_step` | DEFINITION (algebraic identity from the definition of `step`) |
 | **Resisting invasion**: for positive rates the share of `A` rises at every interior `x` iff `r_A > r_W` | `resists_invasion_iff` | PROVED |
-| **For a display with positive transmission rate, the share of `A` rises against words-only `W` at every interior share iff the display is in the window** (at the window's edges the two are neutral) | `cred_resists_iff` | CONDITIONAL (on the `adoptA` premise) |
+| **For a display with positive transmission rate, the share of `A` rises against words-only `W` at every interior share iff the display is in the window**. At the upper edge `d = 1/γ - π/β` (when `g` lies below it) the two rates are equal; at `d = g` they are equal only if `g = 0`, and for `g > 0` `A` is strictly worse there | `cred_resists_iff` | PROVED |
 | `π = 1/4`, `β = 1/2`, `γ = 1/2`, `g = 1/10`: window `(1/10, 3/2)`; `d = 1` lies in it, with adoption probability `3/4` | `witness` | ILLUSTRATION |
 | Reading: religious beliefs backed by costly practice spread and persist where words alone would not; displays by those who teach matter most | none | THESIS |
 
@@ -82,8 +82,7 @@ doi 10.1177/147470490600400119. Deterrence: G. S. Becker (1968), "Crime and puni
 economic approach", *Journal of Political Economy* 76(2):169–217, doi 10.1086/259394. A person
 can take a gain `G` by breaking a rule; officials detect with probability `p` and sanction `f`;
 the person also believes in detection with probability `p_b` on top of that, with the same
-sanction. The internal-cost form links to `Comply` in `Anthro/Culture/Internalisation.lean`
-(not imported here).
+sanction.
 
 | Claim | Declaration | Status |
 |---|---|---|
@@ -93,11 +92,11 @@ sanction. The internal-cost form links to `Comply` in `Anthro/Culture/Internalis
 | With `p_b = 0`: Becker's deterrence condition `G ≤ p·f` | `becker` | BRIDGE (Becker 1968) |
 | Moving `δ` of detection probability from officials to belief leaves compliance unchanged | `substitution` | DEFINITION (ring identity) |
 | Least paid detection `max 0 (G/f - p_b)` | `minPaid` | DEFINITION |
-| **It is the least non-negative paid detection that secures compliance** | `minPaid_least` | PROVED |
-| **Belief alone suffices** when `p_b·f ≥ G` | `belief_alone` | PROVED |
+| **It is the least non-negative paid detection that secures compliance** (`f > 0`) | `minPaid_least` | PROVED |
+| **Belief alone suffices** when `p_b·f ≥ G` (`f > 0`) | `belief_alone` | PROVED |
 | **One-for-one in the paid monitoring needed**: raising belief by `δ` lowers the least paid detection by exactly `δ` (`0 ≤ δ ≤ G/f - p_b`) | `minPaid_substitution` | PROVED |
-| **The saving from belief**: at cost `m` per unit of paid detection, exactly `m·min(p_b, G/f)` (`G ≥ 0`) | `monitoring_saving` | PROVED |
-| Belief as an internal cost: compliance iff `G - p_b·f ≤ p·f`, the form of `Comply` in `Anthro/Culture/Internalisation.lean` with internal cost `p_b·f` | `belief_as_internal_cost` | DEFINITION (rearranged) |
+| **The saving from belief**: at cost `m` per unit of paid detection, exactly `m·min(p_b, G/f)` (`f > 0`, `G ≥ 0`) | `monitoring_saving` | PROVED |
+| Belief as an internal cost: compliance iff `G - p_b·f ≤ p·f`, belief acting as an internal cost `p_b·f` subtracted from the gain | `belief_as_internal_cost` | DEFINITION (rearranged) |
 | Reading: belief in watching gods lowers the cost of enforcing cooperation among strangers | none | THESIS |
 
 ## 4. Shared ritual as a code that reaches strangers (`RitualReach.lean`)
@@ -110,16 +109,16 @@ here).
 | Claim | Declaration | Status |
 |---|---|---|
 | Cost and reach of a plan (`t` ties, code or not) | `cost`, `reach` | DEFINITION |
-| **Ties alone: `t` ties fit iff `t ≤ ⌊T/τ⌋`** (`T ≥ 0`) | `ties_feasible_iff` | BRIDGE (`ties_only_bounded` in `Anthro/Codes/CodeSubstitution.lean`) |
-| **Reach by ties is bounded by the budget**, whatever the group size | `ties_reach_le` | BRIDGE (`ties_only_bounded` in `Anthro/Codes/CodeSubstitution.lean`) |
+| **Ties alone: `t` ties fit iff `t ≤ ⌊T/τ⌋`** (`τ > 0`, `T ≥ 0`) | `ties_feasible_iff` | PROVED |
+| **Reach by ties is bounded by the budget**, whatever the group size | `ties_reach_le` | PROVED (cf. `ties_only_bounded` in `Anthro/Codes/CodeSubstitution.lean` on `main`) |
 | Best reach with the code, `⌊(T-σ)/τ⌋ + N` | `codeReach` | DEFINITION |
 | **It is attained** (`σ ≤ T`) **and is the best** | `code_reach_attained`, `code_reach_le` | PROVED |
-| Reach through the code is unbounded in the group size: if `σ ≤ T`, for every `M` some group size and feasible plan reach at least `M` | `code_reach_unbounded` | BRIDGE (`reach_unbounded` in `Anthro/Codes/CodeSubstitution.lean`) |
-| **Once `N > ⌊T/τ⌋`, some feasible plan with the code reaches more persons than any feasible set of ties** (`σ ≤ T`) | `code_beats_ties` | PROVED |
+| Reach through the code is unbounded in the group size: if `σ ≤ T`, for every `M` some group size and feasible plan reach at least `M` | `code_reach_unbounded` | PROVED (`reach_unbounded` in `Anthro/Codes/CodeSubstitution.lean` on `main` is a different statement: strict `M < reach`, zero ties, `0 < R`) |
+| **Once `N > ⌊T/τ⌋`, one feasible plan with the code reaches more persons than every feasible set of ties** (`τ > 0`, `T ≥ 0`, `σ ≤ T`) | `code_beats_ties` | PROVED |
 | The Big Gods reading (A. Norenzayan 2013, *Big Gods: How Religion Transformed Cooperation and Conflict*, Princeton University Press): shared rites and moralising beliefs let large anonymous groups cooperate | none | THESIS |
 
 ---
 
 ## Label counts
 
-PROVED 12 · BRIDGE 7 · CONDITIONAL 3 · NAMED PREMISE 2 · DEFINITION 11 · ILLUSTRATION 2 · THESIS 4 (rows, not declarations).
+PROVED 19 · BRIDGE 1 · NAMED PREMISE 2 · DEFINITION 13 · ILLUSTRATION 2 · THESIS 4 (rows, not declarations).

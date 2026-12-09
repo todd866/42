@@ -27,10 +27,9 @@ breach is detected with probability `p_b` (by an unseen watcher), with the same 
 * `minPaid_least`: the least paid detection probability that secures compliance is
   `max 0 (G/f - p_b)`; `belief_alone`: if `p_b·f ≥ G` none is needed.
 * `monitoring_saving`: at cost `m` per unit of paid detection, belief saves exactly
-  `m·min(p_b, G/f)` (for `0 ≤ G`).
+  `m·min(p_b, G/f)` (for `0 < f`, `0 ≤ G`).
 * `belief_as_internal_cost`: the condition is `G - p_b·f ≤ p·f`: belief acts exactly as an
-  internal cost `h = p_b·f` subtracted from the gain, which is the form of the compliance
-  condition in `Anthro/Culture/Internalisation.lean` (`Comply`, not imported here).
+  internal cost `h = p_b·f` subtracted from the gain.
 
 Readings (that belief in watching gods lowers the cost of
 enforcing cooperation among strangers) are THESIS.

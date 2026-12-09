@@ -140,18 +140,23 @@ theorem resists_invasion_iff {rA rW : ℝ} (hA : 0 < rA) (hW : 0 < rW) :
     linarith
 
 /-- **Displays in the window resist invasion by words alone**, and outside it they do not
-(`d` in the window keeps `r_A > 0`). -/
+(`d` in the window keeps `r_A > 0`). At the upper edge the two rates are equal; at `d = g` they
+are equal only if `g = 0`. -/
 theorem cred_resists_iff (hπ : 0 < p.π) (hβ : 0 < p.β) (hγ : 0 < p.γ) (hg : 0 ≤ p.g) {d : ℝ}
     (hd0 : 0 ≤ d) (hA : 0 < rateA p d) :
     (∀ x, 0 < x → x < 1 → x < step (rateA p d) (rateW p) x) ↔
       p.g < d ∧ d < 1 / p.γ - p.π / p.β := by
   rw [resists_invasion_iff hA (show 0 < rateW p from hπ), rateA_gt_iff p hπ hβ hγ hg hd0]
 
-/-- Witness: `π = 1/4`, `β = 1/2`, `γ = 1/2`, `g = 1/10`: the window is `(1/10, 3/2)`; `d = 1`
-lies in it, and the adoption probability there is `3/4 ≤ 1`. -/
-theorem witness : rateW ⟨1/4, 1/2, 1/2, 1/10⟩ < rateA ⟨1/4, 1/2, 1/2, 1/10⟩ 1 ∧
-    adoptA ⟨1/4, 1/2, 1/2, 1/10⟩ 1 = 3 / 4 := by
-  refine ⟨?_, ?_⟩
+/-- Witness: `π = 1/4`, `β = 1/2`, `γ = 1/2`, `g = 1/10`: the upper edge `1/γ - π/β` is `3/2`, so
+the window is `(1/10, 3/2)`; `d = 1` out-transmits `W`, and the adoption probability there is
+`3/4 ≤ 1`. -/
+theorem witness :
+    1 / (⟨1/4, 1/2, 1/2, 1/10⟩ : Params).γ - (⟨1/4, 1/2, 1/2, 1/10⟩ : Params).π /
+        (⟨1/4, 1/2, 1/2, 1/10⟩ : Params).β = 3 / 2 ∧
+      rateW ⟨1/4, 1/2, 1/2, 1/10⟩ < rateA ⟨1/4, 1/2, 1/2, 1/10⟩ 1 ∧
+      adoptA ⟨1/4, 1/2, 1/2, 1/10⟩ 1 = 3 / 4 := by
+  refine ⟨by norm_num, ?_, ?_⟩
   · rw [rateA_gt_iff _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
     norm_num
   · unfold adoptA; norm_num
