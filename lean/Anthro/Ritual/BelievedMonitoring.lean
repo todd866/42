@@ -84,6 +84,14 @@ theorem monitoring_saving {pb f G : ℝ} (m : ℝ) (hf : 0 < f) (hG : 0 ≤ G) :
   · rw [min_eq_left h, max_eq_right (by linarith)]; ring
   · rw [min_eq_right h, max_eq_left (by linarith)]; ring
 
+/-- **One-for-one in the paid monitoring needed**: raising belief by `δ` lowers the least paid
+detection by exactly `δ`, while paid detection is still needed (`0 ≤ δ ≤ G/f - p_b`). -/
+theorem minPaid_substitution {pb f G δ : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ G / f - pb) :
+    minPaid (pb + δ) f G = minPaid pb f G - δ := by
+  unfold minPaid
+  rw [max_eq_right (by linarith), max_eq_right (by linarith)]
+  ring
+
 /-- **Belief as an internal cost**: compliance iff `G - p_b·f ≤ p·f`. -/
 theorem belief_as_internal_cost (p pb f G : ℝ) : Comply p pb f G ↔ G - pb * f ≤ p * f := by
   unfold Comply; constructor <;> intro h <;> linarith

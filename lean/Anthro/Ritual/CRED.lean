@@ -20,7 +20,8 @@ probability:
 
 * success: `1 - γ·d` for an `A` model (the display costs it), `1` for a `W` model;
 * adoption: `π + β·d` from an `A` model **if the display is credible**, `π` otherwise, and `π`
-  from a `W` model. A display is credible iff `d > g`, where `g` is what a model who does not
+  from a `W` model. These are probabilities only where `π + β·d ≤ 1` (a NAMED PREMISE on the
+  parameters used; otherwise read them as adoption weights). A display is credible iff `d > g`, where `g` is what a model who does not
   hold the belief would gain from persuading a learner: a smaller display could be faked.
 
 The transmission rate of `A` per model is `(1 - γ·d)·adoptA`, of `W` is `π`.
@@ -33,8 +34,8 @@ The transmission rate of `A` per model is `(1 - γ·d)·adoptA`, of `W` is `π`.
   ruin the displayer. `window_nonempty_iff`: such `d` exists iff `g < 1/γ - π/β`.
 * `replicator_step`, `resists_invasion_iff`: under the replicator step
   `x' = x·r_A / (x·r_A + (1-x)·r_W)` with positive rates, the share of `A` rises at every
-  interior `x` iff `r_A > r_W`; so a population of `A` holders resists invasion by words-only
-  `W` exactly in the window, and outside it `W` invades.
+  interior `x` iff `r_A > r_W`; so (when `A`'s rate is positive) the share of `A` holders rises
+  against words-only `W` exactly in the window (`cred_resists_iff`).
 
 Readings (that religious beliefs backed by costly practice spread and persist where words alone
 would not, and that leaders' displays matter) are THESIS.
@@ -146,11 +147,14 @@ theorem cred_resists_iff (hπ : 0 < p.π) (hβ : 0 < p.β) (hγ : 0 < p.γ) (hg 
       p.g < d ∧ d < 1 / p.γ - p.π / p.β := by
   rw [resists_invasion_iff hA (show 0 < rateW p from hπ), rateA_gt_iff p hπ hβ hγ hg hd0]
 
-/-- Witness: `π = 1/2`, `β = 1`, `γ = 1/2`, `g = 1/10`: the window is `(1/10, 3/2)`; `d = 1`
-lies in it. -/
-theorem witness : rateW ⟨1/2, 1, 1/2, 1/10⟩ < rateA ⟨1/2, 1, 1/2, 1/10⟩ 1 := by
-  rw [rateA_gt_iff _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
-  norm_num
+/-- Witness: `π = 1/4`, `β = 1/2`, `γ = 1/2`, `g = 1/10`: the window is `(1/10, 3/2)`; `d = 1`
+lies in it, and the adoption probability there is `3/4 ≤ 1`. -/
+theorem witness : rateW ⟨1/4, 1/2, 1/2, 1/10⟩ < rateA ⟨1/4, 1/2, 1/2, 1/10⟩ 1 ∧
+    adoptA ⟨1/4, 1/2, 1/2, 1/10⟩ 1 = 3 / 4 := by
+  refine ⟨?_, ?_⟩
+  · rw [rateA_gt_iff _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)]
+    norm_num
+  · unfold adoptA; norm_num
 
 end
 

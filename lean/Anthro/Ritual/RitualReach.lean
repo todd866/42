@@ -20,8 +20,8 @@ comparison of `Anthro/Codes/CodeSubstitution.lean` (not imported here).
   ties is at most `⌊T/τ⌋` whatever the group size (`ties_reach_le`).
 * `code_reach_attained`, `code_reach_le`: with the code (`σ ≤ T`), the best reach is exactly
   `⌊(T-σ)/τ⌋ + N`.
-* `code_reach_unbounded`: for every `M` there is a group size with best reach at least `M`,
-  while reach by ties stays below `⌊T/τ⌋ + 1`.
+* `code_reach_unbounded`: if the code is affordable (`σ ≤ T`), for every `M` some group size
+  and feasible plan reach at least `M`, while reach by ties stays at most `⌊T/τ⌋`.
 * `code_beats_ties`: once `N > ⌊T/τ⌋`, the code reaches more persons than any feasible set of
   ties.
 
@@ -72,9 +72,13 @@ theorem code_reach_le {T τ σ : ℝ} (hτ : 0 < τ) {t : ℕ} (N : ℕ) (h : co
   have := Nat.le_floor ht
   omega
 
-/-- **Reach through the code is unbounded in the group size.** -/
-theorem code_reach_unbounded (T τ σ : ℝ) (M : ℕ) : ∃ N, M ≤ codeReach T τ σ N :=
-  ⟨M, by unfold codeReach; omega⟩
+/-- **Reach through the code is unbounded in the group size**: if the code is affordable, for
+every `M` some group size and feasible plan reach at least `M` persons. -/
+theorem code_reach_unbounded {T τ σ : ℝ} (hτ : 0 < τ) (hσT : σ ≤ T) (M : ℕ) :
+    ∃ N t, cost τ σ t true ≤ T ∧ M ≤ reach N t true := by
+  obtain ⟨hc, hr⟩ := code_reach_attained hτ hσT M
+  refine ⟨M, _, hc, ?_⟩
+  rw [hr]; unfold codeReach; omega
 
 /-- **Once the group exceeds what ties can reach, some feasible plan with the code reaches more
 persons than any feasible set of ties** (`σ ≤ T`). -/
