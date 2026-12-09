@@ -26,8 +26,9 @@ per period.
 * `gift_balance_ne_zero`: under alternating gifts of value `g ≠ 0`, after every gift someone owes
   someone: the running balance is `±g`, never `0`. `market_balance_zero`: with immediate
   equivalent return the balance is `0` after every exchange.
-* `market_no_stake`: if every exchange is closed on the spot and partners are interchangeable,
-  the value of returning to the same partner rather than any other is `0`.
+* `stake_ne_zero_iff`: a creditor's stake in a particular partner, `δ·B` for open balance `B`,
+  is nonzero iff the account is open. `gift_stake_open`: under gift exchange it is nonzero after
+  every gift; `market_no_stake`: under market exchange it is always `0`.
 * `gift_stake`: in gift exchange the person who is owed values the next period's return at
   `δ·g`, and the debtor's stake in the relationship is `(δ·g - c)/(1 - δ²)`; both vanish only if
   the debt is cleared.
@@ -92,9 +93,22 @@ def marketBalance (_g : ℝ) (_n : ℕ) : ℝ := 0
 /-- **Market exchange closes every account.** -/
 theorem market_balance_zero (g : ℝ) (n : ℕ) : marketBalance g n = 0 := rfl
 
-/-- **No stake in a closed account**: if each exchange yields surplus `s` with whichever partner
-one meets, returning to the same partner is worth `0` more than going to any other. -/
-theorem market_no_stake (δ s : ℝ) : δ * s - δ * s = 0 := sub_self _
+/-- What a creditor holding balance `B` expects from this partner next period. -/
+def creditorStake (δ B : ℝ) : ℝ := δ * B
+
+/-- **A stake in the partner exists iff an account is open** (`δ > 0`). -/
+theorem stake_ne_zero_iff {δ B : ℝ} (hδ : 0 < δ) : creditorStake δ B ≠ 0 ↔ B ≠ 0 := by
+  unfold creditorStake
+  exact ⟨fun h hB => h (by rw [hB, mul_zero]), fun h => mul_ne_zero hδ.ne' h⟩
+
+/-- **Gift exchange: after every gift someone has a stake in the partner.** -/
+theorem gift_stake_open {δ g : ℝ} (hδ : 0 < δ) (hg : g ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
+    creditorStake δ |giftBalance g n| ≠ 0 :=
+  (stake_ne_zero_iff hδ).2 (abs_ne_zero.2 (gift_balance_ne_zero hg hn))
+
+/-- **Market exchange: no one ever has a stake in the particular partner.** -/
+theorem market_no_stake (δ g : ℝ) (n : ℕ) : creditorStake δ (marketBalance g n) = 0 := by
+  simp [creditorStake, marketBalance]
 
 /-- **The stakes in an open account**: the creditor expects `δ·g` next period; the debtor's
 stake is `honourValue`, positive iff `δ·g > c`. -/

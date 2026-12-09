@@ -12,7 +12,7 @@ import Mathlib.Tactic
 Two rivals give away (or destroy) wealth to win a status prize worth `V > 0` to each; the larger
 gift wins, and both gifts are spent whatever happens: an all-pay auction. M. R. Baye,
 D. Kovenock and C. G. de Vries (1996), "The all-pay auction with complete information",
-*Economic Theory* 8(2):291–305, doi 10.1007/BF01211780; Y.-K. Che and I. Gale (1998), "Caps on
+*Economic Theory* 8(2):291–305, doi 10.1007/BF01211819; Y.-K. Che and I. Gale (1998), "Caps on
 political lobbying", *American Economic Review* 88(3):643–651 [verify]. Only the incentive
 structure is modelled.
 
