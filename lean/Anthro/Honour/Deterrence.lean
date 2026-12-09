@@ -31,8 +31,9 @@ keeps theft losses `H` from the thieves it deters beyond formal protection.
   (`q ≥ 0`, `H ≥ 0`).
 * `repValue_of_strong_formal`: once `p·L ≥ Ḡ` formal protection deters everyone and the
   reputation is pure cost (`-r`).
-* `honour_pays_iff`: for a reputation strong enough to deter every thief by itself (`q·L ≥ Ḡ`),
-  `0 < r < H`, `p ≥ 0`: the reputation pays iff `p < p* = (Ḡ/L)·(1 - r/H)`.
+* `honour_pays_iff`: for `p, q ≥ 0`, `H, r > 0`, the reputation pays iff `r < H·q·L/Ḡ` (it
+  deters enough extra thieves) and `p < p* = (Ḡ/L)·(1 - r/H)`; `honour_pays_iff_strong`: if the
+  reputation alone deters every thief (`q·L ≥ Ḡ`) and `r < H`, iff `p < p*`.
 
 Readings about particular regions or herding peoples are THESIS.
 -/
@@ -81,29 +82,43 @@ theorem repValue_of_strong_formal {p q L Gbar H r : ℝ} (hq : 0 ≤ q) (hL : 0 
 /-- The threshold of formal protection above which honour stops paying. -/
 def pStar (L Gbar H r : ℝ) : ℝ := Gbar / L * (1 - r / H)
 
-/-- **Exact threshold.** For a reputation that alone deters every thief (`q·L ≥ Ḡ`), with
-`0 < r < H` and `p ≥ 0`: the reputation pays iff `p < p*`. -/
-theorem honour_pays_iff {p q L Gbar H r : ℝ} (hp : 0 ≤ p) (hL : 0 < L) (hG : 0 < Gbar)
+/-- **Exact condition.** For `p, q ≥ 0`, `H > 0`, `r > 0`: the reputation pays iff it deters
+enough extra thieves to cover its cost (`r < H·q·L/Ḡ`) and formal protection is below
+`p* = (Ḡ/L)(1 - r/H)`. -/
+theorem honour_pays_iff {p q L Gbar H r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hL : 0 < L)
+    (hG : 0 < Gbar) (hH : 0 < H) (hr : 0 < r) :
+    0 < repValue p q L Gbar H r ↔ r < H * (q * L / Gbar) ∧ p < pStar L Gbar H r := by
+  have hstar : p < pStar L Gbar H r ↔ r < H * (1 - p * L / Gbar) := by
+    unfold pStar
+    have e1 : Gbar / L * (1 - r / H) = Gbar * (H - r) / (L * H) := by field_simp
+    have e2 : H * (1 - p * L / Gbar) = (H * Gbar - H * (p * L)) / Gbar := by field_simp
+    rw [e1, e2, lt_div_iff₀ (mul_pos hL hH), lt_div_iff₀ hG]
+    constructor <;> intro h <;> nlinarith
+  rw [hstar]
+  unfold repValue
+  have e : (p + q) * L / Gbar = p * L / Gbar + q * L / Gbar := by ring
+  rw [e]
+  have ha : 0 ≤ p * L / Gbar := div_nonneg (mul_nonneg hp hL.le) hG.le
+  have hb : 0 ≤ q * L / Gbar := div_nonneg (mul_nonneg hq hL.le) hG.le
+  generalize p * L / Gbar = x at ha ⊢
+  generalize q * L / Gbar = y at hb ⊢
+  simp only [min_def]
+  split_ifs with h1 h2 h2 <;> constructor <;> intro h <;>
+    first | (constructor <;> nlinarith) | nlinarith
+
+/-- **Strong reputation case.** If the reputation alone deters every thief (`q·L ≥ Ḡ`) and
+`0 < r < H`, it pays iff `p < p*`. -/
+theorem honour_pays_iff_strong {p q L Gbar H r : ℝ} (hp : 0 ≤ p) (hL : 0 < L) (hG : 0 < Gbar)
     (hqs : Gbar ≤ q * L) (hr : 0 < r) (hrH : r < H) :
     0 < repValue p q L Gbar H r ↔ p < pStar L Gbar H r := by
   have hH : 0 < H := hr.trans hrH
-  have h2 : 1 ≤ (p + q) * L / Gbar := by
-    rw [le_div_iff₀ hG]; nlinarith [mul_nonneg hp hL.le]
-  unfold repValue pStar
-  rw [min_eq_left h2]
-  have hstar : Gbar / L * (1 - r / H) = (Gbar * (H - r)) / (L * H) := by field_simp
-  rw [hstar, lt_div_iff₀ (mul_pos hL hH)]
-  rcases le_total 1 (p * L / Gbar) with h | h
-  · rw [min_eq_left h]
-    rw [le_div_iff₀ hG] at h
-    constructor
-    · intro hv; nlinarith
-    · intro hv; nlinarith
-  · rw [min_eq_right h]
-    have e : H * (1 - p * L / Gbar) - r = (Gbar * (H - r) - p * (L * H)) / Gbar := by
-      field_simp; ring
-    rw [e, div_pos_iff_of_pos_right hG]
-    constructor <;> intro hv <;> linarith
+  have hq : 0 ≤ q := by
+    by_contra hc; push Not at hc; nlinarith
+  rw [honour_pays_iff hp hq hL hG hH hr]
+  have : 1 ≤ q * L / Gbar := by rw [le_div_iff₀ hG]; linarith
+  constructor
+  · exact fun h => h.2
+  · exact fun h => ⟨by nlinarith, h⟩
 
 /-- Witness: `L = 1`, `Ḡ = 1`, `H = 4`, `r = 1`, `q = 1`: `p* = 3/4`; at `p = 1/2` the
 reputation pays, at `p = 0.9` it does not. -/

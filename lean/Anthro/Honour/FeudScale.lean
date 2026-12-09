@@ -17,8 +17,8 @@ drawn into the feud are the two sides.
 
 * `feud_participants_card`: in a uniform tree (`b` children per node) a feud between persons
   whose closest shared ancestor is `j + 1` generations up draws in exactly `2·b^j` persons.
-* `feud_scale_strictMono`: for `b ≥ 2` that number strictly grows with the genealogical distance
-  `j`.
+* `feud_scale_strictMono`: for `b ≥ 2`, of two feuds of one person, the one with the more
+  distant opponent draws in strictly more persons.
 * `binary_feud_is_whole_segment`: with `b = 2` the feud draws in exactly the whole segment of the
   closest shared ancestor.
 * `feud_leaves_bystanders`: with `b > 2` it draws in strictly fewer persons than that segment
@@ -42,9 +42,18 @@ theorem feud_participants_card {j : ℕ} (hj : j + 1 ≤ D) {x y : Fin D → Fin
     #(participants D b j x y) = 2 * b ^ j :=
   (uniform_quarrel hj hsplit hjoin).2.2
 
-/-- **Feud size grows with genealogical distance** (`b ≥ 2`, `j < j'`). -/
-theorem feud_scale_strictMono (hb : 2 ≤ b) {j j' : ℕ} (hjj : j < j') : 2 * b ^ j < 2 * b ^ j' :=
-  Nat.mul_lt_mul_of_pos_left (Nat.pow_lt_pow_right (by omega) hjj) (by norm_num)
+/-- **Feud size grows with genealogical distance**: if `x`'s closest shared ancestor with `y`
+is `j+1` generations up and with `z` is `j'+1` generations up, `j < j'`, `b ≥ 2`, then a feud
+between `x` and `z` draws in strictly more persons than one between `x` and `y`. -/
+theorem feud_scale_strictMono (hb : 2 ≤ b) {j j' : ℕ} (hjj : j < j') (hj' : j' + 1 ≤ D)
+    {x y z : Fin D → Fin b}
+    (hy : (uniform D b).anc j x ≠ (uniform D b).anc j y)
+    (hy' : (uniform D b).anc (j + 1) x = (uniform D b).anc (j + 1) y)
+    (hz : (uniform D b).anc j' x ≠ (uniform D b).anc j' z)
+    (hz' : (uniform D b).anc (j' + 1) x = (uniform D b).anc (j' + 1) z) :
+    #(participants D b j x y) < #(participants D b j' x z) := by
+  rw [feud_participants_card (by omega) hy hy', feud_participants_card hj' hz hz']
+  exact Nat.mul_lt_mul_of_pos_left (Nat.pow_lt_pow_right (by omega) hjj) (by norm_num)
 
 /-- **With two branches per node, the feud draws in the whole shared segment.** -/
 theorem binary_feud_is_whole_segment {j : ℕ} (hj : j + 1 ≤ D) {x y : Fin D → Fin 2}
