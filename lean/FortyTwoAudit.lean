@@ -84,6 +84,7 @@ run_cmd do
     `FortyTwo.Economics.Reputation,
     `FortyTwo.Economics.RevenueEquivalence,
     `FortyTwo.Economics.Ricardo,
+    `FortyTwo.Economics.Shapley,
     `FortyTwo.Economics.Welfare,
     `FortyTwo.GraeberWengrow.AnarchistAnthropology,
     `FortyTwo.GraeberWengrow.BullshitJobs,

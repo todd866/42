@@ -65,3 +65,32 @@ Prior art. Mathlib has the Beta distribution (`Mathlib/Probability/Distributions
 no conjugate updating, reputation or perpetuity results. Web: Tadelis (1999), doi
 10.1257/aer.89.3.548, confirmed bibliographically (abstract only); no Lean formalisation of
 reputation found.
+
+## 3. The Shapley value (`FortyTwo.Economics.Shapley`)
+
+Players are individuals; a game `v` gives each coalition's worth, with `v ∅ = 0`. The axioms are
+stated for games with `v ∅ = 0`; additivity is used only for sums of games, never for scalar
+multiples (no homogeneity axiom is assumed).
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Game`, `Efficient`, `Symmetric`, `NullPlayer`, `Additive`, `Axioms` | The game; the four axioms (efficiency: values sum to `v N`; symmetry: players interchangeable in `v` receive the same; null player: one who adds nothing gets 0; additivity). | DEFINITION | Shapley (1953) |
+| `weight`, `shapley` | The formula `φ_i(v) = ∑_{S ∌ i} |S|!(n-|S|-1)!/n! · (v(S∪{i}) - v S)`. | DEFINITION | Shapley (1953) |
+| `weight_join`, `weight_leave`, `weight_coeff` | `k w(k-1)` and `(n-k) w(k)` both equal `k!(n-k)!/n!`; their difference is `[k=n] - [k=0]`. | PROVED (helper) | |
+| `sum_insert_reindex`, `sum_mem_count`, `sum_notMem_count`, `swap_invariant` | Reindexing and counting lemmas; swapping interchangeable players leaves `v` unchanged. | PROVED (helper) | |
+| `shapley_efficient`, `shapley_symmetric`, `shapley_null`, `shapley_additive` | The formula satisfies each axiom (efficiency needs at least one player). | PROVED (parts of the BRIDGE below) | |
+| `shapley_axioms` | The Shapley formula satisfies all four axioms. | BRIDGE | Shapley (1953) |
+| `unanimity` | Unanimity game `c u_T`: worth `c` for coalitions containing `T`. | DEFINITION | |
+| `value_unanimity` | The axioms force value `c/|T|` on members of `T`, `0` on others. | PROVED | standard step |
+| `value_sum` | The value of a finite sum of games is the sum of values. | PROVED (helper) | |
+| `dividend`, `dividend_eq`, `sum_dividend`, `dividend_empty` | Harsanyi dividends by recursion `d S = v S - ∑_{T ⊊ S} d T`; `v S = ∑_{T ⊆ S} d T`. | DEFINITION; PROVED (helpers) | Harsanyi (1959) [verify] |
+| `decompose` | Every game is `∑_T d_T u_T`. | PROVED | standard |
+| `value_eq_dividends` | Any value with the four axioms gives `i` the sum of `d_T/|T|` over `T ∋ i`. | BRIDGE | Harsanyi (1959) [verify] |
+| `shapley_unique` | Any value with the four axioms equals the Shapley formula (on a nonempty player set). | BRIDGE | Shapley (1953) |
+
+Prior art. Mathlib has no Shapley value (`grep -ri shapley` over Mathlib, Archive and
+Counterexamples: no hits). Mathlib supplies the Möbius inversion of incidence algebras
+(`Mathlib/Combinatorics/Enumerative/IncidenceAlgebra.lean`), not used here because the
+dividends are defined by recursion. Web search found no proof-assistant formalisation of
+Shapley uniqueness; there are only paper proofs, such as Dubey (1975), doi 10.1007/BF01780630,
+and a 2025 rigorous treatment of Shapley explanations, arXiv 2510.03281.

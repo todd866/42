@@ -19,6 +19,7 @@ import FortyTwo.Economics.PublicGood
 import FortyTwo.Economics.Reputation
 import FortyTwo.Economics.RevenueEquivalence
 import FortyTwo.Economics.Ricardo
+import FortyTwo.Economics.Shapley
 import FortyTwo.Economics.Welfare
 
 /-!
