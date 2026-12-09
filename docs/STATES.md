@@ -74,7 +74,7 @@ receiving the share `x i / ∑ x`.
 | `n · nashEffort = (n-1)/n · V` (arithmetic of `nashEffort`; the Nash property is not used) | `total_expenditure` | DEFINITION |
 | `(n-1)/n · V` rises strictly with `n` (arithmetic) | `total_expenditure_strictMono` | DEFINITION |
 | `(n-1)/n · V` tends to `V` as `n → ∞` (arithmetic) | `total_expenditure_tendsto` | DEFINITION |
-| It is the only symmetric equilibrium (`e ≥ 0`), so total expenditure is exactly `(n-1)/n · V` | `nash_unique` | BRIDGE |
+| `(n-1)V/n²` is the only symmetric equilibrium (`e ≥ 0`), so total expenditure at the symmetric equilibrium is exactly `(n-1)/n · V` (with the arithmetic rows above) | `nash_unique` | BRIDGE |
 | Per position: `n · nashEffort (K·v) / K = (n-1)/n · v`, and `(n-1)/n · v` rises strictly with `n` (arithmetic of `nashEffort`; `K` cancels) | `waste_per_position` | DEFINITION |
 | **Each aspirant's payoff at the symmetric equilibrium is `V/n²`** | `nash_rent` | BRIDGE |
 | Elite overproduction drives historical instability | — | THESIS |
