@@ -43,7 +43,7 @@ theorem affine_threshold_iff {slope cost t : ℝ} (hs : 0 < slope) :
   rw [div_le_iff₀ hs]
   constructor <;> intro h <;> linarith
 
-/-- PROVED. The error-management gain from acting is affine in the posterior `p`, with
+/-- DEFINITION (the costs unfolded). The error-management gain from acting is affine in the posterior `p`, with
 slope `cFP + cFN` and cost `cFP`. -/
 theorem emt_gain_affine (cFP cFN p : ℝ) :
     noActCost cFN p - actCost cFP p = (cFP + cFN) * p - cFP := by
@@ -58,7 +58,7 @@ theorem emt_from_affine {cFP cFN p : ℝ} (hFP : 0 < cFP) (hFN : 0 < cFN) :
   rw [← emt_gain_affine, sub_nonneg] at h
   exact h
 
-/-- PROVED. The commander's gain from enforcing the veto is affine in the liability share
+/-- DEFINITION (the payoff unfolded). The commander's gain from enforcing the veto is affine in the liability share
 `ℓ`, with slope `hUnsup - hVeto` (harm saved) and cost `cReview`. -/
 theorem veto_gain_affine (taskValue cReview ℓ hUnsup hVeto : ℝ) :
     Unification.Anthro.Swarm.Veto.commanderPayoff taskValue cReview ℓ hVeto -

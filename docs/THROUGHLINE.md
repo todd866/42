@@ -50,9 +50,17 @@ the upstream-move queue below.
   islands.
 - **Literature.** No module imports upstream; all use the political-economy layer and
   the primitives. Bridged here: Billy Budd (`vere_decision_iff_error_management`).
-- **Law, ethics, core.** No path yet. The core guardrail and primitive modules are the
-  cheapest single target: literature, law and ethics all import them, so one upstream
-  import there would put three domains on an import path at once.
+- **Law, core.** No path yet.
+- **Ethics.** One module has an import path: `Ethics.FortyTwoBridge`, through
+  `Anthro.PoliticalEconomy.RulesAndGood` (generated list below).
+  `FortyTwo.Traditions.CrossTradition` imports the core modules; the other five `Ethics.*`
+  modules import neither.
+- **The cheapest single target** is the core module `FortyTwo.Primitives`: all 23 literature
+  modules, `FortyTwo.Law.GuardrailBridge` and `FortyTwo.Traditions.CrossTradition` import it,
+  directly or through the political-economy layer or the guardrails (as do 4 other core,
+  14 bridge, 9 anthropology and 1 economics modules), so one upstream import there would put
+  them all on an import path. It would not reach the other three law modules
+  or the five `Ethics.*` modules.
 
 The organising rule for future work: a new 42 module either uses an upstream theorem, or
 names in its docs the upstream statement it would rest on, or is listed below as a gap.
@@ -70,20 +78,20 @@ so none is labelled BRIDGE.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
-| `Unification.Throughline.Hamilton.hamilton_sign` | If `W > 0`, `V > 0` and `W·Δ = V·(r·b − c)`, then `Δ > 0` iff `c < r·b`. The one lemma behind every Hamilton's rule here. | PROVED |
+| `Unification.Throughline.Hamilton.hamilton_sign` | If `W > 0`, `V > 0` and `W·Δ = V·(r·b − c)`, then `Δ > 0` iff `c < r·b`. The regression and assortment forms below are derived through it; the group form is not (see `group_rule_of_regression_rule`). | PROVED |
 | `Unification.Throughline.Hamilton.regression_form_instance` | The regression-form rule of `Anthro.LifeHistory.Hamilton` (faithful transmission), derived from its identity through `hamilton_sign`. | PROVED |
-| `Unification.Throughline.Hamilton.assortment_gap` | In the assortment model of `CooperationRules`, cooperator payoff minus defector payoff is `r·b − c` at every frequency. | PROVED |
+| `Unification.Throughline.Hamilton.assortment_gap` | In the assortment model of `CooperationRules`, cooperator payoff minus defector payoff is `r·b − c` at every frequency (the payoffs unfolded). | DEFINITION |
 | `Unification.Throughline.Hamilton.assortment_form_instance` | At any one frequency, cooperators earn more iff `c/b < r`, derived through `hamilton_sign`. | PROVED |
 | `Unification.Throughline.Hamilton.assortment_pointwise_iff_uniform` | The pointwise condition equals the all-frequencies condition of `kin_favoured_iff`. | PROVED |
-| `Unification.Throughline.Hamilton.linear_group_model_isLeastSquares` | In the linear group-benefit model `w = w₀ − c·z + b·Z_group`, `(w₀, −c, b)` is a least-squares fit of `w` on own and group-mean trait. | PROVED |
+| `Unification.Throughline.Hamilton.linear_group_model_isLeastSquares` | In the linear group-benefit model `w = w₀ − c·z + b·Z_group`, `(w₀, −c, b)` is a least-squares fit of `w` on own and group-mean trait, when the weights are nonnegative. | PROVED |
 | `Unification.Throughline.Hamilton.regression_relatedness_eq_between_share` | In that model, with `b ≠ 0`, `w̄ ≠ 0`, `Var(z) ≠ 0`: the regression relatedness of `Hamilton.lean` equals `Var_G(Z)/Var(z)`, the coefficient of the upstream group rule. | PROVED |
-| `Unification.Throughline.Hamilton.group_rule_of_regression_rule` | The conclusion of the upstream `hamilton_rule_from_price` (adding `b ≠ 0`), obtained by applying the 42 regression rule to the linear group model; the relatedness rewrite uses the upstream identity `linear_public_goods_price`, so this is a second route, not an independent proof. | PROVED |
+| `Unification.Throughline.Hamilton.group_rule_of_regression_rule` | The conclusion of the upstream `hamilton_rule_from_price` (adding `b ≠ 0`), obtained by applying the 42 regression rule `hamilton_genotypic` to the linear group model and rewriting the relatedness with `regression_relatedness_eq_between_share`, not through `hamilton_sign`; that rewrite uses the upstream identity `linear_public_goods_price`, so this is a second route, not an independent proof. | PROVED |
 | `Unification.Throughline.Contest.elite_payoff_eq_contestShare` | The elite-contest payoff `V·x/(x+S) − x` is the group-contest share at exponent 1 with unit weights, minus own spending. | PROVED |
 | `Unification.Throughline.Contest.elite_positions_fully_allocated` | With nonzero total spending, winnings add up to the prize, derived from `contestShare_total`. | PROVED |
 | `Unification.Throughline.Threshold.affine_threshold_iff` | With positive slope, `0 ≤ slope·t − cost` iff `cost/slope ≤ t`. | PROVED |
-| `Unification.Throughline.Threshold.emt_gain_affine` | The error-management gain from acting is `(cFP + cFN)·p − cFP`. | PROVED |
+| `Unification.Throughline.Threshold.emt_gain_affine` | The error-management gain from acting is `(cFP + cFN)·p − cFP` (the costs unfolded). | DEFINITION |
 | `Unification.Throughline.Threshold.emt_from_affine` | The upstream error-management rule, re-derived from `affine_threshold_iff`. | PROVED |
-| `Unification.Throughline.Threshold.veto_gain_affine` | The commander's gain from enforcing the veto is `(hUnsup − hVeto)·ℓ − cReview`. | PROVED |
+| `Unification.Throughline.Threshold.veto_gain_affine` | The commander's gain from enforcing the veto is `(hUnsup − hVeto)·ℓ − cReview` (the payoff unfolded). | DEFINITION |
 | `Unification.Throughline.Threshold.commanderPayoff_copies_agree` | The swarm-veto and political-economy `commanderPayoff` definitions are the same function. | DEFINITION |
 | `Unification.Throughline.Threshold.veto_decision_iff_error_management` | For every liability share `ℓ`, enforcing the veto is privately optimal iff the error-management rule acts at posterior `ℓ` with costs `cFP = cReview`, `cFN = (hUnsup − hVeto) − cReview`. | PROVED |
 | `Unification.Throughline.Threshold.veto_decision_iff_error_management'` | The same for the political-economy copy used by the literature modules. | PROVED |
@@ -99,8 +107,9 @@ so none is labelled BRIDGE.
 | `Unification.Throughline.Luck.pooled_log_wealth_wVar_bounded` | Pooling at rate `τ ∈ (0, 1]` bounds the upstream variance of log wealth by `log(N/τ)²/4` after any positive number of rounds. | PROVED |
 | `Unification.Throughline.Luck.pooled_log_wealth_wVar_mem` | That variance lies in `[0, log(N/τ)²/4]` (lower end from the upstream `wVar_nonneg`). | PROVED |
 
-What the bridges do not show. `hamilton_sign` is elementary; its value is that the three
-rules now provably share it. The assortment coefficient `r` of `CooperationRules` is not
+What the bridges do not show. `hamilton_sign` is elementary; its value is that the
+regression and assortment rules now provably share it. The group rule is linked to the
+regression rule by the relatedness identity, not by `hamilton_sign`. The assortment coefficient `r` of `CooperationRules` is not
 shown to equal a regression relatedness of any population (that would need a pair
 population model). The veto/error-management identity is a reparametrisation of one
 decision, not an empirical claim that commanders reason about error costs.
@@ -144,7 +153,7 @@ the 42 statement would then be derived from it. Nothing here edits nine-fourths.
 
 | # | General lemma | Current 42 location | Target in nine-fourths | Why first |
 |---|---|---|---|---|
-| 1 | `hamilton_sign` | `lean/Throughline/Hamilton.lean` | `Unification/Anthro/Price.lean`, beside `hamilton_rule_from_price` | One line; makes every Hamilton form an upstream corollary |
+| 1 | `hamilton_sign` | `lean/Throughline/Hamilton.lean` | `Unification/Anthro/Price.lean`, beside `hamilton_rule_from_price` | One line; makes the regression and assortment forms upstream corollaries |
 | 2 | `affine_threshold_iff`, `emt_gain_affine` | `lean/Throughline/Threshold.lean` | `Unification/Anthro/ErrorManagement.lean` | One lemma behind every cost-ratio threshold (veto, exit, honour, polygyny) |
 | 3 | `popMean_eq_wMean`, `popVar_eq_wVar`; `sum_sq_dev_le`, `popVar_le` (Popoviciu bound) restated for `wVar` | `lean/Throughline/Luck.lean`, `lean/Anthro/Commons/MultiplicativeLuck.lean` | `Unification/Anthro/Price.lean` (proposed name `wVar_le_of_bounds`) | Statistics on the upstream variance; removes the second variance |
 | 4 | `wCov_double_sum`, `wCov_comp_monotone_nonneg`, `wCov_comp_monotoneOn_nonneg` (weighted Chebyshev sum inequality) | `lean/Anthro/SocialStructure/NonlinearCompetition.lean` | `Unification/Anthro/Price.lean` | Pure inequality on `wCov` |
@@ -250,26 +259,26 @@ Every module with no import path to upstream. Rank: already bridged first, then 
 | # | Module | Bridged by | Sibling on spine | Nearest upstream module (vocabulary) | Shared words |
 |---|---|---|---|---|---|
 | 1 | `Signalling.Games.CooperationRules` | `Throughline.Hamilton` | yes | `Games.Replicator` | stable, ess |
-| 2 | `FortyTwo.PoliticalEconomy` | `Throughline.Threshold` | no | `Unification.Anthro.ErrorManagement` | bias, dominates, threshold, error, optimum, knowledge |
+| 2 | `FortyTwo.PoliticalEconomy` | `Throughline.Threshold` | no | `Unification.Anthro.ErrorManagement` | bias, dominates, action, error, full, knowledge |
 | 3 | `Anthro.Commons.MultiplicativeLuck` | `Throughline.Luck` | no | `Unification.NeuroMeasure` | bounds, share, var |
-| 4 | `FortyTwo.Literature.BillyBudd` | `Throughline.Threshold` | no | `Unification.Anthro.ErrorManagement` | act, threshold, full |
-| 5 | `Anthro.States.EliteContest` | `Throughline.Contest` | no | `Unification.TimeFromReversibleWhole` | tendsto, per |
+| 4 | `FortyTwo.Literature.BillyBudd` | `Throughline.Threshold` | no | `Unification.Anthro.ErrorManagement` | act, full, threshold |
+| 5 | `Anthro.States.EliteContest` | `Throughline.Contest` | no | `Unification.TimeFromReversibleWhole` | per, tendsto |
 | 6 | `Anthro.Legibility.Segmentary` | `Throughline.Segmentary` | no | `Unification.Anthro.Price` | group, level |
-| 7 | `Anthro.Power.Asabiya` | — | yes | `Games.Replicator` | antitone, exact, stays, orbit, fixed |
+| 7 | `Anthro.Power.Asabiya` | — | yes | `Games.Replicator` | antitone, exact, orbit, stays, fixed |
 | 8 | `Anthro.SocialStructure.StructuralDemographic` | — | yes | `Games.Replicator` | orbit, fixed, monotone, periodic |
-| 9 | `Signalling.Games.GroupSelection` | — | yes | `Unification.Anthro.Price` | group, within, price, var |
-| 10 | `Signalling.Games.CostlySignals` | — | yes | `Unification.Signalling.Classical` | spence, separating, honest |
-| 11 | `Signalling.Games.GrimTrigger` | — | yes | `Unification.TimeFromReversibleWhole` | succ, clean, hist |
+| 9 | `Signalling.Games.GroupSelection` | — | yes | `Unification.Anthro.Price` | group, price, var, within |
+| 10 | `Signalling.Games.CostlySignals` | — | yes | `Unification.Signalling.Classical` | honest, separating, spence |
+| 11 | `Signalling.Games.GrimTrigger` | — | yes | `Unification.TimeFromReversibleWhole` | clean, hist, succ |
 | 12 | `Anthro.Decisions.ScoringGap` | — | yes | `Unification.Alignment.Readout` | feasible, maximiser, readout |
 | 13 | `Ethics.DyadicDeontic` | — | yes | `Unification.FeedbackBound` | ideal, abs, ext |
 | 14 | `Ethics.SemanticalEmbedding` | — | yes | `Unification.TimeFromReversibleWhole` | valid, equiv, forall |
-| 15 | `Signalling.Games.IndependentReplies` | — | yes | `Games.Core` | col, set, pure |
-| 16 | `Signalling.Games.PublicGoods` | — | yes | `Unification.AlignmentArrow` | all, update, order |
-| 17 | `Anthro.LifeHistory.ForceOfSelection` | — | yes | `Unification.NeuroMeasure` | split, root |
+| 15 | `Signalling.Games.IndependentReplies` | — | yes | `Games.Core` | col, pure, set |
+| 16 | `Signalling.Games.PublicGoods` | — | yes | `Unification.AlignmentArrow` | all, order, update |
+| 17 | `Anthro.LifeHistory.ForceOfSelection` | — | yes | `Unification.NeuroMeasure` | root, split |
 | 18 | `Anthro.LifeHistory.Grandmother` | — | yes | `Unification.TimeFromReversibleWhole` | extension, post |
-| 19 | `Ethics.GewirthPGC` | — | yes | `Unification.NeuroMeasure` | non, mod |
+| 19 | `Ethics.GewirthPGC` | — | yes | `Unification.NeuroMeasure` | mod, non |
 | 20 | `Signalling.Games.CrawfordSobel` | — | yes | `Unification.NeuroMeasure` | bounds, root |
-| 21 | `Signalling.Games.FocalPoints` | — | yes | `Unification.FeedbackBound` | delta, code |
+| 21 | `Signalling.Games.FocalPoints` | — | yes | `Unification.FeedbackBound` | code, delta |
 | 22 | `Anthro.LifeHistory.Leslie` | — | yes | `Unification.NeuroMeasure` | eigenvalue, vec |
 | 23 | `Anthro.LifeHistory.SexRatio` | — | yes | `Unification.Anthro.ErrorManagement` | fraction, half |
 | 24 | `Anthro.LifeHistory.SmithFretwell` | — | yes | `Unification.Anthro.Nested` | parent, optimum |
@@ -277,9 +286,9 @@ Every module with no import path to upstream. Rank: already bridged first, then 
 | 26 | `Signalling.Games.NetworkReciprocity` | — | yes | `Unification.Engine.Performativity` | true, false |
 | 27 | `Signalling.Games.NoEquilibrium` | — | yes | `Unification.TimeFromReversibleWhole` | tendsto, update |
 | 28 | `Anthro.Power.Lanchester` | — | yes | `Unification.NeuroMeasure` | equal, invariant |
-| 29 | `Ethics.InputOutput` | — | yes | `Unification.Engine.Performativity` | system, strictly |
-| 30 | `Signalling.Games.ArgmaxUniform` | — | yes | `Unification.Anthro.Nested` | subset, set |
-| 31 | `Signalling.Games.ManyPlayerReplies` | — | yes | `Games.Core` | set, pure |
+| 29 | `Ethics.InputOutput` | — | yes | `Unification.Engine.Performativity` | strictly, system |
+| 30 | `Signalling.Games.ArgmaxUniform` | — | yes | `Unification.Anthro.Nested` | set, subset |
+| 31 | `Signalling.Games.ManyPlayerReplies` | — | yes | `Games.Core` | pure, set |
 | 32 | `Anthro.Decisions.TakeTheBest` | — | yes | `Unification.Anthro.Price` | linear |
 | 33 | `Anthro.Decisions.TwoResolutions` | — | yes | `Unification.Anthro.ErrorManagement` | bayes |
 | 34 | `Anthro.LifeHistory.EulerLotka` | — | yes | `Unification.Anthro.Nested` | anti |
@@ -295,39 +304,39 @@ Every module with no import path to upstream. Rank: already bridged first, then 
 | 44 | `Signalling.Games.Selection` | — | yes | `Unification.AlignmentArrow` | coord |
 | 45 | `Signalling.Games.StochasticStability` | — | yes | `Games.RockPaperScissors` | tie |
 | 46 | `Ethics.GodelOntological` | — | yes | — |  |
-| 47 | `FortyTwo.Primitives` | — | no | `Unification.Alignment.Readout` | behaviours, claim, dropped, coordinate, status, futures |
-| 48 | `FortyTwo.Bridge.Historiography` | — | no | `Unification.Engine.Performativity` | publication, underdetermines, true, engine, incompatible, fulfilling |
-| 49 | `FortyTwo.Bridge.Immune` | — | no | `Unification.NeuroMeasure` | active, dimension, trace, empirical, under, complex |
-| 50 | `FortyTwo.Bridge.Quantum` | — | no | `Unification.NeuroMeasure` | rank, apply, empirical, matrix, real |
+| 47 | `FortyTwo.Primitives` | — | no | `Unification.Alignment.Readout` | behaviours, claim, coordinate, dropped, future, futures |
+| 48 | `FortyTwo.Bridge.Historiography` | — | no | `Unification.Engine.Performativity` | engine, incompatible, publication, true, underdetermines, both |
+| 49 | `FortyTwo.Bridge.Immune` | — | no | `Unification.NeuroMeasure` | active, complex, dimension, empirical, trace, under |
+| 50 | `FortyTwo.Bridge.Quantum` | — | no | `Unification.NeuroMeasure` | apply, rank, empirical, matrix, real |
 | 51 | `FortyTwo.Corpus` | — | no | `Unification.FeedbackBound` | code, yet, free, readout, work |
-| 52 | `FortyTwo.GraeberWengrow.DawnOfEverything` | — | no | `Unification.NeuroMeasure` | space, apply, trace, empirical, under |
-| 53 | `FortyTwo.Guardrails` | — | no | `Games.Replicator` | gain, exact, subset, monotone, fixed |
-| 54 | `Anthro.Behaviour.HuntingSignal` | — | no | `Unification.Signalling.Classical` | separating, crossing, single, free |
-| 55 | `FortyTwo.Alignment.Disclosure` | — | no | `Unification.FeedbackBound` | outcome, code, readout, strictly |
-| 56 | `FortyTwo.Economics.Matching` | — | no | `Unification.TimeFromReversibleWhole` | bijective, succ, injective, after |
-| 57 | `Anthro.Codes.CodeSubstitution` | — | no | `Unification.FeedbackBound` | swap, code, beats |
-| 58 | `Anthro.Foraging.FoodSharing` | — | no | `Unification.NeuroMeasure` | split, shared, share |
+| 52 | `FortyTwo.GraeberWengrow.DawnOfEverything` | — | no | `Unification.NeuroMeasure` | apply, space, empirical, trace, under |
+| 53 | `FortyTwo.Guardrails` | — | no | `Games.Replicator` | exact, gain, fixed, monotone, subset |
+| 54 | `Anthro.Behaviour.HuntingSignal` | — | no | `Unification.Signalling.Classical` | crossing, separating, single, free |
+| 55 | `FortyTwo.Alignment.Disclosure` | — | no | `Unification.FeedbackBound` | code, outcome, readout, strictly |
+| 56 | `FortyTwo.Economics.Matching` | — | no | `Unification.TimeFromReversibleWhole` | bijective, succ, after, injective |
+| 57 | `Anthro.Codes.CodeSubstitution` | — | no | `Unification.FeedbackBound` | beats, code, swap |
+| 58 | `Anthro.Foraging.FoodSharing` | — | no | `Unification.NeuroMeasure` | share, shared, split |
 | 59 | `FortyTwo.Bridge.Ageing` | — | no | `Unification.TimeFromReversibleWhole` | merges, sided, misses |
-| 60 | `FortyTwo.Catalogue.OpaqueTrials` | — | no | `Unification.Alignment.Readout` | projection, conjecture, readout |
-| 61 | `FortyTwo.DebtOverride` | — | no | `Unification.Anthro.ErrorManagement` | optimal, dominates, optimum |
+| 60 | `FortyTwo.Catalogue.OpaqueTrials` | — | no | `Unification.Alignment.Readout` | conjecture, projection, readout |
+| 61 | `FortyTwo.DebtOverride` | — | no | `Unification.Anthro.ErrorManagement` | dominates, optimal, optimum |
 | 62 | `FortyTwo.GraeberWengrow.Debt` | — | no | `Unification.Anthro.ErrorManagement` | negative, positive, full |
-| 63 | `FortyTwo.GraeberWengrow.OnKings` | — | no | `Unification.FeedbackBound` | swap, code, strictly |
-| 64 | `FortyTwo.Literature.Bacchae` | — | no | `Unification.Alignment.Readout` | target, conjecture, readout |
-| 65 | `FortyTwo.Literature.CrossWork` | — | no | `Unification.Alignment.Readout` | projection, conjecture, readout |
+| 63 | `FortyTwo.GraeberWengrow.OnKings` | — | no | `Unification.FeedbackBound` | code, swap, strictly |
+| 64 | `FortyTwo.Literature.Bacchae` | — | no | `Unification.Alignment.Readout` | conjecture, target, readout |
+| 65 | `FortyTwo.Literature.CrossWork` | — | no | `Unification.Alignment.Readout` | conjecture, projection, readout |
 | 66 | `Anthro.Family.ParentOffspring` | — | no | `Games.Replicator` | antitone, max, monotone |
-| 67 | `Anthro.Family.TriversWillard` | — | no | `Unification.Anthro.ErrorManagement` | optimal, threshold, optimum |
+| 67 | `Anthro.Family.TriversWillard` | — | no | `Unification.Anthro.ErrorManagement` | optimal, optimum, threshold |
 | 68 | `FortyTwo.Catalogue.LiteratureBatch2Trials` | — | no | `Unification.FeedbackBound` | code, readout, work |
 | 69 | `FortyTwo.Catalogue.TraditionsBatch2Trials` | — | no | `Unification.FeedbackBound` | code, readout, work |
-| 70 | `FortyTwo.Traditions.CrossTradition` | — | no | `Unification.Anthro.ErrorManagement` | dominates, under, full |
-| 71 | `Anthro.Legibility.TaxCode` | — | no | `Unification.Alignment.Readout` | kept, coordinate |
-| 72 | `Anthro.Property.Tenure` | — | no | `Unification.Anthro.Nested` | inv, anti |
+| 70 | `FortyTwo.Traditions.CrossTradition` | — | no | `Unification.Anthro.ErrorManagement` | dominates, full, under |
+| 71 | `Anthro.Legibility.TaxCode` | — | no | `Unification.Alignment.Readout` | coordinate, kept |
+| 72 | `Anthro.Property.Tenure` | — | no | `Unification.Anthro.Nested` | anti, inv |
 | 73 | `FortyTwo.Bridge.Aviation` | — | no | `Games.Replicator` | exact, gain |
-| 74 | `FortyTwo.Economics.GibbardSatterthwaite` | — | no | `Unification.Anthro.Price` | linear, comm |
+| 74 | `FortyTwo.Economics.GibbardSatterthwaite` | — | no | `Unification.Anthro.Price` | comm, linear |
 | 75 | `FortyTwo.GraeberWengrow.AnarchistAnthropology` | — | no | `Unification.Alignment.Readout` | feasible, status |
 | 76 | `FortyTwo.Law.Medicolegal.ConsentCode` | — | no | `Unification.FeedbackBound` | code, outcome |
 | 77 | `FortyTwo.Literature.DonQuixote` | — | no | `Unification.FeedbackBound` | beats, code |
-| 78 | `FortyTwo.Literature.GulliversTravels` | — | no | `Unification.Alignment.Readout` | projection, conjecture |
-| 79 | `FortyTwo.Literature.OedipusRex` | — | no | `Unification.TimeFromReversibleWhole` | merges, clean |
+| 78 | `FortyTwo.Literature.GulliversTravels` | — | no | `Unification.Alignment.Readout` | conjecture, projection |
+| 79 | `FortyTwo.Literature.OedipusRex` | — | no | `Unification.TimeFromReversibleWhole` | clean, merges |
 | 80 | `FortyTwo.Literature.Oresteia` | — | no | `Unification.TimeFromReversibleWhole` | erased, lower |
 | 81 | `Anthro.Behaviour.Conformist` | — | no | `Games.Replicator` | orbit, fixed |
 | 82 | `Anthro.Codes.HierarchyCodes` | — | no | `Unification.Anthro.Nested` | size, hierarchy |
@@ -356,9 +365,9 @@ Every module with no import path to upstream. Rank: already bridged first, then 
 | 105 | `FortyTwo.Literature.NjalsSaga` | — | no | `Unification.Anthro.Price` | without, high |
 | 106 | `Anthro.Property.Bourgeois` | — | no | `Games.Replicator` | ess, pure |
 | 107 | `FortyTwo.Economics.Auctions` | — | no | `Unification.Engine.Performativity` | dominant, strictly |
-| 108 | `FortyTwo.GraeberWengrow.BullshitJobs` | — | no | `Unification.NeuroMeasure` | real, empirical |
-| 109 | `FortyTwo.GraeberWengrow.WengrowMonsters` | — | no | `Unification.Engine.Performativity` | system, strictly |
-| 110 | `FortyTwo.Literature.MerchantOfVenice` | — | no | `Unification.Anthro.ErrorManagement` | under, optimum |
+| 108 | `FortyTwo.GraeberWengrow.BullshitJobs` | — | no | `Unification.NeuroMeasure` | empirical, real |
+| 109 | `FortyTwo.GraeberWengrow.WengrowMonsters` | — | no | `Unification.Engine.Performativity` | strictly, system |
+| 110 | `FortyTwo.Literature.MerchantOfVenice` | — | no | `Unification.Anthro.ErrorManagement` | optimum, under |
 | 111 | `Anthro.Behaviour.EmbodiedCapital` | — | no | `Unification.Anthro.ErrorManagement` | optimal |
 | 112 | `Anthro.Behaviour.RiskSensitive` | — | no | `Games.RockPaperScissors` | tie |
 | 113 | `Anthro.Codes.Prestige` | — | no | `Games.Replicator` | stable |

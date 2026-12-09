@@ -21802,13 +21802,13 @@
     "shared_words": [
      "bias",
      "dominates",
-     "threshold",
-     "error",
-     "optimum",
-     "knowledge",
      "action",
-     "under",
-     "full"
+     "error",
+     "full",
+     "knowledge",
+     "optimum",
+     "threshold",
+     "under"
     ],
     "score": 22.11,
     "rank": 2
@@ -21839,8 +21839,8 @@
     "nearest_upstream": "Unification.Anthro.ErrorManagement",
     "shared_words": [
      "act",
-     "threshold",
-     "full"
+     "full",
+     "threshold"
     ],
     "score": 7.6,
     "rank": 4
@@ -21854,8 +21854,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.TimeFromReversibleWhole",
     "shared_words": [
-     "tendsto",
-     "per"
+     "per",
+     "tendsto"
     ],
     "score": 5.99,
     "rank": 5
@@ -21884,8 +21884,8 @@
     "shared_words": [
      "antitone",
      "exact",
-     "stays",
      "orbit",
+     "stays",
      "fixed"
     ],
     "score": 14.29,
@@ -21914,9 +21914,9 @@
     "nearest_upstream": "Unification.Anthro.Price",
     "shared_words": [
      "group",
-     "within",
      "price",
-     "var"
+     "var",
+     "within"
     ],
     "score": 9.9,
     "rank": 9
@@ -21928,9 +21928,9 @@
     "sibling_on_spine": true,
     "nearest_upstream": "Unification.Signalling.Classical",
     "shared_words": [
-     "spence",
+     "honest",
      "separating",
-     "honest"
+     "spence"
     ],
     "score": 8.99,
     "rank": 10
@@ -21942,9 +21942,9 @@
     "sibling_on_spine": true,
     "nearest_upstream": "Unification.TimeFromReversibleWhole",
     "shared_words": [
-     "succ",
      "clean",
-     "hist"
+     "hist",
+     "succ"
     ],
     "score": 8.99,
     "rank": 11
@@ -21999,8 +21999,8 @@
     "nearest_upstream": "Games.Core",
     "shared_words": [
      "col",
-     "set",
-     "pure"
+     "pure",
+     "set"
     ],
     "score": 7.6,
     "rank": 15
@@ -22013,8 +22013,8 @@
     "nearest_upstream": "Unification.AlignmentArrow",
     "shared_words": [
      "all",
-     "update",
-     "order"
+     "order",
+     "update"
     ],
     "score": 6.91,
     "rank": 16
@@ -22026,8 +22026,8 @@
     "sibling_on_spine": true,
     "nearest_upstream": "Unification.NeuroMeasure",
     "shared_words": [
-     "split",
-     "root"
+     "root",
+     "split"
     ],
     "score": 5.99,
     "rank": 17
@@ -22052,8 +22052,8 @@
     "sibling_on_spine": true,
     "nearest_upstream": "Unification.NeuroMeasure",
     "shared_words": [
-     "non",
-     "mod"
+     "mod",
+     "non"
     ],
     "score": 5.99,
     "rank": 19
@@ -22078,8 +22078,8 @@
     "sibling_on_spine": true,
     "nearest_upstream": "Unification.FeedbackBound",
     "shared_words": [
-     "delta",
-     "code"
+     "code",
+     "delta"
     ],
     "score": 5.99,
     "rank": 21
@@ -22182,8 +22182,8 @@
     "sibling_on_spine": true,
     "nearest_upstream": "Unification.Engine.Performativity",
     "shared_words": [
-     "system",
-     "strictly"
+     "strictly",
+     "system"
     ],
     "score": 4.61,
     "rank": 29
@@ -22195,8 +22195,8 @@
     "sibling_on_spine": true,
     "nearest_upstream": "Unification.Anthro.Nested",
     "shared_words": [
-     "subset",
-     "set"
+     "set",
+     "subset"
     ],
     "score": 4.61,
     "rank": 30
@@ -22208,8 +22208,8 @@
     "sibling_on_spine": true,
     "nearest_upstream": "Games.Core",
     "shared_words": [
-     "set",
-     "pure"
+     "pure",
+     "set"
     ],
     "score": 4.61,
     "rank": 31
@@ -22401,13 +22401,13 @@
     "shared_words": [
      "behaviours",
      "claim",
-     "dropped",
      "coordinate",
-     "status",
-     "futures",
+     "dropped",
      "future",
-     "readout",
-     "faithful"
+     "futures",
+     "status",
+     "faithful",
+     "readout"
     ],
     "score": 25.58,
     "rank": 47
@@ -22419,15 +22419,15 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Engine.Performativity",
     "shared_words": [
-     "publication",
-     "underdetermines",
-     "true",
      "engine",
      "incompatible",
-     "fulfilling",
+     "publication",
+     "true",
+     "underdetermines",
+     "both",
      "camera",
-     "system",
-     "both"
+     "fulfilling",
+     "system"
     ],
     "score": 24.19,
     "rank": 48
@@ -22440,11 +22440,11 @@
     "nearest_upstream": "Unification.NeuroMeasure",
     "shared_words": [
      "active",
+     "complex",
      "dimension",
-     "trace",
      "empirical",
-     "under",
-     "complex"
+     "trace",
+     "under"
     ],
     "score": 14.51,
     "rank": 49
@@ -22456,8 +22456,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.NeuroMeasure",
     "shared_words": [
-     "rank",
      "apply",
+     "rank",
      "empirical",
      "matrix",
      "real"
@@ -22488,10 +22488,10 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.NeuroMeasure",
     "shared_words": [
-     "space",
      "apply",
-     "trace",
+     "space",
      "empirical",
+     "trace",
      "under"
     ],
     "score": 12.9,
@@ -22504,11 +22504,11 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Games.Replicator",
     "shared_words": [
-     "gain",
      "exact",
-     "subset",
+     "gain",
+     "fixed",
      "monotone",
-     "fixed"
+     "subset"
     ],
     "score": 12.9,
     "rank": 53
@@ -22520,8 +22520,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Signalling.Classical",
     "shared_words": [
-     "separating",
      "crossing",
+     "separating",
      "single",
      "free"
     ],
@@ -22535,8 +22535,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.FeedbackBound",
     "shared_words": [
-     "outcome",
      "code",
+     "outcome",
      "readout",
      "strictly"
     ],
@@ -22552,8 +22552,8 @@
     "shared_words": [
      "bijective",
      "succ",
-     "injective",
-     "after"
+     "after",
+     "injective"
     ],
     "score": 10.6,
     "rank": 56
@@ -22565,9 +22565,9 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.FeedbackBound",
     "shared_words": [
-     "swap",
+     "beats",
      "code",
-     "beats"
+     "swap"
     ],
     "score": 8.99,
     "rank": 57
@@ -22579,9 +22579,9 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.NeuroMeasure",
     "shared_words": [
-     "split",
+     "share",
      "shared",
-     "share"
+     "split"
     ],
     "score": 8.99,
     "rank": 58
@@ -22607,8 +22607,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Alignment.Readout",
     "shared_words": [
-     "projection",
      "conjecture",
+     "projection",
      "readout"
     ],
     "score": 8.29,
@@ -22621,8 +22621,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Anthro.ErrorManagement",
     "shared_words": [
-     "optimal",
      "dominates",
+     "optimal",
      "optimum"
     ],
     "score": 8.29,
@@ -22649,8 +22649,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.FeedbackBound",
     "shared_words": [
-     "swap",
      "code",
+     "swap",
      "strictly"
     ],
     "score": 8.29,
@@ -22663,8 +22663,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Alignment.Readout",
     "shared_words": [
-     "target",
      "conjecture",
+     "target",
      "readout"
     ],
     "score": 8.29,
@@ -22677,8 +22677,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Alignment.Readout",
     "shared_words": [
-     "projection",
      "conjecture",
+     "projection",
      "readout"
     ],
     "score": 8.29,
@@ -22706,8 +22706,8 @@
     "nearest_upstream": "Unification.Anthro.ErrorManagement",
     "shared_words": [
      "optimal",
-     "threshold",
-     "optimum"
+     "optimum",
+     "threshold"
     ],
     "score": 7.6,
     "rank": 67
@@ -22748,8 +22748,8 @@
     "nearest_upstream": "Unification.Anthro.ErrorManagement",
     "shared_words": [
      "dominates",
-     "under",
-     "full"
+     "full",
+     "under"
     ],
     "score": 7.6,
     "rank": 70
@@ -22761,8 +22761,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Alignment.Readout",
     "shared_words": [
-     "kept",
-     "coordinate"
+     "coordinate",
+     "kept"
     ],
     "score": 5.99,
     "rank": 71
@@ -22774,8 +22774,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Anthro.Nested",
     "shared_words": [
-     "inv",
-     "anti"
+     "anti",
+     "inv"
     ],
     "score": 5.99,
     "rank": 72
@@ -22800,8 +22800,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Anthro.Price",
     "shared_words": [
-     "linear",
-     "comm"
+     "comm",
+     "linear"
     ],
     "score": 5.99,
     "rank": 74
@@ -22852,8 +22852,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Alignment.Readout",
     "shared_words": [
-     "projection",
-     "conjecture"
+     "conjecture",
+     "projection"
     ],
     "score": 5.99,
     "rank": 78
@@ -22865,8 +22865,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.TimeFromReversibleWhole",
     "shared_words": [
-     "merges",
-     "clean"
+     "clean",
+     "merges"
     ],
     "score": 5.99,
     "rank": 79
@@ -23242,8 +23242,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.NeuroMeasure",
     "shared_words": [
-     "real",
-     "empirical"
+     "empirical",
+     "real"
     ],
     "score": 4.61,
     "rank": 108
@@ -23255,8 +23255,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Engine.Performativity",
     "shared_words": [
-     "system",
-     "strictly"
+     "strictly",
+     "system"
     ],
     "score": 4.61,
     "rank": 109
@@ -23268,8 +23268,8 @@
     "sibling_on_spine": false,
     "nearest_upstream": "Unification.Anthro.ErrorManagement",
     "shared_words": [
-     "under",
-     "optimum"
+     "optimum",
+     "under"
     ],
     "score": 4.61,
     "rank": 110

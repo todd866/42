@@ -20,8 +20,10 @@ Hamilton's rule `r · b > c` is proved separately in three places:
   a partner shares the actor's type with probability `r + (1 - r)·x`).
 
 All three have the same shape: a selection response equals a positive scale factor times
-`r · b - c`. That fact is proved once (`hamilton_sign`) and each form is derived from it
-through the identity its own module proves.
+`r · b - c`. That fact is proved once (`hamilton_sign`), and the regression and assortment
+forms are derived from it through the identity their own modules prove. The group form is
+not derived through `hamilton_sign`: `group_rule_of_regression_rule` applies the regression
+rule and rewrites the relatedness.
 
 The second result is a genuine link between two of the forms, not a shared shape:
 in the linear group-benefit model the regression relatedness of `Hamilton.lean`
@@ -42,7 +44,7 @@ open Finset Unification.Anthro.Price
 
 /-! ## The one lemma -/
 
-/-- PROVED. **The shape every Hamilton's rule shares.** If a positive quantity `W` times a
+/-- PROVED. **The shape the regression and assortment rules share.** If a positive quantity `W` times a
 selection response `Δ` equals a positive scale `V` times `r · b - c`, then the response is
 positive exactly when `c < r · b`. -/
 theorem hamilton_sign {W V Δ r b c : ℝ} (hW : 0 < W) (hV : 0 < V)
@@ -77,7 +79,7 @@ theorem regression_form_instance {s : Finset ι} {q : ι → ℝ}
   rw [transmissionTerm_faithful, add_zero] at h
   exact hamilton_sign hw hvar h
 
-/-- PROVED. **Assortment form as an instance.** In the assortment model of
+/-- DEFINITION (the payoffs unfolded). **Assortment form as an instance.** In the assortment model of
 `CooperationRules`, the payoff gap between a cooperator and a defector is `r · b - c` at
 every population frequency `x`; it fits `hamilton_sign` with `W = V = 1`. -/
 theorem assortment_gap (b c r x : ℝ) :

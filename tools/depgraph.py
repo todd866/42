@@ -522,7 +522,7 @@ def spine(mods, nodes, edges, exclude_prefix: str | None = None):
             s = {w for w in vocab & v if w in idf}
             sc = sum(idf[w] for w in s)
             if sc > score:
-                best, score, shared = u, sc, sorted(s, key=lambda w: -idf[w])
+                best, score, shared = u, sc, sorted(s, key=lambda w: (-idf[w], w))
         gaps.append({
             "module": n, "domain": x["domain"],
             "bridged_by": r["bridged_by"],
