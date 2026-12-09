@@ -17,7 +17,7 @@ reused here and not counted again. `FortyTwo.Bridge.Ageing` treats a different s
 physiology of ageing and lagging biomarkers.
 
 All theorems depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
-`native_decide` or custom axioms (22 theorems checked with `#print axioms`). Citations marked
+`native_decide` or custom axioms (24 theorems checked with `#print axioms`). Citations marked
 [verify] have not been checked against the source for volume, page or exact wording.
 
 Status legend as in [`LIFE_HISTORY.md`](LIFE_HISTORY.md). Each row carries one label:
@@ -101,16 +101,21 @@ extrinsic mortality `μ` plus intrinsic damage `d(m)`. Lifetime reproduction is
 | `IsOpt` | `m` maximises `fit` on `[0, 1]` | DEFINITION | — |
 | `exists_optimal` | `d` continuous and `μ + d > 0` on `[0, 1]`: an optimum exists | PROVED | — |
 | `optimal_lt_one` | `μ + d(0) > 0`: every optimum has `m* < 1` | PROVED | — |
-| `optimal_lt_repair` | `μ > 0`, repair level `m₀`, `d` differentiable at `m₀` with `−d′(m₀)(1 − m₀) < μ`: every optimum has `m* < m₀` | PROVED | — |
+| `optimal_lt_repair` | `μ > 0`, repair level `m₀`, `d` with left derivative `d′` at `m₀` and `−d′(1 − m₀) < μ`: every optimum has `m* < m₀` | PROVED | — |
 | `optimal_antitone` | `μ_L < μ_H`, `μ_L + d > 0` on `[0, 1]`: every optimum under `μ_H` is at most every optimum under `μ_L` | PROVED | — |
+| `foc` | Interior optimum, `d` differentiable there: `μ + d(m) + (1 − m) d′(m) = 0` | PROVED (helper) | — |
+| `optimal_strictAnti` | In addition the `μ_L` optimum is interior with `d` differentiable there: the `μ_H` optimum is strictly lower | PROVED | — |
 
 `optimal_lt_one` is the weak form. It holds even with no extrinsic mortality, because full
 maintenance leaves nothing for reproduction. Kirkwood's claim is `optimal_lt_repair`: repair
 stops short of the level that would remove intrinsic damage, and it is extrinsic mortality
-`μ > 0` that makes this so. When damage fades smoothly at `m₀` (`d′(m₀) = 0`), the condition
-is exactly `μ > 0`. `optimal_antitone` is a monotone comparative static: investment in repair
-does not fall as extrinsic mortality falls. It is weak, not strict, and uses only `μ + d > 0`.
-The shape of `d` enters only through the repair level.
+`μ > 0` that makes this so. The derivative is taken from the left, so damage may reach zero
+at a kink. With slope `d′ < 0` there the condition `−d′(1 − m₀) < μ` is a real restriction.
+When damage fades smoothly (`d′ = 0`) it is exactly `μ > 0`. `optimal_antitone` is a
+monotone comparative static: investment in repair does not fall as extrinsic mortality
+falls, and it uses only `μ + d > 0`. `optimal_strictAnti` makes it strict at an interior
+optimum: the first-order condition pins `μ` down, so one `m` cannot be optimal for two
+mortality levels.
 
 THESIS (not proved): human lifespans lengthened where extrinsic mortality fell over
 evolutionary time, and the body's repair is tuned to a world with more accidents, violence
@@ -163,8 +168,8 @@ the help an older woman gives her daughters' children.
 |---|---|---|
 | `Hamilton` | 5 | 0 |
 | `Pleiotropy` | 7 | 1 |
-| `Soma` | 4 | 2 |
+| `Soma` | 6 | 2 |
 | `Menopause` | 6 | 2 |
 
-Theorem counts include helper lemmas. Labels on the rows of this document: BRIDGE 1, PROVED 13,
-PROVED (helper) 4, CONDITIONAL 3, ILLUSTRATION 1, DEFINITION 5, plus three THESIS paragraphs.
+Theorem counts include helper lemmas. Labels on the rows of this document: BRIDGE 1, PROVED 14,
+PROVED (helper) 5, CONDITIONAL 3, ILLUSTRATION 1, DEFINITION 5, plus three THESIS paragraphs.
