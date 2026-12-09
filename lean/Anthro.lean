@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.Badge
 import Anthro.Behaviour
+import Anthro.Codes
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Foraging
