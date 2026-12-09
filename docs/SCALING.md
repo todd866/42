@@ -50,6 +50,11 @@ measured-flatness module (a status measure that ignores a coordinate). `Anthro.B
   in `T/τ`. The formalisation keeps that result and shows that hierarchy and codes change the
   scaling, as the empirical literature on nested group sizes also suggests.
 
+   level by level (`ties`), not built as a graph, so connectivity is stated, not proved. A ring
+   with two ties each is also unbounded under the budget; what a hierarchy adds is short chains.
+3. Layers: the constant ratio is exact for layer increments; for cumulative circles, which are
+   what Zhou et al. measure, it holds only in the limit, approached from above.
+
 ## 1. The flat bound and hierarchy (`FlatBound.lean`)
 
 Time `T ≥ 0` per period; a tie costs `τ > 0` per period to each of its two persons.
@@ -65,6 +70,10 @@ Time `T ≥ 0` per period; a tie costs `τ > 0` per period to each of its two pe
 | `tree_feasible_of` | Every person keeps at most `b + 1` ties (`ties_le`), so `(b + 1)τ ≤ T` puts the hierarchy within budget at every depth | PROVED |
 | `tree_feasible_iff`, `widest_span` | For `d ≥ 2`, within budget iff `(b + 1)τ ≤ T`, iff `b + 1 ≤ ⌊T/τ⌋` | PROVED |
 | `hierarchy_cohesive` | For `b ≥ 1` under `(b + 1)τ ≤ T` the hierarchy, of size fixed by `(b - 1)·size + 1 = b^(d+1)`, is within everyone's budget; cohesion is the per-person budget only, connection through chains is not formalised | PROVED-WEAKER |
+| `treeSize_mul`, `treeSize_succ` | `(b - 1)·treeSize b d + 1 = b^(d+1)`, i.e. `(b^(d+1) - 1)/(b - 1)` persons; one more level gives `b·treeSize + 1` | BRIDGE (geometric series) |
+| `tree_feasible_of` | Every person keeps at most `b + 1` ties (`ties_le`), so `(b + 1)τ ≤ T` puts the hierarchy within budget at every depth | PROVED |
+| `tree_feasible_iff`, `widest_span` | For `d ≥ 2`, within budget iff `(b + 1)τ ≤ T`, iff `b + 1 ≤ ⌊T/τ⌋` | PROVED |
+| `hierarchy_cohesive` | Under `(b + 1)τ ≤ T` the hierarchy of `(b^(d+1) - 1)/(b - 1)` persons is within everyone's budget; cohesion is the per-person budget only, connection through chains is not formalised | PROVED-WEAKER |
 | `tree_reaches` | For `b ≥ 2` within budget, depth `⌈log_b N⌉` reaches any target size `N` | PROVED |
 | `tree_flat_ratio` | Within budget, hierarchy size over the flat maximum is exactly `(b^(d+1) - 1)/((b - 1)(⌊T/τ⌋ + 1))`: exponential in depth against linear in `T/τ` | PROVED |
 | `tree_beats_flat` | With `⌊T/τ⌋ ≥ 3` and the widest span, every depth `d ≥ 2` gives a feasible hierarchy strictly larger than the flat maximum | PROVED |

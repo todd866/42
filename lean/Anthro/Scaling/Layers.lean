@@ -30,6 +30,15 @@ per tie (geometric cost decay). The size of layer `k` is the most ties (as a rea
   `cumulative_ratio_gt`: this always exceeds `r`; `cumulative_ratio_tendsto`: it tends to `r`.
 
 * `nested_ratio` (PROVED-WEAKER): the three together.
+## Main results (PROVED)
+
+* `layer_max`: layer `k` holds at most `B r^k / τ₀` ties, and that is attained.
+* `layer_ratio`: **each layer is exactly `r` times the one inside it.**
+* `cumulative_closed`: the circle up to layer `k` has `(B/τ₀)(r^(k+1) - 1)/(r - 1)`.
+* `cumulative_ratio`: successive circles have ratio exactly `(r^(k+2) - 1)/(r^(k+1) - 1)`;
+  `cumulative_ratio_gt`: this always exceeds `r`; `cumulative_ratio_tendsto`: it tends to `r`.
+
+* `nested_ratio`: the three together.
 
 So the constant ratio is exact for layer increments and holds for cumulative circles (what Zhou
 et al. measure) only in the limit, approached from above.
