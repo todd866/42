@@ -104,7 +104,7 @@ theorem armshell_visits_once (i j : ZMod n) :
 
 /-- **Each necklace reaches every partner.** -/
 theorem necklace_reaches_all (i j : ZMod n) : ∃ t < n, necklace j t = i :=
-  ⟨(i - j).val, ZMod.val_lt _, by simp [necklace, ZMod.natCast_zmod_val]⟩
+  ⟨(i - j).val, ZMod.val_lt _, by simp [necklace]⟩
 
 /-- **No accumulation iff the passing rule is a bijection.** For any finite set of partners and
 any rule `f`, starting from one valuable each, every partner holds exactly one after a step iff
@@ -128,12 +128,14 @@ theorem no_accumulation_iff_bijective {α : Type*} [Fintype α] [DecidableEq α]
     · intro hk; exact hf.1 (hk.trans hj.symm)
     · intro hk; rw [hk, hj]
 
+omit [NeZero n] in
 /-- **Obligations run both ways along every edge**: the necklace at `i` goes to `i + 1`, the
 armshell at `i + 1` goes to `i`. -/
 theorem two_way_on_each_edge (i : ZMod n) :
     necklace i 1 = i + 1 ∧ armshell (i + 1) 1 = i := by
   simp [necklace, armshell]
 
+omit [NeZero n] in
 /-- **Each partner has exactly two partners** (`n ≥ 3`). -/
 theorem partners_card (hn : 3 ≤ n) (i : ZMod n) : #({i + 1, i - 1} : Finset (ZMod n)) = 2 := by
   apply card_pair

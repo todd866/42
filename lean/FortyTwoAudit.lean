@@ -64,6 +64,7 @@ run_cmd do
     `Anthro.Gifts.GiftExchange,
     `Anthro.Gifts.Potlatch,
     `Anthro.Gifts.Kula,
+    `Anthro.Gifts.Reciprocity,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
