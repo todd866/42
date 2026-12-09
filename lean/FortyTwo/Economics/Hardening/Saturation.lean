@@ -22,25 +22,43 @@ Persons act throughout: bank officers manage each issuer's specie reserve `R`, a
 and depositors present claims `N` for redemption. Banks are arrangements among persons, never
 agents.
 
-## Spine and upstream move
+## Spine reuse and upstream `Unification.Saturation`
 
-* Imports `Anthro.PoliticalEconomy.ChannelSaturation` (which imports `Unification.Landauer` from
-  `whole`) and proves `minShortfall N C = ChannelSaturation.overflowRate N C` and
-  `issuerLossRatio N R = ChannelSaturation.excessRatio N R`.
-* **UPSTREAM-MOVE:** `saturation_shortfall_ge` and `saturation_shortfall_eq_iff` state the
-  general threshold-linear shortfall inequality locally because the upstream saturation lemma is
-  not yet present in `42`'s pinned `whole` revision (`v2026.12.07-42`). They are marked for
-  replacement by an upstream import once landed in `nine-fourths`.
+* Imports and reuses `Anthro.PoliticalEconomy.ChannelSaturation` (`overflowRate`,
+  `overflowRate_eq_zero_of_le`, `overflowRate_eq_sub`, `excessRatio`,
+  `excessRatio_eq_load_sub_one` — `max` and division algebra; this module does not apply theorems
+  from `Unification.Landauer`).
+* **UPSTREAM-MOVE (against `nine-fourths`'s `Unification.Saturation`):** `Unification.Saturation`
+  is not yet in `42`'s pinned `whole` revision (`v2026.12.07-42`). Upstream defines
+  `Unification.Saturation.forcedLoad (C N : ℝ) : ℝ := max 0 (N - C)` with **capacity first**
+  `(C, N)`, whereas local `minShortfall N C := max 0 (N - C)` puts **claims first** `(N, C)` to
+  match `ChannelSaturation.overflowRate N C`.
+  - `minShortfall_zero_of_le`, `minShortfall_eq_sub_of_ge`, and `minShortfall_slope_one_above`
+    are local scalar copies of `forcedLoad_eq_zero_of_le`, `forcedLoad_eq_sub_of_ge`, and
+    `forcedLoad_slope_above` (with arguments swapped `(N, C)` vs `(C, N)`), marked
+    **UPSTREAM-MOVE** for replacement once `whole` is bumped.
+  - `saturation_shortfall_ge` and `saturation_shortfall_eq_iff` are **local scalar-settlement
+    corollaries** (`s ≤ N`, `s ≤ C` ⇒ `minShortfall N C ≤ N - s`, equality iff `s = min N C`),
+    distinct from upstream `ChannelLoad.overflow_ge_forcedLoad`
+    (`forcedLoad s.totalCap s.total ≤ s.overflow` on a multi-channel `ChannelLoad`) and
+    `ChannelLoad.overflow_eq_sub_totalCap_iff` (overflow equals `N - C` iff every bounded channel
+    is full).
+  - `minShortfall_kink_at_capacity` proves one-step left/right difference quotients (`0` and `1`
+    for every `h > 0`), distinct from upstream `forcedLoad_not_differentiableAt`
+    (`¬ DifferentiableAt ℝ (forcedLoad C) C`).
 
 ## Main results
 
-* `saturation_shortfall_ge`: any feasible settlement `s ≤ N`, `s ≤ C` leaves forced default or
-  suspension at least `max 0 (N - C)`.
-* `saturation_shortfall_eq_iff`: equality holds iff settlement saturates `min N C`.
-* `minShortfall_eq_overflowRate`: exact identification with `ChannelSaturation.overflowRate`.
-* `minShortfall_zero_of_le`, `minShortfall_eq_sub_of_ge`, `minShortfall_slope_one_above`,
-  `minShortfall_kink_at_capacity`: threshold-linearity in `N`, with left difference quotient `0`
-  and right difference quotient `1` at `N = C`.
+* `minShortfall_eq_overflowRate` (**ILLUSTRATION**): `max_comm` identification with
+  `ChannelSaturation.overflowRate`.
+* `saturation_shortfall_ge`: local scalar-settlement corollary — any feasible settlement `s ≤ N`,
+  `s ≤ C` leaves forced default or suspension at least `max 0 (N - C)`.
+* `saturation_shortfall_eq_iff`: local scalar-settlement equality characterisation — equality holds
+  iff settlement saturates `min N C`.
+* `minShortfall_zero_of_le`, `minShortfall_eq_sub_of_ge`, `minShortfall_slope_one_above`
+  (**UPSTREAM-MOVE** copies of `forcedLoad_*` with swapped arguments), and
+  `minShortfall_kink_at_capacity` (one-step difference quotients `0` and `1` at `N = C`, distinct
+  from upstream non-differentiability `forcedLoad_not_differentiableAt`).
 * `issuerLoss_zero_of_le_reserve`, `issuerLoss_eq_sub_of_ge_reserve`,
   `issuerLoss_slope_one_above_reserve`, `issuerLoss_ratio_kink`: per issuer, losses are zero
   below that issuer's specie reserve `R` and rise with slope `1` above it (equivalently, loss
@@ -57,31 +75,35 @@ noncomputable section
 open Finset BigOperators
 open Unification.Anthro.PoliticalEconomy.ChannelSaturation
 
-/-! ### 1. General saturation shortfall inequality (local lemma marked for upstream move) -/
+/-! ### 1. Scalar settlement shortfall (local corollary; see upstream `Unification.Saturation.forcedLoad`) -/
 
 /-- DEFINITION. Minimum forced shortfall (default or suspension) when claims `N` must settle
-through a channel of capacity `C`: `max 0 (N - C)`. -/
+through a channel of capacity `C`: `max 0 (N - C)`. Takes `(N, C)` (claims first, matching
+`ChannelSaturation.overflowRate N C`); upstream `Unification.Saturation.forcedLoad C N` takes
+capacity first `(C, N)`. -/
 def minShortfall (N C : ℝ) : ℝ := max 0 (N - C)
 
-/-- PROVED (spine link). `minShortfall N C` equals `ChannelSaturation.overflowRate N C`. -/
+/-- ILLUSTRATION. `minShortfall N C` equals `ChannelSaturation.overflowRate N C` directly by
+`max_comm 0 (N - C)`. -/
 theorem minShortfall_eq_overflowRate (N C : ℝ) :
     minShortfall N C = overflowRate N C :=
   max_comm 0 (N - C)
 
--- UPSTREAM-MOVE: state locally while the general saturation lemma is being built in
--- `nine-fourths` (`whole`); replace with the upstream import once `42` bumps `whole`.
-/-- PROVED (local lemma, marked for upstream move to `nine-fourths`).
+/-- PROVED (local scalar-settlement corollary).
 Any settlement `s` respecting claims (`s ≤ N`) and specie capacity (`s ≤ C`) leaves forced
-default or suspension `N - s` at least `max 0 (N - C)`. -/
+default or suspension `N - s` at least `max 0 (N - C)`. Unlike upstream
+`Unification.Saturation.ChannelLoad.overflow_ge_forcedLoad` (which bounds overflow on a
+multi-channel `ChannelLoad` using `forcedLoad C N` with capacity first), this is the scalar
+two-bound settlement corollary for `(N, C, s)`. -/
 theorem saturation_shortfall_ge {N C s : ℝ} (hsN : s ≤ N) (hsC : s ≤ C) :
     minShortfall N C ≤ N - s := by
   unfold minShortfall
   exact max_le (sub_nonneg.mpr hsN) (by linarith)
 
--- UPSTREAM-MOVE: paired equality characterisation for `saturation_shortfall_ge`.
-/-- PROVED (local lemma, marked for upstream move to `nine-fourths`).
+/-- PROVED (local scalar-settlement corollary).
 Forced shortfall achieves the lower bound `max 0 (N - C)` iff realized settlement equals
-`min N C`. -/
+`min N C`. Distinct from upstream `Unification.Saturation.ChannelLoad.overflow_eq_sub_totalCap_iff`,
+which characterises `s.overflow = s.total - s.totalCap` iff every bounded channel is full. -/
 theorem saturation_shortfall_eq_iff {N C s : ℝ} :
     N - s = minShortfall N C ↔ s = min N C := by
   unfold minShortfall
@@ -91,15 +113,24 @@ theorem saturation_shortfall_eq_iff {N C s : ℝ} :
   · rw [max_eq_right (sub_nonneg.mpr hge), min_eq_right hge]
     constructor <;> intro h <;> linarith
 
-/-! ### 2. Threshold-linearity and the kink at capacity -/
+/-! ### 2. Threshold-linearity and one-step difference-quotient kink at capacity -/
 
-/-- PROVED. Below capacity (`N ≤ C`), minimum forced shortfall is zero. -/
+-- UPSTREAM-MOVE: local scalar copy of `Unification.Saturation.forcedLoad_eq_zero_of_le`
+-- with swapped argument order `(N, C)` vs `(C, N)`; replace once `42` bumps `whole` past
+-- `v2026.12.07-42`.
+/-- PROVED (UPSTREAM-MOVE: local copy of `Unification.Saturation.forcedLoad_eq_zero_of_le` with
+argument order `(N, C)` instead of `(C, N)`). Below capacity (`N ≤ C`), minimum forced shortfall
+is zero. -/
 theorem minShortfall_zero_of_le {N C : ℝ} (h : N ≤ C) :
     minShortfall N C = 0 := by
   rw [minShortfall_eq_overflowRate]
   exact overflowRate_eq_zero_of_le h
 
-/-- PROVED. Above or at capacity (`C ≤ N`), minimum forced shortfall equals `N - C`. -/
+-- UPSTREAM-MOVE: local scalar copy of `Unification.Saturation.forcedLoad_eq_sub_of_ge`
+-- with swapped argument order `(N, C)` vs `(C, N)`.
+/-- PROVED (UPSTREAM-MOVE: local copy of `Unification.Saturation.forcedLoad_eq_sub_of_ge` with
+argument order `(N, C)` instead of `(C, N)`). Above or at capacity (`C ≤ N`), minimum forced
+shortfall equals `N - C`. -/
 theorem minShortfall_eq_sub_of_ge {N C : ℝ} (h : C ≤ N) :
     minShortfall N C = N - C :=
   max_eq_right (sub_nonneg.mpr h)
@@ -111,15 +142,21 @@ theorem minShortfall_pos_of_gt {N C : ℝ} (h : C < N) :
   rw [minShortfall_eq_overflowRate]
   exact overflowRate_eq_sub h
 
-/-- PROVED. Above capacity (`C ≤ N₁` and `C ≤ N₂`), minimum forced shortfall changes with exact
-slope `1` in `N`: `minShortfall N₂ C - minShortfall N₁ C = N₂ - N₁`. -/
+-- UPSTREAM-MOVE: local scalar copy of `Unification.Saturation.forcedLoad_slope_above`
+-- with swapped argument order `(N, C)` vs `(C, N)`.
+/-- PROVED (UPSTREAM-MOVE: local copy of `Unification.Saturation.forcedLoad_slope_above` with
+argument order `(N, C)` instead of `(C, N)`). Above capacity (`C ≤ N₁` and `C ≤ N₂`), minimum
+forced shortfall changes with exact slope `1` in `N`:
+`minShortfall N₂ C - minShortfall N₁ C = N₂ - N₁`. -/
 theorem minShortfall_slope_one_above {C N₁ N₂ : ℝ} (h₁ : C ≤ N₁) (h₂ : C ≤ N₂) :
     minShortfall N₂ C - minShortfall N₁ C = N₂ - N₁ := by
   rw [minShortfall_eq_sub_of_ge h₁, minShortfall_eq_sub_of_ge h₂]
   ring
 
-/-- PROVED. Exact kink at `N = C`: for every `h > 0`, the left difference quotient is `0`
-and the right difference quotient is `1`. -/
+/-- PROVED. One-step difference-quotient kink at `N = C`: for every `h > 0`, the left difference
+quotient is `0` and the right difference quotient is `1`. (States one-step difference quotients,
+not non-differentiability; upstream `Unification.Saturation.forcedLoad_not_differentiableAt` proves
+`¬ DifferentiableAt ℝ (forcedLoad C) C`.) -/
 theorem minShortfall_kink_at_capacity {C h : ℝ} (hh : 0 < h) :
     (minShortfall C C - minShortfall (C - h) C) / h = 0 ∧
       (minShortfall (C + h) C - minShortfall C C) / h = 1 := by

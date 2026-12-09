@@ -22,7 +22,7 @@ all-credit basin of attraction into the all-specie (hardened) basin.
 
 Moreover, a public announcement acts as a shared low-dimensional code in the sense of
 `Signalling.Games.FocalPoints`: by singling out the simple specie channel with a unique public
-label among `N ≥ 2` settlement conventions, it makes coordinating on specie the unique
+label among `N ≥ 3` settlement conventions, it makes coordinating on specie the unique
 code-invariant focal rule — even when an unlabelled credit convention yields strictly higher
 payoffs.
 
@@ -32,8 +32,9 @@ historical reading of the July 1836 Specie Circular as one such shock among seve
 
 ## Reuse and spine
 
-* Imports `FortyTwo.Economics.Hardening.Complementarity` (which connects through `Saturation`
-  and `Anthro.PoliticalEconomy.ChannelSaturation` to `Unification.Landauer` in `whole`).
+* Imports and reuses `FortyTwo.Economics.Hardening.Complementarity` (transitive import into
+  `whole` via `Saturation` → `Anthro.PoliticalEconomy.ChannelSaturation`; this module does not
+  apply theorems from `Unification.Landauer`).
 * Imports `Signalling.Games.FocalPoints` (and `Signalling.Games.Coordination`) and uses
   `FocalPoints.Focal`, `FocalPoints.rule`, `FocalPoints.rule_coordinates`, and
   `FocalPoints.code_value`.

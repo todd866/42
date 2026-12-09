@@ -43,8 +43,12 @@ channel with `k` independent channels:
    Built directly on `Unification.Landauer` (`ProbDist.pi`, `shannonEntropy_pi`,
    `shannonEntropy_pointMass`) and `Unification.MeasurementCentre`
    (`blockProb`, `shannonEntropy_eq_blockProb_add_inner`) from `whole`. Failing one of `k`
-   independent channels removes exactly `1 / k` of total Shannon entropy `k H`, whereas failing
-   a single channel carrying `k H` removes fraction `1` (`100%`).
+   independent channels removes exactly `1 / k` of total Shannon entropy `k H`.
+   `concentrated_info_failure_removes_all` is **CONDITIONAL** on the assumed premise
+   `shannonEntropy q = k * shannonEntropy p` (any positive-entropy distribution loses fraction `1`
+   when replaced by a point mass); `readout_entropy_decomposition` is an **ILLUSTRATION**
+   specialising `shannonEntropy_eq_blockProb_add_inner` to `multiChannelDist k p` for an arbitrary
+   finite readout codomain `κ`.
 
 Persons act throughout (note holders, depositors, assayers, clearing clerks, bank officers);
 channels are settlement arrangements, never agents.
@@ -229,9 +233,9 @@ theorem portfolioVar_concentrated {k : ℕ} (i₀ : Fin k) (σ2 : ℝ) :
   · unfold channelVarShare; rw [hsum]; unfold concentratedWeight; simp
   · unfold channelVarShare; rw [hsum]; unfold concentratedWeight; simp [hj]
 
-/-- PROVED. Uniform `k`-channel weighting uniquely minimises variance at `σ² / k` and 1D
-concentration maximises it at `σ²` across all nonnegative normalised weight vectors
-(`∀ i, 0 ≤ w i`, `∑ i, w i = 1`). -/
+/-- PROVED. Across all nonnegative normalised weight vectors (`∀ i, 0 ≤ w i`, `∑ i, w i = 1`),
+`portfolioVar σ2 w` lies in `[σ² / k, σ²]` (attaining `σ² / k` at uniform weighting and `σ²` at
+1D concentration by `portfolioVar_uniform` and `portfolioVar_concentrated`). -/
 theorem portfolioVar_bounds {k : ℕ} (hk : 1 ≤ k) {σ2 : ℝ} (hσ : 0 ≤ σ2)
     {w : Fin k → ℝ} (hw0 : ∀ i, 0 ≤ w i) (hw1 : ∑ i : Fin k, w i = 1) :
     σ2 / (k : ℝ) ≤ portfolioVar σ2 w ∧ portfolioVar σ2 w ≤ σ2 := by
@@ -345,11 +349,12 @@ theorem multiChannel_single_failure_entropy {Ω : Type*} [Fintype Ω] [Decidable
   have hk2R : (2 : ℝ) ≤ (k : ℝ) := Nat.cast_le.mpr hk2
   exact mul_pos (by linarith) hp
 
-/-- PROVED (information single point of failure).
-When total information `k * H > 0` is concentrated into a single channel distribution
-`q : ProbDist Ω₁` (`shannonEntropy q = k * H`), the failure of that single channel (collapse
-to `ProbDist.pointMass ω₁`) removes `100%` (fraction `1`) of total information, strictly
-exceeding the `1 / k` fractional loss of `k ≥ 2` independent channels. -/
+/-- CONDITIONAL (premise: `hq : shannonEntropy q = k * shannonEntropy p`, assumed rather than
+derived from `multiChannelDist` or `concentratedCap`).
+For any distribution `q : ProbDist Ω₁` assumed to have `shannonEntropy q = k * shannonEntropy p`
+(indeed, for any distribution with `0 < shannonEntropy q`), replacing `q` by a point mass
+`ProbDist.pointMass ω₁` drops entropy to `0`, removing fraction `1`, which strictly exceeds the
+`1 / k` fractional loss of `multiChannel_single_failure_entropy` when `k ≥ 2`. -/
 theorem concentrated_info_failure_removes_all {Ω Ω₁ : Type*} [Fintype Ω] [DecidableEq Ω]
     [Fintype Ω₁] [DecidableEq Ω₁] {k : ℕ} (hk : 2 ≤ k)
     (p : ProbDist Ω) (hp : 0 < shannonEntropy p) (ω₀ : Ω) (j : Fin k)
@@ -372,10 +377,11 @@ theorem concentrated_info_failure_removes_all {Ω Ω₁ : Type*} [Fintype Ω] [D
   rw [hmulti, hfrac1, div_lt_one hkpos]
   linarith
 
-/-- PROVED (uses `Unification.MeasurementCentre.shannonEntropy_eq_blockProb_add_inner`).
-Any readout `blk : (Fin k → Ω) → κ` projecting the `k`-channel credit state onto a record
-space `κ` decomposes total entropy `k * shannonEntropy p` into the record's entropy plus the
-conditional within-block entropy discarded by the readout. -/
+/-- ILLUSTRATION (specialises `Unification.MeasurementCentre.shannonEntropy_eq_blockProb_add_inner`
+to `multiChannelDist k p`).
+For any finite readout codomain `κ` and map `blk : (Fin k → Ω) → κ`, total entropy
+`k * shannonEntropy p` decomposes as `shannonEntropy (blockProb (multiChannelDist k p) blk)` plus
+the weighted within-block conditional entropy `innerEntropy`. -/
 theorem readout_entropy_decomposition {Ω κ : Type*} [Fintype Ω] [Fintype κ] [DecidableEq κ]
     (k : ℕ) (p : ProbDist Ω) (blk : (Fin k → Ω) → κ) :
     (k : ℝ) * shannonEntropy p =

@@ -13,12 +13,13 @@ import FortyTwo.Economics.Hardening.Concentration
 
 Aggregator for `FortyTwo.Economics.Hardening.*`:
 
-* `FortyTwo.Economics.Hardening.Saturation`: saturation shortfall `max 0 (N - C)`, threshold-linear
-  kink at capacity, per-issuer balance-sheet kink in notes-to-specie, and reserve pooling.
+* `FortyTwo.Economics.Hardening.Saturation`: saturation shortfall `max 0 (N - C)`, one-step
+  difference-quotient kink at capacity, per-issuer balance-sheet kink in notes-to-specie, and
+  reserve pooling.
 * `FortyTwo.Economics.Hardening.Complementarity`: `n`-person hardening complementarity, multiple
   strict Nash equilibria (`allCredit` and `allSpecie`), strict Pareto dominance and negative-sum
-  cooperation loss, exact tipping fraction `(uC - uS) / d`, and bridge to
-  `FortyTwo.Economics.BankRuns` (Diamond and Dybvig 1983).
+  cooperation loss, exact tipping fraction `(uC - uS) / d`, and extension of
+  `FortyTwo.Economics.BankRuns` (cf. Diamond and Dybvig 1983).
 * `FortyTwo.Economics.Hardening.PublicSignal`: tipping-fraction shift under a public credit-cost
   announcement, basin flip from credit to specie, multi-shock threshold crossing, and
   focal-point selection via `Signalling.Games.FocalPoints`.

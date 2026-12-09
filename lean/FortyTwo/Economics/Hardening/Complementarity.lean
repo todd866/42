@@ -28,9 +28,10 @@ through reserve drain and counterparty risk: `uC - d * x` with `d > 0`, while ha
 * Imports `FortyTwo.Economics.BankRuns` (Diamond–Dybvig 1983) and proves the exact tipping
   fraction, strategic complementarity (strictly falling date-2 payoff in early withdrawals), and
   negative-sum total consumption loss of a bank run relative to the no-run equilibrium.
-* Imports `FortyTwo.Economics.Hardening.Saturation` (which imports
-  `Anthro.PoliticalEconomy.ChannelSaturation` → `Unification.Landauer` in `whole`) and links
-  reserve-drain payoff erosion directly to `Saturation.minShortfall`.
+* Imports and reuses `FortyTwo.Economics.Hardening.Saturation` (transitive import into `whole`
+  via `Anthro.PoliticalEconomy.ChannelSaturation`; this module does not apply theorems from
+  `Unification.Landauer`) and links reserve-drain payoff erosion directly to
+  `Saturation.minShortfall`.
 
 ## Main results
 
@@ -46,9 +47,9 @@ through reserve drain and counterparty risk: `uC - d * x` with `d > 0`, while ha
 * `tippingFraction_mem_Ioo`, `specie_bestResponse_iff`, `specie_strictBestResponse_iff`,
   `credit_strictBestResponse_iff`: exact tipping fraction `(uC - uS) / d` above which hardening
   is the unique best response.
-* `dd_late_strictAnti`, `dd_tipping_iff`, `dd_two_equilibria_and_negative_sum`: direct bridge
-  to `FortyTwo.Economics.BankRuns.Bank` (Diamond and Dybvig 1983).
-* `reserveDrain_payoff_strictAnti_above_reserve`: saturation-shortfall reserve drain bridge using
+* `dd_late_strictAnti`, `dd_tipping_iff`, `dd_two_equilibria_and_negative_sum`: direct extension
+  of `FortyTwo.Economics.BankRuns.Bank` (cf. Diamond and Dybvig 1983).
+* `reserveDrain_payoff_strictAnti_above_reserve`: saturation-shortfall reserve drain link using
   `Saturation.minShortfall`.
 -/
 
@@ -437,10 +438,10 @@ patient depositor is indifferent between waiting and withdrawing early (before a
 def ddTippingFraction (B : Bank) : ℝ :=
   (B.R - B.r₁) / (B.r₁ * (B.R - 1))
 
-/-- PROVED (bridge to `FortyTwo.Economics.BankRuns`). When `r₁ > 1`, the date-2 waiting payoff
-`B.late f` is strictly decreasing in the fraction `f` of depositors withdrawing early on the
-solvent region `f * r₁ ≤ 1`, while `B.early f = r₁` is constant — strategic complementarity in
-Diamond and Dybvig (1983). -/
+/-- PROVED (extension of `FortyTwo.Economics.BankRuns`, cf. Diamond and Dybvig 1983). When
+`r₁ > 1`, the date-2 waiting payoff `B.late f` is strictly decreasing in the fraction `f` of
+depositors withdrawing early on the solvent region `f * r₁ ≤ 1` (`f₂ < 1`), while `B.early f = r₁`
+is constant — strategic complementarity in Diamond and Dybvig (1983). -/
 theorem dd_late_strictAnti (B : Bank) (hr : 1 < B.r₁) {f₁ f₂ : ℝ}
     (hf12 : f₁ < f₂) (hf2 : f₂ * B.r₁ ≤ 1) (hf2_lt : f₂ < 1) :
     B.late f₂ < B.late f₁ ∧ B.early f₁ = B.r₁ ∧ B.early f₂ = B.r₁ := by
@@ -454,9 +455,9 @@ theorem dd_late_strictAnti (B : Bank) (hr : 1 < B.r₁) {f₁ f₂ : ℝ}
     mul_pos (mul_pos (by linarith [B.R_gt_one]) (by linarith)) (by linarith)
   linarith
 
-/-- PROVED (bridge to `FortyTwo.Economics.BankRuns`). On the solvent region `f * r₁ ≤ 1` with
-`f < 1`, withdrawing early is a weak best response iff `ddTippingFraction B ≤ f`,
-and a strict best response iff `ddTippingFraction B < f`. -/
+/-- PROVED (extension of `FortyTwo.Economics.BankRuns`, cf. Diamond and Dybvig 1983). On the
+solvent region `f * r₁ ≤ 1` with `f < 1`, withdrawing early is a weak best response iff
+`ddTippingFraction B ≤ f`, and a strict best response iff `ddTippingFraction B < f`. -/
 theorem dd_tipping_iff (B : Bank) {f : ℝ} (hf : f * B.r₁ ≤ 1) (hf1 : f < 1) :
     (B.late f ≤ B.early f ↔ ddTippingFraction B ≤ f) ∧
       (B.late f < B.early f ↔ ddTippingFraction B < f) := by
@@ -469,8 +470,9 @@ theorem dd_tipping_iff (B : Bank) {f : ℝ} (hf : f * B.r₁ ≤ 1) (hf1 : f < 1
   · rw [div_lt_iff₀ h1f, div_lt_iff₀ hden]
     constructor <;> intro h <;> nlinarith
 
-/-- PROVED (bridge to `FortyTwo.Economics.BankRuns`). Under the Diamond–Dybvig multiplicity
-parameters (`1 < r₁ ≤ R / (1 + λ (R - 1))` and `λ r₁ < 1`):
+/-- PROVED (extension of `FortyTwo.Economics.BankRuns`, cf. Diamond and Dybvig 1983). Under the
+Diamond–Dybvig multiplicity parameters (`1 < r₁ ≤ R / (1 + λ (R - 1))`) together with the strict
+solvency hypothesis `λ r₁ < 1`:
 1. Both `B.NoRunEq` and `B.RunEq` hold (via `Bank.two_equilibria`);
 2. The exact tipping fraction satisfies `λ ≤ ddTippingFraction B < 1 / r₁`;
 3. Aggregate consumption at the no-run equilibrium strictly exceeds full-liquidation
@@ -510,9 +512,10 @@ the saturation shortfall `minShortfall D C` past specie reserve `C`:
 def reserveDrainCreditPayoff (uC α C D : ℝ) : ℝ :=
   uC - α * minShortfall D C
 
-/-- PROVED (spine link to `Saturation` → `ChannelSaturation` → `whole`).
-Once hardening demand exceeds specie reserve (`C < D₁ < D₂`) with sensitivity `α > 0`, credit
-payoff falls strictly linearly in `D` with slope `-α`, while staying at `uC` below reserve. -/
+/-- PROVED (reuse link to `Hardening.Saturation`).
+At `D = C` the credit payoff equals `uC`; once hardening demand exceeds specie reserve
+(`C < D₁ < D₂`) with sensitivity `α > 0`, credit payoff falls strictly linearly in `D` with slope
+`-α`. -/
 theorem reserveDrain_payoff_strictAnti_above_reserve {uC α C D₁ D₂ : ℝ}
     (hα : 0 < α) (hC : C < D₁) (hD : D₁ < D₂) :
     reserveDrainCreditPayoff uC α C C = uC ∧

@@ -12,10 +12,12 @@ appear only as balance-sheet arrangements (`IssuerLedger`) or public rules (`sho
 `publicSpecieLabel`) through which persons act.
 
 Labels follow the repository convention: **PROVED** = proved here with the Lean statement matching
-the prose claim; **BRIDGE** = classical published result stated faithfully and re-proved;
-**DEFINITION** = structure, function, or predicate; **THESIS** = historical, empirical, or
-interpretive reading not proved by the Lean kernel. `[verify]` marks details not directly verified
-against the primary page.
+the prose claim; **CONDITIONAL** = proved subject to an explicit unproved/assumed premise listed in
+the row; **ILLUSTRATION** = direct specialisation or one-line algebraic rewrite (`max_comm`,
+existing lemma applied to a specific distribution) rather than a new structural theorem;
+**BRIDGE** = classical published result stated faithfully and re-proved; **DEFINITION** =
+structure, function, or predicate; **THESIS** = historical, empirical, or interpretive reading not
+proved by the Lean kernel. `[verify]` marks details not directly verified against the primary page.
 
 ---
 
@@ -29,15 +31,18 @@ all-credit). Complexity does not vanish: valuation, variance, and measurement co
 the simple channel (assaying, reserve ratios, clearing, central banking), creating a single point
 of failure.
 
-Every submodule has a theorem-using import path into `whole` (`nine-fourths`) and reuses existing
-modules on `main`:
+The first three modules reuse existing modules on `main` (carrying a transitive import into `whole`
+via `Anthro.PoliticalEconomy.ChannelSaturation`, whose `overflowRate_*` lemmas used here are pure
+`max` and division algebra rather than `Unification.Landauer` theorems); `Concentration` directly
+imports and applies theorems from `whole` (`Unification.Landauer` and
+`Unification.MeasurementCentre`):
 
-| Module | Reuses in `42` | Theorem-using path to `whole` |
+| Module | Reuses in `42` | Relation to `whole` (`nine-fourths`) |
 |---|---|---|
-| `FortyTwo.Economics.Hardening.Saturation` | `Anthro.PoliticalEconomy.ChannelSaturation` (`overflowRate`, `excessRatio`) | via `ChannelSaturation` → `Unification.Landauer` |
-| `FortyTwo.Economics.Hardening.Complementarity` | `FortyTwo.Economics.BankRuns` (`Bank`, `two_equilibria`, `early`, `late`, `lateStar`); `Hardening.Saturation` | via `Hardening.Saturation` → `ChannelSaturation` → `Unification.Landauer` |
-| `FortyTwo.Economics.Hardening.PublicSignal` | `Signalling.Games.FocalPoints` (`Focal`, `rule`, `rule_coordinates`, `code_value`); `Hardening.Complementarity` | via `Hardening.Complementarity` → `Hardening.Saturation` → `Unification.Landauer` |
-| `FortyTwo.Economics.Hardening.Concentration` | `Hardening.Saturation`; `Anthro.PoliticalEconomy.ChannelSaturation` | directly imports and uses `Unification.Landauer` (`ProbDist.pi`, `shannonEntropy_pi`, `shannonEntropy_pointMass`) and `Unification.MeasurementCentre` (`blockProb`, `shannonEntropy_eq_blockProb_add_inner`) |
+| `FortyTwo.Economics.Hardening.Saturation` | `Anthro.PoliticalEconomy.ChannelSaturation` (`overflowRate`, `overflowRate_eq_zero_of_le`, `overflowRate_eq_sub`, `excessRatio`, `excessRatio_eq_load_sub_one`) | Import/reuse (`max`/division algebra; transitive import into `whole` via `ChannelSaturation`) |
+| `FortyTwo.Economics.Hardening.Complementarity` | `FortyTwo.Economics.BankRuns` (`Bank`, `two_equilibria`, `early`, `late`, `lateStar`); `Hardening.Saturation` | Import/reuse (transitive import into `whole` via `Hardening.Saturation` → `ChannelSaturation`) |
+| `FortyTwo.Economics.Hardening.PublicSignal` | `Signalling.Games.FocalPoints` (`Focal`, `rule`, `rule_coordinates`, `code_value`); `Hardening.Complementarity` | Import/reuse (transitive import into `whole` via `Hardening.Complementarity` → `Hardening.Saturation`) |
+| `FortyTwo.Economics.Hardening.Concentration` | `Hardening.Saturation`; `Anthro.PoliticalEconomy.ChannelSaturation` | Direct theorem use: `Unification.Landauer` (`ProbDist.pi`, `shannonEntropy_pi`, `shannonEntropy_pointMass`) and `Unification.MeasurementCentre` (`blockProb`, `shannonEntropy_eq_blockProb_add_inner`) |
 
 ---
 
@@ -50,13 +55,14 @@ outstanding claims `claims` (`IssuerLedger`).
 
 | Declaration | Statement in words | Label | Source / Notes |
 |---|---|---|---|
-| `minShortfall`, `IssuerLedger`, `issuerLoss`, `issuerLossRatio` | Minimum forced shortfall `max 0 (N - C)`; issuer balance-sheet summary `(claims, reserve)`; per-issuer loss `minShortfall claims reserve`; loss normalised by reserve. | DEFINITION | |
-| `minShortfall_eq_overflowRate` | `minShortfall N C = ChannelSaturation.overflowRate N C`. | PROVED | Spine link to `Anthro.PoliticalEconomy.ChannelSaturation` |
-| `saturation_shortfall_ge` | Any settlement `s ≤ N`, `s ≤ C` leaves forced default/suspension `N - s ≥ max 0 (N - C)`. | PROVED | **UPSTREAM-MOVE** (local lemma; replace with `nine-fourths` / `whole` saturation lemma once bumped) |
-| `saturation_shortfall_eq_iff` | Forced shortfall equals `max 0 (N - C)` iff settlement saturates `s = min N C`. | PROVED | **UPSTREAM-MOVE** (paired with `saturation_shortfall_ge`) |
-| `minShortfall_zero_of_le`, `minShortfall_eq_sub_of_ge`, `minShortfall_pos_of_gt` | Minimum shortfall is `0` for `N ≤ C`, equals `N - C` for `C ≤ N`, and is strictly positive for `C < N`. | PROVED | Uses `ChannelSaturation.overflowRate_eq_zero_of_le`, `overflowRate_eq_sub` |
-| `minShortfall_slope_one_above` | For `C ≤ N₁, N₂`, `minShortfall N₂ C - minShortfall N₁ C = N₂ - N₁` (slope `1` above capacity). | PROVED | |
-| `minShortfall_kink_at_capacity` | Exact kink at `N = C`: for every `h > 0`, left difference quotient is `0` and right difference quotient is `1`. | PROVED | |
+| `minShortfall`, `IssuerLedger`, `issuerLoss`, `issuerLossRatio` | Minimum forced shortfall `max 0 (N - C)` (claims-first `(N, C)`; upstream `Unification.Saturation.forcedLoad C N` takes capacity first `(C, N)`); issuer balance-sheet summary `(claims, reserve)`; per-issuer loss `minShortfall claims reserve`; loss normalised by reserve. | DEFINITION | Upstream `Unification.Saturation` is absent from `42`'s pinned `whole` revision (`v2026.12.07-42`) |
+| `minShortfall_eq_overflowRate` | `minShortfall N C = ChannelSaturation.overflowRate N C` (`max_comm 0 (N - C)`). | ILLUSTRATION | One-line `max_comm` reuse link to `Anthro.PoliticalEconomy.ChannelSaturation` |
+| `saturation_shortfall_ge` | Any scalar settlement `s ≤ N`, `s ≤ C` leaves forced default/suspension `N - s ≥ max 0 (N - C)`. | PROVED | Local scalar-settlement corollary (distinct from upstream `Unification.Saturation.ChannelLoad.overflow_ge_forcedLoad`, which bounds overflow on a multi-channel `ChannelLoad` using capacity-first `forcedLoad C N`) |
+| `saturation_shortfall_eq_iff` | Forced shortfall equals `max 0 (N - C)` iff scalar settlement saturates `s = min N C`. | PROVED | Local scalar-settlement corollary (distinct from upstream `ChannelLoad.overflow_eq_sub_totalCap_iff`, where `overflow = N - C` iff every bounded channel is full) |
+| `minShortfall_zero_of_le`, `minShortfall_eq_sub_of_ge` | Minimum shortfall is `0` for `N ≤ C` and equals `N - C` for `C ≤ N`. | PROVED | **UPSTREAM-MOVE**: local scalar copies of `Unification.Saturation.forcedLoad_eq_zero_of_le` and `forcedLoad_eq_sub_of_ge` with swapped arguments `(N, C)` vs `(C, N)` (pending `whole` bump past `v2026.12.07-42`); `minShortfall_zero_of_le` reuses `ChannelSaturation.overflowRate_eq_zero_of_le` |
+| `minShortfall_pos_of_gt` | For `C < N`, minimum shortfall equals `N - C` and is strictly positive. | PROVED | Reuses `ChannelSaturation.overflowRate_eq_sub` |
+| `minShortfall_slope_one_above` | For `C ≤ N₁, N₂`, `minShortfall N₂ C - minShortfall N₁ C = N₂ - N₁` (slope `1` above capacity). | PROVED | **UPSTREAM-MOVE**: local scalar copy of `Unification.Saturation.forcedLoad_slope_above` with swapped arguments `(N, C)` vs `(C, N)` |
+| `minShortfall_kink_at_capacity` | One-step difference-quotient kink at `N = C`: for every `h > 0`, left difference quotient is `0` and right difference quotient is `1`. | PROVED | States one-step difference quotients, not non-differentiability (upstream `Unification.Saturation.forcedLoad_not_differentiableAt` proves `¬ DifferentiableAt ℝ (forcedLoad C) C`) |
 | `issuer_forced_default_ge` | Every feasible settlement on `L : IssuerLedger` leaves default/suspension at least `issuerLoss L`. | PROVED | |
 | `issuerLoss_zero_of_le_reserve`, `issuerLoss_eq_sub_of_ge_reserve` | Per issuer, losses are `0` when `claims ≤ reserve` and equal `claims - reserve` above reserve. | PROVED | |
 | `issuerLoss_slope_one_above_reserve` | At fixed reserve, per-issuer losses rise with exact slope `1` in claims above reserve. | PROVED | |
@@ -81,8 +87,8 @@ reserve-drain erosion to `Hardening.Saturation.minShortfall`.
 | `equilibrium_personPayoffs`, `allSpecie_pareto_dominated`, `allSpecie_negative_sum` | Under `uS < uC`, every person receives strictly less at `allSpecie` than at `allCredit`, and total welfare falls by exact amount `n * (uC - uS) > 0` (negative-sum relative to all-credit). | PROVED | |
 | `any_hardener_strictly_pareto_dominated`, `allCredit_unique_welfare_maximizer` | Under `uS < uC`, even a single hardener strictly lowers every person's payoff below `uC`, so `allCredit` uniquely maximises total welfare across all profiles. | PROVED | |
 | `tippingFraction_mem_Ioo`, `specie_bestResponse_iff`, `specie_strictBestResponse_iff`, `credit_strictBestResponse_iff` | Under `uS < uC` and `uC - d < uS`, `tippingFraction G = (uC - uS) / d ∈ (0, 1)`; hardening is a weak (strict) best response iff the fraction of other hardeners is `≥` (`>`) `tippingFraction G`, and credit is the unique strict best response iff `<`. | PROVED | |
-| `dd_late_strictAnti`, `dd_tipping_iff`, `dd_two_equilibria_and_negative_sum` | In `BankRuns.Bank` (Diamond and Dybvig 1983), when `1 < r₁`, `late f` strictly falls in `f` on `f r₁ ≤ 1`; early withdrawal is a best response iff `ddTippingFraction B ≤ f`; under the multiplicity condition, `Bank.two_equilibria` gives both equilibria, `λ ≤ ddTippingFraction B < 1 / r₁`, and no-run aggregate consumption exceeds full-liquidation consumption `1` by `(R - 1)(1 - λ r₁) > 0`. | PROVED | Extends `FortyTwo.Economics.BankRuns` (Diamond and Dybvig 1983, DOI `10.1086/261155`) |
-| `reserveDrain_payoff_strictAnti_above_reserve` | When credit payoff erodes linearly with `minShortfall D C` (`α > 0`), payoff stays `uC` at reserve `C` and falls strictly with slope `-α` for hardening demand `D > C`. | PROVED | Spine link to `Hardening.Saturation` |
+| `dd_late_strictAnti`, `dd_tipping_iff`, `dd_two_equilibria_and_negative_sum` | In `BankRuns.Bank` (Diamond and Dybvig 1983), when `1 < r₁`, `late f` strictly falls in `f` on `f r₁ ≤ 1` (`f₂ < 1`); on `f r₁ ≤ 1, f < 1`, early withdrawal is a best response iff `ddTippingFraction B ≤ f`; under the multiplicity condition `1 < r₁ ≤ R / (1 + λ (R - 1))` together with the explicit strict solvency hypothesis `λ r₁ < 1` (`Bank.two_equilibria` gives only `λ r₁ ≤ 1`), both equilibria hold, `λ ≤ ddTippingFraction B < 1 / r₁`, and no-run aggregate consumption exceeds full-liquidation consumption `1` by `(R - 1)(1 - λ r₁) > 0`. | PROVED | Extends `FortyTwo.Economics.BankRuns` (cf. Diamond and Dybvig 1983, DOI `10.1086/261155`) |
+| `reserveDrain_payoff_strictAnti_above_reserve` | When credit payoff erodes linearly with `minShortfall D C` (`α > 0`), payoff equals `uC` at `D = C` and falls strictly with slope `-α` for hardening demand `C < D₁ < D₂`. | PROVED | Reuse link to `Hardening.Saturation` |
 
 *Note on war modules:* No dedicated war negative-sum module was present on `origin/main` (only
 `Anthro.Power.Lanchester`, `Anthro.Power.WarAltruism`, and `Signalling.Games.WarOfAttrition`), so
@@ -127,8 +133,8 @@ channel variance, and finite Shannon entropy (`Unification.Landauer`, `Unificati
 | `portfolioVar_uniform`, `portfolioVar_concentrated` | Uniform weights give variance `σ² / k` (variance share `1 / k` each); concentrated weight on `i₀` gives variance `σ²` (variance share `1` on `i₀`, `0` elsewhere). | PROVED | |
 | `portfolioVar_bounds`, `concentrated_var_k_fold_larger` | Across all nonnegative normalised weights (`∑ w_i = 1`), `σ² / k ≤ portfolioVar σ² w ≤ σ²`; 1D concentration is strictly `k`-fold larger than uniform for `k ≥ 2`, `σ² > 0`. | PROVED | |
 | `multiChannel_entropy_eq`, `multiChannel_single_failure_entropy` | Total Shannon entropy of `k` independent identical channels is `k H`; collapsing one channel to a point mass drops entropy to `(k - 1) H`, removing exact fraction `1 / k` (`> 0` left for `k ≥ 2`). | PROVED | Uses `Unification.Landauer.shannonEntropy_pi` and `shannonEntropy_pointMass` |
-| `concentrated_info_failure_removes_all` | Collapsing a single channel carrying total entropy `k H` to a point mass drops entropy to `0`, removing fraction `1 > 1 / k` (`k ≥ 2`). | PROVED | Uses `Unification.Landauer.shannonEntropy_pointMass` |
-| `readout_entropy_decomposition` | Projecting the `k`-channel product state through any 1D readout `blk` splits `k H` into the record's entropy `shannonEntropy (blockProb ... blk)` plus the discarded within-block conditional entropy. | PROVED | Uses `Unification.MeasurementCentre.shannonEntropy_eq_blockProb_add_inner` |
+| `concentrated_info_failure_removes_all` | Given an arbitrary distribution `q` assumed to satisfy `shannonEntropy q = k * shannonEntropy p` (premise not derived from `multiChannelDist` or `concentratedCap`; any positive-entropy distribution loses fraction `1` under a point mass), replacing `q` by `ProbDist.pointMass ω₁` drops entropy to `0`, removing fraction `1 > 1 / k` (`k ≥ 2`). | CONDITIONAL | Premise: `hq : shannonEntropy q = k * shannonEntropy p`. Uses `Unification.Landauer.shannonEntropy_pointMass` |
+| `readout_entropy_decomposition` | Specialises `Unification.MeasurementCentre.shannonEntropy_eq_blockProb_add_inner` to `multiChannelDist k p` for an arbitrary finite readout codomain `κ`: `k * shannonEntropy p` equals `shannonEntropy (blockProb ... blk)` plus the weighted within-block conditional entropy `innerEntropy`. | ILLUSTRATION | Direct specialisation of `Unification.MeasurementCentre.shannonEntropy_eq_blockProb_add_inner` |
 
 ---
 
@@ -137,13 +143,13 @@ channel variance, and finite Shannon entropy (`Unification.Landauer`, `Unificati
 | Label | Count | Declarations / Entries |
 |---|---:|---|
 | DEFINITION | 35 | 4 (`Saturation`) + 15 (`Complementarity`) + 5 (`PublicSignal`) + 11 (`Concentration`) |
-| PROVED (headline) | 56 | 15 (`Saturation`, incl. 2 `UPSTREAM-MOVE` lemmas) + 20 (`Complementarity`, incl. 3 Diamond–Dybvig extensions) + 10 (`PublicSignal`) + 11 (`Concentration`) |
+| PROVED (headline) | 53 | 14 (`Saturation`, incl. 3 `UPSTREAM-MOVE` scalar copies of `forcedLoad_*`) + 20 (`Complementarity`, incl. 3 Diamond–Dybvig extensions) + 10 (`PublicSignal`) + 9 (`Concentration`) |
 | PROVED (helper) | 11 | 8 (`Complementarity`) + 3 (`Concentration`) |
 | BRIDGE | 0 | Classical `BankRuns.two_equilibria` and `FocalPoints.no_code_coord` are imported as existing BRIDGEs rather than re-declared; our theorems extend them |
 | PROVED-WEAKER | 0 | |
-| CONDITIONAL | 0 | |
+| CONDITIONAL | 1 | `concentrated_info_failure_removes_all` (premise `shannonEntropy q = k * shannonEntropy p`) |
 | NAMED PREMISE | 0 | |
-| ILLUSTRATION | 0 | |
+| ILLUSTRATION | 2 | `minShortfall_eq_overflowRate` (`max_comm`); `readout_entropy_decomposition` (specialisation of `shannonEntropy_eq_blockProb_add_inner`) |
 | THESIS | 3 | Worked Panic of 1837 reading; antebellum empirical kink identification; measurement concentration into clearing/central-banking institutions (below) |
 
 ---
@@ -158,7 +164,8 @@ Panic of 1837 is an interpretive reading subject to historical evidence and comp
 ### The hardening reading
 
 In the mid-1830s, antebellum U.S. commerce relied heavily on a multi-channel credit system:
-hundreds of state-chartered banks issued banknotes circulating at locally negotiated discounts,
+officers of hundreds of state-chartered banks issued banknotes circulating at locally negotiated
+discounts,
 merchants settled trade through bills of exchange and personal credit endorsements, and clearing
 depended on local knowledge of issuers, borrowers, and cotton-trade counterparties. Specie (gold
 and silver coin) functioned as the one-dimensional, publicly verifiable settlement channel.
@@ -196,9 +203,10 @@ Under the hardening lens:
   narrative that blamed Andrew Jackson's Bank War, the Deposit Act of 1836, and the Specie
   Circular for the inflation of 1835–1836 and the Panic of 1837. In Temin's account, the antebellum
   boom was driven primarily by international silver inflows (Mexican silver retained in the United
-  States as China switched to bills on London for opium-related trade) and British capital inflows,
-  while the crisis of 1837 was triggered externally when the Bank of England raised its discount
-  rate in 1836 and curtailed credit to Anglo-American merchant houses, causing cotton prices to
+  States as merchants trading with China switched to bills on London for opium-related trade) and
+  British capital inflows, while the crisis of 1837 was triggered externally when the directors of
+  the Bank of England raised its discount rate in 1836 and curtailed credit to Anglo-American
+  merchant houses, causing cotton prices to
   collapse and reversing specie flows back toward Britain. Under Temin's reading, the Specie
   Circular had little aggregate effect on the national specie stock or the panic's timing. Any
   hardening reading must take Temin's evidence seriously: domestic policy alone cannot explain the
@@ -214,7 +222,8 @@ Under the hardening lens:
   centre vulnerable when British credit tightened.
 * **Synthesis in our model:** `tippingFraction_multiShock` and `marginal_shock_tips_with_background`
   accommodate both Temin (1969) and Rousseau (2002) without claiming exclusivity for the Circular.
-  External Bank of England tightening and falling cotton prices supply major background pressure
+  External tightening by Bank of England directors and falling cotton prices supply major background
+  pressure
   `c_bg` (raising counterparty risk and draining coastal reserves); domestic fiscal transfers and
   the Specie Circular supply an additional shock `c_pub` and a public focal signal. Whether
   `c_bg` alone would have crossed the tipping threshold without `c_pub` is an empirical question
@@ -252,8 +261,7 @@ suspension of convertibility truncates actual asset liquidation even when `N_i >
   (such as CC-BY or CC0) was confirmed from machine-readable metadata (`researchdatabase.minneapolisfed.org`
   returned HTTP 403 to automated non-browser checks, and DataCite held no rights record for the
   collection handle); therefore item-level redistribution rights are marked `[verify]` and no data
-  files were downloaded or bundled in this repository. (`~/.local/state/METERED_LINK` was checked
-  and absent during verification.)
+  files were downloaded or bundled in this repository.
 
 ---
 
