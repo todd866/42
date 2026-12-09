@@ -18,6 +18,7 @@ produce scramble and egalitarian relationships; defendable resources produce bet
 contest (BGC), which favours female philopatry and within-group tolerance. Every actor is an
 individual person, a woman; the group is the set of women, not an agent. The model comes from
 studies of non-human primates; whether its premises hold for any human society is THESIS.
+individual female; the group is the set of females, not an agent.
 
 ## Model (DEFINITION, a stated model)
 
@@ -52,6 +53,7 @@ gain over the scramble share is `contestGain q s n = q · max 0 (1 - s/n)`. Figh
   size below `n (1 - κ/q)` moves a group into the resident-nepotistic categories.
 
 Whether any population follows these thresholds is THESIS; the comparative predictions are in
+Whether wild primates follow these thresholds is THESIS; the comparative predictions are in
 `docs/MULTILEVEL.md`.
 -/
 

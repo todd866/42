@@ -10,6 +10,13 @@ The hypotheses come from studies of non-human primates, and so do the datasets n
 they are cited as sources and as data sentences about those files, not as results of this
 repository. A hypothesis here is a model whose conclusion is proved under stated premises.
 Whether a model's premises hold in any human society is THESIS; each section states the
+central hypotheses about primate multilevel societies, each with its conclusion proved under
+the premises listed. Every actor is an individual animal: a leader male, a female, a bachelor,
+a disperser. Units, bands, parties and tribes are cells of partitions of individuals, never
+agents.
+
+A hypothesis here is a model whose conclusion is proved under stated premises. Whether a
+model's premises hold in any real primate population is THESIS; each section states the
 comparative prediction the model implies and whether published datasets can test it.
 
 Labels: PROVED (the Lean statement is the sentence), PROVED-WEAKER (what is missing is said),
@@ -53,6 +60,7 @@ and makes a comparative prediction that can fail. The proofs here keep those thr
 | 4 | Aggregation under predation and cold | `Aggregation` | `optimal_size_bracket`, `optimum_rises_with_seasonality`, `optimum_falls_with_seasonality`, `optimum_needs_tiers` | CONDITIONAL; "rises with seasonality" holds only if `P m ≤ h c₀` | Coarsely (group size against climate) |
 | 5 | Fission–fusion | `PatchFission` | `fission_optimal_iff`, `fission_keeps_badge_favoured` | CONDITIONAL; PROVED within it | No |
 | 6 | Chapais's deep structure | `DeepStructure` | `tribe_mono`, `tribeCount_antitone_rate`, `tribe_trivial_of_no_bonds`, `tribe_tier_strictly_coarser` | CONDITIONAL on recognition through the pair bond; PROVED-WEAKER for "the number of tribes falls weakly as the disperser set grows" | Partly, one species |
+| 6 | Chapais's deep structure | `DeepStructure` | `tribe_mono`, `tribeCount_antitone_rate`, `tribe_trivial_of_no_bonds`, `tribe_tier_strictly_coarser` | CONDITIONAL on recognition through the pair bond; PROVED-WEAKER for "grows with the dispersal rate" | Partly, one species |
 | 7 | Imports: hierarchy vs flat, measured flatness, codes for ties | `FlatVsTiered` | `tiered_exceeds_flat_cap`, `measured_flat_band`, `badge_reach_vs_ties` | PROVED (composition); BRIDGE | Not directly |
 
 ## 1. Bachelor threat (`BachelorThreat.lean`)
@@ -74,11 +82,17 @@ additive strength; the band keeps its units iff it wins.
 | `aggregation_gain_iff_general` | For any risk schedule `r`: band beats solitude iff `c (k-1) < V (r 1 - r k)` | DEFINITION (the verbal hypothesis restated) |
 | `aggregation_gain_iff` | For `k ≥ 2`: band of `k` beats solitude iff `c k < V ρ` | PROVED (under Model A) |
 | `optimal_band_size_iff` | For `V ρ ≥ 0`, `c > 0`, `k ≥ 1`: `k` maximises the leader's payoff iff `c (k-1) k ≤ V ρ ≤ c k (k+1)` (if `c < 0` the payoff is unbounded above in `k`) | PROVED (under Model A) |
+| `optSize_isOptimal`, `optSize_mono` | `optSize (B/c)` is optimal; `optSize` is monotone | PROVED |
+| `leaderPayoff` | `V (1 - ρ/k) - c (k-1)` | DEFINITION |
+| `aggregation_gain_iff_general` | For any risk schedule `r`: band beats solitude iff `c (k-1) < V (r 1 - r k)` | DEFINITION (the verbal hypothesis restated) |
+| `aggregation_gain_iff` | For `k ≥ 2`: band of `k` beats solitude iff `c k < V ρ` | PROVED (under Model A) |
+| `optimal_band_size_iff` | `k` maximises the leader's payoff iff `c (k-1) k ≤ V ρ ≤ c k (k+1)` | PROVED (under Model A) |
 | `optimal_band_size` | `optSize (V ρ / c)` attains the maximum | PROVED |
 | `optimal_band_size_mono_pressure`, `optimal_band_size_antitone_cost` | Optimal size rises weakly with `ρ`, falls weakly with `c` | PROVED |
 | `coalitionPayoff` | Keep the unit iff `ReverseDominance.Winning E e k` | DEFINITION |
 | `coalition_aggregation_iff` | If a lone leader loses (`e ≤ E`), band of `k ≥ 1` beats solitude iff `kmin E e ≤ k` and `c (k-1) < V` | PROVED (under Model B; uses `ReverseDominance.additive_winning_iff`) |
 | `coalition_optimal_size` | For `E ≥ 0`, `e > 0`, `c ≥ 0`: if `c (kmin - 1) < V`, `kmin E e` is an optimal band size | PROVED |
+| `coalition_optimal_size` | If `c (kmin - 1) < V`, `kmin E e` is an optimal band size | PROVED |
 | `kmin_mono_bachelor_strength` | The minimal protective band grows weakly with bachelor strength | PROVED |
 
 The optimum is proved for integer band sizes; the continuous approximation `√(Vρ/c)` is not
@@ -98,6 +112,7 @@ counts and a feeding-competition measure across many populations.
 ## 2. Infanticide avoidance and the bodyguard hypothesis (`Infanticide.lean`)
 
 A woman values her infant's survival at `W`; her unit is taken over with probability `ρ / k`
+A female values her infant's survival at `W`; her unit is taken over with probability `ρ / k`
 (Model A); a takeover kills her infant with probability `ι`; each other unit costs her `cf`.
 
 | Declaration | Statement | Label |
@@ -117,6 +132,12 @@ with bachelor pressure (`female_preference_mono_pressure`) and her optimal band 
 weakly with it (`female_optimal_band_mono_pressure`). Where `V/c ≤ W ι / cf` every band the
 leader prefers to solitude she prefers too (`female_wants_larger_bands`); this is an inclusion
 of preferred bands, and does not say her optimal band is larger than his.
+| `female_wants_larger_bands` | If `V/c ≤ W ι / cf`, every band the leader prefers to solitude she prefers too | PROVED |
+
+**Prediction.** Where males commit infanticide after takeovers (`ι > 0`) and takeover pressure
+is high, females associate with units inside larger bands; female preference for bands rises
+with bachelor pressure, and where `W ι / cf > V / c` females favour larger bands than leaders
+do (a sexual conflict over band size).
 
 **Data.** Partly. Lukas & Clutton-Brock (2014, *PNAS*, doi 10.1073/pnas.1401012111; data Dryad
 doi 10.5061/dryad.hc967) code male infanticide, home-range overlap and social system across
@@ -157,6 +178,11 @@ dispersal where patches are large relative to the group. Larger groups on the sa
 toward contest. Coalitions are not in the model, and the model does not derive a linear
 hierarchy from small patches: `despotic_landau_one` is the separate statement that contests
 settled by a fixed ability ranking give `h = 1` exactly, with no patch hypothesis.
+**Prediction.** Across primate populations, female philopatry, nepotistic coalitions and a
+linear dominance hierarchy (Landau's `h` near 1) occur where usable food patches are smaller
+than the foraging group by a margin set by fighting cost; dispersal and egalitarian relations
+where patches are large relative to the group. Larger groups on the same food shift toward
+contest.
 
 **Data.** Not with the public files used here: none records patch size together with group
 size and female dispersal. The primate group-size and range compilation (figshare doi
@@ -201,6 +227,7 @@ benefit `β`), or splits into parties of at most `S` at separate patches.
 | `togetherPayoff` | `q min(S,N)/N + β` | DEFINITION |
 | `fission_optimal_iff` | Fission is strictly better iff `S < N (1 - β/q)` | PROVED (under the stated model; reuses `Socioecology.wgc_strong_iff`) |
 | `fission_threshold_mono_band` | For `0 < q` and `β ≤ q`, the threshold patch size rises with band size (for `β > q` it is negative and falls) | PROVED |
+| `fission_threshold_mono_band` | The threshold patch size rises with band size | PROVED |
 | `fissionSociety` | Individuals, parties, band as a `Unification.Anthro.Nested.MultilevelSociety` | DEFINITION |
 | `fissionSociety_overlap_antitone` | Out-of-cell encounter probability falls weakly from individuals to parties to band | PROVED (`Unification.Anthro.Badge.tier_overlap_antitone`) |
 | `fission_raises_overlap` | Splitting into finer parties weakly raises out-of-cell encounters | PROVED (`Unification.Anthro.Badge.overlap_antitone_refinement`) |
@@ -220,6 +247,7 @@ sizes.
 ## 6. Chapais's deep structure (`DeepStructure.lean`)
 
 Individuals with natal and residence groups, partners (an arbitrary `spouse` map) and pair-bond flags; `D` the dispersers.
+Individuals with natal and residence groups, partners and pair bonds; `D` the dispersers.
 
 **NAMED PREMISE (recognition through the bond).** A disperser keeps recognised ties between
 groups only if pair-bonded: a bonded disperser links its natal and residence groups (kin) and
@@ -235,6 +263,10 @@ its natal group to its partner's (affinity).
 | `tribe_trivial_of_no_bonds`, `tribeCount_no_bonds` | Without pair bonds every group is its own tribe | PROVED |
 | `tribe_trivial_of_no_dispersal` | Without dispersal every group is its own tribe | PROVED |
 | `bonded_disperser_links`, `bonded_disperser_affinal` | A bonded disperser joins natal and residence groups, and its natal group and its `spouse`'s natal group, in one tribe. `spouse` is an arbitrary map: no mutual bond is assumed, so the second statement is about the `spouse` map, not a proved pair bond | PROVED |
+| `tribeCount_antitone_rate` | For a dispersal schedule monotone in a rate, the number of tribes falls weakly as the rate rises | PROVED-WEAKER (monotone sets, not expected counts under a random process) |
+| `tribe_trivial_of_no_bonds`, `tribeCount_no_bonds` | Without pair bonds every group is its own tribe | PROVED |
+| `tribe_trivial_of_no_dispersal` | Without dispersal every group is its own tribe | PROVED |
+| `bonded_disperser_links`, `bonded_disperser_affinal` | A bonded disperser joins natal and residence groups, and natal groups of the pair, in one tribe | PROVED |
 | `levelRel`, `deepStructure` | Individuals, groups, tribes, population as a four-level `Unification.Anthro.Nested.MultilevelSociety` | DEFINITION |
 | `tribe_tier_strictly_coarser` | With a bonded disperser between two inhabited groups, the tribe level merges groups the group level separates | PROVED |
 
@@ -254,6 +286,10 @@ female relatedness by tier is not an affinal tie through a pair bond, and the de
 neither pair bonds nor affinal links. The proved claim (a bonded disperser merges its natal and
 residence groups) is not what these data measure. A test would need pair-bond and dispersal
 codings with between-group kin and affinal ties.
+**Data.** Partly, within one species. The gelada data (Dryad doi 10.5061/dryad.d8p5g) give
+association between unit pairs by tier (band, team, community), and the associated paper
+relates female relatedness to these tiers; whether the deposit itself holds the relatedness
+matrix is [verify]. Comparative pair-bond and dispersal codings would be needed across species.
 
 ## 7. Results reused from other layers (`FlatVsTiered.lean`)
 

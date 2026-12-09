@@ -16,6 +16,12 @@ them and their infants (the bodyguard hypothesis), and may prefer units that sit
 band where takeovers are rarer. Every actor is an individual person: a woman, a resident unit
 head, an incoming man. The hypotheses come from studies of non-human primates; whether their
 premises hold for any human society is THESIS.
+The hypotheses (sources in `docs/MULTILEVEL.md`): a male who takes over a unit may kill
+dependent infants he did not sire, because the mother then returns to breeding sooner
+(the sexual-selection hypothesis of infanticide); females therefore value a male who protects
+them and their infants (the bodyguard hypothesis), and may prefer units that sit inside a larger
+band where takeovers are rarer. Every actor is an individual: a female, a resident leader, an
+incoming male.
 
 ## Incoming male (DEFINITION, a stated model)
 

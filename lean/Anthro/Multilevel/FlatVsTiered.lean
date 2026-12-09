@@ -14,6 +14,11 @@ import Anthro.Codes.CodeSubstitution
 Three results already proved in this repository for persons are applied here to bands.
 Nothing is re-proved: each statement below composes existing theorems, and the labels say so.
 Every actor is an individual person.
+# Flat versus tiered primate societies: results reused from the codes and structure layers
+
+Three results already proved in this repository for persons are applied here to primate bands.
+Nothing is re-proved: each statement below composes existing theorems, and the labels say so.
+Every actor is an individual animal.
 
 * `tiered_exceeds_flat_cap` (PROVED, composing
   `Unification.Anthro.SocialStructure.sustainable_iff_card_le` and
