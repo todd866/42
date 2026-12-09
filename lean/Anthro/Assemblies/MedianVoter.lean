@@ -19,11 +19,13 @@ prefer `y` to `x`.
 
 ## Results
 
-* `median_condorcet`: a median peak `m` (at least half the peaks `≤ m` and at least half `≥ m`)
-  is a Condorcet winner (BRIDGE, Black 1948).
+* `median_condorcet`: with single-peaked utilities, any median `m` of the peaks (at least half
+  the peaks `≤ m` and at least half `≥ m`; for even `n` it need not be a peak) is a weak Condorcet
+  winner (BRIDGE, Black 1948).
 * `median_beats_strictly`: with `n` odd, a median peak is preferred by a strict majority to every
   other policy. `median_unique`: hence it is the only Condorcet winner.
-* `median_exists`: for `n ≥ 1` some peak is a median, so a Condorcet winner always exists.
+* `median_exists`: for `n ≥ 1` some peak is a median. With `median_condorcet`, under
+  single-peaked utilities a weak Condorcet winner therefore exists.
 * `witness`: three voters with distance-loss utilities and peaks `0, 1, 5`: `1` is the winner.
 -/
 
@@ -125,7 +127,7 @@ theorem median_exists (hn : 1 ≤ n) (peak : Fin n → ℝ) : ∃ i, IsMedian pe
     rw [this, card_empty] at hsplit
     omega
 
-/-- **The median peak is a Condorcet winner.** -/
+/-- **Any median of the peaks is a weak Condorcet winner** (single-peaked utilities). -/
 theorem median_condorcet {u : Fin n → ℝ → ℝ} {peak : Fin n → ℝ} (hsp : SinglePeaked u peak)
     {m : ℝ} (hm : IsMedian peak m) : CondorcetWinner u m := by
   intro y

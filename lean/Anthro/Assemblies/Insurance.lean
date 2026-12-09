@@ -21,10 +21,11 @@ premium of farming alone.
 * `sustainable_iff_gain`: the share is sustainable (households prefer the redistributor) iff the
   insurance gain `a·(1 - (1-s)²/n)` exceeds the mean income kept, `s·μ`
   (`BigMan.redistribution_preferred_iff`).
-* `sustainable_iff_size`: exactly, when `s·μ < a`, the share is sustainable iff
+* `sustainable_iff_size`: exactly, for `n ≥ 1` and `s·μ < a`, the share is sustainable iff
   `n > a·(1-s)² / (a - s·μ)`: a redistributor taking more needs more households.
   `unsustainable_of_ge`: when `s·μ ≥ a` (and `ρ, σ² ≥ 0`) no number of households suffices.
-* `sustainable_mono`: a share sustainable with `n` households stays sustainable with more.
+* `sustainable_mono`: for `ρ ≥ 0`, `σ² ≥ 0` and `n ≥ 1`, a share sustainable with `n`
+  households stays sustainable with every `n' ≥ n` (without `ρ ≥ 0` this can fail).
 
 The link to gift exchange (`Anthro/Gifts/GiftExchange.lean`): there the stake keeps an open
 balance between two persons; here the redistributor's share is sustained by the insurance it buys.

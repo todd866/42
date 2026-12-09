@@ -31,8 +31,9 @@ an agent.
   threshold from `q` to `q + 1` (for `q ≤ n`) lowers it by exactly
   `C(n, q)·π^q·(1-π)^(n-q) > 0`: strictly fewer reforms at every step up to unanimity.
 
-Related: the Condorcet jury theorem (`lean/FortyTwo/Economics/Condorcet.lean`), which computes
-the same binomial tail at the majority threshold.
+Related: the Condorcet jury theorem computes the same binomial tail at the majority threshold.
+It is formalised on the `economics3` branch (`FortyTwo.Economics.Condorcet`), not in this tree,
+and is cited, not imported.
 -/
 
 namespace Unification.Anthro.Assemblies.Council

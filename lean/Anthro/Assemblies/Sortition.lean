@@ -30,9 +30,10 @@ at most `r` members hold A.
 
 `rightProb` is `Council.passProb` at threshold `r + 1` of `2r + 1`, so by `Council.passProb_eq`
 it is derived from independent views, not assumed. That accuracy rises with `r` (so that every
-size above the least one also meets the target) is the Condorcet jury theorem
-(`lean/FortyTwo/Economics/Condorcet.lean`); it is not proved in this folder, and only sizes from
-the explicit bound upward are shown to meet the target.
+size above the least one also meets the target) is the Condorcet jury theorem, formalised on the
+`economics3` branch (`FortyTwo.Economics.Condorcet`) and not in this tree. Monotonicity in
+assembly size is not proved here: only sizes from the explicit bound upward are shown to meet the
+target.
 -/
 
 namespace Unification.Anthro.Assemblies.Sortition
