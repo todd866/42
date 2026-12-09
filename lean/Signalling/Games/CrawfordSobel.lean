@@ -34,6 +34,8 @@ uniquely minimises the receiver's loss integrated over the interval
 * `partitionEq_exists_iff_le_max`: the feasible numbers of intervals are exactly
   `1, …, maxIntervals b`, where `maxIntervals b = ⌈(√(1 + 2/b) - 1) / 2⌉₊`, the
   closed form `N(b) = ⌈-1/2 + (1/2)(1 + 2/b)^{1/2}⌉` of the source.
+* `informative_iff`, `two_le_maxIntervals_iff`: a partition equilibrium with two or more
+  intervals exists iff `b < 1/4`.
 
 Scope. The theorem quantifies over partition profiles. Crawford and Sobel also prove
 that every equilibrium of the game is partitional (their Theorem 1 [verify]); that step is not
@@ -303,6 +305,29 @@ theorem maxIntervals_antitone {b b' : ℝ} (hb : 0 < b) (hbb' : b ≤ b') :
     positivity
   nlinarith
 
+/-- BRIDGE (Crawford & Sobel 1982, uniform-quadratic case). Informative communication,
+a partition equilibrium with at least two intervals, exists iff `b < 1/4`. -/
+theorem informative_iff {b : ℝ} (hb : 0 < b) :
+    (∃ N, 2 ≤ N ∧ ∃ a, IsPartitionEq b N a) ↔ b < 1 / 4 := by
+  constructor
+  · rintro ⟨N, hN, hex⟩
+    have h := (partitionEq_exists_iff hb (by omega : 1 ≤ N)).mp hex
+    have hN' : (2 : ℝ) ≤ N := by exact_mod_cast hN
+    have : 4 * b ≤ 2 * N * (N - 1) * b := by
+      have : (4 : ℝ) ≤ 2 * N * (N - 1) := by nlinarith
+      nlinarith
+    linarith
+  · intro h
+    refine ⟨2, le_rfl, (partitionEq_exists_iff hb (by norm_num)).mpr ?_⟩
+    push_cast
+    linarith
+
+/-- BRIDGE (Crawford & Sobel 1982). `maxIntervals b ≥ 2` iff `b < 1/4`. -/
+theorem two_le_maxIntervals_iff {b : ℝ} (hb : 0 < b) : 2 ≤ maxIntervals b ↔ b < 1 / 4 := by
+  rw [← partitionEq_exists_iff_le_max hb (by norm_num), partitionEq_exists_iff hb (by norm_num)]
+  push_cast
+  constructor <;> intro h <;> linarith
+
 end
 
 end Unification.Signalling.GameTheory.CrawfordSobel
@@ -318,3 +343,5 @@ end Unification.Signalling.GameTheory.CrawfordSobel
 #print axioms Unification.Signalling.GameTheory.CrawfordSobel.partitionEq_exists_iff_le_max
 #print axioms Unification.Signalling.GameTheory.CrawfordSobel.one_le_maxIntervals
 #print axioms Unification.Signalling.GameTheory.CrawfordSobel.maxIntervals_antitone
+#print axioms Unification.Signalling.GameTheory.CrawfordSobel.informative_iff
+#print axioms Unification.Signalling.GameTheory.CrawfordSobel.two_le_maxIntervals_iff

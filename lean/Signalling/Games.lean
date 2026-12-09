@@ -41,6 +41,9 @@ import Signalling.Games.OneShot
 import Signalling.Games.StackelbergReply
 import Signalling.Games.KrepsWilsonEq
 import Signalling.Games.ImperfectMonitoring
+import Signalling.Games.RubinsteinSPE
+import Signalling.Games.WarOfAttrition
+import Signalling.Games.OutsideOption
 
 /-!
 # Game theory of signalling and stability
