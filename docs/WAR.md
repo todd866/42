@@ -17,6 +17,12 @@ are formalised:
 The statecraft section then gives devices that keep the game from being played: balance,
 legitimacy, linkage, triangular diplomacy and ambiguity.
 
+Sections 5 to 10 take the other side of the anchor. A credible threat to play the negative-sum
+game wins the zero-sum division without playing it. But threats are made credible by commitment
+devices, and commitments lock in: when both sides hold them, the negative-sum game is played
+after all (credible threats, Sun Tzu, Clausewitz, the lock-in trap, the rising and the ruling
+power, and Schelling's strategy of conflict).
+
 Throughout, leaders and soldiers are persons. No theorem names a real country or episode.
 Historical readings are THESIS.
 
@@ -165,6 +171,97 @@ This is a stated model.
 | `ambiguity_better_iff` | If the line deters crossing, ambiguity deters better iff `g < σ(g + h + k)` | PROVED |
 | `clarity_better_low_sigma` | Otherwise the clear line deters at least as well | PROVED |
 
+## 5. Credible threats and winning without fighting (`Threats`)
+
+T. C. Schelling, *The Strategy of Conflict* (1960) and *Arms and Influence* (1966) [verify];
+Sun Tzu, *The Art of War*, trans. L. Giles (1910) [verify]. NAMED PREMISE: the split is the Nash
+bargaining solution with disagreement payoffs `d₁, d₂`; a credible threat replaces the status quo
+`(s₁, s₂)` with the war payoffs `(p - c₁, 1 - p - c₂)`.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `nashShare` | Leader 1's Nash share `(1 + d₁ - d₂)/2` | DEFINITION |
+| `nash_share` | It maximises the Nash product | PROVED |
+| `threat_shift` | A credible threat moves the split by exactly half the change in `d₁ - d₂` | PROVED |
+| `threat_no_war` | With `c₁ + c₂ > 0` the Nash split gives each leader strictly more than war: no war on the path | PROVED |
+| `commitment_takes_range` | A leader who commits first to a take-it-or-leave-it demand gets `p + c₂`, a gain of exactly `c₁ + c₂` (the whole range) over war | PROVED |
+| `win_without_fighting` | Taking by threat the prize that victory brings beats winning it by war by exactly `c₁` | ILLUSTRATION (algebra) |
+| `detach_ally_shift` | Removing ally `j` from the coalition against `i` lowers the opposing total by exactly `x j` | PROVED |
+| `detach_flips_iff` | A power deterred by the full coalition attacks once `j` is detached iff `others i - x j < x i ≤ others i` (link to §4a) | PROVED |
+| `Separating` | A show of strength separates the types | DEFINITION |
+| `deception_pays_iff` | Feigning strength pays the weak type iff the concession exceeds its cost | PROVED |
+| `separating_iff` | When the strong type signals, the profile separates iff deception does not pay: deception pays only where signals fail to separate | PROVED |
+
+## 6. Escalation and the political object (`Clausewitz`)
+
+C. von Clausewitz, *On War*, trans. J. J. Graham (1873) [verify], book I (the tendency to the
+extreme; war as the continuation of policy) and book VII (the culminating point of the attack).
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `no_escalation_equilibrium` | If each side's best response is the other's effort plus `m > 0`, there is no finite equilibrium | PROVED |
+| `escalation_unbounded` | Alternating best responses exceed every bound | PROVED |
+| `effort_beyond_object` | With value `V ≥ 0` and success probability in `[0,1]`, any effort `e > V` does worse than no effort | PROVED |
+| `advance` | The attacker's payoff from advancing to depth `d`, with strength falling at rate `a` | DEFINITION |
+| `culminating_point` | `d* = (s₀ - σ)/a` maximises it, with `U(d*) - U(d) = a(d - d*)²/2` | PROVED |
+| `advance_beyond_lowers` | Beyond `d*`, advancing further strictly lowers the payoff | PROVED |
+
+## 7. The lock-in trap (`Trap`)
+
+After Schelling (1960, 1966) [verify]. THESIS reading (not encoded): the run-up to the First World
+War, where mobilisation schedules and public guarantees locked their makers in.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `u₁`, `u₂`, `SPE` | Chicken with outcomes `W > T > L > X` and an irreversible first move | DEFINITION |
+| `spe_iff` | The unique subgame-perfect profile: leader 1 commits, leader 2 yields to a commitment. The first to commit wins | PROVED |
+| `crash_worst` | If both commit, each gets `X`, the worst outcome | PROVED |
+| `FollowerStands`, `LeaderStands` | Stand-or-back-down with backing-down costs `b₁, b₂ ≥ 0` | DEFINITION |
+| `war_iff` | War is on the subgame-perfect path iff `b₂ > k₂ - w₂` and `b₁ > k₁ - w₁` | PROVED |
+| `one_sided_wins` | If only leader 1 is locked in (and standing beats backing down), he wins without war | PROVED |
+| `chainProb` | War probability `1 - Π(1 - p i)` with `k` independent allied triggers | DEFINITION |
+| `chain_prob_succ`, `chain_strictMono` | Each extra ally with `p k > 0` strictly raises it | PROVED |
+| `chain_ge_each` | It is at least each ally's `p j`: the most reckless ally decides | PROVED |
+| `preempt_dominant_iff` | Striking first is strictly dominant iff `0 < f` and `P - w < f` (Schelling 1960, ch. 9 [verify]) | PROVED |
+| `preempt_trap` | If also `w < P`, both strike and each gets `w < P` | PROVED |
+
+## 8. The rising and the ruling power (`Thucydides`)
+
+Thucydides 1.23, trans. R. Crawley (1874) [verify]; the name "Thucydides trap" is from G. Allison,
+*Destined for War* (2017) [verify]. Extends §3. The ruler's power `p_t` falls by `Δ` a period;
+a promise device lets the rising leader guarantee `κ ≥ 0` a period; accepting decline costs the
+ruler `b ≥ 0` in that period. NAMED PREMISE: the one-step-ahead comparison of §3, period by
+period. THESIS (not encoded): Allison's count that most historical cases of this kind ended in war.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `PrefersWar` | The ruler prefers war in a period | DEFINITION |
+| `war_iff` | Iff `(1 - δ)(1 - p_t + c₁) < δ(Δ - κ) + (1 - δ)b` | PROVED |
+| `war_mono_speed` | War at speed `Δ` implies war at every faster speed | PROVED |
+| `war_mono_cost` | War at cost `b` implies war at every larger cost (`δ < 1`) | PROVED |
+| `slow_transition_peace` | Spread over `T` periods, if the condition holds at the start it holds in every period | PROVED |
+| `exists_slow_enough` | If `(1 - δ)b < (1 - δ)(1 - p + c₁)`, `δ > 0` and `κ ≥ 0`, some `T` keeps the peace throughout | PROVED |
+| `escape_iff` | With `δ > 0`, a promise device keeps the peace iff `κ ≥ Δ - ((1 - δ)(1 - p_t + c₁) - (1 - δ)b)/δ` | PROVED |
+
+## 9. The strategy of conflict (`Schelling`)
+
+T. C. Schelling, *The Strategy of Conflict* (1960) [verify].
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `certain_threat_incredible` | Once defied, fighting at cost `K > 0` is worse than not fighting | ILLUSTRATION |
+| `Concedes` | The opponent concedes iff `-C ≥ -π·Lw` | DEFINITION |
+| `concedes_iff` | Iff `C ≤ π·Lw` | PROVED |
+| `minimal_risk` | The least sufficient risk is `π* = C/Lw`, and `π* < 1` iff `C < Lw`: a threat that leaves something to chance works where a certain one is not credible | PROVED |
+| `burn_bridges_gain` | Removing one's own option to yield turns `L` into `W` (§7a) | PROVED |
+| `both_burn` | If both remove it, each gets `X`, the worst outcome | PROVED |
+| `concede_to_reputation_iff` | Facing a committed type with probability `ρ`, the opponent concedes iff `ρ ≥ (G + C)/(G + Lw)` | PROVED |
+| `reputation_threshold_lt_one` | That threshold is below `1` iff `C < Lw` | PROVED |
+| `hostage` | Keep-or-break problem on `Enforcement.Reputation`: keep `c`, or break once for `c + g - h` | DEFINITION |
+| `hostage_iff` | Cooperation is optimal over every plan iff `(1 - δ)(g - h) ≤ δc` | PROVED |
+| `hostage_one_shot` | One-shot (`δ = 0`): iff `g ≤ h` | PROVED |
+| `tacit_gain` | Using `Signalling.Games.FocalPoints.code_value`: a shared salient division agrees with probability `1`; without one, `1/N`; the gain is exactly `1 - 1/N` | PROVED |
+
 ---
 
 ## Failures and limits
@@ -177,4 +274,12 @@ This is a stated model.
 - Legitimacy (§4b): revision values are taken as given. That exclusion itself raises a power's
   revision value is not modelled.
 - Triangle (§4d): the outside-option model is stated here, not imported.
+- Threats (§5): the Nash bargaining solution is a premise; the costly-signal model has two types.
+- Clausewitz (§6): best responses and the strength schedule are stated, not derived.
+- Trap (§7): chicken has perfect information and one move each; chain-ganging assumes independent
+  triggers.
+- Thucydides (§8): the one-step-ahead comparison is a premise, not a dynamic equilibrium. The
+  historical case count is THESIS and is not encoded.
+- Schelling (§9c): the committed type is stated directly. The sequential-equilibrium construction
+  of Kreps and Wilson (1982) [verify] is not on this branch, so the threshold is not derived from it.
 - Citations marked `[verify]` have not been checked against the primary source.
