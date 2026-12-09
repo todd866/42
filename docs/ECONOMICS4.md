@@ -94,3 +94,18 @@ Counterexamples: no hits). Mathlib supplies the Möbius inversion of incidence a
 dividends are defined by recursion. Web search found no proof-assistant formalisation of
 Shapley uniqueness; there are only paper proofs, such as Dubey (1975), doi 10.1007/BF01780630,
 and a 2025 rigorous treatment of Shapley explanations, arXiv 2510.03281.
+
+## 4. Bondareva–Shapley, easy direction (`FortyTwo.Economics.Bondareva`)
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `Core`, `BalancedWeights`, `Balanced` | Core: divisions of `v N` with `∑_{i∈S} x_i ≥ v S` for all `S`; balanced weights: nonnegative, each player's coalitions weigh 1; balanced game: `∑ λ_S v S ≤ v N` for all balanced weights. | DEFINITION | Bondareva (1963), Shapley (1967) [verify] |
+| `balanced_of_core_nonempty` | A nonempty core implies the game is balanced. | PROVED-WEAKER (the easy half of the iff) | Bondareva (1963), Shapley (1967) [verify] |
+
+Not proved: the converse (balanced implies nonempty core). Mathlib has Farkas' lemma for
+proper, that is closed, cones (`ProperCone.hyperplane_separation` in
+`Mathlib/Analysis/Convex/Cone/Dual.lean`, and an inner-product version in `InnerDual.lean`). It has
+no lemma that a finitely generated cone is closed, and no finite-dimensional LP duality (grep for
+`closed_of_fg`, `IsClosed` with `FG`: no hits). So the LP route was out of reach in this round.
+Prior art: no Mathlib result on cores or balancedness (`grep -ri "Bondareva\|balanced game"`: no
+hits).

@@ -7,6 +7,7 @@ import FortyTwo.Economics.Arrow
 import FortyTwo.Economics.Auctions
 import FortyTwo.Economics.BankRuns
 import FortyTwo.Economics.BilateralTrade
+import FortyTwo.Economics.Bondareva
 import FortyTwo.Economics.Coase
 import FortyTwo.Economics.Condorcet
 import FortyTwo.Economics.GibbardSatterthwaite
