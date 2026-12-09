@@ -63,7 +63,7 @@ self-evident for both individuals. -/
 def CommonKnowledge (P₁ P₂ : Ω → Finset Ω) (E : Ω → Prop) (x : Ω) : Prop :=
   ∃ M : Finset Ω, x ∈ M ∧ SelfEvident P₁ M ∧ SelfEvident P₂ M ∧ ∀ y ∈ M, E y
 
-/-- PROVED. On a self-evident set the posterior averages to the prior:
+/-- PROVED. On a self-evident set the posterior averages to the prior mass of `A ∩ M`:
 `∑_{x ∈ M} μ x · post x = μ(A ∩ M)`. -/
 theorem tower {μ : Ω → ℝ} (hμ : ∀ x, 0 < μ x) {P : Ω → Finset Ω} (hP : IsPartition P)
     (A : Finset Ω) {M : Finset Ω} (hM : SelfEvident P M) :

@@ -24,19 +24,18 @@ same for player 2.
 
 General results:
 
-* `isCE_convex` (PROVED; the fact is in Aumann 1974): the correlated equilibria form a convex set; with
-  `isCE_iff_halfspaces` they are the distributions satisfying finitely many weak linear
-  inequalities (one per player, recommendation and alternative), a convex polytope inside the
-  simplex.
+* `isCE_convex` (PROVED; the fact is in Aumann 1974): the correlated equilibria form a convex
+  set. `isCE_iff_halfspaces` (DEFINITION: it unpacks `IsCE` as the distributions satisfying
+  finitely many weak linear inequalities, one per player, recommendation and alternative).
 * `nash_isCE` (BRIDGE): every mixed Nash equilibrium, as a product distribution, is a correlated
-  equilibrium. So the Nash set lies inside the polytope.
+  equilibrium. So the Nash set lies inside the convex set of correlated equilibria.
 
 Chicken (Aumann's example; `C` = yield, `D` = dare; `u(C,C) = (6,6)`, `u(C,D) = (2,7)`,
 `u(D,C) = (7,2)`, `u(D,D) = (0,0)`). Mixed strategies are probabilities of yielding.
 
 * `chicken_nash_iff` (PROVED): the Nash equilibria are exactly `(C,D)`, `(D,C)` and the mixed
   one where each yields with probability `2/3`; `nash_total_le`: every Nash total is at most
-  `28/3` (the mixed one; the pure ones give `9`).
+  `28/3`.
 * `traffic_light` (PROVED): the traffic light, `(C,D)` and `(D,C)` with probability `1/2`
   each, is a correlated equilibrium with total `9`.
 * `public_signal_total_le` (PROVED): a public signal that selects a Nash equilibrium at random
@@ -97,8 +96,8 @@ theorem isCE_convex : Convex ℝ {p : A₁ × A₂ → ℝ | IsCE u₁ u₂ p} :
       ← mul_sum]
     have := hp3 b b'; have := hq3 b b'; positivity
 
-/-- PROVED. The correlated equilibria are cut out of the simplex by finitely many weak linear
-inequalities, indexed by `(A₁ × A₁) ⊕ (A₂ × A₂)`. -/
+/-- DEFINITION (unpacks `IsCE`). The correlated equilibria are the distributions satisfying
+finitely many weak linear inequalities, indexed by `(A₁ × A₁) ⊕ (A₂ × A₂)`. -/
 theorem isCE_iff_halfspaces (p : A₁ × A₂ → ℝ) :
     IsCE u₁ u₂ p ↔ IsDist p ∧ ∀ k : (A₁ × A₁) ⊕ (A₂ × A₂),
       0 ≤ (match k with
@@ -214,7 +213,7 @@ theorem chicken_nash_iff (x y : ℝ) :
 /-- DEFINITION. Total payoff of the mixed profile `(x, y)`. -/
 def nashTotal (x y : ℝ) : ℝ := total (fun ab => mix x ab.1 * mix y ab.2)
 
-/-- PROVED. Every Nash equilibrium of chicken has total at most `28/3`; the pure ones `9`. -/
+/-- PROVED. Every Nash equilibrium of chicken has total at most `28/3`. -/
 theorem nash_total_le {x y : ℝ} (h : ChickenNash x y) : nashTotal x y ≤ 28 / 3 := by
   rcases (chicken_nash_iff x y).mp h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     simp [nashTotal, total, mix, Fintype.sum_prod_type, ch₁, ch₂] <;> norm_num

@@ -11,11 +11,11 @@ Aumann, *Subjectivity and correlation in randomized strategies*, J. Math. Econ. 
 
 | Declaration | Label | Statement |
 |---|---|---|
-| `isCE_convex` | PROVED | The correlated equilibria of a finite two-player game are a convex set. |
-| `isCE_iff_halfspaces` | PROVED | They are the distributions satisfying finitely many weak linear inequalities: a convex polytope in the simplex. |
-| `nash_isCE` | BRIDGE | Every mixed Nash equilibrium, as a product distribution, is a correlated equilibrium. |
+| `isCE_convex` | PROVED | The correlated equilibria of a finite two-player game are a convex set, cut out by those inequalities. |
+| `isCE_iff_halfspaces` | DEFINITION | `IsCE` unpacked: a distribution satisfying finitely many weak linear inequalities (one per player, recommendation and alternative). |
+| `nash_isCE` | BRIDGE | Every mixed Nash equilibrium, as a product distribution, is a correlated equilibrium: the Nash set lies inside the convex set of correlated equilibria. |
 | `chicken_nash_iff` | PROVED | Chicken (`(C,C)=(6,6)`, `(C,D)=(2,7)`, `(D,C)=(7,2)`, `(D,D)=(0,0)`): the Nash equilibria are exactly `(C,D)`, `(D,C)` and both yielding with probability `2/3`. |
-| `nash_total_le` | PROVED | Every Nash total is at most `28/3` (pure: `9`; mixed: `28/3`). |
+| `nash_total_le` | PROVED | Every Nash total is at most `28/3`. |
 | `traffic_light` | PROVED | The traffic light, `(C,D)` and `(D,C)` with probability `1/2` each, is a correlated equilibrium with total `9`. |
 | `public_signal_total_le` | PROVED | A public signal whose every value leads to a Nash profile (the modelling assumption, stated as a hypothesis) gives a total of at most `28/3`. |
 | `aumann_device` | BRIDGE | Uniform private recommendations on `(C,C),(C,D),(D,C)` form a correlated equilibrium with total `10 > 28/3`. |
@@ -45,10 +45,10 @@ played via a public randomising device; deviation triggers permanent mutual defe
 | Declaration | Label | Statement |
 |---|---|---|
 | `folk` | PROVED-WEAKER | If both feasible payoffs exceed `P` by at least `m > 0`, the one-shot deviation conditions hold for every `δ ∈ [(T−S)/(T−S+m), 1)`. |
-| `folk_exists` | PROVED-WEAKER | Every feasible payoff pair strictly above `P` satisfies the conditions for all `δ ∈ [δ₀, 1)`, `δ₀ = (T−S)/(T−S+min(v₁−P, v₂−P)) < 1`. |
+| `folk_exists` | PROVED-WEAKER | Every feasible payoff pair strictly above `P` satisfies the conditions for all `δ ∈ [δ₀, 1)`, where the statement names `δ₀ = (T−S)/(T−S+min(v₁−P, v₂−P)) < 1`. |
 | `oneShot_ir` | PROVED | Conversely the conditions force each payoff `≥ P`. |
 | `grim_threshold` | PROVED-WEAKER | For the cooperative path the one-shot conditions hold iff `δ ≥ (T−R)/(T−P)`. |
-| `minmax_eq_P` | PROVED | In the prisoner's dilemma the minmax payoff equals the Nash payoff `P`, so the two-player minmax folk theorem supports the same payoffs here. |
+| `minmax_eq_P` | PROVED | In the prisoner's dilemma the best reply to any probability of cooperation earns at least `P`, and exactly `P` against defection: the minmax payoff equals the Nash payoff `P`. The link to the Fudenberg–Maskin theorem is not formalised. |
 
 Why PROVED-WEAKER: only the one-shot deviation conditions of the stationary profile are
 formalised, not the one-shot deviation principle that turns them into subgame perfection.
@@ -62,7 +62,7 @@ Aumann, *Agreeing to disagree*, Ann. Statist. 4 (1976).
 
 | Declaration | Label | Statement |
 |---|---|---|
-| `tower` | PROVED | On a set that is a union of cells, the prior-weighted posterior sums to the prior mass of the event. |
+| `tower` | PROVED | On a set that is a union of cells, the prior-weighted posterior sums to the prior mass of `A ∩ M`. |
 | `agree` | BRIDGE | With a common prior (positive on every state) and finite partitions, if both posteriors of an event are common knowledge at some state, they are equal. |
 
 Common knowledge is defined by Aumann's characterisation (a set containing the state, inside
@@ -97,6 +97,28 @@ code reaches strangers where personal ties cannot. `public_announcement_ck` and
 `not_common_knowledge` give the epistemic side of that contrast: a public event produces
 common knowledge in one step; private, unreliable messages never do after finitely many
 deliveries. THESIS (not proved): a public ritual is such an announcement.
+
+## Where this runs counter to the program's ontology
+
+* **Fixed strategy programs and clocked rounds.** The folk theorem, grim trigger and the email
+  game take strategies as fixed programs and play in discrete rounds with a stage game that
+  repeats unchanged. People in a lasting relationship change what the game is; the repeated-game
+  frame cannot represent that, and its equilibria describe stability of a rule, not how people
+  come to hold one.
+* **Low-dimensional records as the whole state.** A correlation device recommends one action
+  from a small finite set, and the partition model of knowledge gives each person a cell of a
+  finite state space. High-dimensional persons are being read through a few-valued record of
+  the world. The results hold for that record.
+* **Flat pairwise structure.** Everything here is for two players. Coordination among many
+  persons through a shared code is the interesting case and is stated only as THESIS in the
+  links to codes and ritual.
+* **Common knowledge as an exact event.** The email game shows that the exact notion is
+  fragile: depth `s - 1` of mutual knowledge, as large as one likes, still does not support
+  coordinated attack. That is a literature-grade result about the formal notion, not about how
+  people coordinate, who do so routinely on a shared public event.
+* **What the source gets right.** A public event gives common knowledge in one step
+  (`public_announcement_ck`), and private correlation can beat every Nash total. Both are
+  kernel-checked here.
 
 ## Not done
 

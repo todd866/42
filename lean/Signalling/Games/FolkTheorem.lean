@@ -31,15 +31,17 @@ every profile `x` in the support and every own alternative `a'`,
 
 * `folk` (PROVED-WEAKER, Friedman 1971): if both `vᵢ > P`, the conditions hold for every
   `δ ∈ [(T - S)/(T - S + m), 1)`, for any `m > 0` below both `vᵢ - P`. `folk_exists`: every
-  feasible payoff pair strictly above the stage Nash payoff is sustained for all `δ` in some
-  interval `[δ₀, 1)`, with `δ₀ = (T - S)/(T - S + min(v₁ - P, v₂ - P))`.
+  feasible payoff pair strictly above the stage Nash payoff is sustained for all `δ` in the
+  interval `[δ₀, 1)`, where the statement names
+  `δ₀ = (T - S)/(T - S + min(v₁ - P, v₂ - P)) < 1`.
 * `oneShot_ir`: conversely the conditions force `vᵢ ≥ P` (for `δ > 0`).
 * `grim_threshold` (PROVED-WEAKER, one-shot conditions only): for the pure cooperative path, the conditions hold iff
   `δ ≥ (T - R)/(T - P)`, the grim-trigger threshold (proved on the full game tree, for all
   history-dependent strategies, in `GrimTrigger.grim_isSPE_iff`).
 * `minmax_eq_P` (PROVED): in the prisoner's dilemma each player's minmax payoff equals the Nash
-  payoff `P`. So the payoffs the two-player minmax folk theorem (Fudenberg & Maskin 1986)
-  supports, those strictly above minmax, are exactly the ones `folk` supports here.
+  payoff `P`: the best reply to any probability of cooperation earns at least `P`, and exactly
+  `P` against defection. The link to the Fudenberg & Maskin (1986) minmax folk theorem is not
+  formalised.
 
 Scope (why PROVED-WEAKER). Only the one-shot deviation conditions of the stationary profile are
 formalised; the step from them to subgame perfection in the infinite game with a public device
@@ -115,10 +117,12 @@ theorem folk (hSP : S < P) (hPR : P < R) (hRT : R < T) {p : Bool × Bool → ℝ
   nlinarith
 
 /-- PROVED-WEAKER (Friedman 1971; one-shot conditions only). Every feasible payoff pair strictly
-above `P` satisfies the one-shot conditions for all `δ ∈ [δ₀, 1)`, for some `δ₀ < 1`. -/
+above `P` satisfies the one-shot conditions for all `δ ∈ [δ₀, 1)`, where
+`δ₀ = (T - S)/(T - S + min(v₁ - P, v₂ - P)) < 1`. -/
 theorem folk_exists (hSP : S < P) (hPR : P < R) (hRT : R < T) {p : Bool × Bool → ℝ}
     (hv : ∀ i, P < v T R P S p i) :
-    ∃ δ₀ < 1, ∀ δ, δ₀ ≤ δ → δ < 1 → OneShotOK T R P S δ p := by
+    ∃ δ₀, δ₀ = (T - S) / (T - S + min (v T R P S p false - P) (v T R P S p true - P)) ∧ δ₀ < 1 ∧
+      ∀ δ, δ₀ ≤ δ → δ < 1 → OneShotOK T R P S δ p := by
   set m := min (v T R P S p false - P) (v T R P S p true - P)
   have hm : 0 < m := lt_min (by linarith [hv false]) (by linarith [hv true])
   have hmi : ∀ i, m ≤ v T R P S p i - P := by
@@ -126,7 +130,7 @@ theorem folk_exists (hSP : S < P) (hPR : P < R) (hRT : R < T) {p : Bool × Bool 
     · exact min_le_left _ _
     · exact min_le_right _ _
   have hden : 0 < T - S + m := by linarith
-  refine ⟨(T - S) / (T - S + m), ?_, fun δ hδ hδ1 => folk hSP hPR hRT hm hmi hδ hδ1⟩
+  refine ⟨(T - S) / (T - S + m), rfl, ?_, fun δ hδ hδ1 => folk hSP hPR hRT hm hmi hδ hδ1⟩
   rw [div_lt_one hden]; linarith
 
 /-- PROVED. Auxiliary step: defecting never lowers one's stage payoff. -/
