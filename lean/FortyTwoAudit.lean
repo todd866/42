@@ -47,6 +47,7 @@ run_cmd do
     `Signalling.Games.Selection,
     `Signalling.Games.FocalPoints,
     `Signalling.Games.ManyPlayerReplies,
+    `Signalling.Games.CodeReach,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,

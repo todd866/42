@@ -239,3 +239,19 @@ masses.
 | `ne_prob` | Each profile is a pure Nash equilibrium with probability exactly `∏ₖ 1/n k`. | BRIDGE |
 | `expected_numPureNE` | The expected number of pure Nash equilibria is exactly `1`. | BRIDGE |
 | `expected_eq_model` | It equals the model average of `RandomGames.expected_one_real`. | BRIDGE |
+
+## 12. The reach of a code (`Signalling.Games.CodeReach`)
+
+A code partitions the `N` actions into labelled classes of sizes `s₁, …, s_k`; strategies are
+invariant under code-preserving relabellings (section 10). The best two such individuals can
+do is to pick uniformly within a smallest class.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `uniformOn`, `Reachable` | Uniform over one class; coordination probabilities reachable by two invariant strategies. | DEFINITION |
+| `cls_pos`, `uniformOn_invariant`, `uniformOn_dist`, `coord_uniformOn`, `exists_min_class` | Classes are nonempty; uniform over a class is an invariant strategy matching with itself with probability `1/s`; a smallest class exists. | PROVED |
+| `max_coord` | The largest reachable coordination probability is exactly `1/min sᵢ`. | PROVED |
+| `max_coord_no_code` | With no code it is `1/N`, the fraction counted in `Coordination.coordination_prob`. | PROVED |
+| `focal_iff_cls`, `max_coord_singleton` | An action is focal (section 10) iff its class is a singleton; then the value is `1`. | PROVED |
+| `refine_cls_le`, `refine_value` | Refining a code never enlarges a class, so never lowers the value. | PROVED |
+| (reading) | A code's value is how finely it resolves the actions; its reach is its finest class. | THESIS |
