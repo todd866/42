@@ -26,6 +26,16 @@ import FortyTwo.Literature.IvanIlyich
 import FortyTwo.Literature.HeartOfDarkness
 import FortyTwo.Literature.Frankenstein
 import FortyTwo.Literature.BhagavadGita
+import FortyTwo.Literature.Macbeth
+import FortyTwo.Literature.JuliusCaesar
+import FortyTwo.Literature.KingLear
+import FortyTwo.Literature.Othello
+import FortyTwo.Literature.PrideAndPrejudice
+import FortyTwo.Literature.MonteCristo
+import FortyTwo.Literature.GreatExpectations
+import FortyTwo.Literature.Middlemarch
+import FortyTwo.Literature.MelianDialogue
+import FortyTwo.Literature.Odyssey
 
 /-!
 # Cross-Work and Cross-Tradition Structural Unification Theorems
@@ -50,6 +60,10 @@ projections:
    (`billy_budd_and_inquisitor_accountability_stack`).
 8. **Epistemic audit across all 12 works and 84 literature corpus passages**
    (`all_twelve_literature_identifications_conjecture`).
+
+Batch 3 (section `Batch3`) adds *King Lear* ↔ *Othello*, *Njáls saga* ↔ *Monte Cristo*,
+*Macbeth* ↔ *Odyssey*, the *Odyssey*'s xenia across traditions, and the audit across all 32
+works and 224 literature passages (`all_thirty_two_literature_identifications_conjecture`).
 -/
 
 namespace FortyTwo.Literature.CrossWork
@@ -462,6 +476,91 @@ theorem all_twenty_two_literature_identifications_conjecture :
     rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_⟩
   intro p hp
   exact all_corpus_identifications_conjecture p (by simp [allPassages, hp])
+
+
+/-! ## Literature Batch 3 cross-work theorems -/
+
+section Batch3
+
+open FortyTwo.Corpus
+
+/-- **Batch 3 Unification 1: *King Lear* ↔ *Othello* (one babbling threshold).** Lear's love
+test and Iago's insinuations are the same cheap-talk game: at bias `b ≥ 1/4` both admit only one
+message, and in both the receiver's best action against pooled speech is the prior mean. -/
+theorem lear_othello_babbling_unification {b : ℝ} (hb : 1 / 4 ≤ b) :
+    Unification.Signalling.GameTheory.CrawfordSobel.maxIntervals b = 1 ∧
+      (∀ y : ℝ, y ≠ 1 / 2 →
+        ∫ θ in (0 : ℝ)..1, (1 / 2 - θ) ^ 2 < ∫ θ in (0 : ℝ)..1, (y - θ) ^ 2) :=
+  ⟨FortyTwo.Literature.KingLear.love_test_one_message hb,
+    FortyTwo.Literature.Othello.acting_on_iago_is_costly⟩
+
+/-- **Batch 3 Unification 2: *Njáls saga* ↔ *The Count of Monte Cristo* (zero reliability).**
+The Icelandic Commonwealth without an executive arm and Dantès under a corrupt magistrate are
+the same `HonourParams` point (`r = 0`), and in both private retaliation beats the law whenever
+its direct cost is below the deterrence it buys. -/
+theorem njals_monte_cristo_zero_reliability_unification {L cW cH sPen D η : ℝ}
+    (hgain : cH < η * (D + cW)) :
+    FortyTwo.Literature.NjalsSaga.statelessLawParams L cW cH sPen D η =
+        FortyTwo.Literature.MonteCristo.dantesParams L 0 cW cH sPen D η ∧
+      bestStrategy (FortyTwo.Literature.MonteCristo.dantesParams L 0 cW cH sPen D η) = .honour :=
+  ⟨rfl, FortyTwo.Literature.MonteCristo.corrupt_magistrate_leaves_vengeance hgain⟩
+
+/-- **Batch 3 Unification 3: *Macbeth* ↔ *Odyssey* (no future, no restraint).** A ruler with no
+weight on the future takes everything (Olson's roving bandit), and guests with no weight on the
+host's return break the host–guest code (grim trigger fails at `δ = 0`). -/
+theorem macbeth_odyssey_no_future_no_restraint {T R P S : ℝ} (hSP : S < P) (hPR : P < R)
+    (hRT : R < T) :
+    Unification.Anthro.States.Olson.optimalTax 0 = 1 ∧
+      ¬ Unification.Signalling.GameTheory.GrimTrigger.IsSPE T R P S 0
+        Unification.Signalling.GameTheory.GrimTrigger.grim
+        Unification.Signalling.GameTheory.GrimTrigger.grim :=
+  ⟨FortyTwo.Literature.Macbeth.no_heir_no_restraint.1,
+    FortyTwo.Literature.Odyssey.believed_dead_host_code_fails hSP hPR hRT⟩
+
+/-- **Batch 3 Unification 4: Homeric *xenia* ↔ Deuteronomy, Hávamál and the Rule of Benedict.**
+Eumaeus's *"from Zeus are all strangers and beggars"* (Book XIV) shares the canonical corpus
+projection of Deuteronomy 10:18-19; Telemachus's welcome to the disguised Athene (Book I)
+shares that of Hávamál 4 and Rule of Benedict ch. 53 (guests received as Christ). -/
+theorem odyssey_xenia_cross_tradition_identity :
+    odyssey_from_zeus_all_strangers.projection = deuteronomy_10_18_19.projection ∧
+      odyssey_hail_stranger.projection = norse_havamal_4.projection ∧
+      odyssey_hail_stranger.projection = benedict_ch53_guests_as_christ.projection ∧
+      odyssey_hail_stranger.contentHash = benedict_ch53_guests_as_christ.contentHash :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- **Batch 3 Unification 5: compensation and the bequest across traditions.** Eurymachus's
+refused offer of twenty oxen (Odyssey XXII) shares the canonical projection of Qur'an 42:40
+(the recompense of an evil is an evil like it, and pardon is better), and Caesar's bequest to
+every citizen shares that of Leviticus 19:9-10 (the gleanings left for the poor). -/
+theorem compensation_and_bequest_cross_tradition_identity :
+    odyssey_twenty_oxen_atonement.projection = quran_42_40.projection ∧
+      caesar_will_seventy_five_drachmas.projection = leviticus_19_9_10.projection :=
+  ⟨rfl, rfl⟩
+
+/-- **Epistemic Discipline Audit (All 32 Literary Works + All 224 Literature Passages):**
+every Batch 1, 2 and 3 work-level formal identification and every literature passage in
+`FortyTwo.Corpus` is tagged `ClaimStatus.conjecture`. -/
+theorem all_thirty_two_literature_identifications_conjecture :
+    FortyTwo.Literature.Macbeth.macbethConjecture = .conjecture ∧
+      FortyTwo.Literature.JuliusCaesar.juliusCaesarConjecture = .conjecture ∧
+      FortyTwo.Literature.KingLear.kingLearConjecture = .conjecture ∧
+      FortyTwo.Literature.Othello.othelloConjecture = .conjecture ∧
+      FortyTwo.Literature.PrideAndPrejudice.prideAndPrejudiceConjecture = .conjecture ∧
+      FortyTwo.Literature.MonteCristo.monteCristoConjecture = .conjecture ∧
+      FortyTwo.Literature.GreatExpectations.greatExpectationsConjecture = .conjecture ∧
+      FortyTwo.Literature.Middlemarch.middlemarchConjecture = .conjecture ∧
+      FortyTwo.Literature.MelianDialogue.melianDialogueConjecture = .conjecture ∧
+      FortyTwo.Literature.Odyssey.odysseyConjecture = .conjecture ∧
+      (∀ p ∈ literatureBatch3Passages, p.status = .conjecture) ∧
+      (∀ p ∈ literaturePassages, p.status = .conjecture) := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_⟩
+  · intro p hp
+    exact all_corpus_identifications_conjecture p
+      (by simp [allPassages, literaturePassages, hp])
+  · intro p hp
+    exact all_corpus_identifications_conjecture p (by simp [allPassages, hp])
+
+end Batch3
 
 end
 

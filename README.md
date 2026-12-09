@@ -29,7 +29,7 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 | `Signalling` | 3 | 104 | 72 | 192 | Resolution-indexed signalling & thermodynamic honesty |
 | `Anthro` | 23 | 1,120 | 465 | 2,308 | Badges, Political Economy (14 modules + Tiers), Religious Law (3 modules), Honour Swarm (4 modules incl. Certified Compression) |
 | `Ethics` | 6 | 242 | 138 | 413 | Modal/deontic SSE, Åqvist E & Carmo–Jones DDL, I/O logic, Gewirth PGC (BSD AFP port), Gödel–Scott ontological proof, `42` bridge |
-| `FortyTwo` | 56 | 2,961 | 736 | 6,756 | Disclosure Alignment, Guardrails, DebtOverride, Corpus (421 records), 22 Literature works + CrossWork, Cross-Tradition Unification, 4 Medicolegal Law modules, 8 Cross-Domain Bridge & Functor modules (6 domains), 5 Structural Catalogue modules, 9 Graeber–Wengrow modules |
+| `FortyTwo` | 56 | 2,961 | 736 | 6,756 | Disclosure Alignment, Guardrails, DebtOverride, Corpus (491 records), 32 Literature works + CrossWork, Cross-Tradition Unification, 4 Medicolegal Law modules, 8 Cross-Domain Bridge & Functor modules (6 domains), 5 Structural Catalogue modules, 9 Graeber–Wengrow modules |
 | **Total (`42` v0.4.0)** | **88** | **4,427** | **1,411** | **9,669** | **96 `.lean` files (incl. aggregators + 2 audit scripts); standard axioms only, 0 unexpected** |
 
 ---
@@ -38,14 +38,14 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 
 - `lean/` — Standalone Lean 4 / Mathlib project (`FortyTwo`, pinned to Lean `v4.36.0`, requiring `whole` from `nine-fourths@v2026.12.07-42`), containing `Signalling/`, `Anthro/` (`Badge`, `PoliticalEconomy/`, `Religion/`, `Swarm/`), `Ethics/` (including `NOTICE` and `ETHICS_PRIOR_ART.md`), `FortyTwo/`, root aggregator `FortyTwo.lean`, exhaustive axiom auditor `FortyTwoAudit.lean`, and `verify.sh`.
 - `rust/` — Standalone Cargo workspace containing `political-economy` (CLI binary `pe`, 63 Lean golden vectors across all 14 modules + repeated-history honour, 14 CSV sweeps, 14 SVG figures), `religion-objectives` (CLI binary `ro`, 20 Lean golden vectors across 5 evaluators, 4 CSV sweeps), `honour-swarm` (CLI binary `swarm`, 18 Lean golden vectors + SHA-256/HMAC certified compression + `gp-demo`), and `published-papers` (exact rational support).
-- `LITERATURE.md` — Formal game-theoretic readings of 22 classic literary works across Batches 1 & 2 (154 passages, explicitly labelled **CONJECTURE**, with limits stated for each).
+- `LITERATURE.md` — Formal game-theoretic readings of 32 classic literary works across Batches 1–3 (224 passages, explicitly labelled **CONJECTURE**, with limits stated for each).
 - `TRADITIONS.md` — Comparative readings across 7 Traditions Batch 2 corpora (Confucian/Legalist, Daoist *Daodejing*, Stoic, Hindu *Laws of Manu*, Norse *Hávamál*, Roman *Twelve Tables*, and *Rule of St. Benedict*), 19 certified Catalogue Matcher readings, and 5 cross-tradition unification theorems.
 - `UNIFICATION.md` — One shared Lean structure (`WholeWithReadouts`) and functor (`WholeMorphism`) unifying six domains (quantum measurement, aviation safety, ethics/guardrails, historiography, immune surveillance, complex-systems ageing) plus the category isomorphism between medicolegal informed consent and AI disclosure alignment.
 - `STRUCTURE_CATALOGUE.md` — Structural motif catalogue and opaque-trial matching analysis.
 - `PRIOR_ART.md` — Comparison with Catala, LogiKEy, LegalRuleML, Akoma Ntoso, and Blawx.
 - `docs/LAW_ONTOLOGY.md`, `docs/LAW_ROADMAP.md` — Legal ontology and medicolegal formalisation roadmap.
 - `docs/GRAEBER_WENGROW.md`, `docs/GRAEBER_WENGROW_OVERVIEW.md` — Mathematical anthropology formalisation of David Graeber and David Wengrow's corpus (`FortyTwo.GraeberWengrow.*`), CLAIM → DECLARATION table, and plain-English two-page overview.
-- `data/` — Verified public-domain and openly licensed corpus and guardrail datasets (`guardrails.jsonl` — 24 records; `corpus.jsonl` — 421 records across 13 traditions/corpora and 43 verified sources; `licences.json`; `TANZIL_NOTICE.txt`).
+- `data/` — Verified public-domain and openly licensed corpus and guardrail datasets (`guardrails.jsonl` — 24 records; `corpus.jsonl` — 491 records across 13 traditions/corpora and 53 verified sources; `licences.json`; `TANZIL_NOTICE.txt`).
 - `.github/workflows/verify.yml` — Continuous integration building `FortyTwo`, running `FortyTwoAudit.lean`, and running `cargo test --locked --release`.
 
 ---
