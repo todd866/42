@@ -100,7 +100,7 @@ theorem coordination_prob {d : Fin N → ℝ} (hd : ∀ i, 0 < d i) (hN : 0 < N)
   push_cast
   field_simp
 
-/-- PROVED. They miss with probability `1 − 1/N`, which tends to `1`. -/
+/-- PROVED. They miss with probability `1 − 1/N`. -/
 theorem miscoordination_prob {d : Fin N → ℝ} (hd : ∀ i, 0 < d i) (hN : 0 < N) :
     ((univ.filter fun p : Fin N × Fin N => ¬ IsPureNE d p.1 p.2).card : ℝ) /
         Fintype.card (Fin N × Fin N) = 1 - 1 / N := by

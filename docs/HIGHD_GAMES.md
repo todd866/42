@@ -141,10 +141,12 @@ formalised.
 |---|---|---|
 | `U`, `IsPureEq`, `FullSupport` | Expected payoff over the signal; pure equilibrium of the imperfectly observed game; every signal possible under every action. | DEFINITION |
 | `U_const` | Against a follower who ignores the signal, payoffs are the simultaneous-game payoffs. | PROVED |
-| `follower_best_reply` | With full support, the follower best-replies to the equilibrium action after every signal. | BRIDGE |
-| `collapse` | With full support and a unique best reply `b`, the follower always plays `b`, `(a, b)` is a pure Nash equilibrium of the simultaneous game, and the leader earns `u₁ a b`. | BRIDGE |
-| `simultaneous_to_opaque` | Every pure Nash equilibrium of the simultaneous game is a pure equilibrium of the imperfectly observed game, for every channel. | BRIDGE |
+| `follower_best_reply` | After every signal that can occur, the follower best-replies to the equilibrium action. | BRIDGE |
+| `sum_on_support` | A rule constant on the support of a signal law gives the constant payoff. | PROVED |
+| `opaque_collapse` | Unobserved commitment: with an opaque channel (`SelfOpaque.IsOpaque`) and a unique best reply `b`, `(a, b)` is a pure Nash equilibrium of the simultaneous game and the leader earns `u₁ a b`. | BRIDGE |
+| `fullSupport_collapse` | Imperfectly observed commitment (Bagwell): with a full-support channel, however informative, and a unique best reply `b`, the follower always plays `b`, `(a, b)` is a pure Nash equilibrium of the simultaneous game, and the leader earns `u₁ a b`. | BRIDGE |
+| `simultaneous_to_imperfect` | Every pure Nash equilibrium of the simultaneous game is a pure equilibrium of the imperfectly observed game, for every channel. | BRIDGE |
 | `example_observed` | In `exGame` with the identity channel, the leader has a pure equilibrium paying `2`. | PROVED |
-| `example_opaque` | With any full-support channel, every pure equilibrium has the leader playing up and earning `1`. | PROVED |
-| `example_opaque_exists` | A full-support channel with such an equilibrium exists. | PROVED |
+| `example_opaque`, `example_fullSupport` | With any opaque channel, and with any full-support channel, every pure equilibrium has the leader playing up and earning `1`. | PROVED |
+| `example_opaque_exists`, `example_fullSupport_exists` | Channels of each kind with such an equilibrium exist. | PROVED |
 | (reading) | A commitment works only through a record the other can read; through an opaque record its value is lost. | THESIS |
