@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.Badge
 import Anthro.Family
+import Anthro.Decisions
 import Anthro.LifeHistory
 import Anthro.PoliticalEconomy.AuthorityGradient
 import Anthro.PoliticalEconomy.ChannelSaturation
@@ -25,6 +26,7 @@ import Anthro.Religion
 import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
 import Anthro.Religion.UndefinedGood
+import Anthro.SocialStructure
 import Anthro.Swarm.CertifiedCompression
 import Anthro.Swarm.MissionCommand
 import Anthro.Swarm.Readout

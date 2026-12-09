@@ -1,0 +1,22 @@
+/-
+Copyright (c) 2026 Ian Todd. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+-/
+
+import Signalling.Games.ESS
+import Signalling.Games.Lewis
+import Signalling.Games.CrawfordSobel
+import Signalling.Games.GrimTrigger
+import Signalling.Games.ReplicatorStability
+import Signalling.Games.Rubinstein
+import Signalling.Games.SelfForecast
+
+/-!
+# Game theory of signalling and stability
+
+Classical results (evolutionary stability, Lewis signalling for pure profiles with a
+full-support prior, Crawford–Sobel cheap talk, the repeated prisoner's dilemma, replicator
+dynamics with stability in the two-strategy case only) stated and proved over the upstream `Games` library, plus
+alternating-offers bargaining in its stationary characterisation only (Rubinstein's unique
+subgame-perfect equilibrium is not proved). See `docs/GAMES.md` for the claim table.
+-/

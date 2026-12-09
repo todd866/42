@@ -56,6 +56,7 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 
 - **`Signalling.PhysicsLinks.Honesty`** — Links Spence–Grafen signalling (`Unification.Signalling.Classical`) to Clausius/Landauer irreversibility (`Unification.Landauer`): fully retractable signals carry zero heat floor and pool, whereas irreversible one-bit commitments carry at least `k_B T ln 2`.
 - **`Signalling.Resolution` & `Signalling.ByResolution`** — Variable-resolution self-knowledge, stationary character entropy versus step-to-step trajectory entropy rate, and how sunk-cost commitments lower the rate bound while leaving trajectory freedom open.
+- **`Signalling.Games.*`** ([`docs/GAMES.md`](docs/GAMES.md)) — Classical game theory over the upstream `Games` library: equivalence of the two ESS definitions and the unique Hawk–Dove ESS; Lewis signalling systems as exactly the strict equilibria (pure profiles, full-support prior; the mixed reduction is not formalised); Crawford–Sobel partition equilibria (exist with `N` intervals iff `2N(N-1)b < 1`); grim trigger subgame perfect iff `δ ≥ (T-R)/(T-P)`; replicator rest points and two-strategy strict-Nash stability; Rubinstein bargaining (stationary characterisation; full uniqueness not claimed); and a stochastic data-processing bound showing cheap talk is capped by the sender's self-forecast while a priced commitment is not.
 
 ### Badges, Political Economy, Religious Law, and Honour Swarm (`Anthro.*`, importing `Unification.Anthro.*` from `nine-fourths`)
 
