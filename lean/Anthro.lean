@@ -12,6 +12,7 @@ import Anthro.Mating
 import Anthro.Rearing
 import Anthro.Medicine
 import Anthro.Mind
+import Anthro.Ageing
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Decisions
