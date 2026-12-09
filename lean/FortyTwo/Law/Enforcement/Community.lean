@@ -57,7 +57,9 @@ everyone is infected (payoff `0` forever).
 Missing for Kandori's theorem: other deviations by the first defector (for instance, cooperating
 with an uninfected partner to slow contagion) and the incentive of infected people to spread
 contagion rather than return to cooperation. These are not checked; the four-person result is a
-witness of the on-path calculation only.
+witness of the on-path calculation only. `FortyTwo.Law.Enforcement.Contagion` gives a uniform
+on-path bound for every `N ≥ 2`, covering every behaviour of the first defector after the
+defection, and the infected people's incentive.
 -/
 
 namespace FortyTwo.Law.Enforcement.Community
