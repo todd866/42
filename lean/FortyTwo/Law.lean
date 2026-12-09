@@ -9,6 +9,7 @@ import FortyTwo.Law.Enforcement.Community
 import FortyTwo.Law.Enforcement.Compliance
 import FortyTwo.Law.Enforcement.Constitution
 import FortyTwo.Law.Enforcement.Contagion
+import FortyTwo.Law.Enforcement.Corruption
 import FortyTwo.Law.Enforcement.Dixit
 import FortyTwo.Law.Enforcement.Ellickson
 import FortyTwo.Law.Enforcement.Holdup

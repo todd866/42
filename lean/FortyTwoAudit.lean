@@ -167,6 +167,7 @@ run_cmd do
     `FortyTwo.Law.Enforcement.Compliance,
     `FortyTwo.Law.Enforcement.Constitution,
     `FortyTwo.Law.Enforcement.Contagion,
+    `FortyTwo.Law.Enforcement.Corruption,
     `FortyTwo.Law.Enforcement.Dixit,
     `FortyTwo.Law.Enforcement.Ellickson,
     `FortyTwo.Law.Enforcement.Holdup,
