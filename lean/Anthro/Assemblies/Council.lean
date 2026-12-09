@@ -19,18 +19,20 @@ an agent.
   threshold passes under a lower one; in particular every change feasible under unanimity is
   feasible under majority (for `n ≥ 1`; with no members unanimity is vacuous and passes
   everything).
-* `status_quo_gap`: a proposal with support `s`, `n/2 + 1 ≤ s < n`, passes under majority and
-  fails under unanimity.
+* `status_quo_gap_iff`: for `n ≥ 1`, some proposal passes under majority and fails under
+  unanimity iff `n ≥ 3` (for one or two members the two rules coincide).
 * `expected_passed_antitone`: for any non-negative weights on support profiles (any joint
   distribution of members' views over any list of proposals), the expected number of reforms
   passed is antitone in the threshold.
-* `passProb`, `passProb_drop`, `passProb_strictAnti`: when each member supports independently
-  with probability `π ∈ (0, 1)`, the pass probability is the binomial tail, and raising the
+* `iidWeight`, `passProb_eq`: when each member supports independently with probability `π`
+  (profile `t` has weight `∏ (π or 1-π)`), the expected number passed for one proposal equals
+  the binomial tail `passProb`.
+* `passProb_drop`, `passProb_strictAnti`: for `π ∈ (0, 1)`, raising the
   threshold from `q` to `q + 1` (for `q ≤ n`) lowers it by exactly
   `C(n, q)·π^q·(1-π)^(n-q) > 0`: strictly fewer reforms at every step up to unanimity.
 
-Related: the Condorcet jury theorem on the `economics3` line (`lean/FortyTwo/Economics/Condorcet.lean`),
-which computes the same binomial tail at the majority threshold; not imported here.
+Related: the Condorcet jury theorem (`lean/FortyTwo/Economics/Condorcet.lean`), which computes
+the same binomial tail at the majority threshold.
 -/
 
 namespace Unification.Anthro.Assemblies.Council
@@ -55,9 +57,16 @@ theorem unanimity_subset_majority (hn : 1 ≤ n) :
   fun _ ht => passes_antitone (by omega) ht
 
 /-- **The status quo gap.** -/
-theorem status_quo_gap {t : Finset (Fin n)} (hlo : n / 2 + 1 ≤ #t) (hhi : #t < n) :
-    Passes (n / 2 + 1) t ∧ ¬ Passes n t :=
-  ⟨hlo, by unfold Passes; omega⟩
+theorem status_quo_gap_iff (hn : 1 ≤ n) :
+    (∃ t : Finset (Fin n), Passes (n / 2 + 1) t ∧ ¬ Passes n t) ↔ 3 ≤ n := by
+  constructor
+  · rintro ⟨t, h1, h2⟩
+    unfold Passes at h1 h2
+    omega
+  · intro h3
+    let i : Fin n := ⟨0, by omega⟩
+    refine ⟨univ.erase i, ?_, ?_⟩ <;> unfold Passes <;>
+      rw [card_erase_of_mem (mem_univ i), card_univ, Fintype.card_fin] <;> omega
 
 /-- Expected number of proposals passed, with weight `μ j t` on proposal `j` drawing support `t`. -/
 def expectedPassed {J : Type*} [Fintype J] (μ : J → Finset (Fin n) → ℝ) (q : ℕ) : ℝ :=
@@ -79,6 +88,39 @@ theorem expected_passed_antitone {J : Type*} [Fintype J] {μ : J → Finset (Fin
 /-- Pass probability when each member supports independently with probability `π`. -/
 noncomputable def passProb (π : ℝ) (n q : ℕ) : ℝ :=
   ∑ k ∈ Ico q (n + 1), (n.choose k : ℝ) * π ^ k * (1 - π) ^ (n - k)
+
+/-- Weight of a support profile when members support independently with probability `π`. -/
+def iidWeight (π : ℝ) (t : Finset (Fin n)) : ℝ := ∏ i, if i ∈ t then π else 1 - π
+
+theorem iidWeight_eq (π : ℝ) (t : Finset (Fin n)) :
+    iidWeight π t = π ^ #t * (1 - π) ^ (n - #t) := by
+  unfold iidWeight
+  rw [prod_ite, prod_const, prod_const]
+  have h1 : univ.filter (fun i => i ∈ t) = t := by ext i; simp
+  have h2 := card_filter_add_card_filter_not (s := (univ : Finset (Fin n))) (fun i => i ∈ t)
+  rw [h1, card_univ, Fintype.card_fin] at h2
+  rw [h1, show #(univ.filter fun i => i ∉ t) = n - #t by omega]
+
+/-- **The pass probability is the expected number passed for one proposal under independent
+support**: summing the profile weights over the passing profiles gives the binomial tail. -/
+theorem passProb_eq (π : ℝ) (q : ℕ) :
+    expectedPassed (n := n) (J := Unit) (fun _ (t : Finset (Fin n)) => iidWeight π t) q =
+      passProb π n q := by
+  unfold expectedPassed passProb Passes
+  simp only [Finset.univ_unique, Finset.sum_singleton, iidWeight_eq]
+  have := sum_powerset_apply_card
+    (fun k => if q ≤ k then π ^ k * (1 - π) ^ (n - k) else 0) (x := (univ : Finset (Fin n)))
+  rw [powerset_univ, card_univ, Fintype.card_fin] at this
+  rw [this, ← sum_filter_add_sum_filter_not (range (n + 1)) (fun k => q ≤ k)]
+  rw [sum_eq_zero (s := (range (n + 1)).filter fun k => ¬ q ≤ k)
+    (fun k hk => by simp only [mem_filter] at hk; simp [hk.2]), add_zero]
+  have hf : (range (n + 1)).filter (fun k => q ≤ k) = Ico q (n + 1) := by
+    ext k; simp only [mem_filter, mem_range, mem_Ico]; omega
+  rw [hf]
+  refine sum_congr rfl fun k hk => ?_
+  rw [mem_Ico] at hk
+  simp only [hk.1, ↓reduceIte, nsmul_eq_mul]
+  ring
 
 /-- **Raising the threshold by one removes exactly one binomial term.** -/
 theorem passProb_drop (π : ℝ) {q : ℕ} (hq : q ≤ n) :

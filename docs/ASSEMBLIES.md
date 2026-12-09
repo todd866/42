@@ -13,9 +13,9 @@ Sources:
   doi 10.1017/S0010417500001729; M. D. Sahlins (1972), *Stone Age Economics*, Chicago:
   Aldine–Atherton.
 
-Related work not imported (not in this line of the repository): the Condorcet jury theorem,
-`lean/FortyTwo/Economics/Condorcet.lean` on the `economics3` line, which computes the same
-binomial majority tail as `Council.passProb` and `Sortition.rightProb`.
+Related: the Condorcet jury theorem, `lean/FortyTwo/Economics/Condorcet.lean`, computes the same
+binomial majority tail as `Council.passProb` and `Sortition.rightProb`; the link is cited, not
+imported.
 
 ## 1. Consensus versus majority (`Council.lean`)
 
@@ -27,10 +27,12 @@ A council of `n` votes on proposals to change the status quo; a proposal passes 
 | `Passes` | Support of at least `q` members | DEFINITION |
 | `passes_antitone` | A proposal passing at a higher threshold passes at a lower one | PROVED |
 | `unanimity_subset_majority` | For `n ≥ 1`, every change feasible under unanimity is feasible under majority | PROVED |
-| `status_quo_gap` | Support `s` with `n/2 + 1 ≤ s < n`: passes under majority, fails under unanimity | PROVED |
+| `status_quo_gap_iff` | For `n ≥ 1`, some proposal passes under majority and fails under unanimity iff `n ≥ 3` | PROVED |
 | `expectedPassed` | Expected number of proposals passed, for any non-negative weights on support profiles | DEFINITION |
 | `expected_passed_antitone` | That expectation is antitone in the threshold, for any joint distribution of views | PROVED |
 | `passProb` | Pass probability when each member supports independently with probability `π`: the binomial tail from `q` | DEFINITION |
+| `iidWeight`, `iidWeight_eq` | Weight of a support profile `t` under independent support: `∏ (π or 1-π) = π^#t·(1-π)^(n-#t)` | PROVED |
+| `passProb_eq` | Under that weighting, the expected number passed for one proposal equals `passProb`: the binomial tail is derived, not assumed | PROVED |
 | `passProb_drop` | Raising the threshold from `q` to `q + 1` (`q ≤ n`) lowers it by exactly `C(n,q)·π^q·(1-π)^(n-q)` | PROVED |
 | `passProb_strictAnti` | For `0 < π < 1` that drop is strictly positive at every step up to unanimity | PROVED |
 | `witness` | Three members, `π = 1/2`: majority `1/2`, unanimity `1/8` | ILLUSTRATION |
@@ -40,8 +42,9 @@ A council of `n` votes on proposals to change the status quo; a proposal passes 
 
 | Declaration | Statement | Label |
 |---|---|---|
-| `SinglePeaked`, `pref`, `CondorcetWinner`, `IsMedian` | Single-peaked utilities on a line; strict-preference counts; weak Condorcet winner; median of the peaks | DEFINITION |
+| `SinglePeaked`, `pref`, `CondorcetWinner`, `IsMedian` | Single-peaked utilities on a line; strict-preference counts; weak Condorcet winner; a median of the peaks (any `m` with at least half the peaks on each side; for even `n` it need not be a peak) | DEFINITION |
 | `left_prefers`, `right_prefers`, `counts_of_group` | Voters on one side of `m` prefer `m` to any policy beyond it; counting bounds | PROVED |
+| `median_exists` | For `n ≥ 1` some peak is a median, so a Condorcet winner always exists | PROVED |
 | `median_condorcet` | A median peak is a Condorcet winner | BRIDGE (Black 1948) |
 | `median_beats_strictly` | With `n` odd, a strict majority prefers the median peak to every other policy | BRIDGE (Black 1948) |
 | `median_unique` | With `n` odd, it is the only Condorcet winner | BRIDGE (Black 1948) |
@@ -56,20 +59,23 @@ An assembly of `2r + 1` is drawn by lot; a fraction `p > 1/2` of the population 
 | Declaration | Statement | Label |
 |---|---|---|
 | (premise) | Members' views are independent draws, each A with probability `p` | NAMED PREMISE |
-| `wrongProb`, `rightProb` | Probability that the assembly's majority differs from / matches the population's: binomial sums | DEFINITION |
+| `wrongProb`, `rightProb` | Probability that the assembly's majority differs from / matches the population's; `rightProb` is `Council.passProb` at threshold `r + 1` of `2r + 1`, derived from independent views by `Council.passProb_eq` | DEFINITION |
 | `wrong_add_right` | They add to `1` | BRIDGE (binomial theorem) |
 | `term_le` | For `j ≤ r`, `p^j(1-p)^(2r+1-j) ≤ p^r(1-p)^(r+1)` | PROVED |
-| `wrong_le` | For `1/2 ≤ p ≤ 1`: mismatch probability at most `(1-p)·(4p(1-p))^r` | PROVED |
+| `wrong_le` | For `1/2 ≤ p ≤ 1`: mismatch probability at most `(1-p)·(4p(1-p))^r` | CONDITIONAL |
 | `four_pq` | For `1/2 < p < 1`: `0 < 4p(1-p) < 1` | PROVED |
 | `size_suffices` | Any `r ≥ log(ε/(1-p))/log(4p(1-p))` gives mismatch probability at most `ε` | CONDITIONAL |
-| `exists_size`, `minHalf` | Some size meets the target; the least one | DEFINITION |
-| `minHalf_spec` | The least size meets the target and no smaller one does | CONDITIONAL |
+| `exists_size` | Some size meets the target | CONDITIONAL |
+| `minHalf`, `minHalf_spec` | The least size meeting the target, and its defining property | DEFINITION |
 | `minHalf_le` | It is at most `⌈log(ε/(1-p))/log(4p(1-p))⌉` | PROVED-WEAKER |
 | `witness` | Three members, `p = 3/4`: mismatch `5/32`, bound `3/16` | ILLUSTRATION |
 | (reading) | A lot-drawn assembly represents the population's majority view | THESIS |
 
-Divergence: the minimum size is characterised (it exists and is the least that meets the target)
-and bounded above explicitly, but has no closed form here. The bound is elementary (each term
+Divergence: only odd assemblies and `p > 1/2` are treated. The least size meeting the target
+exists and is bounded above explicitly, but has no closed form here. Nothing in this folder shows
+that every larger size also meets the target (that needs accuracy to rise with size, the Condorcet
+jury theorem, which is cited, not imported); only sizes from the explicit bound upward are proved
+to meet it. The bound is elementary (each term
 against the middle term, and `∑_{j ≤ r} C(2r+1, j) = 4^r`), not Hoeffding's.
 
 ## 4. Redistribution as insurance (`Insurance.lean`)
@@ -80,14 +86,14 @@ Builds on `Anthro/Legibility/BigMan.lean`. `a = (ρ/2)·σ²` is the risk premiu
 |---|---|---|
 | (premise) | Households rank incomes by `mean − (ρ/2)·variance` (`BigMan.certEquiv`) | NAMED PREMISE |
 | `pooling_divides_variance` | With no share kept, pooling `n` independent harvests cuts each household's variance from `σ²` to `σ²/n` | BRIDGE (BigMan) |
-| `sustainable_iff_gain` | A share is sustainable iff the insurance gain `a·(1 − (1−s)²/n)` exceeds the mean income kept, `s·μ` | BRIDGE (BigMan) |
+| `sustainable_iff_gain` | Restatement of `BigMan.redistribution_preferred_iff`: a share is sustainable iff the insurance gain `a·(1 − (1−s)²/n)` exceeds the mean income kept, `s·μ` | BRIDGE (BigMan) |
 | `sustainable_iff_size` | When `s·μ < a`: sustainable iff `n > a·(1−s)²/(a − s·μ)` | CONDITIONAL |
 | `unsustainable_of_ge` | When `s·μ ≥ a` (`ρ, σ² ≥ 0`): never sustainable, whatever `n` | CONDITIONAL |
 | `sustainable_mono` | A share sustainable with `n` households stays so with more | CONDITIONAL |
 | `witness` | `ρ = 1/2, σ² = 20, μ = 10, s = 1/10`: sustainable with two households, not one | ILLUSTRATION |
-| (reading) | Chiefly redistribution persisted because it insured households; like a gift's open balance (`Anthro/Gifts/GiftExchange.lean`), the share is kept up by what it secures | THESIS |
+| (reading) | Chiefly redistribution persisted because it insured households; like a gift's open balance (`Anthro/Gifts/GiftExchange.lean`, linked in prose only), the share is kept up by what it secures | THESIS |
 
 ## Label counts
 
-Counted by table row: PROVED 11 · PROVED-WEAKER 1 · BRIDGE 6 · CONDITIONAL 5 · NAMED PREMISE 2 ·
+Counted by table row: PROVED 13 · PROVED-WEAKER 1 · BRIDGE 6 · CONDITIONAL 6 · NAMED PREMISE 2 ·
 DEFINITION 6 · ILLUSTRATION 4 · THESIS 4

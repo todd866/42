@@ -3,6 +3,7 @@ Copyright (c) 2026 Ian Todd. All rights reserved.
 Released under MIT license as described in the file LICENSE.
 -/
 
+import Anthro.Assemblies.Council
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
@@ -27,8 +28,11 @@ at most `r` members hold A.
   target, no smaller `r` does, and it is at most `⌈log(ε/(1-p)) / log(4p(1-p))⌉`. The exact least
   size has no closed form here; only the bound is explicit.
 
-Related: that accuracy rises strictly with `r` toward `1` is the Condorcet jury theorem on the
-`economics3` line (`lean/FortyTwo/Economics/Condorcet.lean`), not imported here.
+`rightProb` is `Council.passProb` at threshold `r + 1` of `2r + 1`, so by `Council.passProb_eq`
+it is derived from independent views, not assumed. That accuracy rises with `r` (so that every
+size above the least one also meets the target) is the Condorcet jury theorem
+(`lean/FortyTwo/Economics/Condorcet.lean`); it is not proved in this folder, and only sizes from
+the explicit bound upward are shown to meet the target.
 -/
 
 namespace Unification.Anthro.Assemblies.Sortition
@@ -41,13 +45,12 @@ noncomputable section
 def wrongProb (p : ℝ) (r : ℕ) : ℝ :=
   ∑ j ∈ range (r + 1), ((2 * r + 1).choose j : ℝ) * p ^ j * (1 - p) ^ (2 * r + 1 - j)
 
-/-- Probability that more than `r` hold A. -/
-def rightProb (p : ℝ) (r : ℕ) : ℝ :=
-  ∑ j ∈ Ico (r + 1) (2 * r + 1 + 1), ((2 * r + 1).choose j : ℝ) * p ^ j * (1 - p) ^ (2 * r + 1 - j)
+/-- Probability that more than `r` hold A: the council pass probability at threshold `r + 1`. -/
+def rightProb (p : ℝ) (r : ℕ) : ℝ := Council.passProb p (2 * r + 1) (r + 1)
 
 /-- **The two add to one.** -/
 theorem wrong_add_right (p : ℝ) (r : ℕ) : wrongProb p r + rightProb p r = 1 := by
-  unfold wrongProb rightProb
+  unfold wrongProb rightProb Council.passProb
   rw [sum_range_add_sum_Ico _ (by omega)]
   have := (add_pow p (1 - p) (2 * r + 1)).symm
   rw [show p + (1 - p) = 1 by ring, one_pow] at this
