@@ -31,6 +31,9 @@ An aspiring dominant has fighting strength `E > 0`. There are `n` subordinates.
 
 ## Participation game (equal strengths, additive)
 
+The exact minimal size and the game below cover equal strengths only. For unequal strengths the
+file proves only that some coalition can win iff all together can, and a lower bound on its size.
+
 Each subordinate decides whether to join. Joining costs `c > 0`. If the coalition wins, nobody is
 dominated; if it fails, everyone is dominated, losing `g`. A coalition of size `k ≤ n` is
 *stable* if no member gains by leaving and no outsider gains by joining.
@@ -39,15 +42,16 @@ dominated; if it fails, everyone is dominated, losing `g`. A coalition of size `
   exactly `kmin` members (`stable_winning_eq_kmin`), each of them pivotal. A larger coalition is
   never stable: a member could leave and still win.
 * `empty_coalition_stable`: when `kmin ≥ 2`, the empty coalition is also stable. The
-  participation game has two equilibria; which one is played is a coordination question the
+  participation game has at least two equilibria; which one is played is a coordination question the
   model does not settle.
 
 ## Coordination premise and the egalitarian equilibrium
 
 **NAMED PREMISE (coordination).** Subordinates form a stable winning coalition whenever one exists,
 and none otherwise. The model does not derive this: it assumes the subordinates can communicate,
-agree on who joins, and trust one another to show up (Boehm describes gossip, ridicule and
-collective sanction as the means). The premise is encoded as `coalitionResponds`.
+agree on who joins, and trust one another to show up (Boehm's survey describes sanctions such
+as ridicule and ostracism [verify]). The premise is the hypothesis `hcoord` of
+`egalitarian_iff`.
 
 Under that premise the dominant, who gains `G > 0` by dominating unopposed and suffers a sanction
 `P > 0` if suppressed, prefers to refrain iff `kmin ≤ n ∧ c ≤ g` (`egalitarian_iff`). That is the
@@ -231,23 +235,22 @@ theorem empty_coalition_stable (hE : 0 ≤ p.E) (he : 0 < p.e) (hc : 0 ≤ p.c)
 
 /-! ## The dominant's decision under the coordination premise -/
 
-/-- **NAMED PREMISE (coordination), as a definition of the subordinates' response.** A coalition
-forms iff a stable winning coalition exists. -/
-def coalitionResponds : Prop := ∃ k, Winning p.E p.e k ∧ Stable p k
-
 open Classical in
-/-- The dominant's payoff from trying to dominate: `G` if unopposed, `-P` if suppressed.
-Refraining pays `0`. -/
-def dominatePayoff (G P : ℝ) : ℝ := if coalitionResponds p then -P else G
+/-- The dominant's payoff from trying to dominate, given whether the subordinates respond with a
+coalition (`responds`): `-P` if they do, `G` if not. Refraining pays `0`. -/
+def dominatePayoff (responds : Prop) (G P : ℝ) : ℝ := if responds then -P else G
 
-/-- **Egalitarian equilibrium (CONDITIONAL on the coordination premise).** With `E ≥ 0`, `e > 0`,
-`c > 0`, `G > 0`, `P > 0`: trying to dominate pays less than refraining iff `kmin ≤ n` and
-`c ≤ g`. -/
+/-- **Egalitarian equilibrium (CONDITIONAL on the coordination premise `hcoord`).**
+NAMED PREMISE `hcoord`: the subordinates respond with a coalition iff a stable winning coalition
+exists. With `E ≥ 0`, `e > 0`, `c > 0`, `G > 0`, `P > 0`: trying to dominate pays less than
+refraining iff `kmin ≤ n` and `c ≤ g`. `empty_coalition_stable` shows the premise is not
+automatic: doing nothing is also an equilibrium of the participation game. -/
 theorem egalitarian_iff (hE : 0 ≤ p.E) (he : 0 < p.e) (hc : 0 < p.c) {G P : ℝ}
-    (hG : 0 < G) (hP : 0 < P) :
-    dominatePayoff p G P < 0 ↔ kmin p.E p.e ≤ p.n ∧ p.c ≤ p.g := by
-  rw [← stable_winning_iff p hE he hc]
-  unfold dominatePayoff coalitionResponds
+    (hG : 0 < G) (hP : 0 < P) {responds : Prop}
+    (hcoord : responds ↔ ∃ k, Winning p.E p.e k ∧ Stable p k) :
+    dominatePayoff responds G P < 0 ↔ kmin p.E p.e ≤ p.n ∧ p.c ≤ p.g := by
+  rw [← stable_winning_iff p hE he hc, ← hcoord]
+  unfold dominatePayoff
   split_ifs with h
   · exact ⟨fun _ => h, fun _ => by linarith⟩
   · exact ⟨fun h' => absurd h' (by linarith), fun h' => absurd h' h⟩

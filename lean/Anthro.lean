@@ -19,12 +19,12 @@ import Anthro.PoliticalEconomy.SynchronyPrimitive
 import Anthro.PoliticalEconomy.Tiers
 import Anthro.PoliticalEconomy.VoluntarySignal
 import Anthro.PoliticalEconomy.WeaponsBadges
+import Anthro.Power
 import Anthro.Religion
 import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
 import Anthro.Religion.UndefinedGood
 import Anthro.SocialStructure
-import Anthro.Power
 import Anthro.Swarm.CertifiedCompression
 import Anthro.Swarm.MissionCommand
 import Anthro.Swarm.Readout

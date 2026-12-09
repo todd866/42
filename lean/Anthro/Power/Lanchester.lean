@@ -6,6 +6,8 @@ Released under MIT license as described in the file LICENSE.
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Topology.Order.IntermediateValue
 
 /-!
@@ -28,17 +30,20 @@ existence theorem for the ODE is used. Fighters are individuals; a group is the 
 1. **Square-law invariant** (`square_law_invariant`): `a·x² - b·y²` is constant.
 2. **Square-law survivors** (`square_law_survivors`): when `y` is eliminated with `x ≥ 0`,
    `x = √(x₀² - (b/a)·y₀²)`.
-3. **Square-law winner** (`square_law_never_annihilated`, `square_law_winner`): if
-   `a·x₀² > b·y₀²` then `x` never reaches zero, and (with `x₀, y₀ > 0`) `y` is eliminated at a
-   finite time `T ≥ 0` with `x` positive throughout `[0, T]` and `√(x₀² - (b/a)·y₀²)` left.
+3. **Square-law winner** (`square_law_never_annihilated`, `square_law_winner`,
+   `square_law_winner_converse`): if `a·x₀² > b·y₀²` then `x` never reaches zero, and (with
+   `x₀, y₀ > 0`) `y` is eliminated at a finite time `T ≥ 0` with `x` positive throughout
+   `[0, T]` and `√(x₀² - (b/a)·y₀²)` left; conversely, if `y` is eliminated while `x > 0`, then
+   `a·x₀² > b·y₀²`.
 4. **Group size enters squared** (`square_law_equal_quality`): with equal effectiveness the
    larger group wins and keeps `√(x₀² - y₀²)`; matching a group `k` times larger needs `k²`
    times the effectiveness (`square_law_size_vs_quality`).
-5. **Linear law** (`linear_law_invariant`, `linear_law_survivors`,
-   `linear_law_never_annihilated`, `linear_law_limit`): `a·x - b·y` is constant; if `y` is
-   eliminated, `x = x₀ - (b/a)·y₀`; if `a·x₀ > b·y₀`, `x` stays above `x₀ - (b/a)y₀ > 0`
-   while `y ≥ 0`; if `y → 0`, then `x → x₀ - (b/a)·y₀`. Under the linear law elimination is
-   only approached as time goes on; that `y → 0` is not proved here.
+5. **Linear law** (`linear_law_invariant`, `linear_law_never_annihilated`, `linear_law_limit`,
+   `linear_law_winner`): `a·x - b·y` is constant; if `a·x₀ > b·y₀`, `x` stays above
+   `x₀ - (b/a)y₀ > 0` while `y ≥ 0`; if `y → 0`, then `x → x₀ - (b/a)·y₀`. Under the linear law
+   `y` is never eliminated at a finite time (`y = 0` is invariant); instead, if `a·x₀ > b·y₀` and
+   `y` stays nonnegative, `y t ≤ y₀·e^{-(a·x₀ - b·y₀)t}`, so `y → 0` and
+   `x → x₀ - (b/a)·y₀` (`linear_law_winner`).
 -/
 
 namespace Unification.Anthro.Power
@@ -147,6 +152,16 @@ theorem square_law_winner (ha : 0 < a) (hb : 0 < b) (hx : ∀ t, HasDerivAt x (-
   refine ⟨T, hTmem.1, hyT, fun t ht => hxpos t ht.1, ?_⟩
   exact square_law_survivors ha hx hy hyT (hxpos T hTmem.1).le
 
+/-- **Converse of the winner condition.** If `y` is eliminated at some time while `x` is still
+positive (`a > 0`), then `a·x₀² > b·y₀²`. -/
+theorem square_law_winner_converse (ha : 0 < a) (hx : ∀ t, HasDerivAt x (-b * y t) t)
+    (hy : ∀ t, HasDerivAt y (-a * x t) t) {T : ℝ} (hyT : y T = 0) (hxT : 0 < x T) :
+    b * y 0 ^ 2 < a * x 0 ^ 2 := by
+  have h := square_law_invariant hx hy T
+  rw [hyT] at h
+  have : 0 < a * x T ^ 2 := mul_pos ha (pow_pos hxT 2)
+  nlinarith
+
 /-- **Equal quality: size decides.** With `a = b > 0` and `x₀, y₀ > 0`, if `x₀ > y₀` then `y` is
 eliminated at a finite time with `√(x₀² - y₀²)` of `x` left. -/
 theorem square_law_equal_quality (ha : 0 < a) (hx : ∀ t, HasDerivAt x (-a * y t) t)
@@ -186,15 +201,6 @@ theorem linear_law_invariant (hx : ∀ t, HasDerivAt x (-b * x t * y t) t)
   exact is_const_of_deriv_eq_zero (fun t => (hF t).differentiableAt)
     (fun t => (hF t).deriv) t 0
 
-/-- **Linear-law survivors.** If `y` is eliminated at time `T`, `x T = x₀ - (b/a)·y₀`. -/
-theorem linear_law_survivors (ha : 0 < a) (hx : ∀ t, HasDerivAt x (-b * x t * y t) t)
-    (hy : ∀ t, HasDerivAt y (-a * x t * y t) t) {T : ℝ} (hyT : y T = 0) :
-    x T = x 0 - b / a * y 0 := by
-  have h := linear_law_invariant hx hy T
-  rw [hyT] at h
-  field_simp
-  linarith
-
 /-- **Linear law: the stronger side stays above its survivor level.** If `a·x₀ > b·y₀`
 (`a > 0`, `b ≥ 0`), then whenever `y t ≥ 0`, `x t ≥ x₀ - (b/a)·y₀ > 0`. -/
 theorem linear_law_never_annihilated (ha : 0 < a) (hb : 0 ≤ b)
@@ -224,6 +230,50 @@ theorem linear_law_limit (ha : 0 < a) (hx : ∀ t, HasDerivAt x (-b * x t * y t)
     field_simp
   rw [hval] at this
   exact this.congr fun t => (hx_eq t).symm
+
+/-- **Linear-law winner.** If `a > 0`, `b ≥ 0`, `a·x₀ > b·y₀` and `y` stays nonnegative for
+`t ≥ 0`, then `y t ≤ y₀·e^{-(a·x₀ - b·y₀)·t}` for `t ≥ 0`, `y → 0`, and
+`x → x₀ - (b/a)·y₀`. The nonnegativity of `y` is a hypothesis here, not derived. -/
+theorem linear_law_winner (ha : 0 < a) (hb : 0 ≤ b)
+    (hx : ∀ t, HasDerivAt x (-b * x t * y t) t) (hy : ∀ t, HasDerivAt y (-a * x t * y t) t)
+    (hwin : b * y 0 < a * x 0) (hpos : ∀ t, 0 ≤ t → 0 ≤ y t) :
+    (∀ t, 0 ≤ t → y t ≤ y 0 * Real.exp (-((a * x 0 - b * y 0) * t))) ∧
+      Tendsto y atTop (𝓝 0) ∧ Tendsto x atTop (𝓝 (x 0 - b / a * y 0)) := by
+  set K := a * x 0 - b * y 0 with hK
+  have hKpos : 0 < K := by rw [hK]; linarith
+  let g : ℝ → ℝ := fun t => y t * Real.exp (K * t)
+  have hg : ∀ t, HasDerivAt g (-b * y t ^ 2 * Real.exp (K * t)) t := by
+    intro t
+    have he : HasDerivAt (fun t => Real.exp (K * t)) (Real.exp (K * t) * K) t := by
+      simpa using ((hasDerivAt_id t).const_mul K).exp
+    have h := linear_law_invariant hx hy t
+    convert (hy t).mul he using 1
+    linear_combination (y t * Real.exp (K * t)) * h
+  have hganti : Antitone g := by
+    apply antitone_of_deriv_nonpos (fun t => (hg t).differentiableAt)
+    intro t
+    rw [(hg t).deriv]
+    have := Real.exp_pos (K * t)
+    have := sq_nonneg (y t)
+    have : 0 ≤ b * y t ^ 2 * Real.exp (K * t) := by positivity
+    linarith
+  have hbound : ∀ t, 0 ≤ t → y t ≤ y 0 * Real.exp (-(K * t)) := by
+    intro t ht
+    have h := hganti ht
+    simp only [g, mul_zero, Real.exp_zero, mul_one] at h
+    have hy_eq : y t = g t * Real.exp (-(K * t)) := by
+      simp only [g, mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one]
+    rw [hy_eq]
+    exact mul_le_mul_of_nonneg_right h (Real.exp_pos _).le
+  have hdecay : Tendsto (fun t => y 0 * Real.exp (-(K * t))) atTop (𝓝 0) := by
+    have : Tendsto (fun t => Real.exp (-(K * t))) atTop (𝓝 0) :=
+      Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_id.const_mul_atTop hKpos)
+    simpa using this.const_mul (y 0)
+  have hylim : Tendsto y atTop (𝓝 0) :=
+    tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hdecay
+      ((eventually_ge_atTop 0).mono fun t ht => hpos t ht)
+      ((eventually_ge_atTop 0).mono fun t ht => hbound t ht)
+  exact ⟨hbound, hylim, linear_law_limit ha hx hy hylim⟩
 
 end Linear
 

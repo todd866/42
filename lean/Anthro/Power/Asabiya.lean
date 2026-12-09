@@ -17,7 +17,7 @@ capacity for collective action, grows among people living on a "metaethnic front
 very different group) and decays among people in the secure interior, and that an empire stops
 growing when the average asabiya of its territory becomes too low. The equations below are a
 stylised model **in the style of** that argument, not a transcription of Turchin's own equations
-[verify against Historical Dynamics, chs 3–4].
+[verify against Historical Dynamics].
 
 ## Per-cell dynamics (`S` = asabiya of the people in one territorial cell, `0 ≤ S ≤ 1`)
 
@@ -40,6 +40,9 @@ rank by one. The empire adds one cell per period while the average asabiya is at
 * `avg_antitone`: average asabiya never rises as the empire grows.
 * `avg_lt_of_large`: if `N > S_f·(h + 1/(1-q))/θ`, the average is below `θ`.
 * `avg_ge_of_small`: if `h ≤ N` and `N·θ ≤ h·S_f`, the average is at least `θ`.
+* `avg_lt_of_le`: sizes below threshold are upward closed (`N ≥ 1`).
+* `expansion_stops_exact`: for `N₀ ≥ 1` the final size is the least size `≥ N₀` with average
+  below `θ`.
 * `expansion_stops`: from any starting size, the territory becomes constant after finitely many
   periods, at a size where average asabiya is below `θ` and no larger than
   `max N₀ (⌊S_f·(h + 1/(1-q))/θ⌋₊ + 1)`.
@@ -241,6 +244,16 @@ theorem avg_ge_of_small (hv : Valid p) {N : ℕ} (hN1 : 1 ≤ N) (hhN : p.h ≤ 
       simp [cellAsabiya, mem_range.1 hi], sum_const, card_range, nsmul_eq_mul]
   linarith
 
+/-- **Below-threshold sizes are upward closed** (`N ≥ 1`): once a territory is too large to
+sustain average asabiya `θ`, every larger one is too. -/
+theorem avg_lt_of_le (hv : Valid p) {θ : ℝ} {N : ℕ} (hN : 1 ≤ N) (hlt : avg p N < θ) (j : ℕ) :
+    avg p (N + j) < θ := by
+  induction j with
+  | zero => simpa using hlt
+  | succ j ih =>
+    rw [← add_assoc]
+    exact lt_of_le_of_lt (avg_antitone hv (by omega)) ih
+
 /-! ## Expansion dynamics -/
 
 variable (p) in
@@ -325,6 +338,36 @@ theorem expansion_stops (hv : Valid p) (hθ : 0 < p.θ) (N₀ : ℕ) :
     unfold step at hfixM
     simp only [not_lt.1 hge, ↓reduceIte] at hfixM
     omega
+
+/-- Every size the territory has passed through had average asabiya at least `θ`. -/
+theorem passed_sizes_above (N₀ : ℕ) (t : ℕ) :
+    N₀ ≤ orbit p N₀ t ∧ ∀ M, N₀ ≤ M → M < orbit p N₀ t → p.θ ≤ avg p M := by
+  induction t with
+  | zero => exact ⟨le_rfl, fun M h1 h2 => absurd h2 (by change ¬ M < N₀; omega)⟩
+  | succ t ih =>
+    change N₀ ≤ step p (orbit p N₀ t) ∧
+      ∀ M, N₀ ≤ M → M < step p (orbit p N₀ t) → p.θ ≤ avg p M
+    unfold step
+    split_ifs with h
+    · refine ⟨by omega, fun M h1 h2 => ?_⟩
+      rcases Nat.lt_succ_iff_lt_or_eq.1 h2 with h3 | h3
+      · exact ih.2 M h1 h3
+      · rw [h3]; exact h
+    · exact ih
+
+/-- **Expansion stops at the first size below threshold.** With `θ > 0`, `0 ≤ S_f`,
+`0 ≤ q < 1` and `N₀ ≥ 1`, the final territory `N*` is the least size `≥ N₀` whose average asabiya
+is below `θ`: every size in `[N₀, N*)` has average at least `θ`, and every size `≥ N*` has average
+below `θ`. -/
+theorem expansion_stops_exact (hv : Valid p) (hθ : 0 < p.θ) {N₀ : ℕ} (hN₀ : 1 ≤ N₀) :
+    ∃ T, (∀ t, T ≤ t → orbit p N₀ t = orbit p N₀ T) ∧
+      (∀ M, N₀ ≤ M → M < orbit p N₀ T → p.θ ≤ avg p M) ∧
+      (∀ M, orbit p N₀ T ≤ M → avg p M < p.θ) := by
+  obtain ⟨T, hconst, hbelow, -⟩ := expansion_stops hv hθ N₀
+  obtain ⟨hge, hpassed⟩ := passed_sizes_above (p := p) N₀ T
+  refine ⟨T, hconst, hpassed, fun M hM => ?_⟩
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hM
+  exact avg_lt_of_le hv (by omega) hbelow j
 
 end
 

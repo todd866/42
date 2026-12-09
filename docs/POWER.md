@@ -44,13 +44,16 @@ not test them against battles.
 | Square law: if `y` is eliminated at `T` with `x T ≥ 0`, then `x T = √(x₀² - (b/a)·y₀²)` (`a > 0`) | `square_law_survivors` | PROVED |
 | Square law: if `a·x₀² > b·y₀²` (`a > 0`, `b ≥ 0`), at every time `x(t)² ≥ x₀² - (b/a)y₀² > 0`, so `x` is never annihilated | `square_law_never_annihilated` | PROVED |
 | Square law winner: with `a, b, x₀, y₀ > 0` and `a·x₀² > b·y₀²`, `y` is eliminated at a finite `T ≥ 0`, `x > 0` on `[0, T]`, and `x T = √(x₀² - (b/a)·y₀²)` | `square_law_winner` | PROVED |
+| Converse: if `y` is eliminated at some time while `x > 0` (`a > 0`), then `a·x₀² > b·y₀²`; with the row above, the winner condition is an iff | `square_law_winner_converse` | PROVED |
 | Equal quality (`a = b > 0`): the larger group eliminates the smaller and keeps `√(x₀² - y₀²)` | `square_law_equal_quality` | PROVED |
 | Against a group `k` times larger the winning condition holds iff `a > k²·b`: numbers count squared | `square_law_size_vs_quality` | PROVED |
 | Linear law: `a·x(t) - b·y(t)` is constant | `linear_law_invariant` | PROVED |
-| Linear law: if `y` is eliminated at `T`, `x T = x₀ - (b/a)·y₀` | `linear_law_survivors` | PROVED |
 | Linear law: if `a·x₀ > b·y₀`, then whenever `y(t) ≥ 0`, `x(t) ≥ x₀ - (b/a)·y₀ > 0` | `linear_law_never_annihilated` | PROVED |
 | Linear law: if `y(t) → 0` then `x(t) → x₀ - (b/a)·y₀` | `linear_law_limit` | PROVED |
-| Linear law: `y(t) → 0` when `a·x₀ > b·y₀` | (not proved) | THESIS |
+| Linear-law winner: if `a > 0`, `b ≥ 0`, `a·x₀ > b·y₀` and `y(t) ≥ 0` for `t ≥ 0`, then `y(t) ≤ y₀·e^{-(a·x₀ - b·y₀)t}`, `y → 0` and `x → x₀ - (b/a)·y₀`. Premise: `y` stays nonnegative (assumed, not derived) | `linear_law_winner` | CONDITIONAL |
+
+Under the linear law `y = 0` is invariant, so the weaker side is never eliminated at a finite time;
+it only dwindles toward zero.
 
 This is the formal reason group size matters in conflict between groups: under the square law a
 group's fighting strength is effectiveness times size squared.
@@ -61,7 +64,9 @@ C. Boehm (1993), "Egalitarian behavior and reverse dominance hierarchy", *Curren
 34(3):227–254, doi 10.1086/204166; C. Boehm (1999), *Hierarchy in the Forest: The Evolution of
 Egalitarian Behavior*, Harvard University Press, doi 10.4159/9780674028449. Stylised model: an
 aspiring dominant of strength `E > 0`, `n` subordinates. Coalition members pay `c > 0`; if the
-coalition wins nobody is dominated; if it fails everyone loses `g`.
+coalition wins nobody is dominated; if it fails everyone loses `g`. The exact minimal size and
+the participation game cover **equal strengths only**; for unequal strengths only the first two
+results below hold.
 
 | Claim | Declaration | Status |
 |---|---|---|
@@ -79,16 +84,16 @@ coalition wins nobody is dominated; if it fails everyone loses `g`.
 | A stable winning coalition has exactly `kmin` members (`c > 0`): a larger one loses a member who can leave and still win | `stable_winning_eq_kmin` | PROVED |
 | **A stable winning coalition exists iff `kmin ≤ n` and `c ≤ g`** | `stable_winning_iff` | PROVED |
 | When `kmin ≥ 2` the empty coalition is also stable: the participation game has a second equilibrium in which nobody acts | `empty_coalition_stable` | PROVED |
-| Coordination: subordinates form a stable winning coalition whenever one exists. Assumes they can communicate, agree who joins, and rely on each other; the model does not derive this, and `empty_coalition_stable` shows it is needed | `coalitionResponds` | NAMED PREMISE |
-| The dominant's payoff from trying: `G` if unopposed, `-P` if suppressed; refraining pays 0 | `dominatePayoff` | DEFINITION |
-| **Egalitarian equilibrium**: with `G, P > 0`, trying to dominate pays less than refraining iff `kmin ≤ n` and `c ≤ g` | `egalitarian_iff` | CONDITIONAL (coordination premise) |
+| Coordination: the subordinates respond with a coalition iff a stable winning coalition exists. Assumes they can communicate, agree who joins, and rely on each other; the model does not derive this, and `empty_coalition_stable` shows it is needed | hypothesis `hcoord` of `egalitarian_iff` | NAMED PREMISE |
+| The dominant's payoff from trying, given whether a coalition responds: `-P` if it does, `G` if not; refraining pays 0 | `dominatePayoff` | DEFINITION |
+| **Egalitarian equilibrium**: under `hcoord`, with `G, P > 0`, trying to dominate pays less than refraining iff `kmin ≤ n` and `c ≤ g` | `egalitarian_iff` | CONDITIONAL (premise `hcoord`) |
 | Boehm's historical claim that forager bands were egalitarian through such coalitions | — | THESIS (empirical; not addressed) |
 
 ## 3. Asabiya and the metaethnic frontier (`Asabiya.lean`)
 
 P. Turchin (2003), *Historical Dynamics: Why States Rise and Fall*, Princeton University Press
 (2018 edition doi 10.23943/princeton/9780691180779.001.0001). Stylised model **in the style of**
-Turchin's argument, not his own equations [verify against Historical Dynamics, chs 3–4].
+Turchin's argument, not his own equations [verify against Historical Dynamics].
 
 | Claim | Declaration | Status |
 |---|---|---|
@@ -105,10 +110,13 @@ Turchin's argument, not his own equations [verify against Historical Dynamics, c
 | Total asabiya is at most `S_f·(h + 1/(1-q))` | `total_le` | PROVED |
 | If `N > S_f·(h + 1/(1-q))/θ`, average asabiya is below `θ` | `avg_lt_of_large` | PROVED |
 | If `h ≤ N` and `N·θ ≤ h·S_f`, average asabiya is at least `θ` | `avg_ge_of_small` | PROVED |
+| Sizes below threshold are upward closed (`N ≥ 1`) | `avg_lt_of_le` | PROVED |
 | Expansion rule: add a cell iff average asabiya `≥ θ`; territory size over time | `step`, `orbit` | DEFINITION |
 | At each time the territory is either at a fixed point or has grown every period so far | `orbit_fixed_or_grows` | PROVED |
 | Once at a fixed point, the territory stays there | `orbit_stays` | PROVED |
+| Every size the territory has passed through had average asabiya at least `θ` | `passed_sizes_above` | PROVED |
 | **Imperial expansion stops**: from any start, the territory is constant after finitely many periods, at a size where average asabiya is below `θ`, no larger than `max N₀ (⌊S_f·(h + 1/(1-q))/θ⌋₊ + 1)` | `expansion_stops` | PROVED |
+| **Exact stopping size** (`N₀ ≥ 1`): the final size is the least size `≥ N₀` with average below `θ`; all sizes in `[N₀, N*)` are at or above `θ`, all sizes `≥ N*` below | `expansion_stops_exact` | PROVED |
 | Rise-and-fall cycles (contraction, renewed frontier asabiya) | (not modelled) | THESIS |
 
 ## 4. War and altruism (`WarAltruism.lean`)
@@ -135,12 +143,13 @@ All four results are one-generation Price-equation statements; nothing is iterat
 ## Targets attempted and what did not go through
 
 * All four targets have proved results.
-* Lanchester: the square-law winner is proved in full (finite-time elimination, survivors). Under
-  the linear law, elimination of the weaker side as time goes on is not proved; only the survivor
-  formula when it happens, and the limit if `y → 0`.
-* Reverse dominance: the egalitarian equilibrium is CONDITIONAL on the coordination premise, and
-  `empty_coalition_stable` shows why the premise cannot be dropped. Strength is additive in the
-  game; the square-law variant is proved for the winning condition, not for the game.
+* Lanchester: the square-law winner condition is proved as an iff (finite-time elimination,
+  survivors, converse). The linear-law winner is CONDITIONAL on `y` staying nonnegative, which a
+  uniqueness argument would give but is not proved here.
+* Reverse dominance: the egalitarian equilibrium is CONDITIONAL on the coordination premise
+  `hcoord`, and `empty_coalition_stable` shows why the premise cannot be dropped. The game uses
+  equal, additive strengths; the square-law variant is proved for the winning condition, not for
+  the game; unequal strengths get only the existence iff and a size lower bound.
 * Asabiya: per-cell fixed points and interior decay are proved from the ODEs; convergence of
   frontier asabiya to 1 is not. The territory model takes frontier asabiya as a constant. No cycle
   is claimed.
