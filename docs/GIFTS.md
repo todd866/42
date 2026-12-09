@@ -48,24 +48,28 @@ spent: an all-pay auction.
 | `payoff` | Payoff of bid `b` against opponent distribution `F`: `V·F(b) − b` | DEFINITION |
 | (premise) | A mixed profile is an equilibrium iff every bid in each support earns that rival's maximum (indifference characterisation) | NAMED PREMISE |
 | `uniformCDF` | Uniform distribution function on `[0, V]` | DEFINITION |
-| `sym_indifferent`, `sym_no_better` | Against uniform bids on `[0, V]`, every bid in `[0, V]` earns `0` and none earns more: a symmetric equilibrium | BRIDGE (Baye–Kovenock–de Vries 1996) |
+| `sym_indifferent`, `sym_no_better` | Against uniform bids on `[0, V]`, every bid in `[0, V]` earns `0` and no bid `b ≥ 0` earns more: a symmetric equilibrium | BRIDGE (Baye–Kovenock–de Vries 1996) |
 | `sym_expected_gift`, `sym_full_dissipation` | Each expected gift is `V/2`; together `V`: full dissipation of the prize | BRIDGE (Baye–Kovenock–de Vries 1996) |
 | (premise) | The poorer rival can give at most `W`, `0 < W < V`; all ties go to the richer rival | NAMED PREMISE |
 | `richCDFbelow`, `poorCDF` | Candidate strategies: richer density `1/V` on `[0, W)` plus atom `1 − W/V` at `W`; poorer atom `1 − W/V` at `0` plus density `1/V` on `(0, W]` | DEFINITION |
 | `cap_poor_indifferent` | Every bid in `[0, W]` earns the poorer rival `0` | CONDITIONAL |
-| `cap_rich_indifferent`, `cap_rich_no_better` | Every bid in `[0, W]` earns the richer rival `V − W`, and no bid earns more | CONDITIONAL |
+| `cap_rich_indifferent`, `cap_rich_no_better` | Every bid in `[0, W]` earns the richer rival `V − W`, and no bid `b ≥ 0` earns more | CONDITIONAL |
 | `poorWinProb` | Poorer rival's win probability: `∫₀^W (1/V)(1 − poorCDF b) db` | DEFINITION |
 | `poor_above` | On `[0, W]`, the chance the poorer bids above `b` is `(W − b)/V` | PROVED |
-| `cap_poor_win_prob` | The poorer rival wins with probability exactly `W²/(2V²)`; the richer with `1 − W²/(2V²)`, not the requested `1 − W/(2V)` | PROVED-WEAKER |
-| `naive_poor_win` | Uniform bids on `[0, W]` against uniform bids on `[0, V]` give the poorer `W/(2V)`: the source of `1 − W/(2V)`, not an equilibrium | ILLUSTRATION |
+| `cap_poor_win_prob` | The poorer rival wins with probability exactly `W²/(2V²)` | PROVED |
+| `cap_rich_win_prob` | `1 − poorWinProb V W = 1 − W²/(2V²)`; this complement is the richer rival's win probability because no bid beats the richer atom at `W` and ties elsewhere have probability `0` (a reading of `poorWinProb`, not proved) | PROVED |
+| `naive_poor_win` | `∫₀^W (1/W)(b/V) db = W/(2V)`: uniform bids on `[0, W]` against uniform bids on `[0, V]` give the poorer this win probability, the source of `1 − W/(2V)` | ILLUSTRATION |
+| `naive_not_equilibrium` | Against uniform bids on `[0, W]`, a bid `b > W` earns `V − b`, strictly less than the `V − W` earned by bidding `W` | PROVED |
 | `cap_expected_gifts` | Expected gifts `W − W²/(2V)` (richer) and `W²/(2V)` (poorer); their sum is `W` | PROVED |
 | `cap_symmetric_limit` | At `W = V` the poorer wins with probability `1/2` | PROVED |
 | (reading) | Potlatch rivalry turned wealth into rank, and a cap on one side's giving hands rank to the other | THESIS |
 
 Divergence: the requested formula `1 − W/(2V)` does not hold in this model. It is what the pairing
 of uniform bids on `[0, W]` with uniform bids on `[0, V]` gives, but that pairing is not an
-equilibrium: against it, any bid `b ∈ (W, V]` earns the richer `V − b < V − W`. The proved
-equilibrium gives `1 − W²/(2V²)`. Uniqueness of the capped equilibrium is not proved.
+equilibrium: against it, any bid `b ∈ (W, V]` earns the richer `V − b < V − W`
+(`naive_not_equilibrium`). In the capped profile the poorer wins with probability `W²/(2V²)`
+(`cap_poor_win_prob`), so the richer wins with `1 − W²/(2V²)` (`cap_rich_win_prob`, read through
+the atom at `W`). Uniqueness of the capped equilibrium is not proved.
 
 ## 3. The kula ring as a cyclic code (`Kula.lean`)
 
@@ -76,7 +80,7 @@ received must be passed on; each partner starts with one of each.
 |---|---|---|
 | `necklace`, `armshell` | Position after `t` steps of the valuable that started at `j` | DEFINITION |
 | `necklace_holders`, `armshell_holders` | At every time each partner holds exactly one necklace and one armshell | PROVED |
-| `cast_eq_iff_val` | A step count below `n` is fixed by its residue (standard `ZMod` fact) | BRIDGE |
+| `cast_eq_iff_val` | A step count below `n` is fixed by its residue (`ZMod` lemma) | PROVED |
 | `necklace_visits_once`, `armshell_visits_once` | In `n` steps each valuable is held by each partner exactly once: a fraction `1/n` of the time | PROVED |
 | `necklace_reaches_all` | Every necklace reaches every partner within `n` steps | PROVED |
 | `no_accumulation_iff_bijective` | For any passing rule `f` on a finite set, nobody gains or loses valuables iff `f` is a bijection | PROVED-WEAKER |
@@ -110,5 +114,5 @@ discount `δ` and probability `ρ^j`.
 
 ## Label counts
 
-Counted by table row: PROVED 17 · PROVED-WEAKER 2 · BRIDGE 3 · CONDITIONAL 6 · NAMED PREMISE 3 ·
+Counted by table row: PROVED 21 · PROVED-WEAKER 1 · BRIDGE 2 · CONDITIONAL 6 · NAMED PREMISE 3 ·
 DEFINITION 11 · ILLUSTRATION 3 · THESIS 4

@@ -24,7 +24,7 @@ maximal payoff (NAMED PREMISE: the standard indifference characterisation of mix
 ## Symmetric rivals
 
 * `sym_indifferent`, `sym_no_better`: against the uniform distribution on `[0, V]`, every bid in
-  `[0, V]` earns `0` and no bid earns more: uniform bids on `[0, V]` form a symmetric equilibrium.
+  `[0, V]` earns `0` and no bid `b ≥ 0` earns more: uniform bids on `[0, V]` form a symmetric equilibrium.
 * `sym_expected_gift`, `sym_full_dissipation`: each rival's expected gift is `V/2`, so the two
   together give away `V` in expectation: the whole prize (BRIDGE, Baye–Kovenock–de Vries).
 
@@ -37,11 +37,13 @@ The poorer rival can give at most `W`, with `0 < W < V`; all ties go to the rich
 
 * `cap_poor_indifferent`: every bid in `[0, W]` earns the poorer rival `0`.
 * `cap_rich_indifferent`, `cap_rich_no_better`: every bid in `[0, W]` earns the richer rival
-  `V - W`, and no bid earns more.
-* `cap_poor_win_prob`: the poorer rival wins with probability exactly `W²/(2V²)`, so the richer
-  wins with probability `1 - W²/(2V²)` (not `1 - W/(2V)`; `naive_poor_win` shows the latter is what
-  uniform bids on `[0, W]` against uniform bids on `[0, V]` would give, which is not an
-  equilibrium).
+  `V - W`, and no bid `b ≥ 0` earns more.
+* `cap_poor_win_prob`: the poorer rival wins with probability exactly `W²/(2V²)`.
+  `cap_rich_win_prob`: its complement is `1 - W²/(2V²)`; this is the richer rival's win
+  probability because a bid never beats the richer rival's atom at `W` and ties elsewhere have
+  probability `0` (a reading of `poorWinProb`, not a separate theorem). It is not `1 - W/(2V)`:
+  `naive_poor_win` shows the latter is what uniform bids on `[0, W]` against uniform bids on
+  `[0, V]` would give, and `naive_not_equilibrium` shows that pairing is not an equilibrium.
 * `cap_expected_gifts`: expected gifts `W - W²/(2V)` (richer) and `W²/(2V)` (poorer); total
   expected giving is `W`, a fraction `W/V` of the prize.
 
@@ -119,7 +121,7 @@ theorem cap_rich_indifferent {V W b : ℝ} (hV : 0 < V) (hb0 : 0 ≤ b) (hbW : b
   simp only [h1, hbW, ↓reduceIte]
   field_simp; ring
 
-/-- **... and no bid earns the richer rival more** (`W ≤ V`). -/
+/-- **... and no bid `b ≥ 0` earns the richer rival more.** -/
 theorem cap_rich_no_better {V W b : ℝ} (hV : 0 < V) (hb0 : 0 ≤ b) :
     payoff V (poorCDF V W) b ≤ V - W := by
   by_cases hbW : b ≤ W
@@ -172,15 +174,21 @@ theorem cap_expected_gifts {V W : ℝ} (hV : 0 < V) :
     ring
   refine ⟨?_, hI, ?_⟩ <;> rw [hI] <;> field_simp <;> ring
 
-/-- The cap formula reduces to the symmetric one at `W = V`: each wins with probability `1/2`. -/
+/-- Complement of `cap_poor_win_prob`. Read as the richer rival's win probability: a bid never
+beats the richer rival's atom at `W`, and ties elsewhere have probability `0`. -/
+theorem cap_rich_win_prob {V W : ℝ} (hV : 0 < V) (hW : 0 ≤ W) :
+    1 - poorWinProb V W = 1 - W ^ 2 / (2 * V ^ 2) := by
+  rw [cap_poor_win_prob hV hW]
+
+/-- The cap formula reduces to the symmetric one at `W = V`: the poorer rival wins with
+probability `1/2`. -/
 theorem cap_symmetric_limit {V : ℝ} (hV : 0 < V) : poorWinProb V V = 1 / 2 := by
   rw [cap_poor_win_prob hV hV.le]
   field_simp
 
 /-- **Where `1 - W/(2V)` comes from** (not an equilibrium): if the poorer rival bid uniformly on
 `[0, W]` and the richer uniformly on `[0, V]`, the poorer would win with probability `W/(2V)`.
-Against such a poorer rival every bid `b ∈ (W, V]` earns the richer `V - b < V - W`, the payoff of
-bidding `W`, so the richer would not spread bids over `(W, V]`. -/
+That pairing is not an equilibrium (`naive_not_equilibrium`). -/
 theorem naive_poor_win {V W : ℝ} (hV : 0 < V) (hW : 0 < W) :
     ∫ b in (0 : ℝ)..W, 1 / W * (b / V) = W / (2 * V) := by
   have e : (fun b : ℝ => 1 / W * (b / V)) = fun b => b * (1 / (W * V)) := by
@@ -188,6 +196,23 @@ theorem naive_poor_win {V W : ℝ} (hV : 0 < V) (hW : 0 < W) :
   rw [e, intervalIntegral.integral_mul_const, integral_id]
   field_simp
   ring
+
+/-- **The naive pairing is not an equilibrium.** Against a poorer rival bidding uniformly on
+`[0, W]` (distribution function `uniformCDF W`), every bid `b > W` earns the richer rival `V - b`,
+strictly less than the `V - W` earned by bidding `W`. So uniform bids on `[0, V]` by the richer
+rival include bids in `(W, V]` that do not earn the maximum. -/
+theorem naive_not_equilibrium {V W b : ℝ} (hW : 0 < W) (hWb : W < b) :
+    payoff V (uniformCDF W) b = V - b ∧ payoff V (uniformCDF W) W = V - W ∧
+      payoff V (uniformCDF W) b < payoff V (uniformCDF W) W := by
+  have hb : ¬ b ≤ 0 := by linarith
+  have hbW : ¬ b ≤ W := not_le.2 hWb
+  have h1 : payoff V (uniformCDF W) b = V - b := by
+    unfold payoff uniformCDF; simp only [hb, hbW, ↓reduceIte]; ring
+  have h2 : payoff V (uniformCDF W) W = V - W := by
+    unfold payoff uniformCDF
+    simp only [not_le.2 hW, le_refl, ↓reduceIte, div_self hW.ne']; ring
+  refine ⟨h1, h2, ?_⟩
+  rw [h1, h2]; linarith
 
 end
 
