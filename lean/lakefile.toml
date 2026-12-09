@@ -24,6 +24,3 @@ name = "FortyTwoAudit"
 
 [[lean_lib]]
 name = "Throughline"
-
-[[lean_lib]]
-name = "Games"

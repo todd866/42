@@ -77,7 +77,7 @@ Imports that skip this joint:
 
 Imports from the upper stage into the lower:
 
-- `Games.Coordination.SaturationThreshold` imports `Unification.Saturation`
+- `Signalling.Games.Coordination.SaturationThreshold` imports `Unification.Saturation`
 
 Theorem uses:
 
@@ -90,7 +90,7 @@ Theorem uses:
 
 Readings in the upper stage:
 
-- `Games.Coordination.SaturationThreshold`: Author's reading (THESIS, not proved): nothing here says that a real society tips when a saturating code of who coordinates is full. The theorems are about the payoff and the best response in the game.
+- `Signalling.Games.Coordination.SaturationThreshold`: Author's reading (THESIS, not proved): nothing here says that a real society tips when a saturating code of who coordinates is full. The theorems are about the payoff and the best response in the game.
 - `Signalling.Games.CorrelatedEq`: Author's reading (THESIS, not proved here): a shared code is such a device. Learned once, it assigns roles to people who have no tie to each other, and the roles are self-enforcing when each person, told only their own part, does best by playing it.
 - `Signalling.Games.FocalPoints`: Author's reading (THESIS): codes are what make selection possible in high-dimensional games; the payoffs alone leave the actions interchangeable.
 

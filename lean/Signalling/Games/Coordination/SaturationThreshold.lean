@@ -44,7 +44,7 @@ payoff and the best response in the game.
   for the pure coordination game reused from `Signalling.Games.Coordination`.
 -/
 
-namespace Games.Coordination.SaturationThreshold
+namespace Signalling.Games.Coordination.SaturationThreshold
 
 noncomputable section
 
@@ -273,16 +273,16 @@ theorem tippingFraction_is_saturationPoint (G : HardeningGame) :
 
 end
 
-end Games.Coordination.SaturationThreshold
+end Signalling.Games.Coordination.SaturationThreshold
 
-#print axioms Games.Coordination.SaturationThreshold.extraCoordinator_marginal_one_below
-#print axioms Games.Coordination.SaturationThreshold.extraCoordinator_marginal_zero_above
-#print axioms Games.Coordination.SaturationThreshold.marginalPayoff_kink
-#print axioms Games.Coordination.SaturationThreshold.saturatedCoordPayoff_not_differentiableAt
-#print axioms Games.Coordination.SaturationThreshold.saturationPoint_unique
-#print axioms Games.Coordination.SaturationThreshold.saturationPoint_eq_capacity
-#print axioms Games.Coordination.SaturationThreshold.saturatedMatch_pureNE
-#print axioms Games.Coordination.SaturationThreshold.specie_iff_atSaturation
-#print axioms Games.Coordination.SaturationThreshold.tipping_eq_saturation_of_threshold
-#print axioms Games.Coordination.SaturationThreshold.tippingFraction_eq_saturationPoint
-#print axioms Games.Coordination.SaturationThreshold.tippingFraction_is_saturationPoint
+#print axioms Signalling.Games.Coordination.SaturationThreshold.extraCoordinator_marginal_one_below
+#print axioms Signalling.Games.Coordination.SaturationThreshold.extraCoordinator_marginal_zero_above
+#print axioms Signalling.Games.Coordination.SaturationThreshold.marginalPayoff_kink
+#print axioms Signalling.Games.Coordination.SaturationThreshold.saturatedCoordPayoff_not_differentiableAt
+#print axioms Signalling.Games.Coordination.SaturationThreshold.saturationPoint_unique
+#print axioms Signalling.Games.Coordination.SaturationThreshold.saturationPoint_eq_capacity
+#print axioms Signalling.Games.Coordination.SaturationThreshold.saturatedMatch_pureNE
+#print axioms Signalling.Games.Coordination.SaturationThreshold.specie_iff_atSaturation
+#print axioms Signalling.Games.Coordination.SaturationThreshold.tipping_eq_saturation_of_threshold
+#print axioms Signalling.Games.Coordination.SaturationThreshold.tippingFraction_eq_saturationPoint
+#print axioms Signalling.Games.Coordination.SaturationThreshold.tippingFraction_is_saturationPoint

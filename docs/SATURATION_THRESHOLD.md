@@ -1,7 +1,7 @@
 # Saturation of coordination
 
-Library: `lean/Games/Coordination/SaturationThreshold.lean`.
-Build target: `cd lean && nice -n 10 lake build Games.Coordination.SaturationThreshold`.
+Library: `lean/Signalling/Games/Coordination/SaturationThreshold.lean`.
+Build target: `cd lean && nice -n 10 lake build Signalling.Games.Coordination.SaturationThreshold`.
 `#print axioms` on the headline theorems reports only `[propext, Classical.choice, Quot.sound]`.
 
 Persons choose whether to coordinate, and persons in the hardening game choose credit or specie.

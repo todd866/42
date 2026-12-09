@@ -17,9 +17,9 @@
   "modules_upstream_reached": 31,
   "declarations_42": 7016,
   "theorems_42": 4076,
-  "import_edges": 902,
+  "import_edges": 903,
   "use_edges": 561,
-  "cross_domain_theorem_uses": 2511,
+  "cross_domain_theorem_uses": 2507,
   "isolated": 213,
   "isolated_without_throughline": 214,
   "spine": {
@@ -3616,16 +3616,6 @@
    "theorems": 10
   },
   {
-   "id": "Games.Coordination.SaturationThreshold",
-   "domain": "core",
-   "group": "Games.Coordination",
-   "path": "lean/Games/Coordination/SaturationThreshold.lean",
-   "upstream": false,
-   "aggregator": false,
-   "declarations": 24,
-   "theorems": 20
-  },
-  {
    "id": "Games.Core",
    "domain": "upstream-9/4",
    "group": "Games.Core",
@@ -3834,6 +3824,16 @@
    "aggregator": false,
    "declarations": 6,
    "theorems": 4
+  },
+  {
+   "id": "Signalling.Games.Coordination.SaturationThreshold",
+   "domain": "games",
+   "group": "Signalling.Games",
+   "path": "lean/Signalling/Games/Coordination/SaturationThreshold.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 24,
+   "theorems": 20
   },
   {
    "id": "Signalling.Games.CorrelatedEq",
@@ -8478,21 +8478,6 @@
    "kind": "import"
   },
   {
-   "source": "Games.Coordination.SaturationThreshold",
-   "target": "FortyTwo.Economics.Hardening.Complementarity",
-   "kind": "import"
-  },
-  {
-   "source": "Games.Coordination.SaturationThreshold",
-   "target": "Signalling.Games.Coordination",
-   "kind": "import"
-  },
-  {
-   "source": "Games.Coordination.SaturationThreshold",
-   "target": "Unification.Saturation",
-   "kind": "import"
-  },
-  {
    "source": "Signalling",
    "target": "Signalling.ByResolution",
    "kind": "import"
@@ -8500,6 +8485,11 @@
   {
    "source": "Signalling",
    "target": "Signalling.Games",
+   "kind": "import"
+  },
+  {
+   "source": "Signalling",
+   "target": "Signalling.Games.Coordination.SaturationThreshold",
    "kind": "import"
   },
   {
@@ -8855,6 +8845,21 @@
   {
    "source": "Signalling.Games.CooperationRules",
    "target": "Unification.Anthro.Price",
+   "kind": "import"
+  },
+  {
+   "source": "Signalling.Games.Coordination.SaturationThreshold",
+   "target": "FortyTwo.Economics.Hardening.Complementarity",
+   "kind": "import"
+  },
+  {
+   "source": "Signalling.Games.Coordination.SaturationThreshold",
+   "target": "Signalling.Games.Coordination",
+   "kind": "import"
+  },
+  {
+   "source": "Signalling.Games.Coordination.SaturationThreshold",
+   "target": "Unification.Saturation",
    "kind": "import"
   },
   {
@@ -16688,54 +16693,6 @@
    ]
   },
   {
-   "source": "Games.Coordination.SaturationThreshold",
-   "target": "FortyTwo.Economics.Hardening.Complementarity",
-   "kind": "uses",
-   "count": 6,
-   "used": [
-    "FortyTwo.Economics.Hardening.Complementarity.Action",
-    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame"
-   ],
-   "used_theorems": []
-  },
-  {
-   "source": "Games.Coordination.SaturationThreshold",
-   "target": "Signalling.Games.Coordination",
-   "kind": "uses",
-   "count": 4,
-   "used": [
-    "Unification.Signalling.GameTheory.Coordination.IsPureNE",
-    "Unification.Signalling.GameTheory.Coordination.pureNE_iff",
-    "Unification.Signalling.GameTheory.Coordination.u"
-   ],
-   "used_theorems": [
-    "Unification.Signalling.GameTheory.Coordination.pureNE_iff"
-   ]
-  },
-  {
-   "source": "Games.Coordination.SaturationThreshold",
-   "target": "Unification.Saturation",
-   "kind": "uses",
-   "count": 9,
-   "used": [
-    "Unification.Saturation.forcedLoad",
-    "Unification.Saturation.forcedLoad_eq_sub_of_ge",
-    "Unification.Saturation.forcedLoad_eq_zero_of_le",
-    "Unification.Saturation.forcedLoad_hasDerivAt_gt",
-    "Unification.Saturation.forcedLoad_hasDerivAt_lt",
-    "Unification.Saturation.forcedLoad_not_differentiableAt",
-    "Unification.Saturation.forcedLoad_slope_above"
-   ],
-   "used_theorems": [
-    "Unification.Saturation.forcedLoad_eq_sub_of_ge",
-    "Unification.Saturation.forcedLoad_eq_zero_of_le",
-    "Unification.Saturation.forcedLoad_hasDerivAt_gt",
-    "Unification.Saturation.forcedLoad_hasDerivAt_lt",
-    "Unification.Saturation.forcedLoad_not_differentiableAt",
-    "Unification.Saturation.forcedLoad_slope_above"
-   ]
-  },
-  {
    "source": "Signalling.ByResolution",
    "target": "Signalling.Resolution",
    "kind": "uses",
@@ -17242,6 +17199,54 @@
    ],
    "used_theorems": [
     "Unification.Anthro.Price.hamilton_sign"
+   ]
+  },
+  {
+   "source": "Signalling.Games.Coordination.SaturationThreshold",
+   "target": "FortyTwo.Economics.Hardening.Complementarity",
+   "kind": "uses",
+   "count": 6,
+   "used": [
+    "FortyTwo.Economics.Hardening.Complementarity.Action",
+    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Signalling.Games.Coordination.SaturationThreshold",
+   "target": "Signalling.Games.Coordination",
+   "kind": "uses",
+   "count": 4,
+   "used": [
+    "Unification.Signalling.GameTheory.Coordination.IsPureNE",
+    "Unification.Signalling.GameTheory.Coordination.pureNE_iff",
+    "Unification.Signalling.GameTheory.Coordination.u"
+   ],
+   "used_theorems": [
+    "Unification.Signalling.GameTheory.Coordination.pureNE_iff"
+   ]
+  },
+  {
+   "source": "Signalling.Games.Coordination.SaturationThreshold",
+   "target": "Unification.Saturation",
+   "kind": "uses",
+   "count": 9,
+   "used": [
+    "Unification.Saturation.forcedLoad",
+    "Unification.Saturation.forcedLoad_eq_sub_of_ge",
+    "Unification.Saturation.forcedLoad_eq_zero_of_le",
+    "Unification.Saturation.forcedLoad_hasDerivAt_gt",
+    "Unification.Saturation.forcedLoad_hasDerivAt_lt",
+    "Unification.Saturation.forcedLoad_not_differentiableAt",
+    "Unification.Saturation.forcedLoad_slope_above"
+   ],
+   "used_theorems": [
+    "Unification.Saturation.forcedLoad_eq_sub_of_ge",
+    "Unification.Saturation.forcedLoad_eq_zero_of_le",
+    "Unification.Saturation.forcedLoad_hasDerivAt_gt",
+    "Unification.Saturation.forcedLoad_hasDerivAt_lt",
+    "Unification.Saturation.forcedLoad_not_differentiableAt",
+    "Unification.Saturation.forcedLoad_slope_above"
    ]
   },
   {
@@ -23281,79 +23286,63 @@
    "FortyTwo.PoliticalEconomy.ruleDriftGap"
   ],
   [
-   "Games.Coordination.SaturationThreshold.marginal_zero_above",
+   "Signalling.Games.Coordination.SaturationThreshold.marginal_zero_above",
    "Unification.Saturation.forcedLoad"
   ],
   [
-   "Games.Coordination.SaturationThreshold.marginal_zero_above",
+   "Signalling.Games.Coordination.SaturationThreshold.marginal_zero_above",
    "Unification.Saturation.forcedLoad_slope_above"
   ],
   [
-   "Games.Coordination.SaturationThreshold.matchedPayoff_above",
-   "Unification.Signalling.GameTheory.Coordination.u"
-  ],
-  [
-   "Games.Coordination.SaturationThreshold.matchedPayoff_below",
-   "Unification.Signalling.GameTheory.Coordination.u"
-  ],
-  [
-   "Games.Coordination.SaturationThreshold.saturatedCoordPayoff",
+   "Signalling.Games.Coordination.SaturationThreshold.saturatedCoordPayoff",
    "Unification.Saturation.forcedLoad"
   ],
   [
-   "Games.Coordination.SaturationThreshold.saturatedCoordPayoff_above",
+   "Signalling.Games.Coordination.SaturationThreshold.saturatedCoordPayoff_above",
    "Unification.Saturation.forcedLoad_eq_sub_of_ge"
   ],
   [
-   "Games.Coordination.SaturationThreshold.saturatedCoordPayoff_below",
+   "Signalling.Games.Coordination.SaturationThreshold.saturatedCoordPayoff_below",
    "Unification.Saturation.forcedLoad_eq_zero_of_le"
   ],
   [
-   "Games.Coordination.SaturationThreshold.saturatedCoordPayoff_hasDerivAt_gt",
+   "Signalling.Games.Coordination.SaturationThreshold.saturatedCoordPayoff_hasDerivAt_gt",
    "Unification.Saturation.forcedLoad_hasDerivAt_gt"
   ],
   [
-   "Games.Coordination.SaturationThreshold.saturatedCoordPayoff_hasDerivAt_lt",
+   "Signalling.Games.Coordination.SaturationThreshold.saturatedCoordPayoff_hasDerivAt_lt",
    "Unification.Saturation.forcedLoad_hasDerivAt_lt"
   ],
   [
-   "Games.Coordination.SaturationThreshold.saturatedCoordPayoff_not_differentiableAt",
+   "Signalling.Games.Coordination.SaturationThreshold.saturatedCoordPayoff_not_differentiableAt",
    "Unification.Saturation.forcedLoad"
   ],
   [
-   "Games.Coordination.SaturationThreshold.saturatedCoordPayoff_not_differentiableAt",
+   "Signalling.Games.Coordination.SaturationThreshold.saturatedCoordPayoff_not_differentiableAt",
    "Unification.Saturation.forcedLoad_not_differentiableAt"
   ],
   [
-   "Games.Coordination.SaturationThreshold.saturatedMatch_pureNE",
-   "Unification.Signalling.GameTheory.Coordination.IsPureNE"
-  ],
-  [
-   "Games.Coordination.SaturationThreshold.saturatedMatch_pureNE",
-   "Unification.Signalling.GameTheory.Coordination.pureNE_iff"
-  ],
-  [
-   "Games.Coordination.SaturationThreshold.specie_iff_atSaturation",
+   "Signalling.Games.Coordination.SaturationThreshold.specie_iff_atSaturation",
    "FortyTwo.Economics.Hardening.Complementarity.Action"
   ],
   [
-   "Games.Coordination.SaturationThreshold.specie_iff_atSaturation",
+   "Signalling.Games.Coordination.SaturationThreshold.specie_iff_atSaturation",
    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame"
   ],
   [
-   "Games.Coordination.SaturationThreshold.threshold_holds_at_tippingFraction",
+   "Signalling.Games.Coordination.SaturationThreshold.threshold_holds_at_tippingFraction",
    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame"
   ],
   [
-   "Games.Coordination.SaturationThreshold.tippingFraction_eq_saturationPoint",
+   "Signalling.Games.Coordination.SaturationThreshold.tippingFraction_eq_saturationPoint",
    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame"
   ],
   [
-   "Games.Coordination.SaturationThreshold.tippingFraction_is_saturationPoint",
+   "Signalling.Games.Coordination.SaturationThreshold.tippingFraction_is_saturationPoint",
    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame"
   ],
   [
-   "Games.Coordination.SaturationThreshold.tipping_eq_saturation_of_threshold",
+   "Signalling.Games.Coordination.SaturationThreshold.tipping_eq_saturation_of_threshold",
    "FortyTwo.Economics.Hardening.Complementarity.HardeningGame"
   ],
   [
@@ -28090,14 +28079,14 @@
    },
    "games": {
     "anthro": 0,
-    "economics": 0,
+    "economics": 2,
     "law": 0,
     "games": 0,
     "literature": 0,
     "ethics": 0,
     "bridge": 0,
     "core": 0,
-    "upstream-9/4": 55
+    "upstream-9/4": 57
    },
    "literature": {
     "anthro": 23,
@@ -28134,14 +28123,14 @@
    },
    "core": {
     "anthro": 0,
-    "economics": 4,
+    "economics": 2,
     "law": 4,
-    "games": 2,
+    "games": 0,
     "literature": 0,
     "ethics": 0,
     "bridge": 6,
     "core": 0,
-    "upstream-9/4": 2
+    "upstream-9/4": 0
    },
    "upstream-9/4": {
     "anthro": 0,
@@ -28192,14 +28181,14 @@
     },
     "games": {
      "anthro": 0,
-     "economics": 0,
+     "economics": 1,
      "law": 0,
      "games": 0,
      "literature": 0,
      "ethics": 0,
      "bridge": 0,
      "core": 0,
-     "upstream-9/4": 19
+     "upstream-9/4": 20
     },
     "literature": {
      "anthro": 11,
@@ -28236,14 +28225,14 @@
     },
     "core": {
      "anthro": 0,
-     "economics": 2,
+     "economics": 1,
      "law": 1,
-     "games": 1,
+     "games": 0,
      "literature": 0,
      "ethics": 0,
      "bridge": 3,
      "core": 0,
-     "upstream-9/4": 1
+     "upstream-9/4": 0
     },
     "upstream-9/4": {
      "anthro": 0,
@@ -28293,14 +28282,14 @@
     },
     "games": {
      "anthro": 0,
-     "economics": 0,
+     "economics": 1,
      "law": 0,
      "games": 0,
      "literature": 0,
      "ethics": 0,
      "bridge": 0,
      "core": 0,
-     "upstream-9/4": 36
+     "upstream-9/4": 37
     },
     "literature": {
      "anthro": 12,
@@ -28337,14 +28326,14 @@
     },
     "core": {
      "anthro": 0,
-     "economics": 2,
+     "economics": 1,
      "law": 3,
-     "games": 1,
+     "games": 0,
      "literature": 0,
      "ethics": 0,
      "bridge": 3,
      "core": 0,
-     "upstream-9/4": 1
+     "upstream-9/4": 0
     },
     "upstream-9/4": {
      "anthro": 0,
@@ -28668,13 +28657,6 @@
    },
    {
     "domains": [
-     "economics",
-     "games"
-    ],
-    "links": 3
-   },
-   {
-    "domains": [
      "ethics",
      "bridge"
     ],
@@ -28693,6 +28675,13 @@
      "ethics"
     ],
     "links": 4
+   },
+   {
+    "domains": [
+     "economics",
+     "games"
+    ],
+    "links": 5
    },
    {
     "domains": [
@@ -28762,7 +28751,7 @@
      "games",
      "upstream-9/4"
     ],
-    "links": 55
+    "links": 57
    },
    {
     "domains": [
@@ -28810,14 +28799,14 @@
    },
    "games": {
     "anthro": 0,
-    "economics": 0,
+    "economics": 2,
     "law": 0,
     "games": 0,
     "literature": 0,
     "ethics": 0,
     "bridge": 0,
     "core": 0,
-    "upstream-9/4": 55
+    "upstream-9/4": 57
    },
    "literature": {
     "anthro": 23,
@@ -28854,14 +28843,14 @@
    },
    "core": {
     "anthro": 0,
-    "economics": 4,
+    "economics": 2,
     "law": 4,
-    "games": 2,
+    "games": 0,
     "literature": 0,
     "ethics": 0,
     "bridge": 6,
     "core": 0,
-    "upstream-9/4": 2
+    "upstream-9/4": 0
    },
    "upstream-9/4": {
     "anthro": 0,
@@ -28912,14 +28901,14 @@
     },
     "games": {
      "anthro": 0,
-     "economics": 0,
+     "economics": 1,
      "law": 0,
      "games": 0,
      "literature": 0,
      "ethics": 0,
      "bridge": 0,
      "core": 0,
-     "upstream-9/4": 19
+     "upstream-9/4": 20
     },
     "literature": {
      "anthro": 11,
@@ -28956,14 +28945,14 @@
     },
     "core": {
      "anthro": 0,
-     "economics": 2,
+     "economics": 1,
      "law": 1,
-     "games": 1,
+     "games": 0,
      "literature": 0,
      "ethics": 0,
      "bridge": 3,
      "core": 0,
-     "upstream-9/4": 1
+     "upstream-9/4": 0
     },
     "upstream-9/4": {
      "anthro": 0,
@@ -29013,14 +29002,14 @@
     },
     "games": {
      "anthro": 0,
-     "economics": 0,
+     "economics": 1,
      "law": 0,
      "games": 0,
      "literature": 0,
      "ethics": 0,
      "bridge": 0,
      "core": 0,
-     "upstream-9/4": 36
+     "upstream-9/4": 37
     },
     "literature": {
      "anthro": 12,
@@ -29057,14 +29046,14 @@
     },
     "core": {
      "anthro": 0,
-     "economics": 2,
+     "economics": 1,
      "law": 3,
-     "games": 1,
+     "games": 0,
      "literature": 0,
      "ethics": 0,
      "bridge": 3,
      "core": 0,
-     "upstream-9/4": 1
+     "upstream-9/4": 0
     },
     "upstream-9/4": {
      "anthro": 0,
@@ -29396,13 +29385,6 @@
    },
    {
     "domains": [
-     "economics",
-     "games"
-    ],
-    "links": 3
-   },
-   {
-    "domains": [
      "ethics",
      "bridge"
     ],
@@ -29421,6 +29403,13 @@
      "ethics"
     ],
     "links": 4
+   },
+   {
+    "domains": [
+     "economics",
+     "games"
+    ],
+    "links": 5
    },
    {
     "domains": [
@@ -29483,7 +29472,7 @@
      "games",
      "upstream-9/4"
     ],
-    "links": 55
+    "links": 57
    },
    {
     "domains": [
@@ -29514,7 +29503,7 @@
    },
    "core": {
     "gap": 4,
-    "theorem-spine": 2
+    "theorem-spine": 1
    },
    "economics": {
     "gap": 24,
@@ -29529,7 +29518,7 @@
    "games": {
     "gap": 37,
     "import-spine": 1,
-    "theorem-spine": 19
+    "theorem-spine": 20
    },
    "law": {
     "gap": 34
@@ -32243,18 +32232,6 @@
     "status": "theorem-spine",
     "bridged_by": []
    },
-   "Games.Coordination.SaturationThreshold": {
-    "import_path": [
-     "Games.Coordination.SaturationThreshold",
-     "Unification.Saturation"
-    ],
-    "theorem_path": [
-     "Games.Coordination.SaturationThreshold",
-     "Unification.Saturation"
-    ],
-    "status": "theorem-spine",
-    "bridged_by": []
-   },
    "Signalling.ByResolution": {
     "import_path": [
      "Signalling.ByResolution",
@@ -32406,6 +32383,18 @@
     "import_path": null,
     "theorem_path": null,
     "status": "gap",
+    "bridged_by": []
+   },
+   "Signalling.Games.Coordination.SaturationThreshold": {
+    "import_path": [
+     "Signalling.Games.Coordination.SaturationThreshold",
+     "Unification.Saturation"
+    ],
+    "theorem_path": [
+     "Signalling.Games.Coordination.SaturationThreshold",
+     "Unification.Saturation"
+    ],
+    "status": "theorem-spine",
     "bridged_by": []
    },
    "Signalling.Games.CorrelatedEq": {
@@ -35560,7 +35549,7 @@
    },
    "core": {
     "gap": 4,
-    "theorem-spine": 2
+    "theorem-spine": 1
    },
    "economics": {
     "gap": 24,
@@ -35575,7 +35564,7 @@
    "games": {
     "gap": 37,
     "import-spine": 1,
-    "theorem-spine": 19
+    "theorem-spine": 20
    },
    "law": {
     "gap": 34
