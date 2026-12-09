@@ -25,6 +25,7 @@ import Anthro.Religion
 import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
 import Anthro.Religion.UndefinedGood
+import Anthro.SocialStructure
 import Anthro.Swarm.CertifiedCompression
 import Anthro.Swarm.MissionCommand
 import Anthro.Swarm.Readout
