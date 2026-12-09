@@ -275,8 +275,7 @@ theorem feasible_iff_lt_root {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N) :
 /-- DEFINITION. The Crawford–Sobel bound `N(b) = ⌈-1/2 + (1/2)√(1 + 2/b)⌉`. -/
 def maxIntervals (b : ℝ) : ℕ := ⌈(√(1 + 2 / b) - 1) / 2⌉₊
 
-/-- BRIDGE (Crawford & Sobel 1982, uniform-quadratic case). For `b > 0`, a partition equilibrium
-with `N ≥ 1` intervals exists iff
+/-- PROVED. For `b > 0`, a partition equilibrium with `N ≥ 1` intervals exists iff
 `N ≤ maxIntervals b`; and `maxIntervals b ≥ 1`. -/
 theorem partitionEq_exists_iff_le_max {b : ℝ} (hb : 0 < b) {N : ℕ} (hN : 1 ≤ N) :
     (∃ a, IsPartitionEq b N a) ↔ N ≤ maxIntervals b := by

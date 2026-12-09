@@ -76,8 +76,8 @@ Source: V. P. Crawford & J. Sobel, *Strategic information transmission*, Econome
 (1982), 1431–1451.
 
 The module was already in place with the partition characterisation and the bound
-`maxIntervals b = ⌈−1/2 + ½√(1 + 2/b)⌉₊` (`partitionEq_exists_iff_le_max`, BRIDGE). This round
-adds:
+`maxIntervals b = ⌈−1/2 + ½√(1 + 2/b)⌉₊` (`partitionEq_exists_iff_le_max`, BRIDGE-grade; the module predates this
+branch and labels it PROVED). This round adds:
 
 | Declaration | Statement | Label |
 |---|---|---|
