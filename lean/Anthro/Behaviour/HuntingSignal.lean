@@ -35,8 +35,8 @@ the path: show-off ⇒ believed `H`, ordinary ⇒ believed `L`.
   believed.
 * `reverse_impossible` (PROVED): with `C_H < C_L`, the reversed profile (low shows off, high does
   not) is never an equilibrium.
-* `single_crossing_iff` (BRIDGE, Zahavi/Grafen in Spence's form): with signal intensity
-  `s ≥ 0` costing `c θ · s` (`c θ > 0`), an intensity `s` separates iff
+* `single_crossing_iff` (PROVED; the linear two-type incentive lemma): with `0 < B` and signal
+  intensity `s ≥ 0` costing `c θ · s` (`0 < c_H`, `0 < c_L`), an intensity `s` separates iff
   `B / c_L ≤ s ≤ B / c_H`; some separating intensity exists iff `c_H ≤ c_L`, i.e. iff the
   marginal cost of the signal is no higher for the better type.
 -/
@@ -74,8 +74,8 @@ theorem reverse_impossible {B CH CL : ℝ} (hc : CH < CL) : ¬ IsReverseSeparati
 `B - c_H s ≥ 0`, the low type would gain `B - c_L s ≤ 0`. -/
 def SeparatesAt (B cH cL s : ℝ) : Prop := 0 ≤ s ∧ 0 ≤ B - cH * s ∧ B - cL * s ≤ 0
 
-/-- BRIDGE (Zahavi 1975; Grafen 1990; Spence's two-type form). With positive marginal costs,
-intensity `s` separates iff `B / c_L ≤ s ≤ B / c_H`; some separating intensity exists iff
+/-- PROVED (linear two-type incentive lemma, in the spirit of Spence's model). With `0 < B`
+and positive marginal costs, intensity `s` separates iff `B / c_L ≤ s ≤ B / c_H`; some separating intensity exists iff
 `c_H ≤ c_L` (single crossing). -/
 theorem single_crossing_iff {B cH cL : ℝ} (hB : 0 < B) (hH : 0 < cH) (hL : 0 < cL) :
     (∀ s, SeparatesAt B cH cL s ↔ B / cL ≤ s ∧ s ≤ B / cH) ∧

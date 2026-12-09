@@ -33,12 +33,12 @@ show-off reveals `H`.
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `IsSeparating`, `IsReverseSeparating`, `SeparatesAt` | Incentive conditions for honest separation, reversed separation, and separation at signal intensity `s` | DEFINITION | Hawkes 1991, Ethol. Sociobiol. 12, 29–54 [verify]; Smith & Bliege Bird 2000, Evol. Hum. Behav. 21, 245–261 [verify] |
-| `separating_iff` | Honest separation is an equilibrium iff `C_H ≤ B ≤ C_L` | PROVED | Smith & Bliege Bird 2000 [verify] |
-| `separating_iff_of_free` | If showing off costs the skilled hunter nothing (`C_H = 0`): separation iff `C_L − C_H ≥ B` | PROVED | — |
+| `separating_iff` | The honest-separation inequalities hold iff `C_H ≤ B ≤ C_L` | PROVED | Smith & Bliege Bird 2000 [verify] |
+| `separating_iff_of_free` | If `C_H = 0` and `0 ≤ B`, they hold iff `B ≤ C_L − C_H` | PROVED | — |
 | `reverse_impossible` | With `C_H < C_L`, the reversed profile is never an equilibrium | PROVED | — |
-| `single_crossing_iff` | Costs `c θ · s`: intensity `s` separates iff `B/c_L ≤ s ≤ B/c_H`; some separating intensity exists iff `c_H ≤ c_L` | BRIDGE | Zahavi 1975 [verify]; Grafen 1990, J. Theor. Biol. 144, 517–546 [verify] |
+| `single_crossing_iff` | `0 < B`, `0 < c_H`, `0 < c_L`, costs `c θ · s`: intensity `s` separates iff `B/c_L ≤ s ≤ B/c_H`; some separating intensity exists iff `c_H ≤ c_L` (the linear two-type incentive lemma) | PROVED | — |
 
-On the brief's wording: "the cost difference exceeds the benefit" is the exact condition only
+"The cost difference exceeds the benefit" is the exact condition only
 when showing off is free for the skilled (`separating_iff_of_free`). In general the exact
 condition is `C_H ≤ B ≤ C_L`: the benefit must cover the skilled hunter's cost but not the
 unskilled one's.
@@ -62,10 +62,13 @@ the probability of meeting `R`.
 | `variable_better_iff` | The variable option is strictly better iff `m < R ≤ m + d` | BRIDGE | Stephens 1981 [verify]; Stephens & Krebs 1986, ch. 6 [verify] |
 | `safe_better_iff` | The safe option is strictly better iff `m − d < R ≤ m` | BRIDGE | Stephens 1981 [verify] |
 | `tie_iff` | They tie iff `R ≤ m − d` or `m + d < R` | PROVED | — |
-| `locationScale_rule` | For `Z` with strictly increasing distribution function, success `1 − F((R − m)/σ)` strictly rises with `σ` if `m < R` and strictly falls if `m > R` | BRIDGE | Stephens & Krebs 1986 [verify] |
+| `locationScale_rule` | For strictly increasing `F`, the upper-tail value `1 − F((R − m)/σ)` (the success probability when `F` is a continuous distribution function) strictly rises with `σ` if `m < R` and strictly falls if `m > R` | BRIDGE | Stephens & Krebs 1986 [verify] |
 
-The normal case is the location–scale result with `F` the standard normal distribution
-function. That this `F` is strictly increasing is assumed in the statement, not proved here.
+| Premise | Statement | Label |
+|---|---|---|
+| Normal case | The standard normal distribution function `Φ` is continuous and strictly increasing; with it, `locationScale_rule` gives the rule for normally distributed returns | NAMED PREMISE |
+
+The normal case holds only under that premise; it is not proved here.
 
 THESIS (not proved): a household facing a shortfall before the lean season should take long
 shots (a risky hunt, an unreliable plot), and one that already has enough should play safe.
@@ -86,8 +89,8 @@ Model (DEFINITION): juvenile investment `x ≥ 0` costs `x` and raises adult pro
 | `invest_pays_iff` | Investment `x` beats none iff the discounted adult gain exceeds the juvenile cost, `A g x > x` | PROVED | Kaplan et al. 2000 [verify] |
 | `adultWeight_strictMono` | `A` strictly increases with adult lifespan (`δ > 0`) | PROVED | — |
 | `investment_monotone` | `g` strictly increasing, `A₁ < A₂`, optima `x₁`, `x₂`: `x₁ ≤ x₂` (no concavity needed) | BRIDGE | Kaplan et al. 2000 [verify]; Kaplan & Robson 2002, PNAS 99, 10221–10226 [verify] |
-| `lifespan_raises_investment` | A longer adult lifespan never lowers optimal juvenile investment | BRIDGE | Kaplan et al. 2000 [verify] |
-| `investment_strict` | At an interior optimum where `g` is differentiable with `g' ≠ 0`, a strictly larger weight gives strictly more investment | PROVED | — |
+| `lifespan_raises_investment` | If `g` is strictly increasing and optima exist, `L₁ < L₂` gives `x₁ ≤ x₂`: a longer adult lifespan never lowers optimal juvenile investment | BRIDGE | Kaplan et al. 2000 [verify] |
+| `investment_strict` | With `g` strictly increasing, at an interior optimum where `g` is differentiable with `g' ≠ 0`, a strictly larger weight gives strictly more investment | PROVED | — |
 
 Existence of an optimum is not proved; the comparative statics apply wherever optima exist.
 
@@ -106,9 +109,9 @@ transmission with strength `D`: `p' = p + D p (1 − p)(2p − 1)`.
 |---|---|---|---|
 | `conform`, `orbit` | The recursion and its iterates | DEFINITION | Boyd & Richerson 1985, *Culture and the Evolutionary Process*, ch. 7 [verify] |
 | `conform_fixed_iff` | For `D ≠ 0` the fixed points are exactly `0`, `1/2`, `1` | BRIDGE | Boyd & Richerson 1985 [verify] |
-| `conform_hasDerivAt` | Slope of the recursion: `1 + D(−6p² + 6p − 1)` | BRIDGE | — |
+| `conform_hasDerivAt` | Slope of the recursion: `1 + D(−6p² + 6p − 1)` | PROVED | — |
 | `conform_deriv` | Slope `1 − D` at `0` and `1` (absolute value below one for `0 < D ≤ 1`), slope `1 + D/2 > 1` at `1/2` | BRIDGE | Boyd & Richerson 1985 [verify] |
-| `conform_tendsto_one` | `0 < D ≤ 1`: every start in `(1/2, 1]` rises monotonically to `1` | BRIDGE | Boyd & Richerson 1985 [verify] |
+| `conform_tendsto_one` | `0 < D ≤ 1`: every start in `(1/2, 1]` gives a non-decreasing orbit converging to `1` | BRIDGE | Boyd & Richerson 1985 [verify] |
 | `conform_tendsto_zero` | `0 < D ≤ 1`: every start in `[0, 1/2)` converges to `0` | BRIDGE | Boyd & Richerson 1985 [verify] |
 | `conform_repels_half` | `D > 0`: one step moves any `p ∈ (0, 1)`, `p ≠ 1/2`, strictly further from `1/2` | PROVED | — |
 
@@ -130,5 +133,5 @@ custom can persist despite contact.
 | `EmbodiedCapital` | 5 | 3 |
 | `Conformist` | 9 | 2 |
 
-Labels on the rows of this document: BRIDGE 11, PROVED 8, DEFINITION 4, plus four THESIS
+Labels on the rows of this document: BRIDGE 9, PROVED 10, DEFINITION 4, NAMED PREMISE 1, plus four THESIS
 statements in prose. Helper lemmas not listed: `conform_symm`, `orbit_symm`, `conform_upper`.

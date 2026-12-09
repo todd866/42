@@ -23,8 +23,8 @@ resulting recursion is
 * `conform_deriv` (BRIDGE): the slope is `1 - D` at `0` and `1`, and `1 + D/2` at `1/2`. For
   `0 < D ≤ 1` the first lies in `[0, 1)` and the second exceeds one: `0` and `1` are linearly
   stable and `1/2` linearly unstable.
-* `conform_tendsto_one` (BRIDGE): for `0 < D ≤ 1` every start `p₀ ∈ (1/2, 1]` converges to `1`
-  (the orbit rises monotonically); `conform_tendsto_zero`: every start in `[0, 1/2)`
+* `conform_tendsto_one` (BRIDGE): for `0 < D ≤ 1` every start `p₀ ∈ (1/2, 1]` gives a
+  non-decreasing orbit converging to `1`; `conform_tendsto_zero`: every start in `[0, 1/2)`
   converges to `0`. So the basin of `1` is `(1/2, 1]` and of `0` is `[0, 1/2)`.
 * `conform_repels_half` (PROVED): for `D > 0` and `p ∈ (0, 1)`, `p ≠ 1/2`, one step moves
   `p` strictly further from `1/2`: `1/2` is unstable.
@@ -60,7 +60,7 @@ theorem conform_fixed_iff {D : ℝ} (hD : D ≠ 0) (p : ℝ) :
     · exact Or.inr (Or.inl (by linarith))
   · rintro (h | h | h) <;> subst h <;> ring
 
-/-- BRIDGE. Derivative of the recursion: `1 + D (-6p² + 6p - 1)`. -/
+/-- PROVED. Derivative of the recursion: `1 + D (-6p² + 6p - 1)`. -/
 theorem conform_hasDerivAt (D p : ℝ) :
     HasDerivAt (conform D) (1 + D * (-6 * p ^ 2 + 6 * p - 1)) p := by
   have e : conform D = fun p => p + D * (-2 * p ^ 3 + 3 * p ^ 2 - p) := by
@@ -109,9 +109,10 @@ lemma conform_upper {D p : ℝ} (hD0 : 0 < D) (hD1 : D ≤ 1) (hp : 1 / 2 < p) (
         _ = 1 := by ring
     nlinarith [mul_nonneg h1 (sub_nonneg.mpr h3)]
 
-/-- BRIDGE. For `0 < D ≤ 1`, every start in `(1/2, 1]` converges to `1`. -/
+/-- BRIDGE. For `0 < D ≤ 1`, every start in `(1/2, 1]` gives a non-decreasing orbit that
+converges to `1`. -/
 theorem conform_tendsto_one {D p₀ : ℝ} (hD0 : 0 < D) (hD1 : D ≤ 1) (hp : 1 / 2 < p₀)
-    (hp1 : p₀ ≤ 1) : Tendsto (orbit D p₀) atTop (𝓝 1) := by
+    (hp1 : p₀ ≤ 1) : Monotone (orbit D p₀) ∧ Tendsto (orbit D p₀) atTop (𝓝 1) := by
   have hmem : ∀ k, 1 / 2 < orbit D p₀ k ∧ orbit D p₀ k ≤ 1 := by
     intro k
     induction k with
@@ -133,6 +134,7 @@ theorem conform_tendsto_one {D p₀ : ℝ} (hD0 : 0 < D) (hD1 : D ≤ 1) (hp : 1
   have h2 : Tendsto (fun k => orbit D p₀ (k + 1)) atTop (𝓝 (conform D L)) :=
     (hcont.tendsto L).comp hlim
   have hfix : conform D L = L := tendsto_nhds_unique h2 h1
+  refine ⟨hmono, ?_⟩
   rcases (conform_fixed_iff hD0.ne' L).mp hfix with h | h | h
   · linarith
   · linarith
@@ -141,7 +143,7 @@ theorem conform_tendsto_one {D p₀ : ℝ} (hD0 : 0 < D) (hD1 : D ≤ 1) (hp : 1
 /-- BRIDGE. For `0 < D ≤ 1`, every start in `[0, 1/2)` converges to `0`. -/
 theorem conform_tendsto_zero {D p₀ : ℝ} (hD0 : 0 < D) (hD1 : D ≤ 1) (hp0 : 0 ≤ p₀)
     (hp : p₀ < 1 / 2) : Tendsto (orbit D p₀) atTop (𝓝 0) := by
-  have h := conform_tendsto_one hD0 hD1 (p₀ := 1 - p₀) (by linarith) (by linarith)
+  have h := (conform_tendsto_one hD0 hD1 (p₀ := 1 - p₀) (by linarith) (by linarith)).2
   have e : orbit D p₀ = fun k => 1 - orbit D (1 - p₀) k := by
     funext k; rw [orbit_symm]; ring
   rw [e]
