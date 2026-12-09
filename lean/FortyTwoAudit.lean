@@ -59,6 +59,7 @@ run_cmd do
     `Anthro.Honour.Deterrence,
     `Anthro.Honour.Feud,
     `Anthro.Honour.Compensation,
+    `Anthro.Honour.FeudScale,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
