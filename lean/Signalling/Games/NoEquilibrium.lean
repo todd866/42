@@ -18,7 +18,7 @@ all `N^N · N^N` draws equally likely. `pNo N` is the fraction of draws with no 
 equilibrium.
 
 * `noNE_iff`: a draw has no pure equilibrium iff `c (r j) ≠ j` for every column `j`.
-* `pNo_eq`: exact formula. Writing `load c j` for the number of rows whose best reply is `j`,
+* `pNo_eq`: exact formula. Writing `load c j = |{i | c i = j}|` for the rows the column player answers with `j`,
   `pNo N = N^{-N} · Σ_c ∏_j (1 − load c j / N)`.
 * `pNo_le`: `pNo N ≤ 1/e` for every `N ≥ 1`.
 * `pNo_ge`: `pNo N ≥ (1/e) · (1 − (2N − 1)/N²)` for every `N ≥ 1`; the proof uses the exact
@@ -41,7 +41,7 @@ noncomputable section
 
 variable {N : ℕ}
 
-/-- DEFINITION. Number of rows whose best reply is column `j`. -/
+/-- DEFINITION. `|{i | c i = j}|`: the number of rows the column player answers with `j`. -/
 def load (c : Fin N → Fin N) (j : Fin N) : ℕ := (univ.filter fun i => c i = j).card
 
 theorem sum_load (c : Fin N → Fin N) : ∑ j, load c j = N := by

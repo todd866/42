@@ -105,13 +105,15 @@ Closes the second gap in section 1. Same model as section 1, two players, `N × 
 
 | Declaration | Statement in words | Label |
 |---|---|---|
-| `load`, `pNo`, `P` | Rows whose best reply is column `j`; fraction of draws with no pure equilibrium; its conditional value given the column player's replies. | DEFINITION |
+| `load`, `pNo`, `P` | `load c j = |{i | c i = j}|`, the rows the column player answers with `j`; fraction of draws with no pure equilibrium; its conditional value given the column player's replies. | DEFINITION |
 | `sum_load`, `load_le`, `card_ne`, `card_noNE`, `one_sub_nonneg`, `prod_exp`, `exp_mul_le`, `one_sub_sum_le_prod`, `update_card`, `pair_card`, `sum_sq_eq` | Counting and inequality lemmas. | PROVED |
 | `noNE_iff` | A draw has no pure equilibrium iff `c (r j) ≠ j` for every column `j`. | PROVED |
 | `pNo_eq` | Exact formula: `pNo N = N^{-N} Σ_c ∏_j (1 − load c j / N)`. | PROVED |
-| `P_le`, `pNo_le` | `pNo N ≤ 1/e` for every `N ≥ 1`. | PROVED |
+| `P_le` | For every reply map `c` of the column player, `P c ≤ 1/e`. | PROVED |
+| `pNo_le` | `pNo N ≤ 1/e` for every `N ≥ 1`. | PROVED |
 | `sum_sq_load` | `Σ_c Σ_j (load c j)² = N^N (2N − 1)`. | PROVED |
-| `P_ge`, `pNo_ge` | `pNo N ≥ (1/e)(1 − (2N − 1)/N²)` for every `N ≥ 1`. | PROVED |
+| `P_ge` | For every reply map `c`, `P c ≥ (1/e)(1 − Σ_j (load c j / N)²)`. | PROVED |
+| `pNo_ge` | `pNo N ≥ (1/e)(1 − (2N − 1)/N²)` for every `N ≥ 1`. | PROVED |
 | `pNo_tendsto` | The probability of no pure equilibrium tends to `1/e`. | BRIDGE |
 
 ## 6. Coordination failure grows with the number of actions (`Signalling.Games.Coordination`)
