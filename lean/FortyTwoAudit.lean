@@ -45,6 +45,7 @@ run_cmd do
     `Anthro.States.EliteContest,
     `Anthro.States.FlatPower,
     `Anthro.Legibility.TaxCode,
+    `Anthro.Legibility.Segmentary,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
