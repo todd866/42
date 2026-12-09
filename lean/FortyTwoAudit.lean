@@ -59,6 +59,7 @@ run_cmd do
     `Signalling.Games.StackelbergReply,
     `Signalling.Games.KrepsWilsonEq,
     `Signalling.Games.ImperfectMonitoring,
+    `Signalling.Games.Rubinstein,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
