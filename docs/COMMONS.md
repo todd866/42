@@ -34,14 +34,18 @@ H. S. Gordon (1954), "The economic theory of a common-property resource: the fis
 Political Economy* 62(2):124–142, doi 10.1086/257497; G. Hardin (1968), "The tragedy of the
 commons", *Science* 162(3859):1243–1248, doi 10.1126/science.162.3859.1243.
 
+The `n`-user Nash form below is the standard game-theoretic version of Gordon's open-access
+argument [verify the earliest source].
+
 `n` users; user `i` puts in effort `e i`, total `E`. Total yield `E·A(E)` (`A` = average product),
 shared in proportion to effort; effort costs `c` per unit. Rent = `E·(A(E) - c)`.
 
 | Claim | Declaration | Status |
 |---|---|---|
 | A user's payoff `x·(A(x + others) - c)`; rent `E·(A(E) - c)` | `payoff`, `rent` | DEFINITION |
-| **Concave yield**: if `A` is differentiable, `A' < 0` at `n·e`, the marginal product `A + E·A'` is strictly decreasing, `n ≥ 2`, the symmetric profile `e > 0` is a Nash equilibrium over efforts `x ≥ 0`, and `E*` maximises rent, then `E* < n·e` | `nash_total_exceeds_optimum` | BRIDGE |
-| Linear average product `A(E) = a - b·E`; payoff and rent in terms of `K = a - c` agree with the general ones | `linPayoff`, `linRent`, `linPayoff_eq` | DEFINITION / BRIDGE |
+| **Concave yield**: if `A` is differentiable, `A' < 0` at `n·e`, the marginal product `A + E·A'` is nonincreasing, `n ≥ 2`, the symmetric profile `e > 0` is a Nash equilibrium over efforts `x ≥ 0`, and `E*` maximises rent, then `E* < n·e` | `nash_total_exceeds_optimum` | BRIDGE |
+| Linear average product `A(E) = a - b·E`: payoff and rent in terms of `K = a - c` | `linPayoff`, `linRent` | DEFINITION |
+| These agree with the general payoff and rent | `linPayoff_eq` | BRIDGE |
 | Effort `K/((n+1)b)` each is a symmetric Nash equilibrium (`b > 0`) | `linear_nash` | BRIDGE |
 | It is the only symmetric Nash equilibrium | `linear_nash_unique` | BRIDGE |
 | Rent is zero at the open-access level `K/b` | `open_access_zero_rent` | BRIDGE |
@@ -50,6 +54,7 @@ shared in proportion to effort; effort costs `c` per unit. Rent = `E·(A(E) - c)
 | Nash total exceeds the optimum iff `n ≥ 2` (`K, b > 0`) | `linear_overuse` | BRIDGE |
 | Rent at Nash is `4n/(n+1)²` of the maximal rent | `linear_rent_ratio` | BRIDGE |
 | **Full rent dissipation**: Nash rent `→ 0` as `n → ∞` | `rent_dissipation` | BRIDGE |
+| The linear model satisfies every hypothesis of `nash_total_exceeds_optimum` together (`a > c`, `b > 0`, `n ≥ 2`) | `linear_witness` | ILLUSTRATION (satisfiability witness) |
 | Nash total effort `→` the open-access level as `n → ∞` | `nash_total_tendsto_open_access` | BRIDGE |
 
 ## 2. Monitoring and sanctions (`Ostrom.lean`)
@@ -71,14 +76,15 @@ probability `ε` (monitoring error); detection brings sanction `s`.
 | A sanction is workable if it deters (`G ≤ (μ-ε)s`) and rule-keepers' expected cost `ε·s` is at most their benefit `B` from the managed commons (participation constraint) | `Workable` | DEFINITION |
 | A workable sanction exists iff `ε·G ≤ (μ - ε)·B` (`0 ≤ ε < μ`) | `regime_exists_iff` | PROVED |
 | Whenever any sanction is workable, the least deterring one `G/(μ-ε)` is | `minimal_sanction_suffices` | PROVED |
-| A sanction `S` with `ε·S > B` is not workable, however well it deters | `maximal_sanction_fails` | PROVED |
-| Rule-keepers' expected sanctions under `s` exceed those under `s_min` by `n·ε·(s - s_min) > 0` (`ε > 0`, `s > s_min`) | `error_cost_excess` | PROVED |
+| Participation: a rule-keeper stays in the managed commons only if the expected (wrongful) sanction `ε·s` is at most the benefit `B` | built into `Workable` | NAMED PREMISE |
+| **Exactly which sanctions work** (`0 < ε < μ`): `s` is workable iff `G/(μ-ε) ≤ s ≤ B/ε`; a maximal sanction above `B/ε` drives rule-keepers out however well it deters | `workable_iff` | PROVED |
+| In the quota game: workable for `G = maxGain` iff keeping to the quota is a Nash equilibrium and `ε·s ≤ B` | `workable_game_iff` | PROVED |
 | Graduated sanctions in Ostrom's sense (escalating with repeat offences) do better than a flat sanction of equal deterrent power | — | THESIS |
 | Ostrom's design principles explain which historical commons lasted | — | THESIS (empirical; not addressed) |
 
-What is proved about "graduated beats maximal": with monitoring errors, the smallest deterring
-sanction is the best sanction size (it keeps participation whenever anything does, and imposes
-the least cost on rule-keepers), and a maximal sanction can drive rule-keepers out. Escalation
+What is proved about "graduated beats maximal": with monitoring errors, the workable sanctions
+form the interval `[G/(μ-ε), B/ε]`; the smallest deterring sanction is workable whenever any is,
+and a sanction above `B/ε` is not. Escalation
 across offences is not modelled.
 
 ## 3. Inequality from multiplicative luck (`MultiplicativeLuck.lean`)
@@ -93,22 +99,28 @@ discrete-time version chosen for this library, not their model.
 | For `σ² > 0`, `Var(log w_t) → ∞` | `log_wealth_variance_unbounded` | BRIDGE |
 | Population mean and variance on `N` people | `popMean`, `popVar` | DEFINITION |
 | Squared deviations are smallest about the mean | `sum_sq_dev_le` | BRIDGE |
-| Values in `[m, M]` have population variance at most `(M-m)²/4` | `popVar_le` | BRIDGE (Popoviciu's inequality) |
+| Values in `[m, M]` have population variance at most `(M-m)²/4` | `popVar_le` | BRIDGE (Popoviciu's inequality, 1935 [verify]) |
 | Pooling step `w' i = (1-τ)·R i·w i + τ·(∑ R j·w j)/N`; shares; wealth over time | `poolStep`, `share`, `pooledOrbit` | DEFINITION |
 | Pooling conserves total wealth | `poolStep_sum` | PROVED |
 | **Share bounds**: with `0 < τ ≤ 1`, positive factors and wealth, every share after a period lies in `[τ/N, 1 - τ + τ/N]` | `pooled_shares_bounds` | PROVED |
 | Wealth stays positive | `pooledOrbit_pos` | PROVED |
 | **Pooling bounds dispersion**: for every sequence of positive factors, at every time `t ≥ 1`, the population variance of log shares is at most `(log(N/τ))²/4` | `pooled_log_share_variance_bounded` | PROVED |
+| Subtracting a constant leaves population variance unchanged | `popVar_sub_const` | BRIDGE |
+| The population variance of log wealth obeys the same bound | `pooled_log_wealth_variance_bounded` | PROVED |
+| Without pooling (`τ = 0`), two people with factors `1` and `r > 1`: population variance of log wealth is `(t·log r)²/4 → ∞` | `no_pooling_example` | ILLUSTRATION |
 
-What is proved: the variance of log *wealth* grows linearly without sharing (probabilistic, exact);
-with pooling at rate `τ > 0`, the spread of log *shares* is bounded at all times, pathwise, for
-any positive shocks. The two statements concern different quantities: with pooling, log wealth
-itself still moves with the total. That sharing norms in human societies arose for this reason
-is a THESIS.
+Two different variances appear. `log_wealth_variance` is an *ensemble* variance: one person's log
+wealth across possible histories, under hypotheses on the factors (no i.i.d. process is
+constructed). The pooling results are *cross-sectional*: the spread across people along a single
+history, for every history. The like-for-like cross-sectional contrast is `no_pooling_example`:
+without pooling the spread can grow without bound; with any `τ > 0` it cannot. That sharing norms
+in human societies arose for this reason is a THESIS.
 
 ## 4. Gini coefficient (`Gini.lean`)
 
-C. Gini (1912), *Variabilità e mutabilità* [verify]. `Gini x = ∑ᵢ∑ⱼ |xᵢ - xⱼ| / (2·N·∑ x)`.
+C. Gini (1912), *Variabilità e mutabilità* [verify]; transfer principle: H. Dalton (1920), "The
+measurement of the inequality of incomes", *Economic Journal* 30(119):348–361,
+doi 10.2307/2223525. `Gini x = ∑ᵢ∑ⱼ |xᵢ - xⱼ| / (2·N·∑ x)`.
 
 | Claim | Declaration | Status |
 |---|---|---|
@@ -120,17 +132,18 @@ C. Gini (1912), *Variabilità e mutabilità* [verify]. `Gini x = ∑ᵢ∑ⱼ |x
 | **Transfer principle**: moving `δ > 0` from richer `k` to poorer `l` without reversing their order strictly lowers Gini | `gini_transfer_lt` | BRIDGE |
 | If everyone holds at least `m`, `Gini ≤ 1 - N·m/T` | `gini_le_of_floor` | PROVED |
 | **Pooling caps Gini**: under the pooling rule with `0 < τ ≤ 1`, for every sequence of positive factors, Gini after one or more periods is at most `1 - τ` | `pooled_gini_le` | PROVED |
-| Exact Gini of the stationary distribution of the random pooled model | — | not attempted |
+| Exact Gini of the stationary distribution of the random pooled model | — | THESIS (not attempted) |
 
 ## Targets attempted and what did not go through
 
 * All four targets have results.
 * Tragedy: the general over-harvesting theorem assumes interior effort, differentiable average
   product and strictly decreasing marginal product; exact factors are for linear average product.
-* Ostrom: compliance and minimal-sanction results are exact; escalating (graduated) sanctions
-  across repeated offences are THESIS.
-* Multiplicative luck: the unbounded-variance result is for log wealth (needs independence and
-  equal variances); the bounded result is for log shares under pooling, pathwise. A bound on the
-  variance of log wealth itself under pooling is not claimed.
+* Ostrom: compliance, minimal sanction and the workable interval are exact; the participation
+  constraint is a named premise; escalating (graduated) sanctions across repeated offences are
+  THESIS.
+* Multiplicative luck: the unbounded ensemble variance needs independence and equal variances;
+  the bounded cross-sectional spread (of log shares and of log wealth) under pooling holds
+  pathwise. No i.i.d. process is constructed.
 * Gini: the stationary Gini of the random pooled model is not computed; the pathwise cap
   `1 - τ` is proved instead.

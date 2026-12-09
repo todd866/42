@@ -26,9 +26,10 @@ total cost, `E·(A(E) - c)`.
 ## General concave yield (`nash_total_exceeds_optimum`)
 
 Assume `A` is differentiable with `A' < 0` at the equilibrium total, and the marginal product
-`M(E) = A(E) + E·A'(E)` is strictly decreasing (strictly concave total yield). If `n ≥ 2`
-individuals each put in `e > 0` and nobody gains by changing effort (a symmetric Nash
-equilibrium), and `E* > 0` maximises rent, then `n·e > E*`: the commons is over-harvested.
+`M(E) = A(E) + E·A'(E)` is nonincreasing (concave total yield). If `n ≥ 2` individuals each put
+in `e > 0` and nobody gains by changing effort (a symmetric Nash equilibrium), and `E*` maximises
+rent, then `n·e > E*`: the commons is over-harvested. `linear_witness` checks that these
+hypotheses hold together in the linear model.
 
 ## Linear average product (`A(E) = a - b·E`; write `K = a - c > 0`, `b > 0`)
 
@@ -40,7 +41,9 @@ equilibrium), and `E* > 0` maximises rent, then `n·e > E*`: the commons is over
   `n → ∞` it tends to `0` and Nash total effort tends to the open-access level
   (`rent_dissipation`, `nash_total_tendsto_open_access`).
 
-These are classical results re-proved here (status BRIDGE in `docs/COMMONS.md`).
+These are classical results re-proved here (status BRIDGE in `docs/COMMONS.md`). The `n`-user
+Nash form is the standard game-theoretic version of Gordon's open-access argument [verify the
+earliest source].
 -/
 
 namespace Unification.Anthro.Commons
@@ -62,11 +65,11 @@ def payoff (A : ℝ → ℝ) (c x others : ℝ) : ℝ := x * (A (x + others) - c
 def rent (A : ℝ → ℝ) (c E : ℝ) : ℝ := E * (A E - c)
 
 /-- **Over-harvesting with concave yield.** Hypotheses: `A` has derivative `A'` everywhere,
-`A'(n·e) < 0`, the marginal product `A(E) + E·A'(E)` is strictly decreasing, `n ≥ 2`, `e > 0`;
+`A'(n·e) < 0`, the marginal product `A(E) + E·A'(E)` is nonincreasing, `n ≥ 2`, `e > 0`;
 the symmetric profile with effort `e` is a Nash equilibrium (no individual gains by any other
 effort `x ≥ 0`); `E*` maximises rent. Conclusion: `E* < n·e`. -/
 theorem nash_total_exceeds_optimum (hA : ∀ E, HasDerivAt A (A' E) E)
-    (hM : StrictAnti fun E => A E + E * A' E) {n : ℕ} (hn : 2 ≤ n) {e Estar : ℝ} (he : 0 < e)
+    (hM : Antitone fun E => A E + E * A' E) {n : ℕ} (hn : 2 ≤ n) {e Estar : ℝ} (he : 0 < e)
     (hneg : A' (n * e) < 0)
     (hnash : ∀ x, 0 ≤ x → payoff A c x ((n - 1 : ℝ) * e) ≤ payoff A c e ((n - 1 : ℝ) * e))
     (hopt : ∀ E, rent A c E ≤ rent A c Estar) :
@@ -101,7 +104,7 @@ theorem nash_total_exceeds_optimum (hA : ∀ E, HasDerivAt A (A' E) E)
     linarith
   by_contra hge
   push Not at hge
-  have := hM.antitone hge
+  have := hM hge
   linarith
 
 end General
@@ -127,7 +130,7 @@ theorem linPayoff_eq (a b c x others : ℝ) :
   · simp only [payoff, linPayoff]; ring
   · simp only [rent, linRent]; ring
 
-/-- **Symmetric Nash effort.** With `b > 0` and `n ≥ 1`, effort `K/((n+1)b)` each is a Nash
+/-- **Symmetric Nash effort.** With `b > 0`, effort `K/((n+1)b)` each is a Nash
 equilibrium: no individual gains by any other effort. -/
 theorem linear_nash (hb : 0 < b) (n : ℕ) (x : ℝ) :
     linPayoff K b x ((n - 1 : ℝ) * (K / ((n + 1) * b))) ≤
@@ -232,6 +235,27 @@ theorem nash_total_tendsto_open_access (hb : 0 < b) :
     Tendsto (fun n : ℕ => n * (K / ((n + 1) * b))) atTop (𝓝 (K / b)) := by
   simp_rw [linear_nash_total hb]
   simpa using (tendsto_natCast_div_add_atTop (1 : ℝ)).mul_const (K / b)
+
+/-- **Satisfiability witness.** The linear model (`a > c`, `b > 0`, `n ≥ 2`) meets every
+hypothesis of `nash_total_exceeds_optimum`, which then gives `K/(2b) < n·K/((n+1)b)`. -/
+theorem linear_witness {a c : ℝ} (hac : c < a) (hb : 0 < b) {n : ℕ} (hn : 2 ≤ n) :
+    (a - c) / (2 * b) < n * ((a - c) / ((n + 1) * b)) := by
+  have hn' : (0 : ℝ) < n + 1 := by positivity
+  apply nash_total_exceeds_optimum (A := fun E => a - b * E) (A' := fun _ => -b) (c := c)
+  · intro E
+    exact ((hasDerivAt_id' E).const_mul b).const_sub a |>.congr_deriv (by ring)
+  · intro x y hxy
+    show a - b * y + y * -b ≤ a - b * x + x * -b
+    nlinarith
+  · exact hn
+  · exact div_pos (by linarith) (by positivity)
+  · show -b < 0; linarith
+  · intro x _
+    rw [(linPayoff_eq a b c x _).1, (linPayoff_eq a b c _ _).1]
+    exact linear_nash hb n x
+  · intro E
+    rw [(linPayoff_eq a b c E 0).2, (linPayoff_eq a b c _ 0).2]
+    exact (linear_optimum hb E).1
 
 end Linear
 

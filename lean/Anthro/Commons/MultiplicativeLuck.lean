@@ -33,9 +33,16 @@ probability needed), after one or more periods each person's share of total weal
 `[τ/N, 1 - τ + τ/N]`, and the spread (population variance) of log shares is at most
 `(log(N/τ))²/4`, at every time.
 
-So with any positive pooling rate, the dispersion of log shares stays bounded however long luck
-acts, while without pooling the variance of log wealth grows linearly in time. The bound is on
-wealth *shares*; log wealth itself still drifts with the total.
+Since `log share i = log w i - log T` and subtracting a common constant does not change a
+population variance, the population variance of log *wealth* obeys the same bound
+(`pooled_log_wealth_variance_bounded`).
+
+Two different variances appear. `log_wealth_variance` is an *ensemble* variance: one person's log
+wealth across possible histories (no i.i.d. process is constructed; the hypotheses describe one).
+The pooling results are *cross-sectional*: the spread across people along any single history.
+The like-for-like contrast for the cross-sectional spread is `no_pooling_example`: with `τ = 0`,
+two people with factors `1` and `r > 1`, the population variance of log wealth is
+`(t·log r)²/4`, which grows without bound. So `τ > 0` is what bounds the spread.
 -/
 
 namespace Unification.Anthro.Commons.MultiplicativeLuck
@@ -220,6 +227,69 @@ theorem pooled_log_share_variance_bounded (hN : 1 ≤ N) {τ : ℝ} (hτ0 : 0 < 
     rw [← Real.log_inv, inv_div]
   rw [hlog]
   simpa using this
+
+/-- Subtracting a constant leaves the population variance unchanged. -/
+theorem popVar_sub_const (hN : 1 ≤ N) (x : Fin N → ℝ) (c : ℝ) :
+    popVar (fun i => x i - c) = popVar x := by
+  have hN' : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
+  have hmean : popMean (fun i => x i - c) = popMean x - c := by
+    unfold popMean
+    rw [sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+  unfold popVar
+  rw [hmean]
+  congr 1
+  exact sum_congr rfl fun i _ => by ring
+
+/-- **Pooling bounds the spread of log wealth too.** Same hypotheses as
+`pooled_log_share_variance_bounded`; the population variance of log wealth at every time
+`t ≥ 1` is at most `(log(N/τ))²/4`. -/
+theorem pooled_log_wealth_variance_bounded (hN : 1 ≤ N) {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ ≤ 1)
+    {R : ℕ → Fin N → ℝ} (hR : ∀ t i, 0 < R t i) {w₀ : Fin N → ℝ} (hw₀ : ∀ i, 0 < w₀ i)
+    (t : ℕ) :
+    popVar (fun i => Real.log (pooledOrbit τ R w₀ (t + 1) i)) ≤ Real.log (N / τ) ^ 2 / 4 := by
+  have hpos := pooledOrbit_pos hN hτ0 hτ1 hR hw₀ (t + 1)
+  have hne : (univ : Finset (Fin N)).Nonempty := ⟨⟨0, by omega⟩, mem_univ _⟩
+  have hT : 0 < ∑ j, pooledOrbit τ R w₀ (t + 1) j := sum_pos (fun j _ => hpos j) hne
+  have hfun : (fun i => Real.log (share (pooledOrbit τ R w₀ (t + 1)) i)) =
+      fun i => Real.log (pooledOrbit τ R w₀ (t + 1) i) -
+        Real.log (∑ j, pooledOrbit τ R w₀ (t + 1) j) := by
+    funext i
+    unfold share
+    rw [Real.log_div (hpos i).ne' hT.ne']
+  have h := pooled_log_share_variance_bounded hN hτ0 hτ1 hR hw₀ t
+  rwa [hfun, popVar_sub_const hN] at h
+
+/-- **Without pooling the spread is unbounded (example).** Two people, `τ = 0`, factors `1` and
+`r > 1` every period, starting equal: the population variance of log wealth is `(t·log r)²/4`
+and tends to infinity. -/
+theorem no_pooling_example {r : ℝ} (hr : 1 < r) :
+    (∀ t, popVar (fun i => Real.log (pooledOrbit 0 (fun _ => ![1, r]) (fun _ => 1) t i)) =
+      (t * Real.log r) ^ 2 / 4) ∧
+    Tendsto (fun t : ℕ =>
+      popVar (fun i => Real.log (pooledOrbit 0 (fun _ => ![1, r]) (fun _ => 1) t i)))
+      atTop atTop := by
+  have horb : ∀ t, pooledOrbit 0 (fun _ => ![1, r]) (fun _ => 1) t = ![1, r ^ t] := by
+    intro t
+    induction t with
+    | zero => funext i; fin_cases i <;> simp [pooledOrbit]
+    | succ t ih =>
+      funext i
+      change poolStep 0 ![1, r] (pooledOrbit 0 (fun _ => ![1, r]) (fun _ => 1) t) i = _
+      rw [ih]
+      fin_cases i <;> simp [poolStep, pow_succ, mul_comm]
+  have hform : ∀ t : ℕ, popVar (fun i => Real.log (pooledOrbit 0 (fun _ => ![1, r])
+      (fun _ => 1) t i)) = (t * Real.log r) ^ 2 / 4 := by
+    intro t
+    rw [horb t]
+    simp [popVar, popMean, Fin.sum_univ_two, Real.log_pow]
+    ring
+  refine ⟨hform, ?_⟩
+  simp_rw [hform]
+  have hl : 0 < Real.log r := Real.log_pos hr
+  have h1 : Tendsto (fun t : ℕ => (t : ℝ) * Real.log r) atTop atTop :=
+    tendsto_natCast_atTop_atTop.atTop_mul_const hl
+  exact ((tendsto_pow_atTop two_ne_zero).comp h1).atTop_div_const (by norm_num)
 
 end Pooling
 

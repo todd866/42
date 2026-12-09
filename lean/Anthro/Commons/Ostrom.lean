@@ -37,9 +37,12 @@ the commons being managed (a participation constraint).
 * `regime_exists_iff`: some sanction both deters violation and keeps every user taking part iff
   `ε·G ≤ (μ - ε)·B`.
 * `minimal_sanction_suffices`: whenever any sanction does both, `s_min` does.
-* `maximal_sanction_fails`: a sanction `S` with `ε·S > B` drives users out even though it deters;
-  for every deterring `s`, the expected cost borne by `n` rule-keepers, `n·ε·s`, exceeds that
-  under `s_min` by `n·ε·(s - s_min)` (`error_cost_excess`).
+* `workable_iff`: for `0 < ε < μ`, the workable sanctions are exactly `G/(μ-ε) ≤ s ≤ B/ε`; a
+  maximal sanction above `B/ε` drives rule-keepers out however well it deters.
+  `workable_game_iff` states the same in terms of the quota game's equilibrium.
+
+The participation constraint is a NAMED PREMISE of the model: it is how `Workable` is defined,
+not something derived.
 
 "Graduated" in Ostrom's sense means sanctions that escalate with repeated offences; this file
 models only the size of a single sanction. That escalation does better than a flat sanction of
@@ -168,21 +171,23 @@ theorem minimal_sanction_suffices {G μ ε B : ℝ} (hε : 0 ≤ ε) (hεμ : ε
   have hmin : G / (μ - ε) ≤ s := by rw [div_le_iff₀ hd]; linarith
   exact ⟨by rw [mul_div_cancel₀ _ hd.ne'], le_trans (mul_le_mul_of_nonneg_left hmin hε) h2⟩
 
-/-- **A maximal sanction can fail.** A sanction `S` with `ε·S > B` is not workable, however well
-it deters. -/
-theorem maximal_sanction_fails {G μ ε B S : ℝ} (hS : B < ε * S) : ¬ Workable G μ ε B S :=
-  fun h => absurd h.2 (not_le.2 hS)
+/-- **Exactly which sanctions are workable.** With `0 < ε < μ`: `s` is workable iff
+`G/(μ - ε) ≤ s ≤ B/ε`. Sanctions above `B/ε` drive rule-keepers out however well they deter. -/
+theorem workable_iff {G μ ε B s : ℝ} (hε : 0 < ε) (hεμ : ε < μ) :
+    Workable G μ ε B s ↔ G / (μ - ε) ≤ s ∧ s ≤ B / ε := by
+  have hd : 0 < μ - ε := by linarith
+  unfold Workable
+  rw [div_le_iff₀ hd, le_div_iff₀ hε, mul_comm s, mul_comm ε]
 
-/-- **Excess error cost.** For `n` rule-keepers, the expected sanctions they bear under `s` exceed
-those under `s_min = G/(μ-ε)` by `n·ε·(s - s_min)`, which is positive when `ε > 0`, `n ≥ 1`
-and `s > s_min`. -/
-theorem error_cost_excess {G μ ε : ℝ} (n : ℕ) (s : ℝ) :
-    n * ε * s - n * ε * (G / (μ - ε)) = n * ε * (s - G / (μ - ε)) ∧
-      (0 < ε → 1 ≤ n → G / (μ - ε) < s → 0 < n * ε * (s - G / (μ - ε))) := by
-  refine ⟨by ring, fun hε hn hs => ?_⟩
-  have : (0 : ℝ) < n := by exact_mod_cast hn
-  have : 0 < s - G / (μ - ε) := by linarith
-  positivity
+/-- **The same, in the quota game.** With `K > 0`, `b > 0`, `n ≥ 2`: a sanction is workable for
+the gain `G = maxGain` iff keeping to the quota is a Nash equilibrium of the monitored game and
+rule-keepers' expected sanction `ε·s` is at most `B`. -/
+theorem workable_game_iff (hK : 0 < K) (hb : 0 < b) (hn : 2 ≤ n) {μ ε B s : ℝ} :
+    Workable (maxGain K b n) μ ε B s ↔
+      (∀ x, monitoredPayoff K b n μ ε s x ≤ monitoredPayoff K b n μ ε s (quota K b n)) ∧
+        ε * s ≤ B := by
+  rw [quota_compliance_iff hK hb hn]
+  rfl
 
 end
 

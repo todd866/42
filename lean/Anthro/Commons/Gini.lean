@@ -17,7 +17,9 @@ Classical properties, re-proved here:
 * `gini_smul`: scale invariance.
 * `gini_nonneg`, `gini_le_one`: `0 ≤ Gini ≤ 1` for nonnegative wealth.
 * `gini_eq_zero_iff`: `Gini = 0` iff everyone has the same wealth.
-* `gini_transfer_lt`: **transfer principle** (Pigou–Dalton). Moving `δ > 0` from a richer person
+* `gini_transfer_lt`: **transfer principle** (H. Dalton (1920), "The measurement of the
+  inequality of incomes", *Economic Journal* 30(119):348–361, doi 10.2307/2223525; often also
+  credited to Pigou [verify]). Moving `δ > 0` from a richer person
   `k` to a poorer person `l` without reversing their order (`x l + δ ≤ x k - δ`) strictly
   lowers the Gini coefficient.
 
