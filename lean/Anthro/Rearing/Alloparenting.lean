@@ -81,7 +81,8 @@ noncomputable def bmax (Tm Th τ D : ℝ) (k : ℕ) : ℝ := pooled Tm Th k / (�
 /-- DEFINITION. Shortest feasible interbirth interval with `k` helpers. -/
 noncomputable def interval (Tm Th τ D : ℝ) (k : ℕ) : ℝ := τ * D / pooled Tm Th k
 
-/-- ILLUSTRATION (an instance of `capacity_linear`). The pooled care capacity is the mother's plus `k` times one helper's. -/
+/-- ILLUSTRATION (an instance of `capacity_linear`). The pooled care capacity is the
+mother's plus `k` times one helper's. -/
 theorem pooled_capacity (Tm Th τ : ℝ) (k : ℕ) :
     capacity (pooled Tm Th k) τ = capacity Tm τ + k * capacity Th τ := by
   have := capacity_linear 1 (k : ℝ) Tm Th τ
@@ -112,8 +113,8 @@ theorem interval_eq (Tm Th τ D : ℝ) (k : ℕ) :
     interval Tm Th τ D k = 1 / bmax Tm Th τ D k := by
   unfold interval bmax; rw [one_div_div]
 
-/-- ILLUSTRATION (rearrangement). Pooled care by `k` helpers shortens the interbirth interval by exactly
-`τ D k Th / (Tm (Tm + k Th))`. -/
+/-- ILLUSTRATION (rearrangement). Pooled care by `k` helpers shortens the interbirth interval
+by exactly `τ D k Th / (Tm (Tm + k Th))`. -/
 theorem interval_shortening {Tm Th τ D : ℝ} (hTm : 0 < Tm) (hTh : 0 ≤ Th) (k : ℕ) :
     interval Tm Th τ D 0 - interval Tm Th τ D k = τ * D * (k * Th) / (Tm * (Tm + k * Th)) := by
   have : 0 < Tm + k * Th := by positivity

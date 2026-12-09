@@ -163,7 +163,8 @@ theorem success_iff {m : ℕ} (hm : 1 ≤ m) (σ : Equiv.Perm (Fin (n + 1))) :
   constructor
   · rintro ⟨k, hmk, -, hfirst, htop⟩
     obtain ⟨a, ha, hmax⟩ := exists_max_image (univ.filter fun i : Fin (n + 1) => i < k) σ
-      ⟨⟨0, by omega⟩, mem_filter.mpr ⟨mem_univ _, Fin.lt_iff_val_lt_val.mpr (show 0 < k.val by omega)⟩⟩
+      ⟨⟨0, by omega⟩,
+        mem_filter.mpr ⟨mem_univ _, Fin.lt_iff_val_lt_val.mpr (show 0 < k.val by omega)⟩⟩
     simp only [mem_filter, mem_univ, true_and] at ha hmax
     refine ⟨k, hmk, a, ?_, htop, ha, hmax⟩
     by_contra hcon
