@@ -23,7 +23,7 @@ network is the sum of the payoffs. Results are for every network on `n ≥ 3` in
 |---|---|---|
 | `u`, `value`, `Efficient`, `PairwiseStable`, `star` | Payoffs, total value, efficiency, pairwise stability, the star with a given centre. | DEFINITION |
 | `R_le` | A graph with `k` edges has at most `k(k + 1)` ordered pairs of distinct connected vertices. | PROVED |
-| `t_le` | A linked pair is worth `δ - c` to each end; an unlinked connected pair at most `δ²`. | PROVED |
+| `t_le` | The payoff from an ordered pair is at most `(δ - c - δ²)` if the pair is linked, plus `δ²` if the two are distinct and connected (so a linked pair yields at most `δ - c`, an unlinked connected pair at most `δ²`). | PROVED |
 | `value_top`, `value_star`, `value_bot` | The complete network is worth `n(n-1)(δ-c)`, the star `2(n-1)(δ-c) + (n-1)(n-2)δ²`, the empty network `0`. | PROVED |
 | `value_le_max` | If `c ≥ δ - δ²`, every network is worth at most `max 0 (value of the star)`. | PROVED |
 | `efficient_top_iff` | The complete network is efficient iff `c ≤ δ - δ²`. | BRIDGE |
@@ -68,7 +68,7 @@ exact threshold on the line, with ties resolved towards adoption.
 Scope: the equivalence with best-reply dynamics in which adopters may switch back is not
 formalised [verify: Morris's lemma].
 
-## 3. The key player: effort equals Katz–Bonacich centrality (`Signalling.Games.KeyPlayer`)
+## 3. Nash effort equals Katz–Bonacich centrality (`Signalling.Games.KeyPlayer`)
 
 Source: C. Ballester, A. Calvó-Armengol & Y. Zenou, *Who's who in networks. Wanted: the key
 player*, Econometrica 74 (2006), 1403–1417.
@@ -80,13 +80,14 @@ efforts unrestricted reals, any number of individuals.
 |---|---|---|
 | `deviation_gap` | The best reply `1 + φ(Gx)ᵢ` beats any other effort `y` by `(y - best)²/2`. | PROVED |
 | `isNash_iff` | `x` is a Nash equilibrium iff `(I - φG)x = 1`. | PROVED |
-| `nash_eq_bonacich` | If `1` is not an eigenvalue of `φG` (implied by `|φ| ρ(G) < 1`; the implication is not formalised), the unique equilibrium is `(I - φG)⁻¹ 1`. | BRIDGE |
+| `nash_eq_bonacich` | If `1` is not an eigenvalue of `φG`, the unique Nash equilibrium is `(I - φG)⁻¹ 1`. | PROVED |
 | `bonacich_series` | If `‖φG‖ < 1` in the max-row-sum norm, the equilibrium is `(∑ₖ (φG)ᵏ) 1`, the walk-count form. | PROVED-WEAKER |
-| `line3_effort` | On the line of three, efforts are `(1+φ)/(1-2φ²)`, `(1+2φ)/(1-2φ²)`, `(1+φ)/(1-2φ²)`. | ILLUSTRATION |
+| `line3_effort` | On the line of three, when `1 - 2φ² ≠ 0`, the efforts below are a Nash equilibrium (uniqueness is not stated in this theorem): `(1+φ)/(1-2φ²)`, `(1+2φ)/(1-2φ²)`, `(1+φ)/(1-2φ²)`. | ILLUSTRATION |
 
-`nash_eq_bonacich` uses a hypothesis weaker than the source's spectral-radius condition, so it
-covers the source's case (the implication from `|φ| ρ(G) < 1` is standard but not formalised). The series form uses the row-sum norm, which bounds the spectral
-radius but can exceed it; hence the weaker label there. The key-player result proper
+`nash_eq_bonacich` is the equilibrium claim under the stated eigenvalue hypothesis only. The
+source states its condition on the spectral radius `ρ(G)`; the step from that condition to the
+absence of the eigenvalue `1` is not formalised, so the source's statement is not claimed. The series form uses the row-sum norm, which bounds the spectral
+radius but can exceed it; hence the weaker label there. The key-player theorem proper
 (intercentrality) is not formalised.
 
 ## 4. Weak ties (`Signalling.Games.WeakTies`)
@@ -98,9 +99,38 @@ D. Easley & J. Kleinberg, *Networks, Crowds, and Markets* (2010), Chapter 3 [ver
 |---|---|---|
 | `IsLocalBridge`, `StrongTriadicClosure` | An edge whose ends share no neighbour; two strong ties at one individual close into an edge. | DEFINITION |
 | `bridge_no_triangle` | A bridge (Mathlib's `IsBridge`) lies in no triangle. | BRIDGE |
-| `IsBridge.isLocalBridge` | Every bridge is a local bridge. | BRIDGE |
+| `IsBridge.isLocalBridge` | If `uv` is an edge and a bridge, it is a local bridge. | BRIDGE |
 | `localBridge_weak` | Under strong triadic closure, if `u` has another strong tie, a local bridge at `u` is weak. | BRIDGE |
-| `bridge_weak` | The same for bridges. | BRIDGE |
+| `bridge_weak` | If `uv` is an edge and a bridge, then under the same hypotheses (strong triadic closure; a second strong tie at `u`) it is weak. | BRIDGE |
 
 The hypothesis that `u` has a second strong tie is needed: an individual whose only tie is a
 bridge can have that tie strong without violating triadic closure.
+
+## 5. Where this runs counter to the program's ontology
+
+The four models share assumptions the program does not accept as a description of people.
+
+- **Flat pairwise structure.** Every model here is a graph: interaction is a set of pairs, and a
+  person's position is summarised by a link count, a distance or a scalar centrality. People act in
+  groups and through shared codes that are not sums of pairwise ties. Literature-grade
+  counter-results: higher-order (hypergraph and simplicial) interaction changes contagion
+  thresholds and dynamics (Iacopini et al., *Simplicial models of social contagion*, Nature
+  Communications 10 (2019) 2485 [verify]; Battiston et al., *Networks beyond pairs of nodes*,
+  Physics Reports 874 (2020) [verify]). None of that is formalised here.
+- **Weak ties carry information, not necessarily adoption.** `bridge_weak` and `localBridge_weak`
+  concern which ties are weak, not what crosses them. Where adoption needs reinforcement from
+  several sources (a threshold, as in section 2), a single bridge can fail to carry it (Centola &
+  Macy, *Complex contagion and the weakness of long ties*, Am. J. Sociol. 113 (2007) [verify]). The
+  thresholds in section 2 are for a fixed, regular network and say nothing about this.
+- **Fixed network, fixed rules, discrete rounds.** The graph is given (or formed by the
+  pairwise-stability rule), adoption is a cumulative step map, and effort is a single real number.
+  The model's individuals do not revise the rules by which they link or respond.
+- **Low-dimensional summary of a high-dimensional person.** A scalar effort and a scalar
+  centrality stand in for what people do with one another. The equilibrium result is exact for the
+  stated payoff and is a statement about that proxy, not about the people.
+
+What the source gets right: the connections model shows exactly why efficient and stable networks
+can diverge (for the star, section 1); the contagion thresholds show that a convention spreads only
+if its basin is small relative to local degree; and the weak-ties argument identifies which ties
+cannot lie in a triangle. These are theorems within their models, and the models are useful
+precisely because their limits are explicit.
