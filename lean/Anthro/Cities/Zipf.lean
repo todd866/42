@@ -31,8 +31,10 @@ the total makes the mean growth factor `∑ p i · γ i = 1`.
   `∑ p i · γ i ^ ζ = 1`.
 * `zipf_exponent_unique`: if the mean growth factor is `1` and growth is not degenerate (some
   factor `≠ 1` has positive probability), then for `ζ > 0`, `∑ p i · γ i ^ ζ = 1` iff `ζ = 1`.
-* `zipf`: hence, under the premises, the only Pareto tail of a stationary distribution has
-  exponent exactly `1`: Zipf's law.
+* `zipf`: under mean growth `1` and non-degenerate growth, a Pareto tail `C·s^(-ζ)`, `ζ > 0`,
+  solves the stationarity equation iff `ζ = 1` (cf. Gabaix 1999). The two named premises above
+  are not hypotheses of this theorem: nothing here proves that a stationary distribution exists
+  or that its tail is a power law.
 * `no_barrier_spreads`: without a barrier, the variance of log size grows without bound (from
   `Anthro/Commons/MultiplicativeLuck.lean`): Gibrat's law alone does not keep sizes from
   spreading.
@@ -118,8 +120,10 @@ theorem zipf_exponent_unique {p γ : ι → ℝ} (hp : ∀ i, 0 ≤ p i) (hsum :
     simp_rw [Real.rpow_one]
     exact hmean
 
-/-- **Zipf's law (conditional on the premises)**: a Pareto tail `C·s^(-ζ)`, `ζ > 0`, solving the
-stationarity equation must have `ζ = 1`, and the tail `C/s` does solve it. -/
+/-- **The Zipf exponent** (cf. Gabaix 1999): with mean growth `1` and non-degenerate growth, a
+Pareto tail `C·s^(-ζ)`, `ζ > 0`, solves the stationarity equation iff `ζ = 1`. Existence of a
+stationary distribution and the power-law form of its tail are named premises, not hypotheses
+used here. -/
 theorem zipf {p γ : ι → ℝ} (hp : ∀ i, 0 ≤ p i) (hsum : ∑ i, p i = 1) (hγ : ∀ i, 0 < γ i)
     (hmean : ∑ i, p i * γ i = 1) (hdeg : ∃ i, 0 < p i ∧ γ i ≠ 1) {C s ζ : ℝ} (hC : 0 < C)
     (hs : 0 < s) (hζ : 0 < ζ) :

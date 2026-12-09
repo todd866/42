@@ -27,12 +27,14 @@ their type, i.e. if `same < 2θ`. A configuration is stable if nobody wants to m
   wants to move.
 * `witness`: on four homes, two blocks of two are stable at `θ = 1/2` and unstable at `θ = 3/4`.
 * `sameW`, `boundary_bound`, `stableW_strict_iff`: with neighbourhoods of any radius `w ≥ 1`
-  (`2w` neighbours), two neighbours of different types have at most `2w` same-type neighbours
+  (the sites at offsets `1..w` on each side: `2w` distinct neighbours when `2w < n`; on a
+  smaller ring sites are counted with multiplicity), two neighbours of different types have at most `2w` same-type neighbours
   between them; so for `1/2 < θ ≤ 1` a configuration is stable iff the ring is one block.
 
 With `θ > 1/2` nobody accepts being in a local minority, so the result for that range says
-nothing about minority-accepting preferences; for those (`θ ≤ 1/2`) only the radius-1 bound
-(blocks of at least two) is proved.
+nothing about preferences that accept a minority. At radius 1 no `θ` gives those: every
+`θ ∈ (0, 1/2]` is the same test, `same ≥ 1` (tie-accepting, still rejecting being surrounded).
+For that range only the radius-1 bound (blocks of at least two) is proved.
 -/
 
 namespace Unification.Anthro.Cities.Schelling
@@ -110,7 +112,9 @@ theorem witness : Stable (1 / 2) twoBlocks ∧ ¬ Stable (3 / 4) twoBlocks := by
 
 /-! ## Neighbourhoods of radius `w` -/
 
-/-- Same-type neighbours within distance `w` on either side. -/
+/-- Same-type sites at offsets `1..w` on either side. These are `2w` distinct neighbours
+when `2w < n`; on a smaller ring sites are counted with multiplicity (and for `w ≥ n` the
+person's own site is included). `stableW_strict_iff` holds for this count at every `w ≥ 1`. -/
 def sameW (w : ℕ) (t : ZMod n → Bool) (i : ZMod n) : ℕ :=
   (∑ d ∈ Finset.range w, if t (i - ((d + 1 : ℕ) : ZMod n)) = t i then 1 else 0) +
     ∑ d ∈ Finset.range w, if t (i + ((d + 1 : ℕ) : ZMod n)) = t i then 1 else 0
