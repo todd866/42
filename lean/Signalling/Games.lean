@@ -33,6 +33,14 @@ import Signalling.Games.CodeReach
 import Signalling.Games.MultiSelection
 import Signalling.Games.StochasticStability
 import Signalling.Games.LocalConventions
+import Signalling.Games.ChainStore
+import Signalling.Games.KrepsWilson
+import Signalling.Games.FudenbergLevine
+import Signalling.Games.ToughPartners
+import Signalling.Games.OneShot
+import Signalling.Games.StackelbergReply
+import Signalling.Games.KrepsWilsonEq
+import Signalling.Games.ImperfectMonitoring
 
 /-!
 # Game theory of signalling and stability
