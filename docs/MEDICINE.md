@@ -46,25 +46,26 @@ depend on the rule, so error management's optimal rule is the smoke detector's o
 | `defenceCost`, `smokeCost` | Cost of deploying or holding back at posterior `p`; expected cost of a rule | DEFINITION | — |
 | `deploy_diff` | Deploy minus hold equals `actCost c p − noActCost (L − c) p` | ILLUSTRATION | — |
 | `threshold_eq` | `emtThreshold c (L − c) = c/L` | ILLUSTRATION | — |
-| `deploy_iff` | For `0 < c < L`: deploying is strictly better iff `p L > c` (via `emt_act_strict_optimal_iff`) | BRIDGE | Nesse 2005 [verify] |
+| `deploy_iff` | For `0 < c < L`: deploying is strictly better iff `p L > c` (via `emt_act_strict_optimal_iff`; the two costs are `c` and `p L` by definition) | DEFINITION | cf. Nesse 2005 [verify] |
 | `smokeCost_eq` | For every rule: smoke-detector cost = error-management cost (`cFP = c`, `cFN = L − c`) `+ c ∑ μ x p x` | PROVED | — |
 | `smoke_rule_optimal` | For `0 < c < L`, `μ ≥ 0`: "deploy iff `p x ≥ c/L`" minimises expected cost over every rule (via `emt_rule_minimizes_expectedCost`) | PROVED | — |
 | `falseAlarm_mono` | For `0 < c < L₁ ≤ L₂`, `μ ≥ 0`, `p ≤ 1`: the optimal rule's false-alarm mass is weakly larger at `L₂` | PROVED | — |
 | `falseAlarm_all` | If `c/L ≤ p x` at every cue, the optimal rule alarms in every safe state: false-alarm mass `= ∑ μ x (1 − p x)` | PROVED | — |
 
-The `decisions` branch (`Anthro.Decisions.ErrorManagementSDT`, `sdt_optimal_criterion`)
-places the same cost-weighted criterion on an equal-variance Gaussian cue; with `cFP = c` and
-`cFN = L − c` it gives the smoke detector's criterion on such a cue. That branch is not in this
-branch's history, so it is not imported here; the finite-cue results above stand on
+The library module `Anthro.Decisions.ErrorManagementSDT` (`sdt_optimal_criterion`, in
+`lean/Anthro/Decisions/ErrorManagementSDT.lean`) places the same cost-weighted criterion on an
+equal-variance Gaussian cue; with `cFP = c` and `cFN = L − c` it gives the smoke detector's
+criterion on such a cue. It is not imported here; the finite-cue results above stand on
 `Unification.Anthro.ErrorManagement` alone.
 
-When `L` is much larger than `c` the threshold `c/L` is small, so the optimal rule deploys
-even on weak cues; `falseAlarm_mono` and `falseAlarm_all` are the formal content of "the
-optimal false-alarm rate is high".
+What the two theorems say, and no more: on a finite set of cues, the false-alarm mass of the
+optimal rule is weakly increasing in `L` at fixed `c` (`falseAlarm_mono`), and once `c/L` is at
+most every posterior it equals `∑ μ x (1 − p x)` (`falseAlarm_all`).
 
 THESIS (not proved): that most anxiety, like most fever or vomiting, is a false alarm by
 design, the expected outcome of a well-calibrated defence against rare, costly threats. The
-theorems say only that the optimal rule's false alarms rise with `L/c`.
+theorems say only that the optimal rule's false-alarm mass weakly rises with `L` at fixed `c`,
+and reaches `∑ μ x (1 − p x)` once `c/L` is at most every posterior.
 
 ## 2. Mismatch: a reserve set-point tuned to scarcity — `Anthro.Medicine.Mismatch`
 
@@ -88,9 +89,9 @@ Scarcity means a higher `μ`. The results concern set-points inside the support.
 | `loss_sub` | For `a, b, w > 0` and `θ` in the support: `ℓ(θ) − ℓ(θ*) = (a + b)(θ − θ*)²/(4w)` | PROVED | — |
 | `thetaStar_mem` | `θ*` lies strictly inside `[μ − w, μ + w]` | PROVED | — |
 | `loss_min` | `ℓ(θ*) < ℓ(θ)` for every `θ ≠ θ*` in the support | PROVED | — |
-| `gap_eq` | `θ*_anc − θ*_mod = (μ_anc − μ_mod) + (w_anc − w_mod)(a − b)/(a + b)`; a pure shift by `Δ` gives a gap of exactly `Δ` | ILLUSTRATION | — |
+| `gap_eq` | `θ*_anc − θ*_mod = (μ_anc − μ_mod) + (w_anc − w_mod)(a − b)/(a + b)` | ILLUSTRATION | — |
 | `ancestral_exceeds` | For `0 < b ≤ a`, `μ_anc > μ_mod`, `w_anc ≥ w_mod`: the ancestral optimum is strictly higher | PROVED | — |
-| `mismatch_cost` | If the ancestral set-point lies inside the modern support: keeping it in the modern environment costs exactly `(a + b)·gap²/(4 w_mod)` more than the modern optimum (beyond the support the extra cost grows linearly) | PROVED | — |
+| `mismatch_cost` | If the ancestral set-point lies inside the modern support: keeping it in the modern environment costs exactly `(a + b)·gap²/(4 w_mod)` more than the modern optimum (set-points outside the modern support are not covered) | PROVED | — |
 
 THESIS (not proved): that some modern metabolic disease is the cost of reserve regulation
 tuned to past scarcity. The model gives the cost of a set-point that has not moved; whether
@@ -114,7 +115,7 @@ odds of resistance are `R/S`.
 | `gS`, `gR`, `odds` | `r (1 − f κ)`; `r (1 − s)`; `R₀ e^{g_R t}/(S₀ e^{g_S t})` | DEFINITION | — |
 | `resistant_wins_iff` | For `r, κ > 0`: `g_R > g_S` iff `f > s/κ` | ILLUSTRATION | — |
 | `odds_eq` | The odds are `(R₀/S₀) e^{(g_R − g_S) t}` | PROVED | — |
-| `odds_strictMono_iff` | For `R₀, S₀, r, κ > 0`: the resistant strain takes over (its odds rise strictly over time) iff `f > s/κ` | PROVED | — |
+| `odds_strictMono_iff` | For `R₀, S₀, r, κ > 0`: the odds of resistance are strictly increasing in time iff `f > s/κ` (rising odds, not fixation) | PROVED | — |
 | `diff_no_drug` | With `f = 0`: `g_R − g_S = −r s` | PROVED (helper) | — |
 | `odds_strictAnti_iff` | With no drug, `R₀, S₀, r > 0`: the odds fall strictly over time iff `s > 0` | PROVED | — |
 | `odds_tendsto_zero` | With no drug and `r, s > 0`: the odds tend to `0` | PROVED | — |
@@ -156,5 +157,32 @@ The interior optimum uses Darboux's theorem for the derivative, so no continuity
 | `Resistance` | 7 | 3 |
 | `Fever` | 5 | 1 |
 
-Theorem counts include helper lemmas. Labels on the rows of this document: BRIDGE 1, PROVED 18,
-PROVED (helper) 4, ILLUSTRATION 4, DEFINITION 4, plus two THESIS paragraphs.
+Theorem counts include helper lemmas. Labels on the rows of this document: PROVED 18,
+PROVED (helper) 4, ILLUSTRATION 4, DEFINITION 5, plus two THESIS paragraphs.
+
+---
+
+## Where this runs counter to the program's ontology
+
+Each model reduces a high-dimensional, continuously regulated body to one or two scalars,
+and the theorems hold only for that reduction.
+
+* **The smoke detector** follows signal detection theory: a fixed posterior `p x` per cue, one
+  threat, one defence, a binary choice. In a body, fever, vomiting and anxiety are coupled
+  responses whose thresholds move with the state of the whole person, and the variability in
+  cues is part of what the person is regulating, not a disturbance laid over a true signal.
+  What the framework gets right: when misses cost far more than false alarms, a well-tuned
+  defence fires often in safe states, and that is a property of the optimum, not a fault.
+* **Mismatch** summarises energy regulation as one set-point against a stationary, uniform
+  requirement. Metabolic regulation has many interacting set-points and adapts within a
+  lifetime (Hales & Barker's own point about developmental plasticity [verify]), so a fixed
+  `θ` is the flat special case. What it gets right: a rule tuned to one environment carries a
+  computable cost in another.
+* **Resistance** uses two well-mixed strains growing at rates averaged over exposure. Real
+  infections are spatially structured, exposure is not a time average, and resistance travels
+  between strains on mobile genetic elements. What it gets right: the direction of selection
+  is set by exposure against the cost of resistance.
+* **Fever** treats host benefit and cost as functions of a single temperature. What it gets
+  right: an interior optimum, which is why fever is regulated rather than maximal.
+
+None of these points is formalised here.

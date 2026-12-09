@@ -37,7 +37,8 @@ that does not depend on the rule, so every theorem about optimal rules carries o
 * `deploy_diff` (ILLUSTRATION): deploy minus hold equals the error-management difference with
   `cFP = c`, `cFN = L − c`.
 * `threshold_eq` (ILLUSTRATION): that error-management threshold is `c/L`.
-* `deploy_iff` (BRIDGE, Nesse 2005): deploying is strictly better iff `p L > c`.
+* `deploy_iff` (DEFINITION, unfolded through `emt_act_strict_optimal_iff`; cf. Nesse 2005):
+  deploying is strictly better iff `p L > c`.
 * `smokeCost_eq` (PROVED): the smoke-detector cost of any rule is the error-management cost
   plus `c ∑ μ x p x`.
 * `smoke_rule_optimal` (PROVED): the rule "deploy iff `p x ≥ c/L`" minimises expected cost
@@ -73,8 +74,9 @@ theorem deploy_diff (c L p : ℝ) :
 theorem threshold_eq (c L : ℝ) : emtThreshold c (L - c) = c / L := by
   unfold emtThreshold; ring_nf
 
-/-- BRIDGE (Nesse 2005). For `0 < c < L`, deploying the defence is strictly better than
-holding back iff `p L > c`. -/
+/-- DEFINITION (the two costs are `c` and `p L` by definition; cf. Nesse 2005). For
+`0 < c < L`, deploying the defence is strictly better than holding back iff `p L > c`. Derived
+here through `emt_act_strict_optimal_iff` at `cFP = c`, `cFN = L − c`. -/
 theorem deploy_iff {c L p : ℝ} (hc : 0 < c) (hcL : c < L) :
     defenceCost c L p true < defenceCost c L p false ↔ c < p * L := by
   have h := emt_act_strict_optimal_iff (p := p) hc (sub_pos.mpr hcL)

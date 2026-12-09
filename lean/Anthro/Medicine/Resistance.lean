@@ -31,8 +31,9 @@ of resistance `R/S` are tracked.
 
 * `resistant_wins_iff` (ILLUSTRATION): `g_R > g_S` iff `f > s/κ`.
 * `odds_eq` (PROVED): the odds are `(R₀/S₀) · e^{(g_R − g_S) t}`.
-* `odds_strictMono_iff` (PROVED): the resistant strain takes over (its odds rise strictly over
-  time) iff the exposure frequency exceeds the cost over the kill differential, `f > s/κ`.
+* `odds_strictMono_iff` (PROVED): the odds of resistance are strictly increasing in time iff
+  the exposure frequency exceeds the cost over the kill differential, `f > s/κ`. Rising odds
+  are not fixation; fixation is not stated.
 * `odds_strictAnti_iff` (PROVED): after the drug is removed (`f = 0`) the odds fall strictly
   over time iff `s > 0`.
 * `odds_tendsto_zero` (PROVED): with `s > 0` and no drug, the odds tend to `0`.

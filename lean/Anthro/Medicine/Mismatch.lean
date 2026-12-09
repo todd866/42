@@ -37,13 +37,12 @@ environment of abundance.
 * `loss_sub` (PROVED): for `θ` in the support, `ℓ(θ) − ℓ(θ*) = (a + b)(θ − θ*)² / (4w)` with
   `θ* = μ + w (a − b)/(a + b)`, so `θ*` is the unique optimum over the support
   (`thetaStar_mem`, `loss_min`).
-* `gap_eq` (ILLUSTRATION): `θ*_anc − θ*_mod = (μ_anc − μ_mod) + (w_anc − w_mod)(a − b)/(a + b)`;
-  for a pure shift of the food distribution by `Δ`, the gap is exactly `Δ`.
+* `gap_eq` (ILLUSTRATION): `θ*_anc − θ*_mod = (μ_anc − μ_mod) + (w_anc − w_mod)(a − b)/(a + b)`.
 * `ancestral_exceeds` (PROVED): if `a ≥ b`, `μ_anc ≥ μ_mod` and `w_anc ≥ w_mod`, with
   `μ_anc > μ_mod`, the ancestral optimum is strictly above the modern one.
 * `mismatch_cost` (PROVED): if the ancestral set-point lies inside the modern support,
   keeping it in the modern environment costs exactly `(a + b)·gap² / (4 w_mod)` more than the
-  modern optimum. Beyond the support the extra cost grows linearly, not quadratically.
+  modern optimum. Set-points outside the modern support are not covered.
 -/
 
 namespace Anthro.Medicine.Mismatch
