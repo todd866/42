@@ -11,7 +11,7 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 X. Gabaix (1999), "Zipf's law for cities: an explanation", *Quarterly Journal of Economics*
 114(3):739–767, doi 10.1162/003355399556133. H. Kesten (1973), "Random difference equations
-and renewal theory for products of random matrices", *Acta Mathematica* 131:207–248.
+and renewal theory for products of random matrices", *Acta Mathematica* 131:207–248, doi 10.1007/BF02392040.
 
 Each city's size, normalised by the total, is multiplied each period by an independent growth
 factor `γ` drawn from the same distribution for every city whatever its size (Gibrat's law); a
