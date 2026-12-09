@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import FortyTwo
+import Throughline
 import Lean
 
 /-!
@@ -20,6 +21,11 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let exportedModules : Array Name := #[
+    `Throughline.Contest,
+    `Throughline.Hamilton,
+    `Throughline.Luck,
+    `Throughline.Segmentary,
+    `Throughline.Threshold,
     `Anthro.Legibility,
     `Anthro.Property,
     `FortyTwo.Economics,
