@@ -91,7 +91,7 @@ def Dominates (o' o : Outcome A) : Prop :=
 /-- DEFINITION. Pareto efficiency among all outcomes. -/
 def ParetoEfficient (o : Outcome A) : Prop := ¬ ∃ o', P.Dominates d k o' o
 
-/-- PROVED (helper). Joint payoff with no deal is `W(d)`. -/
+/-- DEFINITION (unfolded, `rfl`). Joint payoff with no deal is `W(d)`. -/
 lemma joint_noDeal : P.pay₁ d k .noDeal + P.pay₂ d k .noDeal = P.welfare d := rfl
 
 /-- PROVED (helper). Joint payoff of a deal on `a` is `W(a) - k`. -/

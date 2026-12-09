@@ -23,7 +23,8 @@ on). Outcomes: no deal (default stands) or a deal on action `a` with a transfer 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `Problem`, `Outcome`, `welfare`, `Efficient`, `action`, `pay₁`, `pay₂`, `IR`, `Dominates`, `ParetoEfficient`, `split` | Payoffs; outcomes; joint welfare; efficient action; payoffs with cost `k`; individual rationality; Pareto dominance and efficiency; the surplus-splitting deal. | DEFINITION | |
-| `joint_noDeal`, `joint_deal`, `not_pareto_of_joint_lt`, `split_pareto_IR` | Joint payoffs; with transferable utility, any outcome with joint payoff below a deal's is Pareto-dominated; the splitting deal is Pareto efficient and individually rational when `S ≥ k`. | PROVED (helper) | |
+| `joint_noDeal` | Joint payoff with no deal is `W(d)` (the definitions unfolded, `rfl`). | DEFINITION | |
+| `joint_deal`, `not_pareto_of_joint_lt`, `split_pareto_IR` | Joint payoff of a deal is `W(a) - k`; with transferable utility, any outcome with joint payoff below a deal's is Pareto-dominated; the splitting deal is Pareto efficient and individually rational when `S ≥ k`. | PROVED (helper) | |
 | `split_payoffs` | The splitting deal pays each individual her default payoff plus half the net surplus: the rights assignment fixes the distribution. | PROVED | |
 | `coase_theorem` | With zero transaction costs, for every default (every assignment of rights), a Pareto-efficient, individually rational outcome exists and every Pareto-efficient outcome takes a welfare-maximising action. | BRIDGE | Coase (1960); Stigler (1966) [verify] |
 | `efficient_of_surplus_gt_cost` | With cost `k < S`, every Pareto-efficient outcome takes a welfare-maximising action. | PROVED | |
@@ -49,13 +50,13 @@ wait get `R(1 - f r₁)/(1 - f)` if `f r₁ ≤ 1`, else nothing.
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `Bank`, `early`, `late`, `NoRunEq`, `RunEq`, `lateStar`, `earlySusp`, `earlyIns`, `lateIns` | Parameters; payoffs to withdrawing and waiting; no-run equilibrium (patient depositors weakly prefer to wait); self-fulfilling run (for all `f` close enough to 1, waiting is weakly worse); the no-run date-2 payment; payoffs under suspension and under insurance. | DEFINITION | Diamond and Dybvig (1983) |
-| `noRun_iff` | With `λ r₁ ≤ 1`, no-run is an equilibrium iff `r₁ ≤ R(1 - λ r₁)/(1 - λ)` (the definitions unfolded). | PROVED (helper) | |
+| `noRun_iff` | With `λ r₁ ≤ 1`, no-run is an equilibrium iff `r₁ ≤ R(1 - λ r₁)/(1 - λ)` (the definitions unfolded). | DEFINITION | |
 | `noRun_iff'` | With `λ r₁ ≤ 1`, no-run is an equilibrium iff `r₁ ≤ R / (1 + λ(R - 1))`. | BRIDGE | Diamond and Dybvig (1983) |
 | `run_iff` | A run is self-fulfilling iff `r₁ > 1`. | BRIDGE | same |
 | `run_equilibrium` | If `r₁ > 1`, a run is self-fulfilling (one direction of `run_iff`). | PROVED (helper) | |
 | `two_equilibria` | If `1 < r₁ ≤ R/(1 + λ(R - 1))`, both no-run and run are equilibria. | BRIDGE | same |
 | `no_run_pressure` | If `r₁ ≤ 1`, at every partial run `0 ≤ f < 1` waiting is strictly better than withdrawing. | PROVED | |
-| `suspension_eliminates_run` | With suspension at `λ` and `r₁ < R(1 - λ r₁)/(1 - λ)`, waiting is strictly better whatever fraction asks to withdraw. | BRIDGE | same |
+| `suspension_eliminates_run` | With suspension at `λ` and `r₁ < R(1 - λ r₁)/(1 - λ)`, for every fraction `f ≥ λ` of withdrawal requests, asking to withdraw pays a patient depositor strictly less than the no-run date-2 payment (`earlySusp f < lateStar`). | PROVED | cf. Diamond and Dybvig (1983) |
 | `insurance_eliminates_run` | Under insurance modelled as guaranteed payoffs, with the same strict inequality, waiting is strictly better whatever others do. The conclusion is the hypothesis read through the definitions. | ILLUSTRATION | modelled on Diamond and Dybvig (1983) |
 
 Exact conditions, together: a run is self-fulfilling exactly when `r₁ > 1` (`run_iff`: the
@@ -66,7 +67,9 @@ Limits. At `f = 1` with `r₁ ≤ 1` the late payoff `R(1 - r₁)/0` is undefine
 the run equilibrium is defined through near-total withdrawal (`RunEq`). Optimality of the
 contract is not formalised. Deposit insurance is modelled by its guaranteed payoffs, not by the
 tax that finances it, so its elimination of runs is not proved here (`insurance_eliminates_run`
-is an ILLUSTRATION); suspension of convertibility is.
+is an ILLUSTRATION). For suspension of convertibility only the payoff inequality
+`earlySusp f < lateStar` for `f ≥ λ` is proved; no equilibrium of the suspension game is
+formalised, so the claim that suspension removes the run equilibrium is not proved here either.
 
 Source: D. W. Diamond and P. H. Dybvig (1983), "Bank runs, deposit insurance, and liquidity",
 *Journal of Political Economy* 91(3), 401–419. Prior art (searched 9 Dec 2026, Mathlib and web):
@@ -84,9 +87,9 @@ else 1 - p)`.
 | `accuracy`, `iidProb`, `tail`, `majAcc`, `perfectlyCorrelated` | Majority accuracy of a joint distribution; the independent distribution (a product); binomial upper tail; accuracy with `2m + 1` independent voters; the perfectly correlated distribution. | DEFINITION | |
 | `iidProb_eq`, `accuracy_iid` | The product probability is `p^|t|(1-p)^(n-|t|)`; with `2m + 1` independent voters the majority accuracy equals the binomial tail `∑_{k ≥ m+1} C(n,k)p^k(1-p)^(n-k)`. | PROVED (helper) | |
 | `tail_succ`, `tail_sub_tail`, `tail_zero`, `term_mono`, `one_sub_majAcc_le`, `perfectlyCorrelated_spec` | Conditioning on the last voter; consecutive tails differ by one binomial term; the full sum is 1; terms increase up to the middle; `1 - accuracy ≤ 2(4p(1-p))^m`; the correlated distribution is a probability distribution with each voter right with probability `p`. | PROVED (helper) | |
-| `majAcc_succ_sub` | Adding two voters raises accuracy by exactly `C(2m+1,m)(p(1-p))^(m+1)(2p - 1)`. | PROVED | the identity is classical [verify: e.g. Grofman, Owen and Feld 1983] |
+| `majAcc_succ_sub` | Adding two voters changes accuracy by exactly `C(2m+1,m)(p(1-p))^(m+1)(2p - 1)`. | PROVED | the identity is classical [verify: e.g. Grofman, Owen and Feld 1983] |
 | `condorcet_strictMono` | With independent voters and `1/2 < p < 1`, majority accuracy strictly increases in the odd number of voters. | BRIDGE | Condorcet (1785); Grofman, Owen and Feld (1983) [verify] |
-| `condorcet_tendsto_one` | With independent voters and `1/2 < p ≤ 1`, majority accuracy tends to 1. | BRIDGE | Condorcet (1785) |
+| `condorcet_tendsto_one` | With independent voters and `1/2 < p ≤ 1`, majority accuracy tends to 1 as the odd number of voters `2m + 1` tends to infinity. | BRIDGE | Condorcet (1785) |
 | `correlated_accuracy` | If the joint distribution puts all weight on "all right" and "all wrong" and each voter is right with probability `p`, majority accuracy is exactly `p` for every `n ≥ 1`. | PROVED | the caveat discussed by Ladha (1992) |
 
 What the caveat makes exact. Both theorems hold the individual competence `p` fixed; only the
@@ -146,10 +149,11 @@ rather than a protocol [verify]. The Lean 4 libraries EconCSLib (two independent
 
 ## Label counts (this document)
 
-Headline results: BRIDGE 7 (`coase_theorem`, `noRun_iff'`, `run_iff`, `two_equilibria`,
-`suspension_eliminates_run`, `condorcet_strictMono`, `condorcet_tendsto_one`); PROVED 8
+Headline results: BRIDGE 6 (`coase_theorem`, `noRun_iff'`, `run_iff`, `two_equilibria`,
+`condorcet_strictMono`, `condorcet_tendsto_one`); PROVED 9
 (`split_payoffs`, `efficient_of_surplus_gt_cost`, `inefficiency_persists`, `no_run_pressure`,
-`majAcc_succ_sub`, `correlated_accuracy`, `stationary_fund_iff`, `stationary_spec_iff`);
+`suspension_eliminates_run`, `majAcc_succ_sub`, `correlated_accuracy`, `stationary_fund_iff`,
+`stationary_spec_iff`);
 CONDITIONAL 3 (`fundamental_iff`, `speculative_iff`, `medium_of_exchange_iff`, all on the NAMED
 PREMISE `BestResponse`); ILLUSTRATION 1 (`insurance_eliminates_run`). Helpers and definitions as
 labelled in the tables.

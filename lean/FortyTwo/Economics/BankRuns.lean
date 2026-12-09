@@ -36,8 +36,9 @@ who waited. When a fraction `f` of all depositors withdraws at date 1:
   is the hard half of `run_iff`: `r₁ > 1` (liquidity insurance beyond the liquidation value) is
   exactly what makes runs self-fulfilling.
 * `suspension_eliminates_run`: if the deposit contract suspends payment once a fraction `λ` has
-  withdrawn, and `r₁ < R (1 - λ r₁)/(1 - λ)`, waiting is strictly better for a patient depositor
-  whatever others do; the run equilibrium disappears.
+  withdrawn, and `r₁ < R (1 - λ r₁)/(1 - λ)`, then for every fraction `f ≥ λ` of withdrawal
+  requests, asking to withdraw pays a patient depositor strictly less than `lateStar`. No
+  equilibrium of the suspension game is formalised.
 * `insurance_eliminates_run` (ILLUSTRATION): with deposit insurance modelled as guaranteed
   payoffs, the same conclusion is immediate from the definitions.
 
@@ -89,8 +90,8 @@ continuum payoff to waiting is undefined when `r₁ ≤ 1`, so the run equilibri
 near-total withdrawal.) -/
 def RunEq : Prop := ∃ f₀ < 1, ∀ f, f₀ < f → f < 1 → B.late f ≤ B.early f
 
-/-- PROVED (helper). With `λ r₁ ≤ 1`, no-run is an equilibrium iff
-`r₁ ≤ R (1 - λ r₁)/(1 - λ)` (the definitions unfolded). -/
+/-- DEFINITION (unfolded). With `λ r₁ ≤ 1`, no-run is an equilibrium iff
+`r₁ ≤ R (1 - λ r₁)/(1 - λ)`. -/
 theorem noRun_iff (h : B.lam * B.r₁ ≤ 1) :
     B.NoRunEq ↔ B.r₁ ≤ B.R * (1 - B.lam * B.r₁) / (1 - B.lam) := by
   simp only [NoRunEq, early, late, if_pos h]
@@ -163,11 +164,11 @@ the first `λ` are paid `r₁` and the rest are paid at date 2 with those who wa
 depositor who asks to withdraw is served with probability `λ / f`. -/
 noncomputable def earlySusp (f : ℝ) : ℝ := B.lam / f * B.r₁ + (1 - B.lam / f) * B.lateStar
 
-/-- BRIDGE (Diamond and Dybvig 1983, suspension of convertibility), proved here. With
+/-- PROVED (cf. Diamond and Dybvig 1983, suspension of convertibility). With
 suspension at `λ` (the model presumes `λ r₁ ≤ 1`, so the first `λ` can be paid; the inequality
 below does not use it), if `r₁ < R (1 - λ r₁)/(1 - λ)` then for every fraction `f ≥ λ` of
 withdrawal requests, a patient depositor strictly prefers waiting (`lateStar`) to asking to
-withdraw. Hence the run is not an equilibrium and no-run is the only one. -/
+withdraw. No equilibrium of the suspension game is formalised. -/
 theorem suspension_eliminates_run (hlt : B.r₁ < B.lateStar) {f : ℝ} (hf : B.lam ≤ f) :
     B.earlySusp f < B.lateStar := by
   have hf0 : 0 < f := lt_of_lt_of_le B.lam_pos hf
