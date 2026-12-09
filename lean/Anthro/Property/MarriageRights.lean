@@ -21,7 +21,8 @@ the other way).
 
 This complements a market model of marriage payments, in which the stable payment is set by the
 scarcity of brides or of marriage positions: here the range of payments both sides accept is set
-by what is transferred.
+by what is transferred. The complement is prose only: this module imports no market model and
+proves nothing about one.
 
 ## Results
 

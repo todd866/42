@@ -44,9 +44,9 @@ one (primogeniture).
 | ... and then tends to zero | `partible_tendsto_zero` | PROVED |
 | **How long a partible elite lasts**: with `k > g`, `0 < E ≤ W₀`, a generation-`t` estate is at least `E` iff `t ≤ log(W₀/E)/log(k/g)`; elite status ends at the same generation for every line | `partible_elite_iff` | PROVED |
 | **Primogeniture keeps one elite estate every generation** (`g ≥ 1`) | `primo_elite_forever` | PROVED |
-| ... held by `1` of the founder's `k^t` generation-`t` descendants | `primo_elite_share` | DEFINITION (unfolding of the counts) |
-| ... so `k^t - 1` descendants in each generation hold no estate | `primo_landless` | PROVED |
-| Readings: primogeniture reproduces a landed elite while making most of its descendants propertyless (younger sons go to the church, the army, trade or emigration); partible inheritance dissolves estates within a computable number of generations unless growth keeps pace with the number of heirs | none | THESIS |
+| The primogeniture count divided by the partible count is `1/k^t` | `primo_elite_share` | DEFINITION (unfolding of the counts) |
+| The partible count minus the primogeniture count is `k^t - 1` (`k ≥ 1`) | `primo_landless` | PROVED |
+| Readings: the partible count `k^t` is the number of a founder's generation-`t` descendants, so under primogeniture `1` of them holds the estate and `k^t - 1` hold none (the model has no type of descendants); primogeniture reproduces a landed elite while making most of its descendants propertyless (younger sons go to the church, the army, trade or emigration); partible inheritance dissolves estates within a computable number of generations unless growth keeps pace with the number of heirs | none | THESIS |
 
 ## 2. Property as a convention: the bourgeois strategy (`Bourgeois.lean`)
 
@@ -64,7 +64,7 @@ Strategies are mixed: a probability of Hawk as owner and as intruder.
 | A strict Nash strategy is an ESS | `strict_imp_ess` | BRIDGE (Maynard Smith 1982) |
 | **Bourgeois is strict Nash iff `V < C`** (`V > 0`), against every mixed deviation | `bourgeois_strict_iff` | BRIDGE (Maynard Smith 1982) |
 | **Bourgeois is an ESS** for `0 < V < C` | `bourgeois_ess` | BRIDGE (Maynard Smith 1982) |
-| **Anti-bourgeois is strict Nash iff `V < C`**, and an ESS | `antibourgeois_strict_iff`, `antibourgeois_ess` | BRIDGE (Maynard Smith 1982) |
+| **Anti-bourgeois is strict Nash iff `V < C`** (`V > 0`), against every mixed deviation; an ESS for `0 < V < C` | `antibourgeois_strict_iff`, `antibourgeois_ess` | BRIDGE (Maynard Smith 1982) |
 | Both conventions give each person `V/2` | `conventions_payoff_equal` | PROVED |
 | Without the role cue, for `0 < V < C`, neither pure Hawk nor pure Dove is a Nash equilibrium | `symmetric_no_pure_ess` | BRIDGE (Maynard Smith 1982) |
 | Reading: the payoffs do not choose between the two conventions; which one holds is set by a cue that carries no payoff (who held the thing first). Property is in this sense a code that persons share, not a fact about the resource | none | THESIS |
@@ -80,7 +80,7 @@ linear commons of `Anthro/Commons/Tragedy.lean` (imported).
 | The cultivator is risk-neutral: an investment is judged by its expected return | `Invests`, `invPayoff` | NAMED PREMISE |
 | Investment `I` returning `R`, lost with expropriation probability `p`, pays iff `I < (1-p)R` | `Invests` | DEFINITION |
 | **Exact threshold**: it pays iff `p < 1 - I/R` (`R > 0`) | `invests_iff` | PROVED |
-| **Titling preserves investment**: lowering `p` never turns it off | `titling_preserves` | PROVED |
+| **Titling preserves investment** (`R ≥ 0`): lowering `p` never turns it off | `titling_preserves` | PROVED |
 | Continuous investment `x ≥ 0` with return `a·√x`, kept with probability `1-p`; candidate optimum `((1-p)a/2)²` | `invPayoff`, `optInv` | DEFINITION |
 | **Optimal investment** (`p ≤ 1`, `a ≥ 0`): `((1-p)a/2)²` is the unique maximiser over `x ≥ 0` | `optimal_investment` | PROVED |
 | **Titling raises investment**: the optimum strictly rises as `p` falls (`a > 0`, `p ≤ 1`) | `investment_strictAnti` | PROVED |
@@ -101,7 +101,8 @@ the model used here, a marriage transfers a set `T` of rights from the bride's k
 worth `a i` to the groom's side and costs the bride's kin `c i`; apart from the rights the bride's
 kin value the marriage at `w`. This complements a market model of marriage payments in which the stable payment is set by the
 scarcity of brides or of marriage positions: here the transferred rights set the range of
-payments both sides accept.
+payments both sides accept. The complement is prose only: `MarriageRights.lean` imports no
+market model and proves nothing about one.
 
 | Claim | Declaration | Status |
 |---|---|---|

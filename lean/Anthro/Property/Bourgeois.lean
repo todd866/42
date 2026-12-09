@@ -20,12 +20,13 @@ the resource first) and the other the intruder, each role equally likely. A stra
 ## Results
 
 * `symmetric_no_pure_ess`: without the role cue, for `0 < V < C`, neither pure Hawk nor pure
-  Dove is a Nash equilibrium (and hence not an ESS).
+  Dove is a Nash equilibrium.
 * `bourgeois_strict_iff`: "Hawk if owner, Dove if intruder" does strictly better against itself
   than every other (mixed) strategy iff `V < C`. `strict_imp_ess`: a strict Nash strategy is an
   ESS; so bourgeois is an ESS for `V < C` (`bourgeois_ess`).
 * `antibourgeois_strict_iff`, `antibourgeois_ess`: the same for "Dove if owner, Hawk if
-  intruder".
+  intruder": strict Nash against every other valid (mixed) strategy iff `V < C` (`V > 0`), and an
+  ESS for `0 < V < C`.
 * `conventions_payoff_equal`: both conventions give each person `V/2`, the same as no fighting.
 
 So the payoffs do not pick which convention holds; the role cue lets either one be stable. Both

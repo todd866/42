@@ -31,7 +31,10 @@ heirs:
   `partible_elite_iff`: with `k > g`, a generation-`t` partible estate is elite iff
   `t ≤ log(W₀/E) / log(k/g)`: elite status lasts a fixed, computable number of generations and
   then ends for every line at once. `primo_elite_forever`: with `g ≥ 1`, primogeniture keeps one
-  elite estate in every generation. `primo_elite_share`: that is `1` of the `k^t` descendants.
+  elite estate in every generation. `primo_elite_share`: the primogeniture count divided by the
+  partible count is `1/k^t`; `primo_landless`: the partible count minus the primogeniture count
+  is `k^t - 1`. The model has no type of descendants; reading the partible count `k^t` as the
+  number of a founder's generation-`t` descendants is THESIS.
 
 Readings (that primogeniture preserves landed elites while making most of their descendants
 propertyless, and that partible inheritance dissolves elites) are THESIS.
@@ -154,13 +157,16 @@ theorem primo_elite_forever (hg : 1 ≤ g) {E : ℝ} (hEW : E ≤ W₀) (hW : 0 
     _ = W₀ * 1 := by ring
     _ ≤ W₀ * g ^ t := mul_le_mul_of_nonneg_left (one_le_pow₀ hg) hW
 
-/-- **... held by one of `k^t` descendants**: under primogeniture the share of a founder's
-generation-`t` descendants who hold an estate is `1/k^t` (each holder has `k` heirs). -/
+/-- **Ratio of the estate counts**: the primogeniture count (`1`) divided by the partible count
+(`k^t`) is `1/k^t`. An unfolding of the two counts; reading it as a share of descendants is
+THESIS. -/
 theorem primo_elite_share (t : ℕ) :
     (primoCount t : ℝ) / (partibleCount k t : ℝ) = 1 / (k : ℝ) ^ t := by
   simp [primo_count, partible_count]
 
-/-- **... and the other `k^t - 1` descendants hold none** (`k ≥ 1`). -/
+/-- **Difference of the estate counts** (`k ≥ 1`): the partible count minus the primogeniture
+count is `k^t - 1`, and `k^t ≥ 1`. Reading `k^t - 1` as descendants who hold no estate is
+THESIS. -/
 theorem primo_landless (hk : 1 ≤ k) (t : ℕ) :
     partibleCount k t - primoCount t = k ^ t - 1 ∧ 1 ≤ k ^ t := by
   rw [partible_count, primo_count]
