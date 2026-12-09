@@ -29,7 +29,7 @@ number of people `i` beats. Landau's index is
 * `landau_eq_one_iff` (BRIDGE): `h = 1` iff the tournament is transitive (a linear order).
 * `transitive_beats_iff_score` (BRIDGE): in a transitive tournament, `i` beats `j` iff
   `sⱼ < sᵢ`; so the score function determines a transitive tournament
-  (`transitive_ext_of_score`). For non-transitive tournaments this fails (reversing a cyclic
+  (`transitive_ext_of_score`, PROVED). For non-transitive tournaments this fails (reversing a cyclic
   triple keeps every score); that is not formalised here.
 -/
 
@@ -63,11 +63,13 @@ def IsTransitive : Prop := ∀ i j k, T.beats i j = true → T.beats j k = true 
 def Cyclic (i j k : Fin n) : Prop :=
   T.beats i j = true ∧ T.beats j k = true ∧ T.beats k i = true
 
+/-- PROVED (helper). -/
 lemma flip {i j : Fin n} (h : i ≠ j) : T.beats j i = !T.beats i j := by
   rcases T.total i j h with h1 | h1
   · rw [h1, T.asymm i j h1]; rfl
   · rw [h1, T.asymm j i h1]; rfl
 
+/-- PROVED (helper). -/
 lemma ind_add (i j : Fin n) : T.ind i j + T.ind j i = if i = j then 0 else 1 := by
   by_cases h : i = j
   · subst h; simp [ind, T.irrefl]
@@ -76,6 +78,7 @@ lemma ind_add (i j : Fin n) : T.ind i j + T.ind j i = if i = j then 0 else 1 := 
     rw [T.flip h]
     cases T.beats i j <;> simp
 
+/-- PROVED (helper). -/
 lemma sum_ne_one (i : Fin n) : ∑ j : Fin n, (if i = j then (0 : ℝ) else 1) = n - 1 := by
   have : ∀ j : Fin n, (if i = j then (0 : ℝ) else 1) = 1 - if i = j then 1 else 0 := by
     intro j; split_ifs <;> ring
@@ -97,9 +100,11 @@ theorem sum_score : ∑ i, T.score i = n * (n - 1) / 2 := by
 /-- DEFINITION. Ordered pairs of distinct people both beaten by `i`. -/
 def G (i j k : Fin n) : ℝ := if j = k then 0 else T.ind i j * T.ind i k
 
+/-- PROVED (helper). -/
 lemma ind_sq (i j : Fin n) : T.ind i j * T.ind i j = T.ind i j := by
   unfold ind; split_ifs <;> norm_num
 
+/-- PROVED (helper). -/
 lemma score_sq_sub (i : Fin n) : T.score i ^ 2 - T.score i = ∑ j, ∑ k, T.G i j k := by
   have e : ∀ j k, T.G i j k =
       T.ind i j * T.ind i k - if j = k then T.ind i j * T.ind i k else 0 := by
@@ -118,8 +123,8 @@ open scoped Classical in
 def cyc (i j k : Fin n) : ℝ :=
   if (i ≠ j ∧ j ≠ k ∧ i ≠ k) ∧ (T.Cyclic i j k ∨ T.Cyclic i k j) then 1 else 0
 
-/-- Every distinct triple has exactly one person beating the other two, unless it is
-cyclic. -/
+/-- PROVED (helper). Every distinct triple has exactly one person beating the other two,
+unless it is cyclic. -/
 lemma source_count (i j k : Fin n) : T.G i j k + T.G j k i + T.G k i j + T.cyc i j k = D i j k := by
   by_cases hij : i = j
   · subst hij; simp [G, D, cyc, ind, T.irrefl]
@@ -134,6 +139,7 @@ lemma source_count (i j k : Fin n) : T.G i j k + T.G j k i + T.G k i j + T.cyc i
   simp only [hij, hjk, hik, Ne.symm hik, f1, f2, f3, ite_false, false_or]
   cases T.beats i j <;> cases T.beats j k <;> cases T.beats i k <;> simp [hij, hjk, hik]
 
+/-- PROVED (helper). -/
 lemma sum_D : ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, D i j k = n * (n - 1) * (n - 2) := by
   have e : ∀ i j k : Fin n, D i j k =
       if i = j then 0 else 1 - (if j = k then 1 else 0) - (if i = k then 1 else 0) := by
@@ -178,16 +184,17 @@ theorem three_Q_add_cyclic :
   simp_rw [T.score_sq_sub]
   ring
 
+/-- PROVED (helper). -/
 lemma cyc_nonneg (i j k : Fin n) : 0 ≤ T.cyc i j k := by unfold cyc; split_ifs <;> norm_num
 
-/-- `3 Q ≤ n (n - 1)(n - 2)`. -/
+/-- PROVED (helper). `3 Q ≤ n (n - 1)(n - 2)`. -/
 lemma three_Q_le : 3 * T.Q ≤ n * (n - 1) * (n - 2) := by
   have := T.three_Q_add_cyclic
   have : 0 ≤ ∑ i, ∑ j, ∑ k, T.cyc i j k :=
     sum_nonneg fun i _ => sum_nonneg fun j _ => sum_nonneg fun k _ => T.cyc_nonneg i j k
   linarith
 
-/-- Transitive iff no distinct cyclic triple. -/
+/-- PROVED (helper). Transitive iff no distinct cyclic triple. -/
 lemma transitive_iff_no_cyclic :
     T.IsTransitive ↔ ∀ i j k : Fin n, ¬ T.Cyclic i j k := by
   constructor
@@ -202,6 +209,7 @@ lemma transitive_iff_no_cyclic :
     · exact h3
     · exact absurd ⟨h1, h2, h3⟩ (h i j k)
 
+/-- PROVED (helper). -/
 lemma transitive_iff_cyc_zero :
     T.IsTransitive ↔ ∑ i, ∑ j, ∑ k, T.cyc i j k = 0 := by
   rw [transitive_iff_no_cyclic]
@@ -232,6 +240,7 @@ end Tournament
 def landau (n : ℕ) (s : Fin n → ℝ) : ℝ :=
   12 / ((n : ℝ) ^ 3 - n) * ∑ i, (s i - ((n : ℝ) - 1) / 2) ^ 2
 
+/-- PROVED (helper). -/
 lemma denom_pos {n : ℕ} (hn : 2 ≤ n) : 0 < (n : ℝ) ^ 3 - n := by
   have : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have e : (n : ℝ) ^ 3 - n = n * ((n - 1) * (n + 1)) := by ring
@@ -244,6 +253,7 @@ theorem landau_nonneg {n : ℕ} (hn : 2 ≤ n) (s : Fin n → ℝ) : 0 ≤ landa
 
 namespace Tournament
 
+/-- PROVED (helper). -/
 lemma sum_dev_sq :
     ∑ i, (T.score i - ((n : ℝ) - 1) / 2) ^ 2 = T.Q + n * (n - 1) / 2 - n * (n - 1) ^ 2 / 4 := by
   have e : ∀ i, (T.score i - ((n : ℝ) - 1) / 2) ^ 2 =
@@ -254,6 +264,7 @@ lemma sum_dev_sq :
   unfold Q
   ring
 
+/-- PROVED (helper). -/
 lemma landau_eq (hn : 2 ≤ n) :
     landau n T.score - 1 = 4 * (3 * T.Q - n * (n - 1) * (n - 2)) / ((n : ℝ) ^ 3 - n) := by
   unfold landau
@@ -310,7 +321,7 @@ theorem transitive_beats_iff_score (hT : T.IsTransitive) (i j : Fin n) :
   · exact h1
   · exact absurd (key j i h1) (not_lt.mpr h.le)
 
-/-- BRIDGE. Two transitive tournaments with the same scores are equal. -/
+/-- PROVED. Two transitive tournaments with the same scores are equal. -/
 theorem transitive_ext_of_score (T' : Tournament n) (hT : T.IsTransitive)
     (hT' : T'.IsTransitive) (hs : ∀ i, T.score i = T'.score i) (i j : Fin n) :
     T.beats i j = T'.beats i j := by

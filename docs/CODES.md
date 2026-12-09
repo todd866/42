@@ -12,10 +12,10 @@ This work answers a limitation of the social time budget in
 [`DEMOGRAPHY.md`](DEMOGRAPHY.md) §3 (`Anthro.Demography.TimeBudget`). That model describes a
 flat, egalitarian group with no codes, in which every relationship is a personal tie that
 costs time. The `codes` branch was cut from `hbe`; the `demography` branch was merged into it
-afterwards, so it carries the TimeBudget scope paragraph and the fidelity fixes from review.
+afterwards, so it carries the TimeBudget scope paragraph and the later corrections there.
 
 All theorems depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
-`native_decide` or custom axioms (53 theorems checked with `#print axioms`). Citations marked
+`native_decide` or custom axioms (54 theorems checked with `#print axioms`). Citations marked
 [verify] have not been checked against the source for volume, page or exact wording.
 
 Status legend as in [`LIFE_HISTORY.md`](LIFE_HISTORY.md). Each row carries one label:
@@ -36,12 +36,12 @@ ties are counted as disjoint.
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `cost`, `Feasible`, `reach` | Time cost, budget constraint, and number of people dealt with appropriately | DEFINITION | — |
-| `feasible_iff` | With `t τ ≤ T`, the roles `K` fit alongside `t` ties iff `card K ≤ ⌊(T − t τ)/σ⌋` | PROVED | — |
-| `reach_le` | With every category of size at most `n̄`, reach is at most `t + ⌊(T − t τ)/σ⌋ · n̄` | PROVED | — |
-| `ties_only_bounded` | Without codes, reach is at most `⌊T/τ⌋` | PROVED | — |
-| `reach_unbounded` | At fixed `T ≥ σ`, for every `M` some category sizes and a feasible choice reach more than `M` people | PROVED | — |
-| `swap_tie_for_code` | Dropping `s` ties with `σ ≤ s τ` makes room for one more code; new reach plus `s` equals old reach plus `n r` | PROVED | — |
-| `code_beats_ties_iff` | Per unit of time, a code beats ties iff `1/τ < n/σ`, i.e. iff `σ/τ < n` | PROVED | — |
+| `feasible_iff` | With `0 < σ` and `t τ ≤ T`, the roles `K` fit alongside `t` ties iff `card K ≤ ⌊(T − t τ)/σ⌋` | PROVED | — |
+| `reach_le` | With `0 < σ`, a feasible choice, and every category of size at most `n̄`, reach is at most `t + ⌊(T − t τ)/σ⌋ · n̄` | PROVED | — |
+| `ties_only_bounded` | With `0 < τ`, `0 ≤ T` and no codes, reach is at most `⌊T/τ⌋` | PROVED | — |
+| `reach_unbounded` | At fixed `T ≥ σ`, with at least one role category, for every `M` some category sizes and a feasible choice reach more than `M` people | PROVED | — |
+| `swap_tie_for_code` | If `t + s` ties and the roles `K` are feasible, `r ∉ K` and `σ ≤ s τ`, then `t` ties with `K ∪ {r}` are feasible; new reach plus `s` equals old reach plus `n r` | PROVED | — |
+| `code_beats_ties_iff` | With `0 < τ` and `0 < σ`, per unit of time a code beats ties iff `1/τ < n/σ`, i.e. iff `σ/τ < n` | PROVED | — |
 
 The binding constraint under codes is the number of roles a person can learn, not the number
 of people. `⌊T/τ⌋` is the limit of the code-free case only.
@@ -109,7 +109,7 @@ Dugatkin 1997 [verify] discuss winner and loser effects; this exact model is sta
 | `traj_order_iff` | With distinct initial standings, the order of standings never changes | PROVED | — |
 | `traj_injective` | Distinct standings stay distinct | PROVED | — |
 | `ofStanding_transitive` | The contest tournament of distinct standings is transitive | PROVED | — |
-| `ofStanding_landau` | After `t` rounds the contest tournament equals the initial one, and Landau's `h = 1` (`n ≥ 2`) | PROVED | — |
+| `ofStanding_landau` | With `w + ℓ ≥ 0`, distinct initial standings and `n ≥ 2`: after `t` rounds the contest tournament equals the initial one, and Landau's `h = 1` | PROVED | — |
 
 Not modelled: contests whose outcome is uncertain, standings that are tied, or a group whose
 membership changes. With certain outcomes, any distinct initial order is absorbing at once; the
@@ -151,9 +151,10 @@ against reading `b`, with one point per contest (`o a b + o b a = 1`).
 | `hidden_chain` | If `μ` ignores `c`, for every `n` there are `n` statuses forming a strict chain (a linear order) with identical readings | PROVED | — |
 | `no_information` | If `μ` ignores `c`, every status pattern in `c` (all tied, a strict chain, any depth) is realised by statuses whose readings all equal the same constant | PROVED | — |
 | `flat_vs_chain` | A fully tied group and a strict chain of the same size give identical readings | PROVED | — |
-| `draw_score_landau_zero` | On a group with identical readings, every score is `(n − 1)/2` and Landau's `h = 0` | PROVED | — |
-| `chain_landau_zero` | So a strict chain scored by such contests has `h = 0` | PROVED | — |
+| `draw_score_landau_zero` | With one point per contest (`o a b + o b a = 1`) and identical readings, every score is `(n − 1)/2` and Landau's `h = 0` | PROVED | — |
+| `chain_landau_zero` | If `μ` ignores `c` and each contest hands out one point, there is a strict chain of `n` statuses whose reading-based scores give `h = 0` | PROVED | — |
 | `cyclic3_landau_zero` | A balanced three-person tournament (each beats the next, cyclically) has `h = 0` | PROVED | — |
+| `cyclic3_with_chain` | If `μ` ignores `c`: three statuses in a strict chain with identical readings exist, and the balanced three-person tournament has `h = 0` (the two facts side by side) | ILLUSTRATION | — |
 
 Why the hypothesis is "ignores a coordinate" and not "fewer coordinates": a map into fewer
 coordinates that need not be continuous or linear can be injective (`ℝ^d` and `ℝ` have the
@@ -174,9 +175,7 @@ coalition results in `Anthro.Power.ReverseDominance`, documented in `docs/POWER.
 the measured dimension, contests and open dominance. By the results above it does not show that
 the group is flat in the dimensions the measure ignores. The same holds for the flat group in
 `Anthro.Demography.TimeBudget`: it is flat by assumption, and a measured flatness elsewhere
-would not establish that assumption. `DEMOGRAPHY.md` carries this paragraph. `POWER.md` is on a
-branch this work does not own and has not been edited; the paragraph above is the text to add
-there.
+would not establish that assumption. `DEMOGRAPHY.md` §3 carries the same caveat.
 
 ---
 
@@ -189,7 +188,8 @@ there.
 | `Landau` | 21 | 10 |
 | `WinnerLoser` | 7 | 4 |
 | `Prestige` | 5 | 2 |
-| `MeasuredFlatness` | 9 | 4 |
+| `MeasuredFlatness` | 10 | 4 |
 
-Theorem counts include helper lemmas. Labels on the rows of this document: PROVED 27, BRIDGE 6,
-ILLUSTRATION 4, DEFINITION 6, plus three THESIS paragraphs.
+Theorem counts include helper lemmas, which carry the label PROVED (helper) in the Lean and
+are not tabled. Labels on the rows of this document: PROVED 28, BRIDGE 6, ILLUSTRATION 5,
+DEFINITION 6, plus three THESIS paragraphs.

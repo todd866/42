@@ -27,6 +27,7 @@ with `w + l ≥ 0` (a win never hurts more than a loss helps). With `r i` the nu
 * `traj_gap`: after `t` rounds, `c_j(t) - c_i(t) ≥ c_j - c_i + t (w + l)` whenever `c_i < c_j`.
 * `traj_order_iff`: with distinct initial standings, the order of standings never changes:
   the contest tournament is the same in every round (absorbing).
+* `traj_injective`: distinct standings stay distinct.
 * `ofStanding_transitive`, `ofStanding_landau`: that tournament is transitive, so Landau's
   `h = 1` in every round (`n ≥ 2`).
 -/
@@ -112,18 +113,7 @@ theorem ofStanding_transitive (c : Fin n → ℝ) (hc : Function.Injective c) :
   simp only [ofStanding, decide_eq_true_eq] at h1 h2 ⊢
   linarith
 
-/-- PROVED. The contest tournament after `t` rounds is the initial one, and Landau's `h` is
-`1` in every round (`n ≥ 2`). -/
-theorem ofStanding_landau {w l : ℝ} (hwl : 0 ≤ w + l) {c : Fin n → ℝ}
-    (hc : Function.Injective c) (hn : 2 ≤ n) (t : ℕ) (ht : Function.Injective (traj w l c t)) :
-    (∀ i j, (ofStanding _ ht).beats i j = (ofStanding c hc).beats i j) ∧
-    landau n (ofStanding _ ht).score = 1 := by
-  refine ⟨fun i j => ?_, ((ofStanding _ ht).landau_eq_one_iff hn).mpr
-    (ofStanding_transitive _ ht)⟩
-  simp only [ofStanding]
-  exact decide_eq_decide.mpr (traj_order_iff hwl hc t j i)
-
-/-- PROVED. Distinct standings stay distinct, so the hypothesis `ht` above always holds. -/
+/-- PROVED. Distinct standings stay distinct. -/
 theorem traj_injective {w l : ℝ} (hwl : 0 ≤ w + l) {c : Fin n → ℝ} (hc : Function.Injective c)
     (t : ℕ) : Function.Injective (traj w l c t) := by
   intro i j hij
@@ -131,6 +121,17 @@ theorem traj_injective {w l : ℝ} (hwl : 0 ≤ w + l) {c : Fin n → ℝ} (hc :
   rcases lt_or_gt_of_ne (fun h => hne (hc h)) with h | h
   · have := (traj_order_iff hwl hc t i j).mpr h; rw [hij] at this; exact lt_irrefl _ this
   · have := (traj_order_iff hwl hc t j i).mpr h; rw [hij] at this; exact lt_irrefl _ this
+
+/-- PROVED. The contest tournament after `t` rounds is the initial one, and Landau's `h` is
+`1` in every round (`n ≥ 2`). -/
+theorem ofStanding_landau {w l : ℝ} (hwl : 0 ≤ w + l) {c : Fin n → ℝ}
+    (hc : Function.Injective c) (hn : 2 ≤ n) (t : ℕ) :
+    (∀ i j, (ofStanding _ (traj_injective hwl hc t)).beats i j = (ofStanding c hc).beats i j) ∧
+    landau n (ofStanding _ (traj_injective hwl hc t)).score = 1 := by
+  refine ⟨fun i j => ?_, ((ofStanding _ (traj_injective hwl hc t)).landau_eq_one_iff hn).mpr
+    (ofStanding_transitive _ (traj_injective hwl hc t))⟩
+  simp only [ofStanding]
+  exact decide_eq_decide.mpr (traj_order_iff hwl hc t j i)
 
 end
 

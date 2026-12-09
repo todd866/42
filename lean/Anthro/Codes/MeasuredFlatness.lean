@@ -34,7 +34,12 @@ omits `c` is an example (`restrict_ignores`).
   hands out one point, then on such a group every contest is a draw, every score is
   `(n - 1)/2`, and Landau's `h` is `0`, although status is a total order.
 * `cyclic3_landau_zero`: a balanced three-person tournament (each beats the next, cyclically)
-  has `h = 0`. A flat `h` is compatible with any status order among the same people.
+  has `h = 0`.
+* `cyclic3_with_chain` (ILLUSTRATION, a juxtaposition): if `μ` ignores `c`, there are three
+  statuses in a strict chain with identical readings, and the balanced tournament on three
+  people has `h = 0`. When contest outcomes are not fixed by status (only by readings or by
+  other factors), the balanced result is consistent with that chain; the theorem only places
+  the two facts side by side.
 
 Why "ignores a coordinate" and not "fewer coordinates": a measurement into fewer coordinates
 that is not required to be continuous or linear can be injective (`ℝ^d` and `ℝ` have the same
@@ -69,9 +74,11 @@ theorem restrict_ignores (S : Set (Fin d)) {c : Fin d} (hc : c ∉ S) :
 def lift (v₀ : Fin d → ℝ) (c : Fin d) {ι : Type*} (h : ι → ℝ) (i : ι) : Fin d → ℝ :=
   Function.update v₀ c (h i)
 
+/-- PROVED (helper). -/
 lemma lift_reading {μ : (Fin d → ℝ) → β} {c : Fin d} (hμ : Ignores μ c) (v₀ : Fin d → ℝ)
     {ι : Type*} (h : ι → ℝ) (i : ι) : μ (lift v₀ c h i) = μ v₀ := hμ v₀ (h i)
 
+/-- PROVED (helper). -/
 lemma lift_lt (v₀ : Fin d → ℝ) (c : Fin d) {a b : ℝ} (hab : a < b) :
     Function.update v₀ c a < Function.update v₀ c b := by
   rw [Pi.lt_def]
@@ -165,6 +172,14 @@ theorem cyclic3_landau_zero : landau 3 cyclic3.score = 0 := by
   unfold landau
   simp [hs]
   norm_num
+
+/-- ILLUSTRATION (a juxtaposition). If `μ` ignores `c`, there are three statuses in a strict
+chain with identical readings, and the balanced three-person tournament has `h = 0`. -/
+theorem cyclic3_with_chain {μ : (Fin d → ℝ) → β} {c : Fin d} (hμ : Ignores μ c)
+    (v₀ : Fin d → ℝ) :
+    (∃ x : Fin 3 → (Fin d → ℝ), StrictMono x ∧ ∀ i j, μ (x i) = μ (x j)) ∧
+    landau 3 cyclic3.score = 0 :=
+  ⟨hidden_chain hμ v₀ 3, cyclic3_landau_zero⟩
 
 end
 
