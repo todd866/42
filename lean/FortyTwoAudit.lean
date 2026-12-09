@@ -60,6 +60,7 @@ run_cmd do
     `Anthro.Honour.Feud,
     `Anthro.Honour.Compensation,
     `Anthro.Honour.FeudScale,
+    `Anthro.Honour.HostMeal,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,

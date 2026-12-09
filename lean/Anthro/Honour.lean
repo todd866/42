@@ -7,6 +7,7 @@ import Anthro.Honour.Deterrence
 import Anthro.Honour.Feud
 import Anthro.Honour.Compensation
 import Anthro.Honour.FeudScale
+import Anthro.Honour.HostMeal
 
 /-!
 # Honour, feud and compensation
