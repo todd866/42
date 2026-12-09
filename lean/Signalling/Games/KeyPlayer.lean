@@ -26,9 +26,10 @@ effort is privately costly, and complementary with the efforts of one's neighbou
 * `deviation_gap` (PROVED): `uᵢ` at the best reply `1 + φ (G x)ᵢ` exceeds `uᵢ` at any other
   own effort `y` by `(y - (1 + φ (G x)ᵢ))² / 2`.
 * `isNash_iff` (PROVED): `x` is a Nash equilibrium iff `(1 - φG) x = 1`.
-* `nash_eq_bonacich` (BRIDGE, Ballester, Calvó-Armengol & Zenou 2006): if `1` is not an
-  eigenvalue of `φG` (implied by `|φ| ρ(G) < 1`; that implication is not formalised), the equilibrium exists, is unique, and is
-  `x* = (1 - φG)⁻¹ 1`, the Katz–Bonacich centrality vector.
+* `nash_eq_bonacich` (PROVED; cf. Ballester, Calvó-Armengol & Zenou 2006): if `1` is not an
+  eigenvalue of `φG`, the equilibrium exists, is unique, and is `x* = (1 - φG)⁻¹ 1`, the
+  Katz–Bonacich centrality vector. The source's condition is on the spectral radius; that
+  implication and the key-player theorem are not formalised.
 * `bonacich_series` (PROVED-WEAKER): if `‖φG‖ < 1` in the max-row-sum operator norm,
   `x* = (∑ₖ (φG)ᵏ) 1`: each individual's effort counts the walks that start at it, a walk of
   length `k` discounted by `φᵏ`. The weaker label: the source's condition is on the spectral
@@ -109,8 +110,7 @@ theorem isNash_iff {φ : ℝ} {G : Matrix (Fin n) (Fin n) ℝ} (hG : ∀ i, G i 
     rw [hb, hx] at h2
     nlinarith [sq_nonneg (y - x i)]
 
-/-- BRIDGE (Ballester, Calvó-Armengol & Zenou 2006). If `1` is not an eigenvalue of `φG` (implied
-by `|φ| ρ(G) < 1`, not formalised), the
+/-- PROVED (cf. Ballester, Calvó-Armengol & Zenou 2006). If `1` is not an eigenvalue of `φG`, the
 unique Nash equilibrium is the Katz–Bonacich vector `(1 - φG)⁻¹ 1`. -/
 theorem nash_eq_bonacich {φ : ℝ} {G : Matrix (Fin n) (Fin n) ℝ} (hG : ∀ i, G i i = 0)
     (hev : ∀ v : Fin n → ℝ, (φ • G) *ᵥ v = v → v = 0) (x : Fin n → ℝ) :
