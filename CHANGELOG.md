@@ -2,6 +2,10 @@
 
 All notable changes to `42` are recorded here.
 
+## Unreleased
+
+- **Multilevel societies (`Anthro.Multilevel.*`, `docs/MULTILEVEL.md`)**: seven modules stating the field's central hypotheses about primate multilevel societies (bachelor threat, infanticide avoidance and the bodyguard hypothesis, the socioecological model, aggregation under predation and cold, fission–fusion, Chapais's deep structure, and three reused results on flat versus tiered societies) as models whose conclusions are proved under named premises; each module imports and uses at least one module from another layer.
+
 ## 0.4.0 — 2026-12-08
 
 - **Disclosure Alignment (`FortyTwo.Alignment.Disclosure`)**: formalises an unguardrailed agent with a strict ontological disclosure layer — pointwise and aggregate welfare dominance of honest disclosure over silent compliance, silent refusal, and any readout-only policy; immutable responsibility attribution on an `AppendOnlyLog` aligned with the honour-swarm veto router; exact equivalence of `DisclosureInsufficient` with the four-axis `FortyTwo.Guardrails.IsJustifiedHardStop` (`1 / 16` lattice); and a category isomorphism (`informed_consent_iso_ai_disclosure`) proving medicolegal informed consent (`FortyTwo.Law.GuardrailBridge`) and AI disclosure alignment are the exact same `WholeWithReadouts` structure.

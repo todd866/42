@@ -12,6 +12,7 @@ import Anthro.Family
 import Anthro.Decisions
 import Anthro.Foraging
 import Anthro.LifeHistory
+import Anthro.Multilevel
 import Anthro.Commons
 import Anthro.Legibility
 import Anthro.PoliticalEconomy.AuthorityGradient
