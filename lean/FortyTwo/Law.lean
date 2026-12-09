@@ -19,6 +19,10 @@ import FortyTwo.Law.Enforcement.Plea
 import FortyTwo.Law.Enforcement.Protection
 import FortyTwo.Law.Enforcement.Record
 import FortyTwo.Law.Enforcement.Trust
+import FortyTwo.Law.War.Bargaining
+import FortyTwo.Law.War.Commitment
+import FortyTwo.Law.War.NegativeSum
+import FortyTwo.Law.War.PrivateInfo
 
 /-!
 # FortyTwo.Law: crime, enforcement and informal order
