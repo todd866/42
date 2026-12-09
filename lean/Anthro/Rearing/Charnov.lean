@@ -11,7 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 Charnov (1993, *Life History Invariants: Some Explorations of Symmetry in Evolutionary
 Ecology*, Oxford University Press [verify]); Charnov (1991, *Evolution of life history
-variation among female mammals*, PNAS 88, 1134–1137 [verify], used here for its growth law
+variation among …* [title abridged], PNAS 88, 1134–1137 [verify], used here for its growth law
 only). Applied across human populations that differ in adult mortality; see Walker et al.
 (2006, *Growth rates and life histories in twenty-two small-scale societies*, American Journal
 of Human Biology 18, 295–311 [verify]).
