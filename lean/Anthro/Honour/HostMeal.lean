@@ -24,12 +24,13 @@ iff `v_C·x̄ + V ≥ v_C·X` and the exploitative type iff `v_E·X ≥ v_E·x̄
   `c_H ≤ B ≤ c_L` of `CostlyRitual.separation_iff` (imported and used), with benefit `V` and
   restraint costs `v_C·(X - x̄)`, `v_E·(X - x̄)`.
 * `separates_iff_threshold`: equivalently `X - V/v_C ≤ x̄ ≤ X - V/v_E`.
-* `separating_exists_iff`: some `x̄ ∈ [0, X]` separates iff `V ≤ v_E·X` and (`V = 0` or
-  `v_C ≤ v_E`): single crossing (the considerate guest values the host's money less).
-  `xbarStar = X - V/v_E` is the most generous separating threshold (`xbarStar_separates`).
-* `cheapest_norm_iff`: the "order the cheapest" norm (`x̄ = 0`) is the limit case
-  `V = v_E·X`; when `V ≥ v_E·X` even an exploitative guest prefers ordering the cheapest item
-  with the reputation to the dearest without it (`pooling_at_cheapest`).
+* `equilibrium_iff`: with the payoff `v·x + (V if x ≤ x̄)`, these inequalities are exactly the
+  conditions that `x̄` is the considerate guest's best order and `X` the exploitative guest's.
+* `separating_exists_iff`: some `x̄ ∈ [0, X)` separates iff `0 < V ≤ v_E·X` and `v_C ≤ v_E`
+  (single crossing: the considerate guest values the host's money less). The separating
+  thresholds form an interval whose upper end is `xbarStar = X - V/v_E` (`xbarStar_separates`).
+* `cheapest_norm_iff`, `pooling_at_cheapest_iff`: the "order the cheapest" norm is the limit
+  `x̄* = 0`, i.e. `V = v_E·X`; for `V ≥ v_E·X` both types pool at the cheapest item.
 
 ## 2. Order as a function of rank
 
@@ -45,7 +46,7 @@ visible: here the menu makes the hierarchy visible.
 A person outside the reciprocity relation (no future dealings with the host's circle, paid for
 their role) has `V = 0`. `no_stake_no_restraint`: then the only separating threshold in
 `[0, X]` is `x̄ = X`: restraint has no value, and ordering `X` is optimal whatever the type
-(`no_stake_best_order`). So deference cannot be expected of them in equilibrium.
+(`no_stake_best_order`, for every threshold the host might use). So deference cannot be expected of them in equilibrium.
 
 ## 4. Two audiences, two codes
 
@@ -87,33 +88,62 @@ theorem separates_iff_threshold {vC vE V X xbar : ℝ} (hC : 0 < vC) (hE : 0 < v
   rw [sub_le_comm, le_div_iff₀ hC, le_sub_comm, div_le_iff₀ hE]
   constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> nlinarith
 
+/-- A guest's payoff from ordering `x` when the host treats orders `≤ x̄` as considerate. -/
+def payoff (v V xbar x : ℝ) : ℝ := v * x + if x ≤ xbar then V else 0
+
+/-- Equilibrium at threshold `x̄`: the considerate guest's best order on `[0, X]` is `x̄`, the
+exploitative guest's is `X`. -/
+def Equilibrium (vC vE V X xbar : ℝ) : Prop :=
+  (∀ x, 0 ≤ x → x ≤ X → payoff vC V xbar x ≤ payoff vC V xbar xbar) ∧
+    (∀ x, 0 ≤ x → x ≤ X → payoff vE V xbar x ≤ payoff vE V xbar X)
+
+/-- **The separation inequalities are exactly the equilibrium conditions** (`0 ≤ x̄ < X`,
+`v_C, v_E > 0`). -/
+theorem equilibrium_iff {vC vE V X xbar : ℝ} (hC : 0 < vC) (hE : 0 < vE) (h0 : 0 ≤ xbar)
+    (hX : xbar < X) : Equilibrium vC vE V X xbar ↔ SeparatesAt vC vE V X xbar := by
+  have hnX : ¬ X ≤ xbar := not_le.2 hX
+  constructor
+  · rintro ⟨hc, he⟩
+    have h1 := hc X (by linarith) le_rfl
+    have h2 := he xbar h0 hX.le
+    simp only [payoff, hnX, le_refl, ↓reduceIte, add_zero] at h1 h2
+    exact ⟨h1, h2⟩
+  · rintro ⟨h1, h2⟩
+    refine ⟨fun x hx0 hxX => ?_, fun x hx0 hxX => ?_⟩
+    · simp only [payoff, le_refl, ↓reduceIte]
+      split_ifs with hx
+      · nlinarith
+      · nlinarith
+    · simp only [payoff, hnX, ↓reduceIte, add_zero]
+      split_ifs with hx
+      · nlinarith
+      · nlinarith
+
 /-- The most generous separating threshold. -/
 def xbarStar (vE V X : ℝ) : ℝ := X - V / vE
 
-/-- **Existence of a separating threshold in `[0, X]`** (`V ≥ 0`). -/
-theorem separating_exists_iff {vC vE V X : ℝ} (hC : 0 < vC) (hE : 0 < vE) (hV : 0 ≤ V) :
-    (∃ xbar, 0 ≤ xbar ∧ xbar ≤ X ∧ SeparatesAt vC vE V X xbar) ↔
-      V ≤ vE * X ∧ (V = 0 ∨ vC ≤ vE) := by
-  simp_rw [separates_iff_threshold hC hE]
+/-- **Existence of a genuinely separating threshold** (`0 ≤ x̄ < X`, so the two types order
+differently): iff `0 < V ≤ v_E·X` and `v_C ≤ v_E` (single crossing). -/
+theorem separating_exists_iff {vC vE V X : ℝ} (hC : 0 < vC) (hE : 0 < vE) :
+    (∃ xbar, 0 ≤ xbar ∧ xbar < X ∧ SeparatesAt vC vE V X xbar) ↔
+      0 < V ∧ V ≤ vE * X ∧ vC ≤ vE := by
   constructor
-  · rintro ⟨xbar, h0, _, h1, h2⟩
-    refine ⟨?_, ?_⟩
-    · have : V / vE ≤ X := by linarith
-      rwa [div_le_iff₀ hE, mul_comm] at this
-    · rcases eq_or_lt_of_le hV with h | h
-      · exact Or.inl h.symm
-      · right
-        have : V / vE ≤ V / vC := by linarith
-        rw [div_le_div_iff₀ hE hC] at this
-        nlinarith
-  · rintro ⟨h1, h2⟩
-    refine ⟨X - V / vE, ?_, ?_, ?_, le_rfl⟩
+  · rintro ⟨xbar, h0, hX, h⟩
+    rw [separates_iff] at h
+    have hd : 0 < X - xbar := by linarith
+    have hV : 0 < V := lt_of_lt_of_le (mul_pos hC hd) h.1
+    refine ⟨hV, by nlinarith [h.2], ?_⟩
+    by_contra hc; push Not at hc
+    nlinarith [h.1, h.2, mul_lt_mul_of_pos_right hc hd]
+  · rintro ⟨hV, hVX, hCE⟩
+    refine ⟨X - V / vE, ?_, ?_, ?_⟩
     · rw [sub_nonneg, div_le_iff₀ hE]; linarith
-    · linarith [div_nonneg hV hE.le]
-    · rcases h2 with h | h
-      · subst h; simp
-      · have : V / vE ≤ V / vC := div_le_div_of_nonneg_left hV hC h
-        linarith
+    · have : 0 < V / vE := div_pos hV hE
+      linarith
+    · rw [separates_iff_threshold hC hE]
+      refine ⟨?_, le_rfl⟩
+      have : V / vE ≤ V / vC := div_le_div_of_nonneg_left hV.le hC hCE
+      linarith
 
 /-- `xbarStar` separates, and every separating threshold is at most it. -/
 theorem xbarStar_separates {vC vE V X : ℝ} (hC : 0 < vC) (hE : 0 < vE) (hV : 0 ≤ V)
@@ -132,10 +162,31 @@ theorem cheapest_norm_iff {vE V X : ℝ} (hE : 0 < vE) : xbarStar vE V X = 0 ↔
   rw [sub_eq_zero, eq_div_iff hE.ne']
   constructor <;> intro h <;> linarith
 
-/-- **Pooling at the cheapest item**: if `V ≥ v_E·X`, an exploitative guest prefers ordering the
-cheapest item with the reputation to the dearest without it. -/
-theorem pooling_at_cheapest {vE V X : ℝ} (h : vE * X ≤ V) : vE * X ≤ vE * 0 + V := by
-  linarith
+/-- Pooling at the cheapest item: for both types, ordering `0` (and keeping the reputation)
+is a best order on `[0, X]`. -/
+def PoolsAtCheapest (vC vE V X : ℝ) : Prop :=
+  (∀ x, 0 ≤ x → x ≤ X → payoff vC V 0 x ≤ payoff vC V 0 0) ∧
+    (∀ x, 0 ≤ x → x ≤ X → payoff vE V 0 x ≤ payoff vE V 0 0)
+
+/-- **When the "order the cheapest" norm arises**: both types pool at the cheapest item iff
+`V ≥ v_E·X` (`0 < v_C ≤ v_E`, `X ≥ 0`, `V ≥ 0`). It meets the separating range at
+`V = v_E·X`, where `x̄* = 0`. -/
+theorem pooling_at_cheapest_iff {vC vE V X : ℝ} (hC : 0 < vC) (hCE : vC ≤ vE) (hX : 0 ≤ X)
+    (hV : 0 ≤ V) : PoolsAtCheapest vC vE V X ↔ vE * X ≤ V := by
+  constructor
+  · rintro ⟨_, he⟩
+    rcases eq_or_lt_of_le hX with h | h
+    · subst h; simpa using hV
+    · have := he X hX le_rfl
+      simp only [payoff, not_le.2 h, le_refl, ↓reduceIte, add_zero, mul_zero, zero_add] at this
+      exact this
+  · intro hVX
+    have hE : 0 < vE := lt_of_lt_of_le hC hCE
+    refine ⟨fun x hx0 hxX => ?_, fun x hx0 hxX => ?_⟩
+    · simp only [payoff, le_refl, ↓reduceIte, mul_zero, zero_add]
+      split_ifs <;> nlinarith
+    · simp only [payoff, le_refl, ↓reduceIte, mul_zero, zero_add]
+      split_ifs <;> nlinarith
 
 /-! ## 2. Order as a function of rank -/
 
@@ -146,6 +197,14 @@ theorem order_antitone_rank {vE X : ℝ} (hE : 0 < vE) {V : ℕ → ℝ} (hV : M
   unfold xbarStar
   have := div_le_div_of_nonneg_right (hV hkl) hE.le
   linarith
+
+/-- The threshold stays on the menu while `0 ≤ V ≤ v_E·X`; beyond that the guest pools at the
+cheapest item and the order no longer reveals rank. -/
+theorem xbarStar_on_menu {vE V X : ℝ} (hE : 0 < vE) (hV : 0 ≤ V) (hVX : V ≤ vE * X) :
+    0 ≤ xbarStar vE V X ∧ xbarStar vE V X ≤ X := by
+  unfold xbarStar
+  refine ⟨?_, by linarith [div_nonneg hV hE.le]⟩
+  rw [sub_nonneg, div_le_iff₀ hE]; linarith
 
 /-- **The menu makes rank legible**: with `V` strictly monotone, distinct ranks give distinct
 orders. -/
@@ -164,8 +223,11 @@ theorem no_stake_no_restraint {vC vE X xbar : ℝ} (hC : 0 < vC) (hx : xbar ≤ 
   have := h.1
   nlinarith
 
-/-- **With no stake, ordering the dearest is optimal whatever the type** (`v > 0`). -/
-theorem no_stake_best_order {v X x : ℝ} (hv : 0 < v) (hx : x ≤ X) : v * x + 0 ≤ v * X + 0 := by
+/-- **With no stake, ordering the dearest is optimal whatever the type and whatever threshold
+the host uses** (`v > 0`, `V = 0`). -/
+theorem no_stake_best_order {v X : ℝ} (hv : 0 < v) (xbar : ℝ) {x : ℝ} (hx : x ≤ X) :
+    payoff v 0 xbar x ≤ payoff v 0 xbar X := by
+  simp only [payoff, ite_self, add_zero]
   nlinarith
 
 /-! ## 4. Two audiences, two codes -/

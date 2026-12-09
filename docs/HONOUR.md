@@ -116,19 +116,24 @@ orders `X`.
 | Claim | Declaration | Status |
 |---|---|---|
 | Separation at `x̄`: `v_C X ≤ v_C x̄ + V` and `v_E x̄ + V ≤ v_E X` | `SeparatesAt` | DEFINITION |
-| Guests value only spending and later favour, linearly; a guest giving up the reputation orders `X`, one keeping it orders `x̄` | `SeparatesAt` | NAMED PREMISE |
+| The host treats a guest as considerate iff the order is at most `x̄`; guests value spending and later favour linearly | `payoff` | NAMED PREMISE |
+| Guest payoff `v·x + (V if x ≤ x̄)`; equilibrium: `x̄` is the considerate guest's best order on `[0, X]` and `X` the exploitative guest's | `payoff`, `Equilibrium` | DEFINITION |
+| **The separation inequalities are exactly the equilibrium conditions** (`0 ≤ x̄ < X`) | `equilibrium_iff` | PROVED |
 | **Separation in the costly-signal form** `v_C(X - x̄) ≤ V ≤ v_E(X - x̄)`, via `CostlyRitual.separation_iff` | `separates_iff` | BRIDGE (`separation_iff` in `Anthro/Ritual/CostlyRitual.lean`) |
 | **The separating thresholds**: `X - V/v_C ≤ x̄ ≤ X - V/v_E` | `separates_iff_threshold` | PROVED |
 | Most generous separating threshold `x̄* = X - V/v_E` | `xbarStar` | DEFINITION |
-| **Existence**: some `x̄ ∈ [0, X]` separates iff `V ≤ v_E X` and (`V = 0` or `v_C ≤ v_E`, single crossing) | `separating_exists_iff` | PROVED |
-| `x̄*` separates and bounds every separating threshold (`v_C ≤ v_E`) | `xbarStar_separates` | PROVED |
+| **Existence**: some `x̄ ∈ [0, X)` separates (the two types order differently) iff `0 < V ≤ v_E X` and `v_C ≤ v_E` (single crossing) | `separating_exists_iff` | PROVED |
+| The separating thresholds form an interval; `x̄*` is its upper end (`v_C ≤ v_E`) | `xbarStar_separates` | PROVED |
 | **"Order the cheapest" is the limit case**: `x̄* = 0` iff `V = v_E X` | `cheapest_norm_iff` | PROVED |
-| When `V ≥ v_E X`, even an exploitative guest prefers the cheapest item with the reputation (pooling) | `pooling_at_cheapest` | DEFINITION (one-line inequality) |
-| Deference: a guest further below the payer depends more on her favour, so `V` is monotone in rank | `order_antitone_rank` | NAMED PREMISE |
-| **Lower rank, lower order**: `x̄*` is antitone in rank | `order_antitone_rank` | PROVED |
-| **The menu makes rank legible**: with `V` strictly monotone, rank can be read off the orders (compare `Anthro/Legibility/TaxCode.lean`) | `rank_legible` | PROVED |
+| Pooling at the cheapest item: ordering `0` is a best order for both types | `PoolsAtCheapest` | DEFINITION |
+| **When the norm arises**: both types pool at the cheapest item iff `V ≥ v_E X` (`0 < v_C ≤ v_E`, `X, V ≥ 0`); this meets the separating range at `V = v_E X` | `pooling_at_cheapest_iff` | PROVED |
+| Rank convention: guests are indexed by `k : ℕ`, a larger `k` lying further below the payer (the payer, rank 1 in the brief, is outside the index). Deference: a guest further below the payer depends more on her favour, so `V` is monotone in `k` | `order_antitone_rank` | NAMED PREMISE |
+| **Lower rank, lower order**: `x̄*` is antitone in rank | `order_antitone_rank` | CONDITIONAL (on deference) |
+| `x̄*` stays on the menu while `0 ≤ V ≤ v_E X`; beyond that guests pool at the cheapest item | `xbarStar_on_menu` | PROVED |
+| **The menu makes rank legible**: with `V` strictly monotone, distinct ranks have distinct thresholds, so considerate guests' orders reveal rank (exploitative guests all order `X`; compare `Anthro/Legibility/TaxCode.lean`, link in prose) | `rank_legible` | CONDITIONAL (on deference) |
 | **No stake, no restraint**: with `V = 0` the only separating threshold in `[0, X]` is `X` | `no_stake_no_restraint` | PROVED |
-| With no stake, ordering `X` is optimal whatever the type | `no_stake_best_order` | PROVED |
+| **With no stake, ordering `X` is optimal whatever the type and whatever threshold the host uses** | `no_stake_best_order` | PROVED |
+| Scoring is linear: audience A adds `a` per unit complained about, audience B subtracts `b·ν` per unit | `scoreA`, `scoreB` | NAMED PREMISE |
 | Scores of a public complaint about `m` spent by a guest of need `ν`: `+a m` under the restraint code, `-b ν m` under the need code | `scoreA`, `scoreB` | DEFINITION |
 | The score changes are positive under A and negative under B (`a, b, ν, m > 0`) | `complaint_scores` | DEFINITION (signs of the scores) |
 | **Net effect negative iff `w_B b ν > w_A a`**; equivalently `w_B/w_A > a/(bν)` | `complaint_net_negative_iff`, `complaint_net_negative_iff_ratio` | PROVED |
@@ -138,4 +143,4 @@ orders `X`.
 
 ## Label counts
 
-PROVED 24 · PROVED-WEAKER 1 · BRIDGE 5 · NAMED PREMISE 4 · DEFINITION 13 · ILLUSTRATION 1 · THESIS 4 (rows, not declarations).
+PROVED 25 · PROVED-WEAKER 1 · BRIDGE 5 · CONDITIONAL 2 · NAMED PREMISE 5 · DEFINITION 14 · ILLUSTRATION 1 · THESIS 4 (rows, not declarations).
