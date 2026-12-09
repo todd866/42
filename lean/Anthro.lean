@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.Badge
 import Anthro.Behaviour
+import Anthro.Codes
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Decisions
@@ -32,6 +33,7 @@ import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
 import Anthro.Religion.UndefinedGood
 import Anthro.SocialStructure
+import Anthro.States
 import Anthro.Swarm.CertifiedCompression
 import Anthro.Swarm.MissionCommand
 import Anthro.Swarm.Readout

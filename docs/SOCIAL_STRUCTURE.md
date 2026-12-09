@@ -22,6 +22,9 @@ is a set of individuals, or a ledger they keep, and never acts on its own.
 * **ILLUSTRATION**: a finite worked case; not a general theorem.
 * **BRIDGE**: a classical result, re-proved in Lean in the exact model stated, or an upstream
   result used as given; the source is given.
+* **BRIDGE**: the Lean statement is a classical result, stated faithfully, re-proved here or
+  taken from upstream, with its source. A model-specific corollary in the spirit of a
+  published result is **PROVED**, with "cf." the source.
 * **THESIS**: a claim that the mathematics here does not prove.
 
 Model hypotheses that appear as theorem arguments (for example `0 < r ≤ 1`, or the fitness
@@ -119,6 +122,9 @@ doi `10.1126/science.1134829` (argument and estimates; not reproduced).
 | With `w̄ ≠ 0`, `w̄·Δz̄ = β·Var_G(Z) − c·Var(z)` (upstream `linear_public_goods_price` with intercept `w₀ − β·z̄`; new here only through the zero-sum rows above) | `competition_price` | PROVED |
 | With `w̄ > 0`, the trait rises overall iff `c·Var(z) < β·Var_G(Z)` | `cooperation_rises_iff` | PROVED |
 | Equivalently, iff `c·E_G[Var_g(z)] < (β − c)·Var_G(Z)`: between-group variance times net competition strength exceeds the expected within-group cost | `cooperation_rises_iff_between_exceeds_within` | PROVED |
+| `w̄·Δz̄ = β·Var_G(Z) − c·Var(z)` (upstream `linear_public_goods_price` with intercept `w₀ − β·z̄`; new here only through the zero-sum rows above) | `competition_price` | PROVED (cf. G. R. Price (1972), "Extension of covariance selection mathematics", *Annals of Human Genetics* 35:485–490) |
+| With `w̄ > 0`, the trait rises overall iff `c·Var(z) < β·Var_G(Z)` | `cooperation_rises_iff` | PROVED (cf. Price 1972 as above; W. D. Hamilton (1975), "Innate social aptitudes of man: an approach from evolutionary genetics" [verify]) |
+| Equivalently, iff `c·E_G[Var_g(z)] < (β − c)·Var_G(Z)`: between-group variance times net competition strength exceeds the expected within-group cost | `cooperation_rises_iff_between_exceeds_within` | PROVED (cf. Price 1972 as above; W. D. Hamilton (1975), "Innate social aptitudes of man: an approach from evolutionary genetics" [verify]) |
 | With `c > 0` and internal variation, a rise needs `β > c` and `Var_G(Z) > 0` | `rise_requires_competition_and_between_variance` | PROVED |
 
 ## 4. Structural-demographic model (`StructuralDemographic.lean`)
@@ -141,7 +147,7 @@ a ledger kept by the individuals who run the state.
 | Fixed points are exactly the states with `pop = elite = 0` and any `fisc`, or `pop = K`, `elite = E*`, any `fisc`, with `τδ = σμ` (for `r, K, δ ≠ 0`) | `StructuralDemographic.step_eq_self_iff` | PROVED |
 | A fixed point with positive population exists iff `τδ = σμ` | `StructuralDemographic.interior_fixed_point_iff` | PROVED |
 | For `0 ≤ r ≤ 1`, one step from `[0, K]` stays in `[P, K]`; the population is monotone and bounded by `K` | `StructuralDemographic.pop_le_step_of_le`, `pop_orbit_mono` | PROVED |
-| For `0 < r ≤ 1`, `0 < pop₀ ≤ K`, the population converges to `K` | `StructuralDemographic.pop_orbit_tendsto` | PROVED |
+| For `0 < r ≤ 1`, `0 < pop₀ ≤ K`, the population converges to `K` | `StructuralDemographic.pop_orbit_tendsto` | PROVED (convergence of this model's orbit; cf. R. M. May (1976), "Simple mathematical models with very complicated dynamics", *Nature* 261:459–467, doi 10.1038/261459a0) |
 | Started at capacity, the population stays at `K` and elites follow `E* + (1 − δ)^t (E₀ − E*)` | `StructuralDemographic.pop_orbit_const`, `elite_orbit_closed_form` | PROVED |
 | At capacity, with `0 < δ < 1` and `E₀ ≤ E*`: the elite-to-commoner ratio `elite/pop` ever exceeds `θ` iff `θ < μ/δ`, and once above it stays above | `StructuralDemographic.elite_overproduction_iff` | PROVED |
 | At capacity, with `0 < δ < 1`, `σ ≥ 0`, `E₀ ≤ E*`, `fisc₀ ≥ 0`: the reserve ever goes negative iff `τδ < σμ` | `StructuralDemographic.fiscal_crisis_iff` | PROVED |
@@ -205,6 +211,9 @@ equal-weight groups placed symmetrically about population frequency `1/2`.
 | Migration alone, any groups and weights summing to 1: the population frequency is preserved and the between-group variance is multiplied by exactly `(1 − m)²` (the island model) | `migrate_mean`, `migrate_between_variance` | BRIDGE |
 | After `t` generations of migration alone, `V_t = (1 − m)^{2t} V₀`, which tends to 0 for `0 < m ≤ 1` | `migrateIter` (DEFINITION), `migrate_variance_iterate`, `migrate_variance_tendsto_zero` | BRIDGE |
 | `f` is monotone on `[0, 1/2]` and maps it into itself (`0 ≤ D ≤ 1`, `0 ≤ m ≤ 1`); every orbit starting in `[0, 1/2]` converges to a fixed point | `culturalStep_mono`, `culturalStep_mem`, `devOrbit_tendsto_fixed` | PROVED |
+| Migration alone, any groups and weights: the population frequency is preserved and the between-group variance is multiplied by exactly `(1 − m)²` | `migrate_mean`, `migrate_between_variance` | PROVED (one-step identity for this model; cf. S. Wright (1931), "Evolution in Mendelian populations", *Genetics* 16:97–159 [verify]) |
+| After `t` generations of migration alone, `V_t = (1 − m)^{2t} V₀`, which tends to 0 for `0 < m ≤ 1` | `migrateIter` (DEFINITION), `migrate_variance_iterate`, `migrate_variance_tendsto_zero` | PROVED |
+| `f` is monotone on `[0, 1/2]` and maps it into itself (`0 ≤ D ≤ 1`, `0 ≤ m ≤ 1`); every orbit converges to a fixed point | `culturalStep_mono`, `culturalStep_mem`, `devOrbit_tendsto_fixed` | PROVED |
 | Fixed points: `x = 0` or `(1 − m)(1 + D/2) − 1 = 2D(1 − m)x²` | `culturalStep_fixed_iff` | PROVED |
 | **Stationary between-group variance** (symmetric two-group system) `x*² = ((1 − m)(1 + D/2) − 1)/(2D(1 − m)) ∈ (0, 1/4]` when `0 < D`, `0 ≤ m < 1` and `(1 − m)(1 + D/2) > 1` | `stationary_variance_fixed` | PROVED |
 | **Maintenance condition** (symmetric two-group system): for `0 < D ≤ 1`, `0 ≤ m < 1`, `0 < x₀ ≤ 1/2`, the between-group variance stays above some `ε > 0` for ever iff `(1 − m)(1 + D/2) > 1`, equivalently `D(1 − m) > 2m` | `variance_maintained_iff`, `maintenance_iff_D_gt` | PROVED |
@@ -227,9 +236,10 @@ complicated dynamics*, Nature **261**(5560), 459–467, doi `10.1038/261459a0`).
 
 | Claim | Declaration | Status |
 |---|---|---|
-| Rescaled by `x = rP/((1 + r)K)`, the commoner step is `x ↦ (1 + r)x(1 − x)` | `StructuralDemographic.popStep_conjugate` | PROVED |
+| Rescaled by `x = rP/((1 + r)K)`, the commoner step is `x ↦ (1 + r)x(1 − x)` | `StructuralDemographic.popStep_conjugate` | PROVED (change of variables for this model; it lands in the logistic family, cf. May 1976, as above) |
 | Commoner step; 2-cycle points `P± = K(r + 2 ± √(r² − 4))/(2r)`; elite number `E₊` at the `P₊` phase; period-2 state | `StructuralDemographic.popStep`, `popPlus`, `popMinus`, `eliteTwo`, `twoState` | DEFINITION |
 | For `r > 2`, `K > 0`: `0 < P₋ < P₊` and one step swaps them (the logistic period-2 orbit, in this model's coordinates) | `StructuralDemographic.popTwoCycle` | BRIDGE |
+| For `r > 2`, `K > 0`: `0 < P₋ < P₊` and one step swaps them | `StructuralDemographic.popTwoCycle` | PROVED (two-cycle of this model's step; cf. May 1976, as above, on period-2 points of the logistic map) |
 | Over any two-step return with positive commoner numbers, the ledger returns only if `τδ = σμ` | `StructuralDemographic.two_periodic_forces_balance` | PROVED |
 | Two steps from the period-2 state return commoners and elites, and move the reserve by `Δ = (P₊ + P₋)(τ − σμ/δ)` | `StructuralDemographic.twoState_step_step` | PROVED |
 | **For `r > 2`, `K > 0`, `0 < δ < 1`: a non-fixed state with positive commoners that returns after two steps exists iff `τδ = σμ`** | `StructuralDemographic.two_cycle_iff` | PROVED |
@@ -252,6 +262,12 @@ group-level payoff received by every member of group `g`.
 | Weights summing to 1: `2·Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g − a_h)(b_g − b_h)` | `wCov_double_sum` | BRIDGE |
 | Weighted Chebyshev: with weights non-negative and summing to 1, a non-decreasing payoff `φ(Z_g)` (or non-decreasing on a set containing all `Z_g`) has `Cov_G(φ∘Z, Z) ≥ 0` | `wCov_comp_monotone_nonneg`, `wCov_comp_monotoneOn_nonneg` | BRIDGE |
 | With `w̄ > 0`, `c > 0`, within-group variation and equal group means, the trait cannot rise, whatever `A` | `rise_requires_between_variance` | PROVED |
+| `w̄·Δz̄ = Cov_G(A, Z) − c·Var(z)` for any group payoff `A` | `group_benefit_price` | PROVED (this model's fitness `w = w₀ − c·z + A`; cf. G. R. Price (1970), "Selection and covariance", *Nature* 227:520–521, doi 10.1038/227520a0) |
+| With `w̄ > 0`, the trait rises iff `c·Var(z) < Cov_G(A, Z)`; `A` need not be zero-sum, so this covers non-zero-sum payoffs | `group_benefit_rises_iff` | PROVED (cf. G. R. Price (1970), "Selection and covariance", *Nature* 227:520–521, doi 10.1038/227520a0) |
+| The linear payoff `β(Z_g − c₀)` has `Cov_G = β·Var_G(Z)`, recovering `cooperation_rises_iff` | `linear_payoff_cov` | PROVED (linearity of covariance; cf. Price 1972 as above; W. D. Hamilton (1975), "Innate social aptitudes of man: an approach from evolutionary genetics" [verify]) |
+| `2·Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g − a_h)(b_g − b_h)` | `wCov_double_sum` | PROVED |
+| Weighted Chebyshev: a monotone payoff `φ(Z_g)` (or monotone on a set containing all `Z_g`) has `Cov_G(φ∘Z, Z) ≥ 0` | `wCov_comp_monotone_nonneg`, `wCov_comp_monotoneOn_nonneg` | PROVED (weighted, one sequence the identity; cf. Chebyshev's sum inequality) |
+| With `c > 0`, within-group variation and equal group means, the trait cannot rise, whatever `A` | `rise_requires_between_variance` | PROVED |
 | Contest share `R·Z_g^a / ∑_h Q_h Z_h^a` (Tullock form: G. Tullock, *Efficient Rent Seeking*, in *Efficient Rent-Seeking* (2001), Springer, doi `10.1007/978-1-4757-5055-3_2` [verify the original 1980 publication]) | `contestShare` | DEFINITION |
 | The contest conserves the prize: weighted total `R` (constant-sum) | `contestShare_total` | PROVED |
 | For `R ≥ 0`, `a ≥ 0`, non-negative group means, positive denominator: `Cov_G(share, Z) ≥ 0` | `contest_cov_nonneg` | PROVED |
