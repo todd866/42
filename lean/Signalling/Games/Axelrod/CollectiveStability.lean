@@ -35,8 +35,9 @@ Main results:
   `stft` (giving `(T - R)/(R - S) ≤ w`).
 * `allD_collectivelyStable` (BRIDGE; Axelrod 1984, Prop. 1/2 [verify prop. number]):
   always-defect is collectively stable for every `0 ≤ w < 1`.
-* `donation_tft_threshold_eq`: in the donation game, both branches of the `max` equal `c / b`,
-  matching the threshold of `CooperationRules.tft_ess_iff`.
+* `donation_tft_threshold_eq` (PROVED): in the donation game, both branches of the `max` equal
+  `c / b`. The same ratio appears in `CooperationRules.tft_ess_iff`, which is a different test
+  (strict ESS against `ALLD` alone, `c / b < w`).
 
 ## References
 * R. Axelrod, *The Evolution of Cooperation*, Basic Books (1984), Ch. 3 and Appendix B [verify].
@@ -449,8 +450,10 @@ theorem allD_collectivelyStable {T R P S w : ℝ}
   cases (symPlay τ allD t).1 <;> simp [u, hSP]
 
 /-- PROVED. In the donation game (`T = b, R = b - c, P = 0, S = -c`), both branches of the
-collective-stability threshold coincide at `c / b`, linking directly to
-`CooperationRules.tft_ess_iff`. -/
+collective-stability threshold coincide at `c / b`. The same ratio appears in
+`CooperationRules.tft_ess_iff`, but that is a different test: strict ESS against `ALLD` alone
+(`c / b < w`), whereas collective stability is a weak test against every `τ : Strat`, and
+`NeutralDrift.tft_not_ess_against_allC` shows TFT is not an ESS against `ALLC` at any `w`. -/
 theorem donation_tft_threshold_eq (b c : ℝ) :
     max ((b - (b - c)) / (b - 0)) ((b - (b - c)) / ((b - c) - (-c))) = c / b := by
   have h1 : b - (b - c) = c := by ring

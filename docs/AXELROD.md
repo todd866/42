@@ -19,9 +19,9 @@ custom axioms).
 * [`Signalling.Games.ESS`](../lean/Signalling/Games/ESS.lean) (`notESS_of_alternative_best_reply`)
   and upstream `Games.Replicator.IsESS` / `Games.Core.SymmetricGame` (`whole`).
 
-**Labels:** `BRIDGE` (classical published result re-proved faithfully in the stated model) /
-`PROVED` (new statement; the Lean statement is the claim) / `PROVED-WEAKER` (what is missing is
-stated) / `CONDITIONAL` (premises listed) / `DEFINITION` / `ILLUSTRATION` (worked numerical or
+**Labels:** `BRIDGE` (only when the Lean statement IS the classical published result) /
+`PROVED` (the Lean statement is the claim; a model corollary or restricted case of a published
+result is PROVED with "cf." the source) / `PROVED-WEAKER` (what is missing is stated) / `CONDITIONAL` (premises listed) / `DEFINITION` / `ILLUSTRATION` (worked numerical or
 finite instance) / `NAMED PREMISE` / `THESIS` (reading not carried by a Lean theorem).
 
 Players are individual people throughout. Execution errors are referred to as errors or mistakes.
@@ -50,7 +50,7 @@ newest first) via `symHist` / `symPlay`. A strategy `σ` is collectively stable 
 | `payoff_tft_tft`, `payoff_allD_allD`, `payoff_allD_tft`, `payoff_tft_allD`, `payoff_stft_tft` | Exact discounted payoffs `R/(1-w)`, `P/(1-w)`, `T + w P/(1-w)`, `S + w P/(1-w)`, `(T + w S)/(1 - w²)`. | PROVED | — |
 | `tft_collectivelyStable_iff` | With `S < P < R < T` and `0 ≤ w < 1`: tit-for-tat is collectively stable against all `τ : Strat` iff `max ((T - R)/(T - P)) ((T - R)/(R - S)) ≤ w`. | BRIDGE | Axelrod 1984, Prop. 2 [verify] |
 | `allD_collectivelyStable` | With `S ≤ P` and `0 ≤ w < 1`: always-defect is collectively stable against all `τ : Strat`. | BRIDGE | Axelrod 1984, Prop. 1/2 [verify] |
-| `donation_tft_threshold_eq` | In the donation game (`T = b, R = b - c, P = 0, S = -c`), both branches of the `max` equal `c / b`, matching `CooperationRules.tft_ess_iff`. | PROVED | — |
+| `donation_tft_threshold_eq` | In the donation game (`T = b, R = b - c, P = 0, S = -c`), both branches of the `max` equal `c / b`. The same ratio appears in `CooperationRules.tft_ess_iff`, but that is a different test: strict ESS against `ALLD` alone (`c/b < w`). Collective stability is weak stability against every `τ : Strat`, and TFT is not an ESS against `ALLC` at any `w` (`tft_not_ess_against_allC`). | PROVED | — |
 
 ---
 
@@ -72,7 +72,7 @@ almost exclusively with native residents (`V(resident, resident)`). The cluster 
 | `minClusterShare_bounds`, `minClusterShare_antitone_w` | `0 < minClusterShare < 1` for every `0 ≤ w < 1`, and `minClusterShare` strictly decreases as `w` increases. | PROVED | — |
 | `self_play_payoff_le_R` | Pure symmetric self-play `(τ, τ)` plays only diagonal pairs `(C, C)` or `(D, D)`, so `V(τ, τ) ≤ R / (1 - w)` for every pure strategy `τ : Strat` when `P ≤ R`. | PROVED | — |
 | `nice_collectivelyStable_no_cluster_invasion` | No cluster of any pure strategy `τ : Strat` can invade a collectively stable nice strategy `σ` at any `p ∈ [0, 1]` (general ratchet). | BRIDGE | Axelrod 1984, Prop. 7 [verify] |
-| `allD_cannot_invade_tft_by_cluster` | Whenever `(T - R)/(T - P) ≤ w`, clustered defectors cannot invade tit-for-tat for any `p ∈ [0, 1]`, and earn strictly less for every `p ∈ (0, 1]`. | BRIDGE | Axelrod 1984, Prop. 7 [verify] |
+| `allD_cannot_invade_tft_by_cluster` | Whenever `(T - R)/(T - P) ≤ w`, clustered defectors cannot invade tit-for-tat for any `p ∈ [0, 1]`, and earn strictly less for every `p ∈ (0, 1]`. | PROVED | cf. Axelrod 1984, Prop. 7 [verify] (TFT-vs-ALLD instance) |
 | `canonical_tft_threshold`, `trench_static_stable`, `trench_rotation_unstable` | Canonical payoffs `(5, 3, 1, 0)`: threshold is `2/3`; at `w = 9/10`, TFT is collectively stable with `minClusterShare = 1/21` and uninvadable by defector clusters; at `w = 1/2`, TFT is not collectively stable. | ILLUSTRATION | Axelrod 1984, Ch. 3–4 |
 | (Live-and-let-live reading) | Interpreting WWI static trench truces as high-`w` pairwise repeated play and unit rotation / ordered raids as lowering `w` or forcing defection; contrasted conceptually with force-ratio attrition and coalition conflict in the war modules (`Anthro.Power.Lanchester`, `Anthro.Power.WarAltruism`). | THESIS | Axelrod 1984, Ch. 4; Ashworth 1980 [verify] |
 
@@ -91,9 +91,9 @@ Source: R. Axelrod, *The Evolution of Cooperation*, Basic Books (1984), Appendix
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `IsNiceMemOne`, `IsProvocableMemOne`, `IsCollectivelyStableMemOne` | Niceness, immediate provocability (`resp D = D`), and collective stability in `CooperationRules.MemOne`. | DEFINITION | — |
-| `nice_memOne_collectivelyStable_provocable` | With `R < T` and `0 ≤ w < 1`: every nice, collectively stable `MemOne` strategy has `σ.resp .D = .D` (and equals `TFT`). | BRIDGE | Axelrod 1984, Prop. 4 [verify] |
+| `nice_memOne_collectivelyStable_provocable` | With `R < T` and `0 ≤ w < 1`: every nice, collectively stable `MemOne` strategy has `σ.resp .D = .D` (and equals `TFT`). | PROVED | cf. Axelrod 1984, Prop. 4 [verify] (restricted to `MemOne`) |
 | `MemOneFull`, `ofMemOneFull`, `allDFull`, `tftFull`, `wslsFull`, `IsNiceMemOneFull`, `IsProvocableMemOneFull`, `IsCollectivelyStableMemOneFull` | Full deterministic memory-one strategies conditioning on `(ownLast, oppLast)` (16 strategies, 8 nice). | DEFINITION | — |
-| `nice_memOneFull_collectivelyStable_provocable` | With `R < T` and `0 ≤ w < 1`: every nice, collectively stable `MemOneFull` strategy must retaliate immediately after the first defection (`σ.resp .C .D = .D`). | BRIDGE | Axelrod 1984, Prop. 4 [verify] |
+| `nice_memOneFull_collectivelyStable_provocable` | With `R < T` and `0 ≤ w < 1`: every nice, collectively stable `MemOneFull` strategy must retaliate immediately after the first defection (`σ.resp .C .D = .D`). | PROVED | cf. Axelrod 1984, Prop. 4 [verify] (restricted to `MemOneFull`) |
 | `oneShotD`, `delayedGrim` | One-shot defector (`D` at round 0, `C` thereafter) and delayed grim trigger (`C` on rounds 0–1, grim trigger from round 2). | DEFINITION | — |
 | `nice_strat_collectivelyStable_eventually_provoked` | Over all history-dependent strategies `Strat`, every nice collectively stable strategy must defect at some round `t ≥ 1` against `oneShotD`. | BRIDGE | Axelrod 1984, Prop. 4 [verify] |
 | `delayedGrim_collectivelyStable_not_immediate` | Over full `Strat`, immediate retaliation at round `1` is not required: `delayedGrim` is nice, still plays `C` at round `1` against `oneShotD`, and is collectively stable whenever `(T - R)/(T - P) ≤ w²`. | PROVED | — |
@@ -109,21 +109,24 @@ extensive two-person games*, Math. Soc. Sci. 5 (1983), 269–363 [verify]; J. Be
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `allC_ties_tft_vs_tft`, `tft_ties_allC_vs_allC`, `allD_beats_allC` | `V(ALLC, TFT) = V(TFT, TFT) = R/(1-w)`, `V(TFT, ALLC) = V(ALLC, ALLC) = R/(1-w)`, and `V(ALLC, ALLC) < V(ALLD, ALLC) = T/(1-w)`. | BRIDGE | Boyd & Lorberbaum 1987 |
-| `tft_allC_allD_drift_path` | Neutral-drift path `TFT → ALLC (neutral) → ALLD strictly invades ALLC`. | BRIDGE | Boyd & Lorberbaum 1987 |
-| `tft_not_ess_against_allC` | Tit-for-tat fails `CooperationRules.IsESSAgainst` against always-cooperate for every `0 ≤ w < 1`. | BRIDGE | Boyd & Lorberbaum 1987 |
+| `allC_ties_tft_vs_tft`, `tft_ties_allC_vs_allC`, `allD_beats_allC` | `V(ALLC, TFT) = V(TFT, TFT) = R/(1-w)`, `V(TFT, ALLC) = V(ALLC, ALLC) = R/(1-w)`, and `V(ALLC, ALLC) < V(ALLD, ALLC) = T/(1-w)`. | PROVED | cf. Boyd & Lorberbaum 1987 |
+| `tft_allC_allD_drift_path` | The payoff path `TFT → ALLC (neutral) → ALLD strictly invades ALLC`. | PROVED | cf. Boyd & Lorberbaum 1987 |
+| `tft_not_ess_against_allC` | Tit-for-tat fails `CooperationRules.IsESSAgainst` against always-cooperate for every `0 ≤ w < 1`. | PROVED | cf. Boyd & Lorberbaum 1987 |
 | `threeStrat`, `threeStratGame` | The 3-strategy symmetric game `{TFT, ALLC, ALLD}` as an upstream `Games.Core.SymmetricGame (Fin 3)`. | DEFINITION | — |
-| `tft_not_ess_threeStratGame` | In `{TFT, ALLC, ALLD}`, pure `TFT` is never an upstream `Games.Replicator.IsESS` (proved via `ESS.notESS_of_alternative_best_reply`). | BRIDGE | Boyd & Lorberbaum 1987 |
-| `tf2t`, `payoff_tf2t_tft`, `payoff_tft_stft`, `payoff_tf2t_stft` | Tit-for-two-tats and its exact payoffs against `TFT` and `STFT`. | DEFINITION / PROVED | — |
-| `tf2t_beats_tft_against_stft` | `TF2T` ties `TFT` against `TFT`, and whenever `0 < w < 1` and `(T - R)/(R - S) < w`, `TF2T` strictly outscores `TFT` against `STFT` (`S + w R/(1-w) > (S + w T)/(1 - w²)`). | BRIDGE | Boyd & Lorberbaum 1987 [verify] |
-| `flipAct`, `offPathMutant`, `no_pure_ess_in_strat` | Every pure strategy `σ : Strat` has a distinct off-path mutant `τ ≠ σ` with identical on-path play, so `V(τ, σ) = V(σ, σ)` and `V(σ, τ) = V(τ, τ)`. | BRIDGE | Selten 1983 [verify] |
+| `tft_not_ess_threeStratGame` | In `{TFT, ALLC, ALLD}`, pure `TFT` is never an upstream `Games.Replicator.IsESS` (proved via `ESS.notESS_of_alternative_best_reply`). | PROVED | cf. Boyd & Lorberbaum 1987 |
+| `tf2t` | Tit-for-two-tats. | DEFINITION | — |
+| `payoff_tf2t_tft`, `payoff_tft_stft`, `payoff_tf2t_stft` | Its exact payoffs against `TFT` and `STFT`, and `TFT`'s against `STFT`. | PROVED | — |
+| `tf2t_beats_tft_against_stft` | With `S < R`: `TF2T` ties `TFT` against `TFT`, and whenever `0 < w < 1` and `(T - R)/(R - S) < w`, `TF2T` strictly outscores `TFT` against `STFT` (`S + w R/(1-w) > (S + w T)/(1 - w²)`). | PROVED | cf. Boyd & Lorberbaum 1987 [verify] |
+| `flipAct`, `offPathMutant` | Flip an action; the off-path mutant of `σ`. | DEFINITION | — |
+| `no_pure_ess_in_strat` | Every pure strategy `σ : Strat` has a distinct off-path mutant `τ ≠ σ` with identical on-path play, so `V(τ, σ) = V(σ, σ)` and `V(σ, τ) = V(τ, τ)`. | PROVED | cf. Selten 1983 [verify] |
 
-Note on scope: `no_pure_ess_in_strat` establishes the off-path behavioral-equivalence failure of
-strict ESS over deterministic `Strat` (which holds for every `w`, Selten 1983). Boyd &
-Lorberbaum's (1987) stronger theorem — that no pure strategy is evolutionarily stable even against
-payoff-distinct mutants / mixtures under small execution errors when `w` is large enough — is not
-proved in full generality here; its operative mechanisms for `TFT` are proved in
-`tft_allC_allD_drift_path`, `tft_not_ess_threeStratGame`, and `tf2t_beats_tft_against_stft`.
+Note on scope: none of these rows is Boyd & Lorberbaum's (1987) theorem, which is why none is
+labelled BRIDGE. What is missing is the general argument that no pure strategy is evolutionarily
+stable against payoff-distinct pairs of mutants for large enough `w`. What is proved is the
+`TFT → ALLC → ALLD` payoff path, non-ESS of `TFT` against `ALLC` (in `CooperationRules` and in the
+three-strategy game), and `TF2T` beating `TFT` against `STFT`. `no_pure_ess_in_strat` is the
+off-path tie for every `σ : Strat` and every `w`: the mechanism Selten (1983) identified, not
+his extensive-form theorem.
 
 ---
 
@@ -140,12 +143,12 @@ independent per-move execution error rate `ε ∈ (0, 1)`.
 |---|---|---|---|
 | `Outcome`, `swapOutcome`, `sumOutcome`, `effCoop`, `trans`, `IsStationary`, `coopFreq`, `tftStoch`, `gtftStoch`, `wslsStoch`, `reactiveTrans`, `prodDist`, `gtftCoop`, `wslsStat`, `wsls` | Four-state execution-error Markov chain, stationary distribution predicate, stochastic strategy rules, and explicit stationary laws. | DEFINITION | Nowak & Sigmund 1992, 1993 |
 | `trans_row_sum`, `coopFreq_prodDist` | Every transition row sums to `1`; cooperation frequency of `prodDist x` is `x`. | PROVED | — |
-| `reactive_stationary_iff` | For any symmetric reactive chain with `0 < c < 1` and `0 < d < 1`, the unique stationary distribution is `prodDist (d / (1 - c + d))`. | BRIDGE | Nowak & Sigmund 1992 [verify] |
-| `tft_error_stationary_iff`, `tft_error_coopFreq_half` | For *every* execution error rate `0 < ε < 1`, the unique stationary distribution of `TFT` vs `TFT` is uniform `(1/4, 1/4, 1/4, 1/4)`: mutual cooperation is `1/4` and long-run cooperation frequency is `1/2`. | BRIDGE | Nowak & Sigmund 1992, 1993 |
-| `gtft_error_stationary_iff`, `gtft_error_coopFreq_gt_half`, `gtft_error_limit_one` | For `0 < g ≤ 1` and `0 < ε < 1/2`, `GTFT(g)` vs `GTFT(g)` has unique stationary cooperation frequency `(g + ε(1 - 2g)) / (g + 2ε(1 - g)) > 1/2`, and both cooperation frequency and `π(CC)` converge to `1` as `ε → 0`. | BRIDGE | Nowak & Sigmund 1992 [verify] |
-| `wsls_error_stationary_iff`, `wsls_error_limit_one` | For `0 < ε < 1`, `WSLS` vs `WSLS` has unique closed-form stationary distribution `wslsStat ε` with `π(CD) = π(DC) = (1 - ε)ε`, and both `π(CC)` and `coopFreq` converge to `1` as `ε → 0`. | BRIDGE | Nowak & Sigmund 1993 |
-| `wsls_collectivelyStable_iff`, `wsls_strict_against_allD_iff` | In the error-free repeated PD (`S < P < R < T`, `0 ≤ w < 1`), `WSLS` is collectively stable against all `τ : Strat` iff `(T - R)/(R - P) ≤ w`, and strictly beats `ALLD` iff `(T - R)/(R - P) < w`. | BRIDGE | Nowak & Sigmund 1993 |
-| `wsls_threshold_gt_tft_allD_threshold` | `(T - R)/(T - P) < (T - R)/(R - P)`: against `ALLD`, `WSLS` always requires a strictly higher continuation probability than `TFT` (and requires `2 R > T + P` to be stable for any `w < 1`). | PROVED | — |
+| `reactive_stationary_iff` | For any symmetric reactive chain with `0 < c < 1` and `0 < d < 1`, the unique stationary distribution is `prodDist (d / (1 - c + d))`. | PROVED | cf. Nowak & Sigmund 1992 [verify] |
+| `tft_error_stationary_iff`, `tft_error_coopFreq_half` | For *every* execution error rate `0 < ε < 1`, the unique stationary distribution of `TFT` vs `TFT` is uniform `(1/4, 1/4, 1/4, 1/4)`: mutual cooperation is `1/4` and long-run cooperation frequency is `1/2`. | PROVED | cf. Nowak & Sigmund 1992, 1993 |
+| `gtft_error_stationary_iff`, `gtft_error_coopFreq_gt_half`, `gtft_error_limit_one` | For `0 < g ≤ 1` and `0 < ε < 1/2`, `GTFT(g)` vs `GTFT(g)` has unique stationary cooperation frequency `(g + ε(1 - 2g)) / (g + 2ε(1 - g)) > 1/2`, and both cooperation frequency and `π(CC)` converge to `1` as `ε → 0`. | PROVED | cf. Nowak & Sigmund 1992 [verify] |
+| `wsls_error_stationary_iff`, `wsls_error_limit_one` | For `0 < ε < 1`, `WSLS` vs `WSLS` has unique closed-form stationary distribution `wslsStat ε` with `π(CD) = π(DC) = (1 - ε)ε`, and both `π(CC)` and `coopFreq` converge to `1` as `ε → 0`. | PROVED | cf. Nowak & Sigmund 1993 |
+| `wsls_collectivelyStable_iff`, `wsls_strict_against_allD_iff` | In the error-free repeated PD (`S < P < R < T`, `0 ≤ w < 1`), `WSLS` is collectively stable against all `τ : Strat` iff `(T - R)/(R - P) ≤ w`, and strictly beats `ALLD` iff `(T - R)/(R - P) < w`. | PROVED | cf. Nowak & Sigmund 1993 |
+| `wsls_threshold_gt_tft_allD_threshold` | `(T - R)/(T - P) < (T - R)/(R - P)`: against `ALLD`, `WSLS` always requires a strictly higher continuation probability than `TFT`. | PROVED | — |
 | `wsls_unstable_canonical` | At canonical payoffs `(5, 3, 1, 0)`, `(T - R)/(R - P) = 1`, so `WSLS` is not collectively stable for any `0 ≤ w < 1`. | ILLUSTRATION | Nowak & Sigmund 1993 |
 
 ---
@@ -153,8 +156,10 @@ independent per-move execution error rate `ε ∈ (0, 1)`.
 ## Where This Runs Counter to the Program's Ontology
 
 **Reading (THESIS).** Axelrod's tournament and its analytical propositions occupy a very specific,
-narrow corner of social life: the **flat, pairwise, discrete-round special case**. Every player is
-a fixed, low-dimensional strategy program; encounters take place in anonymous, unnested dyads; time
+narrow corner of social life: the **flat, pairwise, discrete-round special case**. The tournament
+entries were fixed, low-dimensional strategy programs. The propositions proved here quantify over
+every pure history-dependent strategy (`Strat := Hist → Act`), but play is still pairwise and
+synchronous with a constant `w`: encounters take place in anonymous, unnested dyads; time
 is clocked into synchronous discrete rounds with a constant continuation probability `w`; and
 actions carry no external record beyond the partner's private memory of the dyad.
 
@@ -169,8 +174,9 @@ a universal law of cooperation; it is a fragile property of the particular tourn
    Swistak 1997).** Collective stability is only weak Nash equilibrium, not Maynard Smith ESS.
    Because `TFT` never tests a cooperative partner, `ALLC` drifts in neutrally (`allC_ties_tft_vs_tft`,
    `tft_not_ess_threeStratGame`) and opens the population to strict invasion by `ALLD`
-   (`allD_beats_allC`). Even among discriminating strategies, `TF2T` ties `TFT` on path and
-   strictly beats it whenever suspicious challengers (`STFT`) appear (`tf2t_beats_tft_against_stft`).
+   (`allD_beats_allC`). Even among discriminating strategies, `TF2T` ties `TFT` on path and,
+   when `S < R`, `0 < w < 1` and `(T - R)/(R - S) < w`, strictly beats it against suspicious
+   challengers (`STFT`) (`tf2t_beats_tft_against_stft`).
    Bendor & Swistak (1997) [verify] further show that when pure ESS fails, stability in repeated
    games depends sensitively on strategy-space restrictions and weaker set-valued notions rather
    than any single winning rule.
@@ -209,4 +215,4 @@ insights proved above survive beyond the dyadic tournament and align directly wi
    cannot reverse cooperation (`nice_collectivelyStable_no_cluster_invasion`,
    `allD_cannot_invade_tft_by_cluster`). That assortment logic — the same structural mechanism that
    reappears in kin selection, network reciprocity, and group assortment (`docs/COOPERATION.md`) —
-   is genuine and model-independent.
+   is genuine.

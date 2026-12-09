@@ -23,20 +23,23 @@ against `τ` (`V(τ, τ) < V(σ, τ)`).
 
 Main results:
 * `allC_ties_tft_vs_tft`, `tft_ties_allC_vs_allC`, `allD_beats_allC`, `tft_allC_allD_drift_path`
-  (BRIDGE; Boyd & Lorberbaum 1987 [verify]): always-cooperate ties tit-for-tat against both
+  (PROVED, cf. Boyd & Lorberbaum 1987 [verify]; their general theorem is not proved here):
+  always-cooperate ties tit-for-tat against both
   tit-for-tat and itself (`R / (1 - w)`), while always-defect strictly beats always-cooperate
   (`T / (1 - w) > R / (1 - w)`). This exhibits the neutral-drift path
   `TFT → ALLC (neutral) → ALLD invades ALLC`.
-* `tft_not_ess_against_allC` (BRIDGE): tit-for-tat fails `CooperationRules.IsESSAgainst` against
+* `tft_not_ess_against_allC` (PROVED, cf. Boyd & Lorberbaum 1987): tit-for-tat fails `CooperationRules.IsESSAgainst` against
   always-cooperate for every `0 ≤ w < 1`.
-* `tft_not_ess_threeStratGame` (BRIDGE): in the 3-strategy symmetric game `{TFT, ALLC, ALLD}`
+* `tft_not_ess_threeStratGame` (PROVED, cf. Boyd & Lorberbaum 1987): in the 3-strategy symmetric game `{TFT, ALLC, ALLD}`
   packaged as an upstream `Games.Core.SymmetricGame (Fin 3)`, pure tit-for-tat is not an ESS
   (`¬ Games.Replicator.IsESS`), proved via `ESS.notESS_of_alternative_best_reply`.
-* `tf2t_beats_tft_against_stft` (BRIDGE; Boyd & Lorberbaum 1987 two-mutant mechanism [verify]):
+* `tf2t_beats_tft_against_stft` (PROVED, cf. the two-mutant mechanism of Boyd & Lorberbaum 1987
+  [verify]):
   tit-for-two-tats ties tit-for-tat against tit-for-tat, and whenever `0 < w < 1` and
   `w > (T - R) / (R - S)` (the exact upper branch of Axelrod's collective-stability condition),
   tit-for-two-tats strictly outscores tit-for-tat against suspicious tit-for-tat (`stft`).
-* `no_pure_ess_in_strat` (BRIDGE; Selten 1983 off-path behavioral equivalence [verify]): in the
+* `no_pure_ess_in_strat` (PROVED, cf. Selten 1983 off-path behavioral equivalence [verify]; not
+  Boyd & Lorberbaum's theorem and not Selten's extensive-form theorem): in the
   unrestricted deterministic strategy space `Strat := Hist → Act`, *every* pure strategy `σ` has
   a distinct mutant `τ ≠ σ` differing only at an unreached one-round history, so `V(τ, σ) =
   V(σ, σ)` and `V(σ, τ) = V(τ, τ)`. Note the distinction: this off-path tie holds for every `w`;
@@ -85,23 +88,25 @@ theorem payoff_allD_allC {w : ℝ} (hw0 : 0 ≤ w) (hw1 : w < 1) (T R P S : ℝ)
   dsimp only
   rw [symPlay_allD_fst, symPlay_allC_snd]; rfl
 
-/-- BRIDGE. Always-cooperate ties tit-for-tat against tit-for-tat. -/
+/-- PROVED (cf. Boyd & Lorberbaum 1987). Always-cooperate ties tit-for-tat against tit-for-tat. -/
 theorem allC_ties_tft_vs_tft {w : ℝ} (hw0 : 0 ≤ w) (hw1 : w < 1) (T R P S : ℝ) :
     payoff T R P S w allC tft = payoff T R P S w tft tft := by
   rw [payoff_allC_tft hw0 hw1, payoff_tft_tft hw0 hw1]
 
-/-- BRIDGE. Tit-for-tat ties always-cooperate against always-cooperate. -/
+/-- PROVED (cf. Boyd & Lorberbaum 1987). Tit-for-tat ties always-cooperate against
+always-cooperate. -/
 theorem tft_ties_allC_vs_allC {w : ℝ} (hw0 : 0 ≤ w) (hw1 : w < 1) (T R P S : ℝ) :
     payoff T R P S w tft allC = payoff T R P S w allC allC := by
   rw [payoff_tft_allC hw0 hw1, payoff_allC_allC hw0 hw1]
 
-/-- BRIDGE. Always-defect strictly outscores always-cooperate against always-cooperate. -/
+/-- PROVED (cf. Boyd & Lorberbaum 1987). Always-defect strictly outscores always-cooperate
+against always-cooperate. -/
 theorem allD_beats_allC {T R P S w : ℝ} (hRT : R < T) (hw0 : 0 ≤ w) (hw1 : w < 1) :
     payoff T R P S w allC allC < payoff T R P S w allD allC := by
   rw [payoff_allC_allC hw0 hw1, payoff_allD_allC hw0 hw1]
   exact div_lt_div_of_pos_right hRT (by linarith)
 
-/-- BRIDGE (Boyd & Lorberbaum 1987). The neutral-drift vulnerability of tit-for-tat:
+/-- PROVED (cf. Boyd & Lorberbaum 1987). The neutral-drift vulnerability of tit-for-tat:
 `allC` ties `tft` against `tft`, `tft` does not beat `allC` against `allC`, and `allD`
 strictly invades `allC`. -/
 theorem tft_allC_allD_drift_path {T R P S w : ℝ} (hRT : R < T) (hw0 : 0 ≤ w) (hw1 : w < 1) :
@@ -112,7 +117,8 @@ theorem tft_allC_allD_drift_path {T R P S w : ℝ} (hRT : R < T) (hw0 : 0 ≤ w)
    tft_ties_allC_vs_allC hw0 hw1 T R P S,
    allD_beats_allC hRT hw0 hw1⟩
 
-/-- BRIDGE. Tit-for-tat fails Maynard Smith's ESS condition against always-cooperate for every
+/-- PROVED (cf. Boyd & Lorberbaum 1987). Tit-for-tat fails Maynard Smith's ESS condition against
+always-cooperate for every
 `0 ≤ w < 1`. -/
 theorem tft_not_ess_against_allC {w : ℝ} (hw0 : 0 ≤ w) (hw1 : w < 1) (T R P S : ℝ) :
     ¬ IsESSAgainst (payoff T R P S w tft tft) (payoff T R P S w tft allC)
@@ -140,7 +146,8 @@ private theorem threeStratGame_payoff_pure (T R P S w : ℝ) (i j : Fin 3) :
   unfold SymmetricGame.expectedPayoff bilinearPayoff MixedStrategy.pure ProbDist.pointMass
   simp [threeStratGame]
 
-/-- BRIDGE. In `{tft, allC, allD}`, pure tit-for-tat is never an upstream
+/-- PROVED (cf. Boyd & Lorberbaum 1987). In `{tft, allC, allD}`, pure tit-for-tat is never an
+upstream
 `Games.Replicator.IsESS`, proved via `ESS.notESS_of_alternative_best_reply` with mutant `allC`. -/
 theorem tft_not_ess_threeStratGame {w : ℝ} (hw0 : 0 ≤ w) (hw1 : w < 1) (T R P S : ℝ) :
     ¬ IsESS (threeStratGame T R P S w) (MixedStrategy.pure (0 : Fin 3)) := by
@@ -213,7 +220,7 @@ theorem payoff_tf2t_stft {w : ℝ} (hw0 : 0 ≤ w) (hw1 : w < 1) (T R P S : ℝ)
     exact tsum_congr fun t => by dsimp only; rw [symPlay_tf2t_stft_succ]; rfl
   rw [h0, htail]
 
-/-- BRIDGE (Boyd & Lorberbaum 1987 [verify]). Tit-for-two-tats ties tit-for-tat against
+/-- PROVED (cf. Boyd & Lorberbaum 1987 [verify]). Tit-for-two-tats ties tit-for-tat against
 tit-for-tat, and whenever `0 < w < 1` and `w > (T - R) / (R - S)` (precisely when tit-for-tat
 is strictly stable against `stft`), tit-for-two-tats strictly outscores tit-for-tat against
 suspicious tit-for-tat (`stft`). -/
@@ -297,7 +304,7 @@ private theorem symHist_offPath_both (σ : Strat) (t : ℕ) :
     have hswap : swapH (symHist σ σ t) = symHist σ σ t := (symHist_swap σ σ t).symm
     simp [offPathMutant, hne, hswap]
 
-/-- BRIDGE (Selten 1983 off-path behavioral equivalence [verify]). In the unrestricted pure
+/-- PROVED (cf. Selten 1983 off-path behavioral equivalence [verify]). In the unrestricted pure
 strategy space `Strat := Hist → Act`, no pure strategy `σ` satisfies Maynard Smith's strict
 ESS condition: `offPathMutant σ` is a distinct strategy (`≠ σ`) that generates identical play
 against `σ` and against itself, so `V(τ, σ) = V(σ, σ)` and `V(σ, τ) = V(τ, τ)`. -/

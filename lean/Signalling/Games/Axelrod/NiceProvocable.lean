@@ -17,10 +17,12 @@ We prove the result at three levels of strategy richness, showing the exact dist
 immediate and eventual provocation:
 
 1. **Reactive memory-one (`CooperationRules.MemOne`)**: `nice_memOne_collectivelyStable_provocable`
-   (BRIDGE). Every nice, collectively stable `MemOne` strategy has `σ.resp .D = .D` (immediate
+   (PROVED, cf. Axelrod 1984 Prop. 4, restricted to `MemOne`). Every nice, collectively stable
+   `MemOne` strategy has `σ.resp .D = .D` (immediate
    retaliation; in fact `σ = TFT`).
 2. **Full memory-one (`MemOneFull`, conditioning on `(ownLast, oppLast)`)**:
-   `nice_memOneFull_collectivelyStable_provocable` (BRIDGE). Among the 8 nice `MemOneFull`
+   `nice_memOneFull_collectivelyStable_provocable` (PROVED, cf. Axelrod 1984 Prop. 4, restricted
+   to `MemOneFull`). Among the 8 nice `MemOneFull`
    strategies (which include tit-for-tat and win-stay-lose-shift), every collectively stable
    strategy must satisfy `σ.resp .C .D = .D` (immediate retaliation on the first defection).
 3. **Full history-dependent strategies (`Strat := Hist → Act`)**:
@@ -65,7 +67,8 @@ theorem ofMemOne_isNice {σ : MemOne} (h : IsNiceMemOne σ) : IsNice (ofMemOne �
     subst hx
     simp [ofMemOne, actToMove, h.2, moveToAct]
 
-/-- BRIDGE (Axelrod 1984, Prop. 4 in `MemOne` [verify]). A nice `MemOne` strategy that is
+/-- PROVED (cf. Axelrod 1984, Prop. 4 [verify], restricted to `MemOne`). A nice `MemOne`
+strategy that is
 collectively stable (even just within `MemOne`) must be provoked by the first defection
 (`σ.resp .D = .D`), and in fact equals `TFT`. -/
 theorem nice_memOne_collectivelyStable_provocable {T R P S w : ℝ}
@@ -148,7 +151,8 @@ theorem ofMemOneFull_isNice {σ : MemOneFull} (h : IsNiceMemOneFull σ) :
     subst hx
     exact h.2
 
-/-- BRIDGE (Axelrod 1984, Prop. 4 in `MemOneFull` [verify]). Every nice full memory-one
+/-- PROVED (cf. Axelrod 1984, Prop. 4 [verify], restricted to `MemOneFull`). Every nice full
+memory-one
 strategy that is collectively stable within `MemOneFull` must retaliate immediately after
 the first defection: `σ.resp .C .D = .D`. -/
 theorem nice_memOneFull_collectivelyStable_provocable {T R P S w : ℝ}

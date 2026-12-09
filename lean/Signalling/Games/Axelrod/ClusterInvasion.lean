@@ -32,7 +32,8 @@ Main results:
   no cluster of any pure strategy `τ : Strat` can invade a collectively stable nice strategy
   `σ` at any `p ∈ [0, 1]` (because pure symmetric self-play `(τ, τ)` plays only diagonal pairs
   `(C, C)` or `(D, D)` and therefore earns at most `R / (1 - w)`).
-* `allD_cannot_invade_tft_by_cluster` (BRIDGE; the ratchet): once `w ≥ (T - R) / (T - P)`,
+* `allD_cannot_invade_tft_by_cluster` (PROVED, cf. Axelrod 1984 Prop. 7; the ratchet for
+  TFT against ALLD): once `w ≥ (T - R) / (T - P)`,
   clustered defectors cannot invade tit-for-tat for any `p ∈ [0, 1]`, and earn strictly less
   for every `p ∈ (0, 1]`.
 * `trench_static_stable`, `trench_rotation_unstable` (ILLUSTRATION): canonical payoff witness
@@ -217,7 +218,7 @@ theorem nice_collectivelyStable_no_cluster_invasion {T R P S w p : ℝ}
     mul_le_mul_of_nonneg_left hτσ (by linarith)
   linarith
 
-/-- BRIDGE (Axelrod 1984, Prop. 7 — the ratchet for TFT vs ALLD). Whenever
+/-- PROVED (cf. Axelrod 1984, Prop. 7 [verify] — the ratchet for TFT vs ALLD). Whenever
 `w ≥ (T - R) / (T - P)`, clustered defectors cannot invade tit-for-tat at any `p ∈ [0, 1]`,
 and earn strictly less than resident tit-for-tat whenever `p ∈ (0, 1]`. -/
 theorem allD_cannot_invade_tft_by_cluster {T R P S w p : ℝ}

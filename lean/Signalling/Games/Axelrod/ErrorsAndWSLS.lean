@@ -22,30 +22,29 @@ probability `effCoop ε p = (1 - ε) * p + ε * (1 - p)`. The realized round out
 `s ∈ {CC, CD, DC, DD}` evolves as a four-state Markov chain (`trans ε p q`).
 
 Main results:
-* `reactive_stationary_iff` (BRIDGE): for any symmetric reactive strategy cooperating with
+* `reactive_stationary_iff` (PROVED, cf. Nowak & Sigmund 1992 [verify]): for any symmetric reactive strategy cooperating with
   effective probabilities `0 < c < 1` after opponent `C` and `0 < d < 1` after opponent `D`,
   the unique stationary distribution is the product law `prodDist (d / (1 - c + d))`.
-* `tft_error_stationary_iff` (BRIDGE): for *every* execution error rate `0 < ε < 1`, the unique
+* `tft_error_stationary_iff` (PROVED, cf. Nowak & Sigmund 1992, 1993): for *every* execution error rate `0 < ε < 1`, the unique
   stationary distribution of tit-for-tat against itself is uniform `(1/4, 1/4, 1/4, 1/4)`:
   mutual cooperation collapses to `1/4` and the long-run cooperation frequency is `1/2`, even
   in the limit `ε → 0⁺` (because a single mistake triggers an echo of alternating retaliation).
-* `gtft_error_stationary_iff`, `gtft_error_coopFreq_gt_half`, `gtft_error_limit_one` (BRIDGE;
-  Nowak & Sigmund 1992 [verify]): generous tit-for-tat (forgiving a defection with probability
+* `gtft_error_stationary_iff`, `gtft_error_coopFreq_gt_half`, `gtft_error_limit_one` (PROVED,
+  cf. Nowak & Sigmund 1992 [verify]): generous tit-for-tat (forgiving a defection with probability
   `g ∈ (0, 1]`) has unique stationary cooperation frequency
   `(g + ε(1 - 2g)) / (g + 2ε(1 - g)) > 1/2`, and both cooperation frequency and mutual
   cooperation `π(CC)` converge to `1` as `ε → 0`.
-* `wsls_error_stationary_iff`, `wsls_error_limit_one` (BRIDGE; Nowak & Sigmund 1993):
+* `wsls_error_stationary_iff`, `wsls_error_limit_one` (PROVED, cf. Nowak & Sigmund 1993):
   win-stay-lose-shift against itself has an explicit closed-form unique stationary distribution
   with `π(CD) = π(DC) = (1 - ε)ε` and `π(CC) → 1`, `coopFreq → 1` as `ε → 0` (a single mistake
   moves `CC → CD/DC → DD → CC`, self-correcting in two rounds).
-* `wsls_collectivelyStable_iff` (BRIDGE; Nowak & Sigmund 1993): in the error-free repeated
+* `wsls_collectivelyStable_iff` (PROVED, cf. Nowak & Sigmund 1993): in the error-free repeated
   Prisoner's Dilemma with `S < P < R < T` and `0 ≤ w < 1`, win-stay-lose-shift is collectively
   stable against all pure history-dependent strategies `Strat` iff `(T - R) / (R - P) ≤ w`,
   and strictly beats always-defect iff `(T - R) / (R - P) < w` (`wsls_strict_against_allD_iff`).
 * `wsls_threshold_gt_tft_allD_threshold` (PROVED): `(T - R)/(T - P) < (T - R)/(R - P)`, so
   WSLS demands a strictly higher continuation probability against `allD` than tit-for-tat
-  (and requires `2 R > T + P` to be stable for any `w < 1`; at canonical `(5, 3, 1, 0)` it
-  fails for every `w < 1`, `wsls_unstable_canonical`).
+  (at canonical `(5, 3, 1, 0)` it fails for every `w < 1`, `wsls_unstable_canonical`).
 
 ## References
 * M. A. Nowak & K. Sigmund, *Tit for tat in heterogeneous populations*, Nature 355 (1992),
@@ -154,7 +153,7 @@ def prodDist (x : ℝ) : Outcome → ℝ
 theorem coopFreq_prodDist (x : ℝ) : coopFreq (prodDist x) = x := by
   unfold coopFreq prodDist; ring
 
-/-- BRIDGE. For any symmetric reactive Markov chain with effective cooperation probabilities
+/-- PROVED (cf. Nowak & Sigmund 1992 [verify]). For any symmetric reactive Markov chain with effective cooperation probabilities
 `0 < c < 1` (after opponent `C`) and `0 < d < 1` (after opponent `D`), the unique stationary
 distribution is the product law `prodDist (d / (1 - c + d))`. -/
 theorem reactive_stationary_iff {c d : ℝ} (hc0 : 0 < c) (hc1 : c < 1)
@@ -238,7 +237,8 @@ theorem trans_tft_eq_reactive (ε : ℝ) :
   funext s s'
   cases s <;> cases s' <;> simp [trans, reactiveTrans, tftStoch, swapOutcome, effCoop]
 
-/-- BRIDGE. Under *any* per-move execution error rate `0 < ε < 1`, the unique stationary
+/-- PROVED (cf. Nowak & Sigmund 1992, 1993). Under *any* per-move execution error rate
+`0 < ε < 1`, the unique stationary
 distribution of tit-for-tat against itself is uniform `(1/4, 1/4, 1/4, 1/4)`: mutual
 cooperation is `1/4` and long-run cooperation frequency is `1/2`. -/
 theorem tft_error_stationary_iff {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (π : Outcome → ℝ) :
@@ -253,7 +253,8 @@ theorem tft_error_stationary_iff {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (π 
     funext s; cases s <;> simp [prodDist] <;> norm_num
   rw [hprod]
 
-/-- BRIDGE. Under any per-move execution error rate `0 < ε < 1`, any stationary distribution
+/-- PROVED (cf. Nowak & Sigmund 1992, 1993). Under any per-move execution error rate
+`0 < ε < 1`, any stationary distribution
 of tit-for-tat against itself has mutual cooperation `1/4` and cooperation frequency `1/2`. -/
 theorem tft_error_coopFreq_half {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1)
     {π : Outcome → ℝ} (hπ : IsStationary (trans ε tftStoch tftStoch) π) :
@@ -273,7 +274,7 @@ theorem trans_gtft_eq_reactive (g ε : ℝ) :
   funext s s'
   cases s <;> cases s' <;> simp [trans, reactiveTrans, gtftStoch, swapOutcome, effCoop]
 
-/-- BRIDGE (Nowak & Sigmund 1992 [verify]). Under execution error rate `0 < ε < 1/2` and
+/-- PROVED (cf. Nowak & Sigmund 1992 [verify]). Under execution error rate `0 < ε < 1/2` and
 forgiveness `0 < g ≤ 1`, the unique stationary distribution of generous tit-for-tat against
 itself is `prodDist (gtftCoop g ε)`. -/
 theorem gtft_error_stationary_iff {g ε : ℝ} (hg0 : 0 < g) (hg1 : g ≤ 1)
@@ -289,7 +290,8 @@ theorem gtft_error_stationary_iff {g ε : ℝ} (hg0 : 0 < g) (hg1 : g ≤ 1)
     congr 1 <;> ring
   rw [heq]
 
-/-- BRIDGE. With any positive forgiveness `g > 0` and error rate `0 < ε < 1/2`, generous
+/-- PROVED (cf. Nowak & Sigmund 1992 [verify]). With any positive forgiveness `g > 0` and error
+rate `0 < ε < 1/2`, generous
 tit-for-tat achieves strictly higher long-run cooperation frequency than tit-for-tat's `1/2`. -/
 theorem gtft_error_coopFreq_gt_half {g ε : ℝ} (hg0 : 0 < g)
     (hε0 : 0 < ε) (hε1 : ε < 1 / 2) :
@@ -299,7 +301,7 @@ theorem gtft_error_coopFreq_gt_half {g ε : ℝ} (hg0 : 0 < g)
   rw [div_lt_div_iff₀ (by norm_num) hden]
   nlinarith
 
-/-- BRIDGE (Nowak & Sigmund 1992 [verify]). For any fixed forgiveness `g > 0`, as the
+/-- PROVED (cf. Nowak & Sigmund 1992 [verify]). For any fixed forgiveness `g > 0`, as the
 execution error rate `ε → 0`, both the cooperation frequency and the mutual-cooperation
 probability `π(CC)` of generous tit-for-tat converge to `1`. -/
 theorem gtft_error_limit_one {g : ℝ} (hg0 : 0 < g) :
@@ -329,7 +331,7 @@ def wslsStat (ε : ℝ) : Outcome → ℝ
   | .DC => (1 - ε) * ε
   | .DD => ε ^ 2 * ((1 - ε) ^ 2 + ε ^ 2) + 2 * (1 - ε) ^ 3 * ε
 
-/-- BRIDGE (Nowak & Sigmund 1993). Under any per-move execution error rate `0 < ε < 1`, the
+/-- PROVED (cf. Nowak & Sigmund 1993). Under any per-move execution error rate `0 < ε < 1`, the
 unique stationary distribution of win-stay-lose-shift against itself is `wslsStat ε`. -/
 theorem wsls_error_stationary_iff {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (π : Outcome → ℝ) :
     IsStationary (trans ε wslsStoch wslsStoch) π ↔ π = wslsStat ε := by
@@ -376,7 +378,7 @@ theorem wsls_error_stationary_iff {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε < 1) (π
       cases s' <;> simp only [sumOutcome, trans, wslsStoch, swapOutcome, effCoop, wslsStat] <;>
         ring
 
-/-- BRIDGE (Nowak & Sigmund 1993). As the execution error rate `ε → 0`, both the mutual
+/-- PROVED (cf. Nowak & Sigmund 1993). As the execution error rate `ε → 0`, both the mutual
 cooperation probability `π(CC)` and the cooperation frequency of win-stay-lose-shift converge
 to `1`. -/
 theorem wsls_error_limit_one :
@@ -440,7 +442,7 @@ theorem payoff_allD_wsls {w : ℝ} (hw0 : 0 ≤ w) (hw1 : w < 1) (T R P S : ℝ)
   rw [symPlay_allD_wsls]
   split_ifs <;> rfl
 
-/-- BRIDGE (Nowak & Sigmund 1993). In the error-free infinitely repeated Prisoner's Dilemma
+/-- PROVED (cf. Nowak & Sigmund 1993). In the error-free infinitely repeated Prisoner's Dilemma
 with `S < P < R < T` and `0 ≤ w < 1`, win-stay-lose-shift is collectively stable against all
 pure history-dependent strategies `Strat` iff `(T - R) / (R - P) ≤ w`. -/
 theorem wsls_collectivelyStable_iff {T R P S w : ℝ}
@@ -493,7 +495,7 @@ theorem wsls_collectivelyStable_iff {T R P S w : ℝ}
       · -- (D, D) -> next state C: P + w * VC ≤ VD
         exact le_rfl
 
-/-- BRIDGE (Nowak & Sigmund 1993). Win-stay-lose-shift strictly beats always-defect against
+/-- PROVED (cf. Nowak & Sigmund 1993). Win-stay-lose-shift strictly beats always-defect against
 win-stay-lose-shift iff `w > (T - R) / (R - P)`. -/
 theorem wsls_strict_against_allD_iff {T R P S w : ℝ}
     (hPR : P < R) (hw0 : 0 ≤ w) (hw1 : w < 1) :
