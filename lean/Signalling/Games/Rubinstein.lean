@@ -41,7 +41,8 @@ are (`IsStationaryEq`):
 
 Scope. The derivation of the one-shot conditions from the game tree, and of the four
 Shaked–Sutton inequalities from subgame perfection, is not formalised; so Rubinstein's
-theorem (the SPE is unique) is not proved here. The labels say so.
+theorem (the SPE is unique) is not proved here; it is proved on the game itself in
+`RubinsteinSPE` (`RubinsteinSPE.spe_unique`). The labels here say so.
 
 ## References
 * A. Rubinstein, *Perfect equilibrium in a bargaining model*, Econometrica 50 (1982),

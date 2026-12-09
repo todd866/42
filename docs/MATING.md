@@ -36,7 +36,7 @@ than all before" succeeds with probability `P(m) = (m/n) · T(m)`, where
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| Success formula | The rule succeeds with probability `P(m)` above (taken as the model; the derivation from random permutations is not formalised) | NAMED PREMISE | Lindley 1961 [verify] |
+| Success formula | The rule succeeds with probability `P(m)` above, over uniformly random orders: derived in `Anthro.Rearing.SecretaryDerived` (`succProb_eq` for `1 ≤ m`, `succProb_zero` for `m = 0`; see [`REARING.md`](REARING.md)) | BRIDGE | Lindley 1961 [verify] |
 | `T`, `P`, `mstar` | The tail sum, the success probability, and `m*`: the least `m ≥ 1` with `T(m + 1) ≤ 1` | DEFINITION | — |
 | `P_succ_sub` | For `1 ≤ m < n`: `P(m + 1) − P(m) = (T(m + 1) − 1)/n` | PROVED | — |
 | `mstar_isMax` | For `n ≥ 2` and every `m ≤ n − 1`: `P(m) ≤ P(m*)` | BRIDGE | Lindley 1961 [verify] |
@@ -145,5 +145,5 @@ model it moves with `V`, which changes the transient.
 
 Theorem counts include helper lemmas (the Secretary helpers `T_eq`, `T_anti`, `T_nonneg`,
 `T_one_ge`, `exists_stop` and `mstar_spec` are not tabled). Labels on the rows of this
-document: BRIDGE 10, PROVED 15, PROVED (helper) 3, ILLUSTRATION 1, NAMED PREMISE 1,
+document: BRIDGE 11, PROVED 15, PROVED (helper) 3, ILLUSTRATION 1,
 DEFINITION 4.

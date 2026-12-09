@@ -9,12 +9,14 @@ import Anthro.Codes
 import Anthro.Culture
 import Anthro.Epidemics
 import Anthro.Mating
+import Anthro.Rearing
 import Anthro.Demography
 import Anthro.Family
 import Anthro.Decisions
 import Anthro.Foraging
 import Anthro.LifeHistory
 import Anthro.Commons
+import Anthro.Gifts
 import Anthro.Honour
 import Anthro.Legibility
 import Anthro.PoliticalEconomy.AuthorityGradient
