@@ -18,8 +18,8 @@ Transactions of the Royal Society B 332, 15–24 [verify]).
 
 A person puts a fraction `m ∈ [0, 1]` of energy into maintenance and repair and `1 − m` into
 reproduction, which proceeds at rate `1 − m` while alive. Death comes at a constant hazard
-`μ + d(m)`: extrinsic mortality `μ ≥ 0` (accidents, predation by other people, disease the
-body cannot repair) plus intrinsic damage `d(m) ≥ 0`. Expected lifespan is `1 / (μ + d(m))`,
+`μ + d(m)`: extrinsic mortality `μ ≥ 0` (accidents, violence, disease the body
+cannot repair) plus intrinsic damage `d(m) ≥ 0`. Expected lifespan is `1 / (μ + d(m))`,
 and lifetime reproduction is
 
 `F(m) = (1 − m) / (μ + d(m))`.
