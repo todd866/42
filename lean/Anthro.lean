@@ -35,6 +35,7 @@ import Anthro.Religion.UndefinedGood
 import Anthro.SocialStructure
 import Anthro.States
 import Anthro.Selectorate
+import Anthro.Regimes
 import Anthro.Swarm.CertifiedCompression
 import Anthro.Swarm.MissionCommand
 import Anthro.Swarm.Readout
