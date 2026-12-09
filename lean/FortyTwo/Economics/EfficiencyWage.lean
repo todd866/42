@@ -28,7 +28,8 @@ A one-shot shirker gets `V_D = w + δ((1 - b)(1 - q) V_N + (1 - (1 - b)(1 - q)) 
   separations `b (1 - u)`), `a + b = b / u`, so the no-shirking wage is
   `ŵ(u) = w̄ + e + e (r + b/u)/((1 - b) q)` (`noShirk_iff_unemployment`).
 * `rent_needed`: whenever shirking does not pay, the employment rent `V_N - V_U` is at least
-  `e (1 + r)/((1 - b) q) > 0`; `costless_dismissal`: if `V_U = V_N`, shirking gains exactly `e`.
+  `e (1 + r)/((1 - b) q) > 0`; `costless_dismissal`: if `V_U = V_N` (both solving the Bellman equations), a
+  one-period shirker gains exactly `e`.
   A cost of job loss, which unemployment supplies, is what makes dismissal a threat.
 * `unemployment_floor`: with per-period hiring probability `a ≤ 1`, steady state forces
   `u ≥ b/(1 + b)`. So the limit `u → 0` lies outside the discrete model: `wage_tendsto_atTop`
@@ -149,11 +150,14 @@ theorem rent_needed {w e wbar a b q r VN VU : ℝ} (hr : 0 < r) (hb1 : b < 1) (h
     rw [div_le_iff₀ hs]; linarith
   exact ⟨h2, lt_of_lt_of_le (by positivity) h2⟩
 
-/-- PROVED. If dismissal costs nothing (`V_U = V_N`), shirking gains exactly `e`: it always
-pays. -/
-theorem costless_dismissal {w e b q r VN : ℝ} :
-    shirkValue w b q r VN VN - (w - e + (1 / (1 + r)) * ((1 - b) * VN + b * VN)) = e := by
-  unfold shirkValue; ring
+/-- PROVED. If dismissal costs nothing (`V_U = V_N`, both values solving the Bellman
+equations), shirking for one period gains exactly `e`, the effort saved. -/
+theorem costless_dismissal {w e wbar a b q r VN : ℝ}
+    (hB : Bellman w e wbar a b r VN VN) :
+    shirkValue w b q r VN VN - VN = e := by
+  obtain ⟨e1, _⟩ := hB
+  unfold shirkValue
+  linear_combination (-1 : ℝ) * e1
 
 /-- PROVED. With per-period hiring probability `a ≤ 1`, the steady-state flow `a u = b(1 - u)`
 forces `u ≥ b/(1 + b)`: in this discrete model unemployment cannot fall below that floor. -/

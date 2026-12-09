@@ -25,8 +25,9 @@ surplus above the two outside options (the Nash bargaining solution with transfe
 
 * `investment_equilibrium`: in each ownership structure the investment game has a unique Nash
   equilibrium: the owner invests `(1 + θ)/2` of her marginal value, a non-owner `1/2`.
-* `underinvestment`: for `θ < 1` both invest strictly less than the first best `x = a`,
-  `y = b` (when `a, b > 0`): specific investment is underprovided.
+* `underinvestment`: for `θ < 1` and `a, b > 0`, any equilibrium (`IsEq`) has both persons
+  investing strictly less than the first best `x = a`, `y = b`: specific investment is
+  underprovided.
 * `ownership_gap`: total surplus with `A` owning minus with `B` owning is exactly
   `(a² - b²) θ (2 - θ)/8`.
 * `owner_choice`: for `θ ∈ (0, 1]`, giving ownership to `A` yields strictly more total surplus
@@ -157,10 +158,13 @@ theorem first_best (a b x y : ℝ) :
     exact ⟨by nlinarith [pow_eq_zero_iff (n := 2) (two_ne_zero) |>.1 hx],
       by nlinarith [pow_eq_zero_iff (n := 2) (two_ne_zero) |>.1 hy]⟩
 
-/-- BRIDGE (hold-up, Grossman and Hart 1986). With `θ < 1` and `a, b > 0`, in every ownership
-structure both persons invest strictly less than the first best. -/
-theorem underinvestment {θ a b : ℝ} (hθ : θ < 1) (ha : 0 < a) (hb : 0 < b) (o : Owner) :
-    shareA θ o * a < a ∧ shareB θ o * b < b := by
+/-- PROVED (stylised corollary of the hold-up idea of Grossman and Hart 1986). With `θ < 1` and
+`a, b > 0`, in every ownership structure the equilibrium investments `x`, `y` are strictly below
+the first best `a`, `b`. -/
+theorem underinvestment {θ a b : ℝ} (hθ : θ < 1) (ha : 0 < a) (hb : 0 < b) (o : Owner)
+    {x y : ℝ} (h : IsEq θ a b o x y) : x < a ∧ y < b := by
+  rw [investment_equilibrium] at h
+  obtain ⟨rfl, rfl⟩ := h
   cases o <;> simp only [shareA, shareB] <;> constructor <;> nlinarith
 
 /-- PROVED. The exact comparison: surplus with `A` owning minus with `B` owning is
