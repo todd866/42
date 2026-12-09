@@ -27,8 +27,8 @@ rather than approximate.
   another round follows with probability `w`; tit-for-tat (cooperate first, then copy the
   partner's last move) against always-defect. Expected payoffs are computed from the moves the
   two memory-one strategies actually generate. Tit-for-tat is evolutionarily stable against
-  always-defect iff `w > c/b`; always-defect is always a strict Nash equilibrium
-  (`alld_strict`), so the two coexist as alternative stable states.
+  always-defect iff `w > c/b`; always-defect is a strict Nash equilibrium against tit-for-tat
+  for every `w` (`alld_strict`), so the two are alternative stable states only when `w > c/b`.
 * Indirect reciprocity, `q > c/b` (`disc_stable_iff`). Model: each individual is donor once and
   recipient once per round with random partners; a discriminator helps any recipient except a
   defector whose reputation it knows, which it does with probability `q`; defectors never help.
@@ -42,7 +42,7 @@ Players are individuals throughout.
 ## References
 * M. A. Nowak, *Five rules for the evolution of cooperation*, Science 314 (2006), 1560–1563.
 * W. D. Hamilton, *The genetical evolution of social behaviour I, II*, J. Theor. Biol. 7 (1964),
-  1–52. [verify: the assortment form used here is a standard textbook rendering]
+  1–16 and 17–52. The assortment form used here is a later textbook rendering of the rule.
 * R. Axelrod & W. D. Hamilton, *The evolution of cooperation*, Science 211 (1981), 1390–1396.
 * J. Maynard Smith, *The theory of games and the evolution of animal conflicts*, J. Theor. Biol.
   47 (1974), 209–221 (the two ESS conditions).
@@ -105,9 +105,12 @@ theorem play_TFT_TFT (t : ℕ) : play TFT TFT t = (.C, .C) := by
   | zero => rfl
   | succ t ih => rw [play, ih]; rfl
 
+/-- ILLUSTRATION (unpacks `play`). Always-defect's own move is `D` in every round. -/
 theorem play_ALLD_fst (τ : MemOne) (t : ℕ) : (play ALLD τ t).1 = .D := by
   cases t <;> rfl
 
+/-- ILLUSTRATION (unpacks `play`). Against always-defect the partner's move is `D` in every
+round. -/
 theorem play_ALLD_snd (σ : MemOne) (t : ℕ) : (play σ ALLD t).2 = .D := by
   cases t <;> rfl
 
@@ -119,6 +122,7 @@ theorem play_TFT_ALLD (t : ℕ) : play TFT ALLD (t + 1) = (.D, .D) := by
   show (TFT.resp (play TFT ALLD t).2, ALLD.resp _) = _
   rw [play_ALLD_snd]; rfl
 
+/-- ILLUSTRATION (unpacks `play`). Two always-defectors play `(D, D)` in every round. -/
 theorem play_ALLD_ALLD (t : ℕ) : play ALLD ALLD t = (.D, .D) := by
   cases t <;> rfl
 
@@ -156,7 +160,7 @@ against a single mutant strategy `J`: `E(I,I) > E(J,I)`, or `E(I,I) = E(J,I)` an
 `E(I,J) > E(J,J)`. -/
 def IsESSAgainst (eII eIJ eJI eJJ : ℝ) : Prop := eJI < eII ∨ (eII = eJI ∧ eJJ < eIJ)
 
-/-- BRIDGE (direct reciprocity). With `0 ≤ w < 1` and `0 < c < b`, tit-for-tat is
+/-- BRIDGE (direct reciprocity). With `0 ≤ w < 1`, `0 < c` and `0 < b`, tit-for-tat is
 evolutionarily stable against always-defect iff `w > c / b`. -/
 theorem tft_ess_iff {b c w : ℝ} (hb : 0 < b) (hc : 0 < c) (hw0 : 0 ≤ w) (hw1 : w < 1) :
     IsESSAgainst (V b c w TFT TFT) (V b c w TFT ALLD) (V b c w ALLD TFT) (V b c w ALLD ALLD)

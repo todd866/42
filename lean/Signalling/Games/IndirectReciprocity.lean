@@ -19,7 +19,7 @@ reputation only.
 
 * Image scoring (Nowak & Sigmund 1998): good iff the donor helped.
 * Standing (Sugden 1986; Leimar & Hammerstein 2001): bad only for refusing a good recipient.
-* Stern judging (Kandori 1992; Pacheco, Santos & Chalub 2006): good iff the donor helped
+* Stern judging (Pacheco, Santos & Chalub 2006): good iff the donor helped
   exactly the good recipients.
 
 A discriminator helps a recipient iff its reputation is good.
@@ -50,8 +50,6 @@ A discriminator helps a recipient iff its reputation is good.
   reciprocity*, J. Theor. Biol. 231 (2004), 107–120.
 * J. M. Pacheco, F. C. Santos & F. A. C. C. Chalub, *Stern-judging: a simple, successful norm
   which promotes cooperation under indirect reciprocity*, PLoS Comput. Biol. 2 (2006), e178.
-* M. Kandori, *Social norms and community enforcement*, Rev. Econ. Stud. 59 (1992), 63–80.
-  [verify: stern-judging attribution]
 -/
 
 namespace Unification.Signalling.GameTheory.IndirectReciprocity
@@ -75,10 +73,12 @@ def sternJudging : Norm := fun a g => (a == .C) == g
 def disc (g : Bool) : Act := if g then .C else .D
 def allc (_ : Bool) : Act := .C
 
-/-- BRIDGE. Under image scoring, a discriminator who refuses a bad recipient becomes bad. -/
+/-- ILLUSTRATION (unpacks `imageScoring` and `disc`). Under image scoring, a discriminator who
+refuses a bad recipient becomes bad. -/
 theorem imageScoring_punishes_justified_refusal : imageScoring (disc false) false = false := rfl
 
-/-- BRIDGE. Under standing, a discriminator who refuses a bad recipient stays good. -/
+/-- ILLUSTRATION (unpacks `standing` and `disc`). Under standing, a discriminator who refuses a
+bad recipient stays good. -/
 theorem standing_rewards_justified_refusal : standing (disc false) false = true := rfl
 
 /-- DEFINITION. The three assessment properties common to the leading eight. -/
@@ -148,8 +148,8 @@ theorem justified_refusal_disc_ge {N : Norm} (hN : N .D false = true) {b c : ℝ
   · rw [hfalse]; linarith
   · exact le_of_eq rfl
 
-/-- PROVED. Facing a good recipient, the discriminator and the unconditional helper earn the
-same under every norm. -/
+/-- ILLUSTRATION (unpacks `twoRound`, `disc` and `allc`). Facing a good recipient, the
+discriminator and the unconditional helper earn the same under every norm. -/
 theorem good_recipient_tie (N : Norm) (b c : ℝ) :
     twoRound N b c disc true = twoRound N b c allc true := rfl
 

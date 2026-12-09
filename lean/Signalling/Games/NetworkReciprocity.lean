@@ -28,13 +28,17 @@ and keeps its strategy if the two neighbours tie.
 
 Start from a block of `L ≥ 3` cooperators at sites `0, …, L - 1`, defectors elsewhere.
 
-* `defector_converts_iff`: if the defector just outside the block dies, the site becomes a
-  cooperator iff `b > 2c`.
-* `cooperator_reverts_iff`: if the cooperator at the edge of the block dies, the site becomes
-  a defector iff `b < 2c`.
+* `block_true`, `block_false_ge`: site `i` is in the block when `0 ≤ i < L`, and outside it
+  when `i ≥ L` (sites `i < 0` are not covered by these two lemmas).
+* `defector_converts_iff`: if the defector at site `L`, just right of the block, dies, the site
+  becomes a cooperator iff `b > 2c`.
+* `cooperator_reverts_iff`: if the cooperator at site `L - 1`, the block's right edge, dies,
+  the site becomes a defector iff `b < 2c`.
 
-So the cooperative block grows at its edge iff `b/c > 2 = k` and shrinks iff `b/c < 2`. What is
-not proved: anything for `k > 2`, other graphs, stochastic imitation, or weak selection.
+So, at its right edge, the cooperative block grows iff `b > 2c` and shrinks iff `b < 2c`; for
+`c > 0` these read `b/c > 2 = k` and `b/c < 2`. The left edge is the mirror image and is not
+stated separately. What is not proved: anything for `k > 2`, other graphs, stochastic
+imitation, or weak selection.
 
 ## References
 * M. A. Nowak, *Five rules for the evolution of cooperation*, Science 314 (2006), 1560–1563.
@@ -58,13 +62,15 @@ def update (b c : ℚ) (s : ℤ → Bool) (i : ℤ) : Bool :=
 /-- DEFINITION. Cooperators at `0, …, L - 1`, defectors elsewhere. -/
 def block (L : ℤ) (i : ℤ) : Bool := decide (0 ≤ i ∧ i < L)
 
+/-- ILLUSTRATION (unpacks `block`). Sites `0 ≤ i < L` are cooperators. -/
 theorem block_true {L i : ℤ} (h0 : 0 ≤ i) (h1 : i < L) : block L i = true := by
   simp [block, h0, h1]
 
+/-- ILLUSTRATION (unpacks `block`). Sites `i ≥ L` are defectors. -/
 theorem block_false_ge {L i : ℤ} (h : L ≤ i) : block L i = false := by
   simp [block]; intro; omega
 
-/-- PROVED. The defector next to the block becomes a cooperator iff `b > 2c`. -/
+/-- PROVED. The defector at site `L`, next to the block, becomes a cooperator iff `b > 2c`. -/
 theorem defector_converts_iff {b c : ℚ} {L : ℤ} (hL : 3 ≤ L) :
     update b c (block L) L = true ↔ 2 * c < b := by
   have sm2 : block L (L - 1 - 1) = true := block_true (by omega) (by omega)
@@ -94,7 +100,7 @@ theorem defector_converts_iff {b c : ℚ} {L : ℤ} (hL : 3 ≤ L) :
     have hlt : (0 : ℚ) < b - 2 * c := by linarith
     simp only [hlt, ↓reduceIte, sm1]
 
-/-- PROVED. The cooperator at the edge of the block becomes a defector iff `b < 2c`. -/
+/-- PROVED. The cooperator at site `L - 1`, the block's edge, becomes a defector iff `b < 2c`. -/
 theorem cooperator_reverts_iff {b c : ℚ} {L : ℤ} (hL : 3 ≤ L) :
     update b c (block L) (L - 1) = false ↔ b < 2 * c := by
   have sm3 : block L (L - 1 - 1 - 1) = true := block_true (by omega) (by omega)

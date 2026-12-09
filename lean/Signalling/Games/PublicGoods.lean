@@ -33,14 +33,16 @@ contribution. A punisher pays `k ≥ 0` for each defector it punishes, and each 
   `k · (defectors among the others)`. Punishing never pays, and costs strictly whenever `k > 0`
   and someone defects: the second-order free-rider problem.
 * `allPunish_nash_iff`: "everyone punishes" is a Nash equilibrium iff
-  `(1 − r/n) · γ ≤ p · (n − 1)`; in it, `C` earns the same as `P`, so the equilibrium is weak.
+  `(1 − r/n) · γ ≤ p · (n − 1)`.
+* `allPunish_C_eq_P`: when everyone punishes, a switch from `P` to `C` leaves the switcher's
+  payoff unchanged (there is no defector to punish), so the equilibrium is weak.
 
 ## References
 * E. Fehr & S. Gächter, *Altruistic punishment in humans*, Nature 415 (2002), 137–140.
 * R. Boyd, H. Gintis, S. Bowles & P. J. Richerson, *The evolution of altruistic punishment*,
-  Proc. Natl. Acad. Sci. USA 100 (2003), 3531–3535. [verify]
+  Proc. Natl. Acad. Sci. USA 100 (2003), 3531–3535.
 * T. Yamagishi, *The provision of a sanctioning system as a public good*, J. Pers. Soc. Psychol.
-  51 (1986), 110–116 (second-order free riding). [verify]
+  51 (1986), 110–116 (second-order free riding).
 -/
 
 open Finset
@@ -156,6 +158,18 @@ theorem allPunish_nash_iff {r γ p k : ℝ} (hn : 0 < n) :
     cases s <;> simp
     nlinarith
 
+/-- PROVED. When everyone punishes, a single switch from punishing to contributing leaves the
+switcher's payoff unchanged, for every threshold: there is no defector to punish. -/
+theorem allPunish_C_eq_P (r γ p k : ℝ) (i : Fin n) :
+    pay r γ p k (Function.update (fun _ : Fin n => Strat.P) i .C) i =
+      pay r γ p k (fun _ : Fin n => Strat.P) i := by
+  have h := secondOrder_freeRider r γ p k (fun _ : Fin n => Strat.P) i
+  rw [(others_allP i).2.1] at h
+  have hself : Function.update (fun _ : Fin n => Strat.P) i .P = fun _ => Strat.P := by simp
+  rw [hself] at h
+  simp at h
+  linarith
+
 end
 
 end Unification.Signalling.GameTheory.PublicGoods
@@ -164,3 +178,4 @@ end Unification.Signalling.GameTheory.PublicGoods
 #print axioms Unification.Signalling.GameTheory.PublicGoods.contribute_beats_defect_iff
 #print axioms Unification.Signalling.GameTheory.PublicGoods.secondOrder_freeRider
 #print axioms Unification.Signalling.GameTheory.PublicGoods.allPunish_nash_iff
+#print axioms Unification.Signalling.GameTheory.PublicGoods.allPunish_C_eq_P

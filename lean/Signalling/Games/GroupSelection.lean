@@ -17,7 +17,7 @@ set_option linter.unusedSectionVars false
 /-!
 # Group selection in the donation game: the exact two-level (Price) condition
 
-Nowak's group-selection rule `b/c > 1 + n/m` (Traulsen & Nowak 2007) is derived under weak
+Nowak's group-selection rule `b/c > 1 + n/m` (Traulsen & Nowak 2006) is derived under weak
 selection and rare group splitting, from fixation probabilities at two levels; it is an
 approximation and is not formalised here. This file proves the exact one-generation statement
 that underlies every group-selection argument: the change in cooperator frequency splits into a
@@ -32,20 +32,21 @@ Reproduction is proportional to fitness over the whole population.
 
 * `within_group_defectors_win`: in every group, a defector's fitness exceeds a cooperator's by
   `c + b/(n - 1)`.
-* `group_mean_fitness`: a group's mean fitness is `w₀ + (b - c) p_g`, increasing in its
-  cooperator share `p_g = j g / n` when `b > c`.
+* `group_mean_fitness`: a group's mean fitness is `w₀ + (b - c) p_g`, where `p_g = j g / n`.
 * `price_identity`: `Cov(W, z) = (b - c) Var_between(p) - (c + b/(n-1)) E[p (1 - p)]`.
-* `cooperation_increases_iff`: if mean fitness is positive, the cooperator frequency after
-  one generation exceeds the current one iff
+* `cooperation_increases_iff`: if mean fitness is positive, `pbar < pNext` iff
   `(c + b/(n - 1)) · E_g[p_g (1 - p_g)] < (b - c) · Var_g(p_g)`.
 
-So cooperation spreads exactly when between-group variance in cooperation, weighted by the
+Here `pNext` is total cooperator fitness over total fitness. The theorem does not assume
+`j g ≤ n` or non-negative individual fitness; when those hold, `pNext` is the cooperator
+frequency after one generation of fitness-proportional reproduction. Under them, cooperation
+spreads exactly when between-group variance in cooperation, weighted by the
 group-level gain `b - c`, outweighs within-group variance weighted by the individual-level loss.
 
 ## References
 * M. A. Nowak, *Five rules for the evolution of cooperation*, Science 314 (2006), 1560–1563.
 * A. Traulsen & M. A. Nowak, *Evolution of cooperation by multilevel selection*, Proc. Natl.
-  Acad. Sci. USA 103 (2006), 10952–10955. [verify: year and volume]
+  Acad. Sci. USA 103 (2006), 10952–10955.
 * G. R. Price, *Extension of covariance selection mathematics*, Ann. Hum. Genet. 35 (1972),
   485–490.
 * W. D. Hamilton, *Innate social aptitudes of man: an approach from evolutionary genetics*, in
@@ -145,7 +146,8 @@ theorem price_identity (hn : 2 ≤ n) (hm : 0 < m) :
   field_simp
   ring
 
-/-- BRIDGE. If mean fitness is positive, cooperator frequency rises over one generation iff
+/-- BRIDGE. If mean fitness is positive, `pbar < pNext` (cooperator frequency rises over one
+generation, when `j g ≤ n` and individual fitnesses are non-negative) iff
 `(c + b/(n - 1)) · E[p(1 - p)] < (b - c) · Var_between(p)`. -/
 theorem cooperation_increases_iff (hn : 2 ≤ n) (hm : 0 < m) (hW : 0 < Wbar n w₀ b c j) :
     pbar n j < pNext n w₀ b c j ↔
