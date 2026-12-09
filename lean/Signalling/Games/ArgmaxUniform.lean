@@ -28,7 +28,7 @@ is the index of the largest entry. `Wins i` is the event that entry `i` is stric
 
 This derives the per-player uniformity assumed in `RandomGames` and `NoEquilibrium`. The
 independence of best replies across different profiles of the others and across players, and
-the expected count of `1` from the payoffs, are in `IndependentReplies` (two players).
+the expected count of `1` from the payoffs, are in `IndependentReplies` (two players) and `ManyPlayerReplies` (any finite number).
 
 ## References
 * M. Dresher, *Probability of a pure equilibrium point in n-person games*, J. Comb. Theory 8
