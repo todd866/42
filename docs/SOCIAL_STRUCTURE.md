@@ -20,7 +20,8 @@ is a set of individuals, or a ledger they keep, and never acts on its own.
 * **CONDITIONAL**: proved under named premises listed in the row.
 * **DEFINITION**: our formal model of a concept; not a result.
 * **ILLUSTRATION**: a finite worked case; not a general theorem.
-* **BRIDGE**: an upstream or classical result used as given, with its source.
+* **BRIDGE**: a classical result, re-proved in Lean in the exact model stated, or an upstream
+  result used as given; the source is given.
 * **THESIS**: a claim that the mathematics here does not prove.
 
 Model hypotheses that appear as theorem arguments (for example `0 < r ≤ 1`, or the fitness
@@ -98,8 +99,8 @@ is minimised at `e` (integer optimum 3), and that the optimum moves under other 
 Model (DEFINITION, `competitionFitness`): `w i = w₀ − c · z i + β · (Z_{grp i} − z̄)`, with `c`
 the individual cost of the cooperative trait and `β` the strength of linear zero-sum
 competition between groups (the slope of an individual's fitness on its group's mean trait;
-group-mean fitness has slope `β − c`). Transmission is faithful (`z' = z`). Contest functions of other
-shapes are not covered. Background: S. Bowles (2006), *Group Competition, Reproductive
+group-mean fitness has slope `β − c`). Transmission is faithful (`z' = z`). Group payoffs of
+any shape, including contest functions and non-zero-sum payoffs, are covered in section 8. Background: S. Bowles (2006), *Group Competition, Reproductive
 Leveling, and the Evolution of Human Altruism*, Science **314**(5805), 1569–1572,
 doi `10.1126/science.1134829` (argument and estimates; not reproduced).
 
@@ -198,20 +199,20 @@ equal-weight groups placed symmetrically about population frequency `1/2`.
 |---|---|---|
 | Conformist transmission, migration, the deviation map `f x = (1 − m)·x·(1 + D/2 − 2D x²)`, its orbit, `x*` | `conform`, `migrate`, `culturalStep`, `devOrbit`, `xStar` | DEFINITION |
 | Two equal-weight groups at `1/2 ± x` stay symmetric under conformity then migration, with deviation `f x`, and still average `1/2` | `symmetric_pair_step`, `symmetric_pair_mean` | PROVED |
-| Migration alone, any groups and weights: the population frequency is preserved and the between-group variance is multiplied by exactly `(1 − m)²` | `migrate_mean`, `migrate_between_variance` | PROVED |
-| After `t` generations of migration alone, `V_t = (1 − m)^{2t} V₀`, which tends to 0 for `0 < m ≤ 1` | `migrateIter` (DEFINITION), `migrate_variance_iterate`, `migrate_variance_tendsto_zero` | PROVED |
-| `f` is monotone on `[0, 1/2]` and maps it into itself (`0 ≤ D ≤ 1`, `0 ≤ m ≤ 1`); every orbit converges to a fixed point | `culturalStep_mono`, `culturalStep_mem`, `devOrbit_tendsto_fixed` | PROVED |
+| Migration alone, any groups and weights summing to 1: the population frequency is preserved and the between-group variance is multiplied by exactly `(1 − m)²` (the island model) | `migrate_mean`, `migrate_between_variance` | BRIDGE |
+| After `t` generations of migration alone, `V_t = (1 − m)^{2t} V₀`, which tends to 0 for `0 < m ≤ 1` | `migrateIter` (DEFINITION), `migrate_variance_iterate`, `migrate_variance_tendsto_zero` | BRIDGE |
+| `f` is monotone on `[0, 1/2]` and maps it into itself (`0 ≤ D ≤ 1`, `0 ≤ m ≤ 1`); every orbit starting in `[0, 1/2]` converges to a fixed point | `culturalStep_mono`, `culturalStep_mem`, `devOrbit_tendsto_fixed` | PROVED |
 | Fixed points: `x = 0` or `(1 − m)(1 + D/2) − 1 = 2D(1 − m)x²` | `culturalStep_fixed_iff` | PROVED |
-| **Stationary between-group variance** (symmetric two-group system) `x*² = ((1 − m)(1 + D/2) − 1)/(2D(1 − m)) ∈ (0, 1/4]` when `(1 − m)(1 + D/2) > 1` | `stationary_variance_fixed` | PROVED |
+| **Stationary between-group variance** (symmetric two-group system) `x*² = ((1 − m)(1 + D/2) − 1)/(2D(1 − m)) ∈ (0, 1/4]` when `0 < D`, `0 ≤ m < 1` and `(1 − m)(1 + D/2) > 1` | `stationary_variance_fixed` | PROVED |
 | **Maintenance condition** (symmetric two-group system): for `0 < D ≤ 1`, `0 ≤ m < 1`, `0 < x₀ ≤ 1/2`, the between-group variance stays above some `ε > 0` for ever iff `(1 − m)(1 + D/2) > 1`, equivalently `D(1 − m) > 2m` | `variance_maintained_iff`, `maintenance_iff_D_gt` | PROVED |
 | Otherwise it tends to zero (symmetric two-group system) | `variance_tendsto_zero_of_le` | PROVED |
 | Under the condition every start in `(0, 1/2]` converges to `x*`, and never falls below `min(x₀, x*)` (symmetric two-group system) | `deviation_tendsto_star`, `devOrbit_ge_min` | PROVED |
 | **Culture versus genes at the same migration rate** `0 < m < 1` (symmetric two-group system; the genetic decay also holds for any groups by `migrate_variance_iterate`): without conformity `V_t = (1 − m)^{2t} x₀² → 0`; with `0 < D ≤ 1`, `D(1 − m) > 2m`, `V_t ≥ min(x₀, x*)² > 0` for all `t` | `culture_beats_genes` | PROVED |
 | Maintenance with more than two groups, unequal weights, or population frequency other than `1/2` | — | Not proved. |
 | Two-group population with shares `(1/2 ± x)/2`; total variance `1/4`; between-group variance `x²` | `twoGroupShare`, `coopTrait` (DEFINITION), `twoGroup_total_variance`, `twoGroup_between_variance` | PROVED |
-| With zero-sum competition (`GroupCompetition`) and `c/2 < w₀`, one selection phase with faithful reproduction raises the cooperative trait's mean iff `c/4 < β x²` | `twoGroup_rises_iff` | PROVED |
-| **Main result**: one selection phase with faithful reproduction, applied at the transmission-stationary composition `1/2 ± x*` (`0 < D`, `0 ≤ m < 1`, `(1 − m)(1 + D/2) > 1`), raises the cooperative trait's mean iff `c·D·(1 − m) < 2β·((1 − m)(1 + D/2) − 1)` | `stationary_cooperation_rises_iff` | PROVED-WEAKER (than "rises overall" over generations: one selection step at a composition stationary under transmission only; selection breaks the symmetry, and the coupled iteration of transmission and selection is not modelled) |
-| If `(1 − m)(1 + D/2) ≤ 1` and `c > 0`, from some generation on the selection phase lowers the cooperative trait's mean at every composition transmission produces | `unmaintained_cooperation_eventually_declines` | PROVED |
+| With zero-sum competition (`GroupCompetition`), `|x| ≤ 1/2` and `c/2 < w₀` (so mean fitness `w₀ − c/2` is positive), one selection phase with faithful reproduction raises the cooperative trait's mean iff `c/4 < β x²` | `twoGroup_rises_iff` | PROVED |
+| **Main result**: one selection phase with faithful reproduction, applied at the transmission-stationary composition `1/2 ± x*` (`0 < D`, `0 ≤ m < 1`, `(1 − m)(1 + D/2) > 1`, `c/2 < w₀`), raises the cooperative trait's mean iff `c·D·(1 − m) < 2β·((1 − m)(1 + D/2) − 1)` | `stationary_cooperation_rises_iff` | PROVED-WEAKER (than "rises overall" over generations: one selection step at a composition stationary under transmission only; selection breaks the symmetry, and the coupled iteration of transmission and selection is not modelled) |
+| If `0 < D ≤ 1`, `0 ≤ m < 1`, `(1 − m)(1 + D/2) ≤ 1`, `c > 0` and `c/2 < w₀`, then from any start `0 ≤ x₀ ≤ 1/2`, from some generation on the selection phase lowers the cooperative trait's mean at every composition transmission produces | `unmaintained_cooperation_eventually_declines` | PROVED |
 | Cooperation rises over many generations under coupled transmission and selection | — | Not modelled. |
 | Real human groups meet `D(1 − m) > 2m` | — | THESIS. With `D ≤ 1` the condition needs `m < 1/3`. |
 
@@ -225,7 +226,7 @@ complicated dynamics*, Nature **261**(5560), 459–467, doi `10.1038/261459a0`).
 |---|---|---|
 | Rescaled by `x = rP/((1 + r)K)`, the commoner step is `x ↦ (1 + r)x(1 − x)` | `StructuralDemographic.popStep_conjugate` | PROVED |
 | Commoner step; 2-cycle points `P± = K(r + 2 ± √(r² − 4))/(2r)`; elite number `E₊` at the `P₊` phase; period-2 state | `StructuralDemographic.popStep`, `popPlus`, `popMinus`, `eliteTwo`, `twoState` | DEFINITION |
-| For `r > 2`, `K > 0`: `0 < P₋ < P₊` and one step swaps them | `StructuralDemographic.popTwoCycle` | PROVED |
+| For `r > 2`, `K > 0`: `0 < P₋ < P₊` and one step swaps them (the logistic period-2 orbit, in this model's coordinates) | `StructuralDemographic.popTwoCycle` | BRIDGE |
 | Over any two-step return with positive commoner numbers, the ledger returns only if `τδ = σμ` | `StructuralDemographic.two_periodic_forces_balance` | PROVED |
 | Two steps from the period-2 state return commoners and elites, and move the reserve by `Δ = (P₊ + P₋)(τ − σμ/δ)` | `StructuralDemographic.twoState_step_step` | PROVED |
 | **For `r > 2`, `K > 0`, `0 < δ < 1`: a non-fixed state with positive commoners that returns after two steps exists iff `τδ = σμ`** | `StructuralDemographic.two_cycle_iff` | PROVED |
@@ -242,23 +243,23 @@ group-level payoff received by every member of group `g`.
 | Claim | Declaration | Status |
 |---|---|---|
 | Weighted means and covariances depend only on values where the weight is non-zero | `wMean_congr_support`, `wCov_congr_support` | PROVED |
-| `w̄·Δz̄ = Cov_G(A, Z) − c·Var(z)` for any group payoff `A` | `group_benefit_price` | PROVED |
+| With faithful transmission (`z' = z`), weights non-negative and summing to 1, and `w̄ ≠ 0`: `w̄·Δz̄ = Cov_G(A, Z) − c·Var(z)` for any group payoff `A` (the Price equation for this fitness) | `group_benefit_price` | BRIDGE |
 | With `w̄ > 0`, the trait rises iff `c·Var(z) < Cov_G(A, Z)`; `A` need not be zero-sum, so this covers non-zero-sum payoffs | `group_benefit_rises_iff` | PROVED |
 | The linear payoff `β(Z_g − c₀)` has `Cov_G = β·Var_G(Z)`, recovering `cooperation_rises_iff` | `linear_payoff_cov` | PROVED |
-| `2·Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g − a_h)(b_g − b_h)` | `wCov_double_sum` | PROVED |
-| Weighted Chebyshev: a monotone payoff `φ(Z_g)` (or monotone on a set containing all `Z_g`) has `Cov_G(φ∘Z, Z) ≥ 0` | `wCov_comp_monotone_nonneg`, `wCov_comp_monotoneOn_nonneg` | PROVED |
-| With `c > 0`, within-group variation and equal group means, the trait cannot rise, whatever `A` | `rise_requires_between_variance` | PROVED |
+| Weights summing to 1: `2·Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g − a_h)(b_g − b_h)` | `wCov_double_sum` | BRIDGE |
+| Weighted Chebyshev: with weights non-negative and summing to 1, a non-decreasing payoff `φ(Z_g)` (or non-decreasing on a set containing all `Z_g`) has `Cov_G(φ∘Z, Z) ≥ 0` | `wCov_comp_monotone_nonneg`, `wCov_comp_monotoneOn_nonneg` | BRIDGE |
+| With `w̄ > 0`, `c > 0`, within-group variation and equal group means, the trait cannot rise, whatever `A` | `rise_requires_between_variance` | PROVED |
 | Contest share `R·Z_g^a / ∑_h Q_h Z_h^a` (Tullock form: G. Tullock, *Efficient Rent Seeking*, in *Efficient Rent-Seeking* (2001), Springer, doi `10.1007/978-1-4757-5055-3_2` [verify the original 1980 publication]) | `contestShare` | DEFINITION |
 | The contest conserves the prize: weighted total `R` (constant-sum) | `contestShare_total` | PROVED |
 | For `R ≥ 0`, `a ≥ 0`, non-negative group means, positive denominator: `Cov_G(share, Z) ≥ 0` | `contest_cov_nonneg` | PROVED |
-| Under the contest, the trait rises iff `c·Var(z) < Cov_G(share, Z)` | `contest_rises_iff` | PROVED (instance of `group_benefit_rises_iff`) |
+| Under the contest, with `w̄ > 0`, the trait rises iff `c·Var(z) < Cov_G(share, Z)` | `contest_rises_iff` | PROVED (instance of `group_benefit_rises_iff`) |
 | A closed form of `Cov_G(share, Z)` in terms of `Var_G(Z)` for `a ≠ 1` | — | Not proved; only its sign. |
 
 ---
 
 ## Targets attempted and what did not go through
 
-* All five targets have proved results. Two points fall short of a stronger form, and are
+* All five targets have proved results. Three points fall short of a stronger form, and are
   recorded rather than overstated:
   * The cultural group selection iff evaluates one selection step at the composition the
     transmission dynamics produce; selection and transmission are not iterated jointly.
@@ -270,4 +271,5 @@ group-level payoff received by every member of group `g`.
     oscillation (section 7), which is a full-model 2-cycle only on the knife edge
     `τδ = σμ`, and which comes from fast growth, not from breakdown feedback. `1 < r ≤ 2`
     is not covered.
-* Multilevel selection is proved for linear zero-sum competition only.
+* Multilevel selection is proved for linear zero-sum competition (section 3) and for a group
+  payoff of any shape, zero-sum or not (section 8).

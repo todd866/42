@@ -63,7 +63,8 @@ def popPlus (r K : ℝ) : ℝ := K * (r + 2 + Real.sqrt (r ^ 2 - 4)) / (2 * r)
 /-- See `popPlus`. DEFINITION. -/
 def popMinus (r K : ℝ) : ℝ := K * (r + 2 - Real.sqrt (r ^ 2 - 4)) / (2 * r)
 
-/-- **Explicit population 2-cycle.** For `r > 2` and `K > 0`, `P₊ ≠ P₋`, both are positive,
+/-- BRIDGE (the logistic period-2 orbit, in this model's coordinates).
+**Explicit population 2-cycle.** For `r > 2` and `K > 0`, `P₊ ≠ P₋`, both are positive,
 and one commoner step sends each to the other. -/
 theorem popTwoCycle {r K : ℝ} (hr : 2 < r) (hK : 0 < K) :
     popMinus r K < popPlus r K ∧ 0 < popMinus r K ∧

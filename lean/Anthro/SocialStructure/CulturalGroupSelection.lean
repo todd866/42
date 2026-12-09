@@ -124,14 +124,15 @@ section Migration
 
 variable {γ : Type*} {G : Finset γ} {Q : γ → ℝ}
 
-/-- Migration preserves the population frequency. -/
+/-- BRIDGE (island model). Migration preserves the population frequency. -/
 theorem migrate_mean (hQ : ∑ g ∈ G, Q g = 1) (m : ℝ) (p : γ → ℝ) :
     wMean G Q (fun g => migrate m (wMean G Q p) (p g)) = wMean G Q p := by
   unfold migrate
   rw [wMean_add, wMean_const_mul, wMean_const hQ]
   ring
 
-/-- Migration multiplies the between-group variance by exactly `(1 - m)²`. -/
+/-- BRIDGE (island model). Migration multiplies the between-group variance by exactly
+`(1 - m)²`. -/
 theorem migrate_between_variance (hQ : ∑ g ∈ G, Q g = 1) (m : ℝ) (p : γ → ℝ) :
     wVar G Q (fun g => migrate m (wMean G Q p) (p g)) = (1 - m) ^ 2 * wVar G Q p := by
   unfold wVar wCov
@@ -145,7 +146,7 @@ def migrateIter (G : Finset γ) (Q : γ → ℝ) (m : ℝ) (p : γ → ℝ) : �
   | 0 => p
   | n + 1 => fun g => migrate m (wMean G Q (migrateIter G Q m p n)) (migrateIter G Q m p n g)
 
-/-- After `t` generations of migration alone the between-group variance is
+/-- BRIDGE (island model). After `t` generations of migration alone the between-group variance is
 `(1 - m)^{2t} · V₀`. -/
 theorem migrate_variance_iterate (hQ : ∑ g ∈ G, Q g = 1) (m : ℝ) (p : γ → ℝ) (t : ℕ) :
     wVar G Q (migrateIter G Q m p t) = ((1 - m) ^ 2) ^ t * wVar G Q p := by
@@ -156,7 +157,8 @@ theorem migrate_variance_iterate (hQ : ∑ g ∈ G, Q g = 1) (m : ℝ) (p : γ �
     rw [migrate_between_variance hQ, ih, pow_succ]
     ring
 
-/-- For `0 < m ≤ 1`, migration alone drives the between-group variance to zero. -/
+/-- BRIDGE (island model). For `0 < m ≤ 1`, migration alone drives the between-group variance
+to zero. -/
 theorem migrate_variance_tendsto_zero (hQ : ∑ g ∈ G, Q g = 1) {m : ℝ} (hm0 : 0 < m)
     (hm1 : m ≤ 1) (p : γ → ℝ) :
     Tendsto (fun t => wVar G Q (migrateIter G Q m p t)) atTop (𝓝 0) := by
@@ -228,7 +230,7 @@ lemma devOrbit_monotone_or_antitone (hD0 : 0 ≤ D) (hD1 : D ≤ 1) (hm0 : 0 ≤
     | succ n ih =>
       exact culturalStep_mono hD0 hD1 hm1 (hmem (n + 1)).1 ih (hmem n).2
 
-/-- The orbit converges, and its limit is a fixed point of `f`. -/
+/-- From any start in `[0, 1/2]`, the orbit converges, and its limit is a fixed point of `f`. -/
 lemma devOrbit_tendsto_fixed (hD0 : 0 ≤ D) (hD1 : D ≤ 1) (hm0 : 0 ≤ m) (hm1 : m ≤ 1)
     {x₀ : ℝ} (hx0 : 0 ≤ x₀) (hx1 : x₀ ≤ 1 / 2) :
     ∃ L, 0 ≤ L ∧ L ≤ 1 / 2 ∧ culturalStep m D L = L ∧

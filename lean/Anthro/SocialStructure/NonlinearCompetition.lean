@@ -79,7 +79,9 @@ lemma wCov_congr_support {f f' k : γ → ℝ} (h : ∀ g ∈ G, Q g ≠ 0 → f
 
 end Support
 
-/-- **Price decomposition for any group payoff.** -/
+/-- BRIDGE. **Price decomposition for any group payoff.** With faithful transmission, weights
+non-negative and summing to one, and non-zero mean fitness,
+`w̄ · Δz̄ = Cov_G(A, Z) - c · Var(z)`. -/
 theorem group_benefit_price {s : Finset ι} {G : Finset γ} {grp : ι → γ}
     (hgrp : ∀ i ∈ s, grp i ∈ G) {q : ι → ℝ} (hq : ∑ i ∈ s, q i = 1)
     (hq0 : ∀ i ∈ s, 0 ≤ q i) (z : ι → ℝ) (w₀ c : ℝ) (A : γ → ℝ)
@@ -165,7 +167,7 @@ section Chebyshev
 variable {G : Finset γ} {Q : γ → ℝ}
 
 omit [DecidableEq γ] in
-/-- Double-sum form of a weighted covariance (weights summing to one):
+/-- BRIDGE. Double-sum form of a weighted covariance (weights summing to one):
 `2 · Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g - a_h)(b_g - b_h)`. -/
 theorem wCov_double_sum (hQ : ∑ g ∈ G, Q g = 1) (a b : γ → ℝ) :
     2 * wCov G Q a b = ∑ g ∈ G, ∑ h ∈ G, Q g * Q h * ((a g - a h) * (b g - b h)) := by
@@ -182,7 +184,7 @@ theorem wCov_double_sum (hQ : ∑ g ∈ G, Q g = 1) (a b : γ → ℝ) :
   ring
 
 omit [DecidableEq γ] in
-/-- **Weighted Chebyshev inequality.** If `φ` is monotone and the weights are non-negative and
+/-- BRIDGE. **Weighted Chebyshev inequality.** If `φ` is monotone (non-decreasing) and the weights are non-negative and
 sum to one, `Cov_G(φ ∘ Z, Z) ≥ 0`. -/
 theorem wCov_comp_monotone_nonneg (hQ : ∑ g ∈ G, Q g = 1) (hQ0 : ∀ g ∈ G, 0 ≤ Q g)
     {φ : ℝ → ℝ} (hφ : Monotone φ) (Z : γ → ℝ) :
@@ -250,7 +252,7 @@ def contestShare (G : Finset γ) (Q : γ → ℝ) (R a : ℝ) (Z : γ → ℝ) (
   R * Z g ^ a / ∑ h ∈ G, Q h * Z h ^ a
 
 omit [DecidableEq γ] in
-/-- The contest conserves the prize: its weighted total is `R` (zero-sum between groups). -/
+/-- The contest conserves the prize: its weighted total is `R` (constant-sum between groups). -/
 theorem contestShare_total (R a : ℝ) (Z : γ → ℝ) (hS : ∑ h ∈ G, Q h * Z h ^ a ≠ 0) :
     wMean G Q (contestShare G Q R a Z) = R := by
   unfold wMean contestShare
