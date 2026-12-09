@@ -248,14 +248,50 @@ masses.
 
 A code partitions the `N` actions into labelled classes of sizes `s₁, …, s_k`; strategies are
 invariant under code-preserving relabellings (section 10). The best two such individuals can
-do is to pick uniformly within a smallest class.
+do is to pick uniformly within a smallest class (the rarity rule of variable-frame theory:
+M. Bacharach (1993); M. C. W. Janssen, Theory and Decision 50 (2001), 119–148 [verify]). The
+labels are shared, not only the partition; with only the partition, classes of equal size would
+be interchangeable too.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
 | `uniformOn`, `Reachable` | Uniform over one class; coordination probabilities reachable by two invariant strategies. | DEFINITION |
 | `cls_pos`, `uniformOn_invariant`, `uniformOn_dist`, `coord_uniformOn`, `exists_min_class` | Classes are nonempty; uniform over a class is an invariant strategy matching with itself with probability `1/s`; a smallest class exists. | PROVED |
-| `max_coord` | The largest reachable coordination probability is exactly `1/min sᵢ`. | PROVED |
+| `max_coord` | The largest reachable coordination probability is exactly `1/min sᵢ`. | BRIDGE |
 | `max_coord_no_code` | With no code it is `1/N`, the fraction counted in `Coordination.coordination_prob`. | PROVED |
 | `focal_iff_cls`, `max_coord_singleton` | An action is focal (section 10) iff its class is a singleton; then the value is `1`. | PROVED |
 | `refine_cls_le`, `refine_value` | Refining a code never enlarges a class, so never lowers the value. | PROVED |
 | (reading) | A code's value is how finely it resolves the actions; its reach is its finest class. | THESIS |
+
+## 13. Selection with many actions (`Signalling.Games.MultiSelection`)
+
+Symmetric `N`-action game, payoff `U i j` for playing `i` against `j`; a coordination game when
+every matched profile is a strict equilibrium. `(i, i)` risk-dominates `(j, j)` when it does in
+the `2 × 2` game on `{i, j}`; the multi-action selection is an action that risk-dominates every
+other.
+
+What the brief asked and what is proved. The probability that payoff dominance and pairwise risk
+dominance coincide, with all payoffs i.i.d., has no law-free value: at `N = 3` simulation gives
+`0.39` (uniform) and `0.48` (normal), both symmetric laws. Simulation (seed 2; 20 000 games per
+point for uniform and normal, 5 000 for exponential and Pareto; conditioned on a coordination
+game) gives for `N = 2, 3, 5, 10, 20`: uniform `0.67, 0.39, 0.11, 0.003, 0.000`, normal
+`0.67, 0.48, 0.28, 0.10, 0.02`; for `N = 3, 5, 10, 20, 40`: exponential
+`0.73, 0.62, 0.50, 0.41, 0.35`, Pareto with index `1/2` `0.95, 0.97, 0.98, 0.996, 0.999`. So it
+falls in simulation for light tails and rises towards `1` for heavy tails (not formalised). The
+exact theorem below covers the special case in which matched payoffs are equal, so payoffs
+select nothing; there risk dominance is a uniformly random tournament.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `IsCoord`, `RD`, `PayoffDom`, `RDWinner` | Coordination game; pairwise risk dominance (deviation-loss products); strict payoff dominance; risk-dominating every other action. | DEFINITION |
+| `rd_iff_sum`, `rd_asymm` | On a coordination game, risk dominance compares `U i i + U i j` with `U j j + U j i`; it is asymmetric. | PROVED |
+| `rd_two` | For two actions it is `Selection.RiskA`. | PROVED |
+| `cycleGame` | A `3`-action coordination game with matched payoffs `10, 10.1, 10.2`. | DEFINITION |
+| `cycle_example` | In it action `2` is strictly payoff dominant, risk dominance cycles `0 ≻ 1 ≻ 2 ≻ 0`, and no action risk-dominates both others. | ILLUSTRATION |
+| `Pair`, `Omega`, `game`, `Below`, `Box`, `law`, `LawBelow`, `WinnerExists` | Equal matched payoffs `c`, off-diagonal payoffs i.i.d. per unordered pair; the event that a pairwise risk-dominant action exists. | DEFINITION |
+| `game_diag`, `game_lt`, `game_lt_c`, `game_coord`, `rd_game`, `winner_iff_box`, `box_disjoint`, `measurableSet_box`, `card_pairs_with`, `below_ae` | Below `c` the game is a coordination game, risk dominance is `U j i < U i j`, and a winner is a box event; counting and null-set lemmas. | PROVED |
+| `half_lt` | Of two i.i.d. draws with no point masses, each is larger with probability `1/2`. | BRIDGE |
+| `box_prob` | A given action risk-dominates all others with probability `(1/2)^(N−1)`. | BRIDGE |
+| `winner_prob` | With equal matched payoffs and off-diagonal payoffs i.i.d. below them, a pairwise risk-dominant action exists with probability exactly `N / 2^(N−1)`. | BRIDGE |
+| `winner_prob_tendsto` | `N / 2^(N−1) → 0`. | PROVED |
+| (reading) | The selection problem grows with dimension. Carried here only when payoffs select nothing (equal matched payoffs) and, in simulation, for light-tailed payoff laws; it fails in simulation for heavy-tailed laws. | THESIS |

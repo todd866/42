@@ -30,6 +30,7 @@ import Signalling.Games.Selection
 import Signalling.Games.FocalPoints
 import Signalling.Games.ManyPlayerReplies
 import Signalling.Games.CodeReach
+import Signalling.Games.MultiSelection
 
 /-!
 # Game theory of signalling and stability

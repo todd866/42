@@ -23,9 +23,15 @@ both picking uniformly within a smallest class achieves it.
   `FocalPoints`) gives certainty.
 * `refine_cls_le`, `refine_value`: refining a code never lowers its value.
 
-So the value of a code is set by how fine its finest class is.
+So the value of a code is set by how fine its finest class is. The labels themselves are shared,
+not only the partition: if only the partition were shared, classes of equal size would be
+interchangeable too (two singleton classes would give `1/2`, not `1`).
 
 ## References
+* M. Bacharach, *Variable universe games*, in K. Binmore, A. Kirman & P. Tani (eds.),
+  *Frontiers of Game Theory*, MIT Press (1993). [verify]
+* M. C. W. Janssen, *Rationalizing focal points*, Theory and Decision 50 (2001), 119–148.
+  [verify]
 * V. P. Crawford & H. Haller, *Learning how to cooperate: optimal play in repeated
   coordination games*, Econometrica 58 (1990), 571–595. [verify]
 * T. C. Schelling, *The Strategy of Conflict*, Harvard University Press (1960).
@@ -83,7 +89,8 @@ code. -/
 def Reachable (ℓ : Fin N → β) : Set ℝ :=
   {x | ∃ p q, Invariant ℓ p ∧ Invariant ℓ q ∧ IsDist p ∧ IsDist q ∧ coord p q = x}
 
-/-- PROVED. If `i₀` lies in a smallest class, the largest coordination probability of
+/-- BRIDGE (the rule of picking from the rarest class; Bacharach, Janssen [verify]). If `i₀` lies
+in a smallest class, the largest coordination probability of
 invariant strategies is exactly `1/(size of that class)`. -/
 theorem max_coord (ℓ : Fin N → β) {i₀ : Fin N} (hmin : ∀ i, cls ℓ i₀ ≤ cls ℓ i) :
     IsGreatest (Reachable ℓ) (1 / cls ℓ i₀) := by
