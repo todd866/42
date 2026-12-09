@@ -14,8 +14,8 @@ import Mathlib.Tactic
 # Symmetric audit of the multilevel-society formalisations
 
 Applies the same mathematical and identifiability standard used on the social brain hypothesis
-to the multilevel-society models formalised in `Anthro.Multilevel` (Grueter, Chapais & Zinner
-2012, *International Journal of Primatology* 33:1002–1037; Grueter et al. 2017, *Current
+to the multilevel-society models formalised in `Anthro.Multilevel`
+(Grueter, Chapais & Zinner 2012,*International Journal of Primatology* 33:1002–1037; Grueter et al. 2017, *Current
 Biology* 27:R984–R986; Grueter et al. 2020, *Trends in Ecology & Evolution* 35:834–847;
 Qi et al. 2014, *Nature Communications* 5:5296; Qi et al. 2017, *Proceedings of the Royal
 Society B* 284:20171480; Sterck, Watts & van Schaik 1997, *Behavioral Ecology and
