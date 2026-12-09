@@ -20,8 +20,10 @@ Standards 72B (1968), 93–101 [verify].
 
 Model: a draw assigns every player a best reply to every profile of the others, all draws
 equally likely. This is what i.i.d. continuous payoffs induce (unique, uniform, independent
-best replies). Section 4 proves the uniformity for each best reply; independence across
-profiles and players is not formalised. Section 5 proves the `1/e` limit for the probability of
+best replies). Section 4 proves the uniformity for each best reply; section 8 proves, for two
+players, that the whole draw is uniform (independent across profiles and players) and that the
+expected count is `1` from the payoffs directly. The `n`-player count still rests on the model.
+Section 5 proves the `1/e` limit for the probability of
 no pure equilibrium.
 
 | Declaration | Statement in words | Label |
@@ -87,8 +89,7 @@ large enough to make `a_c` the strict best reply.
 ## 4. Uniform best replies from i.i.d. continuous payoffs (`Signalling.Games.ArgmaxUniform`)
 
 Closes the first gap in section 1, for a single player and a single profile of the others.
-Not formalised: independence of best replies across profiles and players (they are functions of
-disjoint blocks of independent payoffs).
+Independence across profiles and players, for two players, is in section 8.
 
 | Declaration | Statement in words | Label |
 |---|---|---|
@@ -150,3 +151,21 @@ formalised.
 | `example_opaque`, `example_fullSupport` | With any opaque channel, and with any full-support channel, every pure equilibrium has the leader playing up and earning `1`. | PROVED |
 | `example_opaque_exists`, `example_fullSupport_exists` | Channels of each kind with such an equilibrium exist. | PROVED |
 | (reading) | A commitment works only through a record the other can read; through an opaque record its value is lost. | THESIS |
+
+## 8. Independent best replies and one equilibrium, from the payoffs (`Signalling.Games.IndependentReplies`)
+
+Closes the second gap in section 1 for two players. An `m × n` game has all `2 m n` payoff
+entries i.i.d. from a law with no point masses. The row player's payoffs are stored column by
+column and the column player's row by row; this only relabels the entries.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Payoffs`, `law` | Payoff entries of an `m × n` game; the i.i.d. product law. | DEFINITION |
+| `law_fst`, `law_snd`, `measurableSet_ties`, `measurableSet_NESet` | Marginals of one column (row) of payoffs; measurability. | PROVED |
+| `RowBR`, `ColBR` | The strict best replies equal a given function at every profile of the opponent. | DEFINITION |
+| `rowBR_marginal`, `colBR_marginal` | Each strict best reply at each profile is uniform. | BRIDGE |
+| `draw_prob` | The draw of best-reply functions is uniform: each of the `mⁿ nᵐ` draws has probability `m⁻ⁿ n⁻ᵐ`. | BRIDGE |
+| `draw_indep` | That probability is the product of the marginals: best replies at different profiles and of different players are independent. | BRIDGE |
+| `IsPureNE`, `NESet`, `numPureNE` | Pure Nash equilibrium with weak inequalities; its event; the number of them. | DEFINITION |
+| `ne_prob` | Each profile is a pure Nash equilibrium with probability exactly `1/(m n)` (weak and strict equilibria differ only on ties, which have probability `0`). | BRIDGE |
+| `expected_numPureNE` | The expected number of pure Nash equilibria is exactly `1`. | BRIDGE |

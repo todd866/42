@@ -43,6 +43,7 @@ run_cmd do
     `Signalling.Games.Coordination,
     `Signalling.Games.OpaqueCommitment,
     `Signalling.Games.ArgmaxUniform,
+    `Signalling.Games.IndependentReplies,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
