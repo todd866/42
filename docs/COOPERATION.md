@@ -42,8 +42,8 @@ not proved here. What is proved is an exact deterministic statement for `k = 2`.
 Model: individuals on the integers, each with two neighbours; a cooperator pays `c` per neighbour
 and each neighbour gets `b`; when an individual dies, its site copies the neighbour with the
 strictly higher payoff (a tie keeps the strategy). Start from a block of `L ≥ 3` cooperators at
-sites `0, …, L − 1`. Both theorems are about the block's right edge; the left edge is the mirror
-image and is not stated separately. For `c > 0`, `b > 2c` is `b/c > 2`.
+sites `0, …, L − 1`. Both theorems are about the block's right edge; the left edge is not proved
+here. For `c > 0`, `b > 2c` is `b/c > 2`.
 
 | Declaration | Statement in words | Label |
 |---|---|---|

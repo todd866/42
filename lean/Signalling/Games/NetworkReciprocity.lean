@@ -36,8 +36,7 @@ Start from a block of `L ≥ 3` cooperators at sites `0, …, L - 1`, defectors 
   the site becomes a defector iff `b < 2c`.
 
 So, at its right edge, the cooperative block grows iff `b > 2c` and shrinks iff `b < 2c`; for
-`c > 0` these read `b/c > 2 = k` and `b/c < 2`. The left edge is the mirror image and is not
-stated separately. What is not proved: anything for `k > 2`, other graphs, stochastic
+`c > 0` these read `b/c > 2 = k` and `b/c < 2`. The left edge is not proved here. What is not proved: anything for `k > 2`, other graphs, stochastic
 imitation, or weak selection.
 
 ## References
