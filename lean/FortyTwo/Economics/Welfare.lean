@@ -137,7 +137,7 @@ lemma sum_value (p : G → ℝ) (y : ι → G → ℝ) : ∑ i, value p (y i) = 
   intro g _
   rw [Finset.sum_apply, Finset.mul_sum]
 
-/-- PROVED (first fundamental theorem of welfare economics; Arrow 1951, Debreu 1959). If every
+/-- BRIDGE (first fundamental theorem of welfare economics; Arrow 1951, Debreu 1959). If every
 individual's utility is locally non-satiated on her consumption set, every competitive
 equilibrium allocation is Pareto efficient. -/
 theorem first_welfare_theorem {p : G → ℝ} {x : ι → G → ℝ}

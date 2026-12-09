@@ -26,10 +26,10 @@ transitive, ties allowed). The domain is every profile of strict linear orders.
   Pareto and IIA has a dictator. Equivalently (`arrow_impossibility`), no social welfare
   function satisfies weak Pareto, IIA and non-dictatorship.
 
-Individual strict orders and social weak orders: restricting the domain to strict profiles
-makes the theorem stronger than the version with weak individual orders (any function on
-weak profiles restricts to strict ones and keeps the axioms), and weak social orders are more
-general than strict ones.
+Individual strict orders and social weak orders. Weak social orders cover the strict-output
+version. The version with weak individual orders is not proved: a rule on weak profiles
+restricted to strict ones keeps weak Pareto and IIA, but a dictator of the restriction need
+not dictate on weak profiles.
 
 The proof follows Geanakoplos's first proof (extremal lemma, pivotal voter, dictatorship off
 the pivot alternative, then on it).
@@ -430,7 +430,7 @@ theorem exists_pivot (h3 : 3 ≤ Fintype.card α) (hP : WeakPareto F) (hI : IIA 
 
 /-! ### Step 4: the pivot is a dictator -/
 
-/-- PROVED (Arrow 1950, 1951). With at least three alternatives and finitely many voters,
+/-- BRIDGE (Arrow 1950, 1951). With at least three alternatives and finitely many voters,
 every social welfare function on the full domain of strict individual orders with weak social
 orders that satisfies weak Pareto and independence of irrelevant alternatives has a
 dictator. -/
@@ -468,7 +468,7 @@ theorem arrow (h3 : 3 ≤ Fintype.card α) (hP : WeakPareto F) (hI : IIA F) :
       exact hd' π a c (Ne.symm hya) (Ne.symm hyc) hac
     · exact hdict π a c hab hcb hac
 
-/-- PROVED (Arrow's impossibility theorem). With at least three alternatives, no social
+/-- BRIDGE (Arrow's impossibility theorem; Arrow 1950, 1951). With at least three alternatives, no social
 welfare function satisfies weak Pareto, independence of irrelevant alternatives and
 non-dictatorship. -/
 theorem arrow_impossibility (h3 : 3 ≤ Fintype.card α) :

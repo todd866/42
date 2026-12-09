@@ -32,7 +32,9 @@ May also requires the function to be decisive (defined on every profile); here `
 total function on all profiles, which builds that in.
 
 Prior art: Mathlib's 1000-theorems list has an entry for May's theorem with no
-formalisation recorded; none was found in searches on 9 Dec 2026.
+formalisation recorded. A Coq formalisation exists (K. H. Li, "Formalizing May's Theorem",
+arXiv 2210.05342, 2022); the Isabelle AFP entry `SenSocialChoice` has a section on May's
+conditions [verify: scope]. No Lean formalisation was found in searches on 9 Dec 2026.
 -/
 
 namespace FortyTwo.Economics.May
@@ -155,7 +157,7 @@ lemma pos_of_more {F : (ι → SignType) → SignType} (hA : Anonymous F) (hN : 
   have h0 := eq_zero_of_balanced hA hN hb
   exact hP D₀ D hle hne (by rw [h0]; simp)
 
-/-- PROVED (May 1952). A group decision function on two alternatives is anonymous, neutral
+/-- BRIDGE (May 1952). A group decision function on two alternatives is anonymous, neutral
 and positively responsive iff it is majority rule. -/
 theorem may_theorem (F : (ι → SignType) → SignType) :
     (Anonymous F ∧ Neutral F ∧ PositivelyResponsive F) ↔ F = majority := by

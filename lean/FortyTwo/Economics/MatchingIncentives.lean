@@ -97,7 +97,7 @@ lemma improves_iff {μ : M ≃ W} {m : M} :
     P.Improves μ m ↔ (P.rankM m (μ m) : ℕ) < P.daState m := by
   unfold Improves; rw [Fin.lt_def, daMatching_rank]
 
-/-- PROVED (blocking lemma; Gale and Sotomayor 1985). If some proposer strictly prefers his
+/-- BRIDGE (blocking lemma; Gale and Sotomayor 1985). If some proposer strictly prefers his
 partner in the perfect matching `μ` to his deferred-acceptance partner, then some pair
 `(h, w)` blocks `μ` such that `h` does not strictly prefer `μ` to deferred acceptance, and
 `w`'s partner in `μ` does. -/
@@ -251,7 +251,7 @@ reports truthfully. -/
 def withReport (m : M) (r : W ≃ Fin (Fintype.card W)) : Market M W :=
   { P with rankM := Function.update P.rankM m r }
 
-/-- PROVED (Dubins and Freedman 1981; Roth 1982). Deferred acceptance is strategy-proof for
+/-- BRIDGE (Dubins and Freedman 1981; Roth 1982). Deferred acceptance is strategy-proof for
 proposers: for every proposer `m` and every ranking `r` he might report instead of his true
 one (everyone else reporting truthfully), `m`'s true ranking puts his truthful
 deferred-acceptance partner at least as high as the partner he gets by reporting `r`. -/

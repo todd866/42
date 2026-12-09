@@ -5,20 +5,20 @@ imports Mathlib only. Each result below is a classical theorem stated faithfully
 setting and proved without `sorry`, `axiom` or `native_decide`; `#print axioms` on each headline
 theorem shows only `propext`, `Classical.choice` and `Quot.sound`.
 
-Labels: PROVED (the Lean statement is the sentence in the table), PROVED-WEAKER (what is missing
-is said), CONDITIONAL (premises listed), DEFINITION, ILLUSTRATION, NAMED PREMISE, THESIS, BRIDGE.
-Classical results are BRIDGE results: they are stated faithfully and proved in Lean where the
-label says PROVED (the convention of the sibling `docs/GAMES.md`). A bare BRIDGE label would mean a
-classical result used as given without proof; there are none in this library. The source cited
-beside a PROVED row says where the result comes from, not that the source's own proof is
-reproduced. Bibliographic details are given from the literature as commonly cited; `[verify]` marks
+Labels: BRIDGE (a classical result, stated faithfully and re-proved in Lean in the setting
+given), PROVED (a new statement, or a construction or lemma of this library; the Lean statement
+is the sentence in the table), PROVED-WEAKER (what is missing is said), CONDITIONAL (premises
+listed), DEFINITION, ILLUSTRATION, NAMED PREMISE, THESIS. No result here is used as given without
+proof. The source cited beside a BRIDGE or PROVED row says where the result comes from, not that
+the source's own proof is reproduced. Bibliographic details are given from the literature as commonly cited; `[verify]` marks
 details (theorem numbers, attributions, page ranges of books) not checked against the source.
 
 Individuals act throughout: bidders, reporters, proposers, voters, buyers and sellers are
 individual people.
 
-Summary (9 Dec 2026): 7 modules; 32 headline declarations PROVED (plus PROVED helper lemmas
-listed in the tables), the rest DEFINITION; no CONDITIONAL, NAMED PREMISE, ILLUSTRATION or THESIS
+Summary (9 Dec 2026): 7 modules; 16 classical theorems BRIDGE and 16 headline declarations PROVED
+(non-vacuity, constructions, proof steps and the finite lemons results), plus PROVED helper lemmas
+listed in the tables; the rest DEFINITION; no CONDITIONAL, NAMED PREMISE, ILLUSTRATION or THESIS
 entries. Matching is the classical marriage setting: equal-size sides, complete strict lists.
 Every target in the brief was proved: deferred acceptance (termination, stability,
 proposer-optimality, receiver-pessimality, proposer strategy-proofness), second-price and
@@ -43,15 +43,15 @@ Groves/VCG: finite nonempty outcome set `A`; each individual reports a valuation
 | `IsHighestBidRule` | A tie-breaking rule: exactly one winner, and the winner has a highest bid. | DEFINITION | |
 | `spUtility` | Second-price utility: value minus highest other bid if winning, else `0`. | DEFINITION | |
 | `exists_highestBidRule` | With at least one bidder an admissible tie-breaking rule exists (the hypotheses below are not vacuous). | PROVED | |
-| `secondPrice_truthful_dominant` | For every admissible tie-break, every bidder, every profile of the others' bids and every alternative bid, bidding one's value gives at least the utility of the alternative. | PROVED | Vickrey (1961) |
-| `secondPrice_truthful_strictly_better_somewhere` | With at least two bidders, for every bid other than one's value there is a profile of the others' bids against which truthful bidding is strictly better (under every admissible tie-break). With the line above: truthful bidding is weakly dominant in the strict textbook sense. | PROVED | Vickrey (1961) |
+| `secondPrice_truthful_dominant` | For every admissible tie-break, every bidder, every profile of the others' bids and every alternative bid, bidding one's value gives at least the utility of the alternative. | BRIDGE | Vickrey (1961) |
+| `secondPrice_truthful_strictly_better_somewhere` | With at least two bidders, for every bid other than one's value there is a profile of the others' bids against which truthful bidding is strictly better (under every admissible tie-break). With the line above: truthful bidding is weakly dominant in the strict textbook sense. | BRIDGE | Vickrey (1961) |
 | `welfare`, `welfareOthers`, `IsEfficient` | Reported welfare; welfare of the others; an efficient rule picks a reported-welfare maximiser. | DEFINITION | |
 | `exists_efficient_rule` | An efficient choice rule exists for every finite nonempty outcome set. | PROVED | |
 | `others`, `grovesPayment`, `grovesUtility` | Groves payment of `i` = an arbitrary term of the *others'* reports (its argument type excludes `i`'s report) minus the others' reported welfare at the chosen outcome; quasi-linear utility. | DEFINITION | Groves (1973) |
-| `groves_truthful_dominant` | For every efficient rule and every Groves payment scheme, truthful reporting is a dominant strategy: for every report profile of the others and every misreport, the true valuation gives at least as much utility. | PROVED | Groves (1973) |
+| `groves_truthful_dominant` | For every efficient rule and every Groves payment scheme, truthful reporting is a dominant strategy: for every report profile of the others and every misreport, the true valuation gives at least as much utility. | BRIDGE | Groves (1973) |
 | `clarkePivot`, `vcgPayment` | Clarke pivot term: the others' best achievable reported welfare; the VCG payment. | DEFINITION | Clarke (1971) |
-| `vcg_truthful_dominant` | VCG (efficient rule, Clarke-pivot payments) is dominant-strategy truthful. | PROVED | Vickrey (1961), Clarke (1971), Groves (1973) |
-| `vcg_payment_nonneg` | Under the Clarke pivot every payment is non-negative. | PROVED | Clarke (1971) |
+| `vcg_truthful_dominant` | VCG (efficient rule, Clarke-pivot payments) is dominant-strategy truthful. | BRIDGE | Vickrey (1961), Clarke (1971), Groves (1973) |
+| `vcg_payment_nonneg` | Under the Clarke pivot every payment is non-negative. | BRIDGE | Clarke (1971) |
 
 What is not covered: Groves's converse (Green and Laffont 1977, Holmström 1979: on rich domains
 only Groves mechanisms are efficient and truthful); budget balance (VCG is in general not budget
@@ -86,13 +86,13 @@ every receiver keeps her best proposal and rejects the rest (simultaneous rounds
 | `Market.propose`, `Market.Kept`, `Market.step`, `Market.reach`, `Market.daState` | One round of deferred acceptance; the state after `t` rounds; the output state after `|W|²` rounds. | DEFINITION | Gale and Shapley (1962) |
 | `Market.Bounded`, `Market.RejInv`, `Market.OptInv` | Invariants: nobody exhausts his list; every receiver who rejected `m` now holds someone she ranks above `m`; nobody who rejected `m` is his partner in any stable matching. | DEFINITION | |
 | `Market.reach_inv` | Every reached state satisfies the three invariants. | PROVED | |
-| `Market.da_terminates` | After `|W|²` rounds the algorithm is at a fixed point (no further rejections). | PROVED | Gale and Shapley (1962) |
+| `Market.da_terminates` | After `|W|²` rounds the algorithm is at a fixed point (no further rejections). | BRIDGE | Gale and Shapley (1962) |
 | `Market.daPropose_bijective` | At the fixed point the proposals form a bijection from proposers to receivers. | PROVED | |
 | `Market.daMatching` | The deferred-acceptance matching (that bijection). | DEFINITION | |
-| `Market.daMatching_stable` | The deferred-acceptance matching is stable. | PROVED | Gale and Shapley (1962), Theorem 1 [verify: numbering] |
-| `Market.exists_stable_matching` | Every such market has a stable matching. | PROVED | Gale and Shapley (1962), Theorem 1 [verify: numbering] |
-| `Market.daMatching_proposer_optimal` | For every stable matching `ν` and every proposer `m`, `m` ranks his deferred-acceptance partner at least as high as `ν m`. | PROVED | Gale and Shapley (1962), Theorem 2 [verify: numbering] |
-| `Market.daMatching_receiver_pessimal` | For every stable matching `ν` and every receiver `w`, `w` ranks `ν`'s partner at least as high as her deferred-acceptance partner. | PROVED | McVitie and Wilson (1971) [verify attribution] |
+| `Market.daMatching_stable` | The deferred-acceptance matching is stable. | BRIDGE | Gale and Shapley (1962), Theorem 1 [verify: numbering] |
+| `Market.exists_stable_matching` | Every such market has a stable matching. | BRIDGE | Gale and Shapley (1962), Theorem 1 [verify: numbering] |
+| `Market.daMatching_proposer_optimal` | For every stable matching `ν` and every proposer `m`, `m` ranks his deferred-acceptance partner at least as high as `ν m`. | BRIDGE | Gale and Shapley (1962), Theorem 2 [verify: numbering] |
+| `Market.daMatching_receiver_pessimal` | For every stable matching `ν` and every receiver `w`, `w` ranks `ν`'s partner at least as high as her deferred-acceptance partner. | BRIDGE | McVitie and Wilson (1971) [verify attribution] |
 
 Not covered: unequal sides, unacceptable partners and the college-admissions (many-to-one)
 version. Strategy-proofness for proposers is in section 6.
@@ -152,7 +152,7 @@ relations; this is their utility-representable case).
 | `Economy`, `value`, `Economy.Feasible`, `Economy.LocallyNonsatiated`, `Economy.IsCompetitiveEquilibrium`, `Economy.ParetoEfficient` | Exchange economy; value of a bundle; feasibility (total consumption = total endowment); local non-satiation (coordinatewise-close strictly better bundle in `X i`); competitive equilibrium (feasible, affordable, utility-maximising on the budget set); Pareto efficiency. | DEFINITION | Mas-Colell, Whinston and Green (1995), Ch. 16 [verify] |
 | `Economy.cost_ge_of_weakly_preferred` | Under local non-satiation, a bundle weakly preferred to the equilibrium bundle costs at least the individual's wealth (proved from local non-satiation). | PROVED | |
 | `Economy.cost_gt_of_strictly_preferred` | A strictly preferred bundle costs strictly more than wealth. | PROVED | |
-| `Economy.first_welfare_theorem` | If every individual's utility is locally non-satiated, every competitive-equilibrium allocation is Pareto efficient. | PROVED | Arrow (1951), Debreu (1959) [verify]; MWG Prop. 16.C.1 [verify] |
+| `Economy.first_welfare_theorem` | If every individual's utility is locally non-satiated, every competitive-equilibrium allocation is Pareto efficient. | BRIDGE | Arrow (1951), Debreu (1959) [verify]; MWG Prop. 16.C.1 [verify] |
 
 Sources: K. J. Arrow (1951), "An extension of the basic theorems of classical welfare economics",
 *Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability*, 507–532
@@ -166,10 +166,11 @@ economy and an Arrow–Debreu model. A web search on 9 Dec 2026 found no Lean fo
 
 Setting. Finitely many voters `ι` (individuals) and finitely many alternatives `α`, at least three.
 Each voter has a strict linear order (`Linear`); a social welfare function maps every profile of
-strict linear orders to a social weak order (`Weak`: complete, transitive, ties allowed). Restricting
-individual orders to strict ones makes the theorem stronger than the version on weak individual
-orders (a function on weak profiles restricts to strict profiles and keeps both axioms); allowing
-social ties makes it more general than the strict-output version.
+strict linear orders to a social weak order (`Weak`: complete, transitive, ties allowed). So `arrow`
+is the theorem for strict individual orders and weak social orders. Allowing social ties makes it
+cover the strict-output version. It does not prove the version on weak individual orders: a rule
+on weak profiles restricted to strict profiles keeps weak Pareto and IIA, but a dictator of the
+restriction need not dictate on weak profiles.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
@@ -178,8 +179,8 @@ social ties makes it more general than the strict-output version.
 | `lex`, `score3`, `score2bot`, `liftProfile`, `sweep`, `step3Profile` | Construction of strict orders and profiles used in the proof. | DEFINITION | |
 | `extremal` | If every voter puts `b` first or last, society puts `b` strictly first or strictly last. | PROVED | Geanakoplos (2005), step 1 |
 | `exists_pivot` | For every alternative `b` there is a voter who dictates over all pairs not involving `b` and who is pivotal for `b` (two profiles differing only in that voter's order, `b` socially last in one, socially first in the other). | PROVED | Geanakoplos (2005), steps 2–3 |
-| `arrow` | With at least three alternatives, every social welfare function satisfying weak Pareto and IIA has a dictator. | PROVED | Arrow (1950, 1951) |
-| `arrow_impossibility` | With at least three alternatives, no social welfare function satisfies weak Pareto, IIA and non-dictatorship. | PROVED | Arrow (1950, 1951) |
+| `arrow` | With at least three alternatives, every social welfare function satisfying weak Pareto and IIA has a dictator. | BRIDGE | Arrow (1950, 1951) |
+| `arrow_impossibility` | With at least three alternatives, no social welfare function satisfies weak Pareto, IIA and non-dictatorship. | BRIDGE | Arrow (1950, 1951) |
 | `Linear.toWeak` | A strict order viewed as a weak order. | DEFINITION | |
 | `Linear.toWeak_P` | The strict part of that weak order is the original strict order. | PROVED (helper) | |
 | `dictatorship_satisfies` | Every dictatorship satisfies weak Pareto and IIA (the hypotheses of `arrow` are consistent). | PROVED | |
@@ -195,7 +196,7 @@ choice theory in HOL", *J. Automated Reasoning*, 2009; Archive of Formal Proofs)
 Geanakoplos; and in Mizar by Wiedijk. A web search on 9 Dec 2026 also reports standalone Lean 4
 proofs not in Mathlib (one following Sen's book mentioned on the Lean Zulip, and one following Yu's
 2012 one-shot proof) [verify: not opened]. None is a dependency of this repository, so this module is
-an independent Lean 4 re-proof and the theorem is PROVED here rather than imported.
+an independent Lean 4 re-proof and the theorem is re-proved here (BRIDGE) rather than imported.
 
 ## 6. Incentives in deferred acceptance (`FortyTwo.Economics.MatchingIncentives`)
 
@@ -205,9 +206,9 @@ Same markets and algorithm as section 2.
 |---|---|---|---|
 | `Market.reach_mono`, `Market.reach_eq_daState`, `Market.reach_le_daState`, `Market.held_mono` | Rejection counts never fall; from round `|W|²` on the state is the output state; a receiver who receives a proposal keeps receiving one from someone she ranks at least as high. | PROVED (helpers) | |
 | `Market.Improves` | Proposer `m` strictly prefers his partner in `μ` to his deferred-acceptance partner. | DEFINITION | |
-| `Market.blocking_lemma` | If some proposer strictly prefers a perfect matching `μ` to deferred acceptance, then `μ` is blocked by a pair `(h, w)` with `h` not strictly preferring `μ`, and `w`'s partner in `μ` strictly preferring `μ`. | PROVED | Gale and Sotomayor (1985) [verify: attribution to Hwang] |
+| `Market.blocking_lemma` | If some proposer strictly prefers a perfect matching `μ` to deferred acceptance, then `μ` is blocked by a pair `(h, w)` with `h` not strictly preferring `μ`, and `w`'s partner in `μ` strictly preferring `μ`. | BRIDGE | Gale and Sotomayor (1985) [verify: attribution to Hwang] |
 | `Market.withReport` | The market in which proposer `m` reports ranking `r` and everyone else reports truthfully. | DEFINITION | |
-| `Market.strategyproof_proposers` | For every proposer and every ranking he might report instead, his true ranking puts his truthful deferred-acceptance partner at least as high as the partner he obtains by misreporting (others reporting the rankings in the market). | PROVED | Dubins and Freedman (1981); Roth (1982) |
+| `Market.strategyproof_proposers` | For every proposer and every ranking he might report instead, his true ranking puts his truthful deferred-acceptance partner at least as high as the partner he obtains by misreporting (others reporting the rankings in the market). | BRIDGE | Dubins and Freedman (1981); Roth (1982) |
 
 Not covered: coalitional manipulation by groups of proposers (Dubins and Freedman also prove a group
 version); manipulation by receivers (Roth 1982 shows no stable mechanism is strategy-proof for all
@@ -231,7 +232,7 @@ Setting. Finitely many voters, two alternatives; each vote and the social verdic
 |---|---|---|---|
 | `Anonymous`, `Neutral`, `PositivelyResponsive`, `majority`, `count` | Invariance under permuting voters; reversing all votes reverses the verdict; a non-negative verdict becomes `+1` when votes move up; majority = sign of the vote total; number of voters casting a vote. | DEFINITION | May (1952) |
 | `exists_perm_of_count_eq` | Profiles with equal vote counts differ by a permutation of voters. | PROVED (helper) | |
-| `may_theorem` | A group decision function is anonymous, neutral and positively responsive iff it is majority rule. | PROVED | May (1952) |
+| `may_theorem` | A group decision function is anonymous, neutral and positively responsive iff it is majority rule. | BRIDGE | May (1952) |
 
 Source: K. O. May (1952), "A set of independent necessary and sufficient conditions for simple majority
 decision", *Econometrica* 20(4), 680–684. Prior art: listed in Mathlib's `docs/1000.yaml` without a

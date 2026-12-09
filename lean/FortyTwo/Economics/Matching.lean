@@ -285,7 +285,7 @@ lemma progress (t : ℕ) :
         have := sum_lt_of_step_ne hfix
         omega
 
-/-- PROVED (termination). Deferred acceptance reaches a fixed point within `|W|²` rounds:
+/-- BRIDGE (termination; Gale and Shapley 1962). Deferred acceptance reaches a fixed point within `|W|²` rounds:
 after `|W|²` rounds no proposer is rejected. -/
 theorem da_terminates : P.step P.daState = P.daState := by
   set T := Fintype.card W * Fintype.card W
@@ -342,7 +342,7 @@ lemma daMatching_apply (m : M) : P.daMatching m = P.propose P.daState m := rfl
 lemma daMatching_rank (m : M) : (P.rankM m (P.daMatching m) : ℕ) = P.daState m :=
   rank_propose (reach_bounded _) m
 
-/-- PROVED (Gale and Shapley 1962, Theorem 1). The deferred-acceptance matching is stable. -/
+/-- BRIDGE (Gale and Shapley 1962, Theorem 1). The deferred-acceptance matching is stable. -/
 theorem daMatching_stable : P.Stable P.daMatching := by
   rintro m w ⟨hm, hw⟩
   have hlt : (P.rankM m w : ℕ) < P.daState m := by
@@ -353,11 +353,11 @@ theorem daMatching_stable : P.Stable P.daMatching := by
   rw [this] at hw
   exact lt_asymm hw hrk
 
-/-- PROVED (Gale and Shapley 1962). Every marriage market with equal-size sides and complete
+/-- BRIDGE (Gale and Shapley 1962). Every marriage market with equal-size sides and complete
 strict rankings has a stable matching. -/
 theorem exists_stable_matching : ∃ μ : M ≃ W, P.Stable μ := ⟨_, daMatching_stable⟩
 
-/-- PROVED (Gale and Shapley 1962, Theorem 2: proposer optimality). In every stable matching,
+/-- BRIDGE (Gale and Shapley 1962, Theorem 2: proposer optimality). In every stable matching,
 every proposer's partner is ranked by him no higher than his deferred-acceptance partner. -/
 theorem daMatching_proposer_optimal (ν : M ≃ W) (hν : P.Stable ν) (m : M) :
     P.rankM m (P.daMatching m) ≤ P.rankM m (ν m) := by
@@ -366,7 +366,7 @@ theorem daMatching_proposer_optimal (ν : M ≃ W) (hν : P.Stable ν) (m : M) :
   have hlt : (P.rankM m (ν m) : ℕ) < P.daState m := by rw [← daMatching_rank]; exact h
   exact (reach_inv _).2.2 m (ν m) hlt ν hν rfl
 
-/-- PROVED (receiver pessimality; McVitie and Wilson 1971). In every stable matching, every
+/-- BRIDGE (receiver pessimality; McVitie and Wilson 1971). In every stable matching, every
 receiver's partner is ranked by her at least as high as her deferred-acceptance partner. -/
 theorem daMatching_receiver_pessimal (ν : M ≃ W) (hν : P.Stable ν) (w : W) :
     P.rankW w (ν.symm w) ≤ P.rankW w (P.daMatching.symm w) := by

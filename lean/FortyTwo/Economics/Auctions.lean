@@ -48,9 +48,10 @@ is `i`'s complement only).
 * T. Groves (1973), "Incentives in teams", *Econometrica* 41(4), 617–631.
 
 Prior art: Isabelle/HOL (Archive of Formal Proofs, `Vickrey_Clarke_Groves`, Caminati,
-Kerber, Lange and Rowat), Theorema, Mizar and Coq formalisations of Vickrey's theorem
-exist. This module is an independent re-proof in Lean 4 / Mathlib; no Lean
-formalisation was found in searches on 9 Dec 2026.
+Kerber, Lange and Rowat); Vickrey's theorem also in Theorema, Mizar and Hets/CASL/TPTP
+(comparison study by Kerber, Lange and Rowat, 2013 [verify]); a Coq framework covers VCG
+incentive properties [verify]. This module is an independent re-proof in Lean 4 / Mathlib;
+no Lean formalisation was found in searches on 9 Dec 2026.
 -/
 
 namespace FortyTwo.Economics.Auctions
@@ -133,7 +134,7 @@ lemma not_win_of_lt {win : (ι → ℝ) → ι → Prop} (hwin : IsHighestBidRul
     (b : ι → ℝ) (i j : ι) (h : b i < b j) : ¬ win b i := fun hw =>
   (not_le.2 h) (hwin.winner_highest b i hw j)
 
-/-- PROVED (Vickrey 1961). In a second-price sealed-bid auction, for every admissible
+/-- BRIDGE (Vickrey 1961). In a second-price sealed-bid auction, for every admissible
 tie-breaking rule, every bidder `i` with value `v`, every profile of the other bids and
 every alternative bid `x`, bidding `v` yields at least the utility of bidding `x`. -/
 theorem secondPrice_truthful_dominant (win : (ι → ℝ) → ι → Prop)
@@ -170,7 +171,7 @@ lemma highestOther_const (c : ℝ) (i j : ι) (hji : j ≠ i) :
     ⟨j, Finset.mem_erase.2 ⟨hji, Finset.mem_univ _⟩⟩
   exact hk.symm
 
-/-- PROVED (strict part of weak dominance). With at least two bidders, for every bid
+/-- BRIDGE (strict part of weak dominance; Vickrey 1961). With at least two bidders, for every bid
 `x ≠ v` there is a profile of the other bids against which bidding `v` gives strictly
 more utility than bidding `x`, under every admissible tie-breaking rule. -/
 theorem secondPrice_truthful_strictly_better_somewhere (win : (ι → ℝ) → ι → Prop)
@@ -259,7 +260,7 @@ lemma welfare_eq (r : ι → A → ℝ) (i : ι) (a : A) :
   unfold welfare welfareOthers
   rw [← Finset.add_sum_erase _ _ (mem_univ i)]
 
-/-- PROVED (Groves 1973). For every efficient choice rule and every Groves payment scheme,
+/-- BRIDGE (Groves 1973). For every efficient choice rule and every Groves payment scheme,
 truthful reporting is a dominant strategy: whatever the others report and whatever
 valuation `x` individual `i` reports instead, reporting the true valuation `θ` gives at
 least as much quasi-linear utility. -/
@@ -291,7 +292,7 @@ others. -/
 noncomputable def vcgPayment (f : (ι → A → ℝ) → A) (r : ι → A → ℝ) (i : ι) : ℝ :=
   grovesPayment f clarkePivot r i
 
-/-- PROVED (Vickrey 1961; Clarke 1971; Groves 1973). The VCG mechanism (efficient choice,
+/-- BRIDGE (Vickrey 1961; Clarke 1971; Groves 1973). The VCG mechanism (efficient choice,
 Clarke-pivot payments) makes truthful reporting a dominant strategy. -/
 theorem vcg_truthful_dominant (f : (ι → A → ℝ) → A) (hf : IsEfficient f)
     (i : ι) (θ : A → ℝ) (r : ι → A → ℝ) (x : A → ℝ) :
@@ -299,7 +300,7 @@ theorem vcg_truthful_dominant (f : (ι → A → ℝ) → A) (hf : IsEfficient f
       grovesUtility f clarkePivot θ (Function.update r i θ) i :=
   groves_truthful_dominant f hf clarkePivot i θ r x
 
-/-- PROVED (Clarke 1971). Under the Clarke pivot every individual's payment is
+/-- BRIDGE (Clarke 1971). Under the Clarke pivot every individual's payment is
 non-negative: nobody is paid to participate. -/
 theorem vcg_payment_nonneg (f : (ι → A → ℝ) → A) (r : ι → A → ℝ) (i : ι) :
     0 ≤ vcgPayment f r i := by
