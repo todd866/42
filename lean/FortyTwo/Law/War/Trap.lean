@@ -47,6 +47,8 @@ Guarantees link `k` allies, each of whom independently triggers war with probabi
 
 ## (d) Reciprocal fear of surprise attack
 
+Schelling, *The Strategy of Conflict* (1960), ch. 9 [verify].
+
 Both wait: `P` each. One strikes first: `w + f` for the striker, `w - f` for the victim. Both
 strike: `w` each (DEFINITION).
 

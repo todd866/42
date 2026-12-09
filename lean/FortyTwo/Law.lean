@@ -28,6 +28,7 @@ import FortyTwo.Law.War.Legitimacy
 import FortyTwo.Law.War.Linkage
 import FortyTwo.Law.War.NegativeSum
 import FortyTwo.Law.War.PrivateInfo
+import FortyTwo.Law.War.Schelling
 import FortyTwo.Law.War.Threats
 import FortyTwo.Law.War.Thucydides
 import FortyTwo.Law.War.Trap

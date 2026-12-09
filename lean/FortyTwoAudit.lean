@@ -228,6 +228,7 @@ run_cmd do
     `FortyTwo.Law.War.Linkage,
     `FortyTwo.Law.War.NegativeSum,
     `FortyTwo.Law.War.PrivateInfo,
+    `FortyTwo.Law.War.Schelling,
     `FortyTwo.Law.War.Threats,
     `FortyTwo.Law.War.Thucydides,
     `FortyTwo.Law.War.Trap,
