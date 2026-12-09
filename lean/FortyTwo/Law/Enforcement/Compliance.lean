@@ -32,8 +32,8 @@ monitor avoid the bill.
   `p ≥ (g - δb/(1 - δ))/W > 0`, and so costs strictly more than `c 0`.
 
 NAMED PREMISE: in the relationship the partner observes a cheat at no cost (no monitor needed).
-The case of a sanction larger than the cheat's stage payoff (`p·f > b + g`) is excluded by
-hypothesis in `relational_keeps_iff` (the engine in `Reputation` uses nonnegative payoffs).
+
+
 -/
 
 namespace FortyTwo.Law.Enforcement.Compliance
@@ -82,41 +82,39 @@ theorem compliance_cost_floor {ι : Type*} [Fintype ι] {c : ℝ → ℝ}
 def relation (b g δ p f : ℝ) : Problem := ⟨b, δ, b + g - p * f, 0⟩
 
 /-- **PROVED. The future of a relationship counts like an expected sanction.** With `b ≥ 0`,
-`0 ≤ δ < 1` and `p·f ≤ b + g`, keeping faith is optimal among all plans iff
+`0 ≤ δ < 1`, keeping faith is optimal among all plans iff
 `g ≤ p·f + δ·b/(1 - δ)`. -/
-theorem relational_keeps_iff {b g δ p f : ℝ} (hb : 0 ≤ b) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
-    (hpf : p * f ≤ b + g) :
+theorem relational_keeps_iff {b g δ p f : ℝ} (hb : 0 ≤ b) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) :
     (∀ plan, (relation b g δ p f).value plan ≤ (relation b g δ p f).value Problem.keepAlways) ↔
       g ≤ p * f + δ * b / (1 - δ) := by
-  rw [Problem.keep_optimal_iff ⟨hb, by show 0 ≤ b + g - p * f; linarith, hδ0, hδ1, le_rfl,
-    zero_lt_one⟩]
+  rw [Problem.keep_optimal_iff ⟨hb, hδ0, hδ1, le_rfl, zero_lt_one⟩]
   show b + g - p * f ≤ (1 - 0) * (b / (1 - δ)) ↔ _
   have h1 : 0 < 1 - δ := by linarith
   have e : b / (1 - δ) = b + δ * b / (1 - δ) := by field_simp; ring
   rw [sub_zero, one_mul, e]
   constructor <;> intro h <;> linarith
 
-/-- **PROVED. Reputation substitutes for policing.** Take `b > 0`, `g ≥ 0`, `0 ≤ δ < 1`,
+/-- **PROVED. Reputation substitutes for policing.** Take `b > 0`, `0 ≤ δ < 1`,
 `W > 0`, and a policing cost `c` strictly increasing on `[0, 1]`.
 1. If `(1 - δ)·g ≤ δ·b`, the zero policy (`p = 0`, any fine) keeps faith optimal: no monitor.
-2. If `(1 - δ)·g > δ·b`, every feasible policy with `p·f ≤ b + g` that keeps faith optimal has
+2. If `(1 - δ)·g > δ·b`, every feasible policy that keeps faith optimal has
    `p ≥ (g - δb/(1 - δ))/W > 0`, and therefore `c 0 < c p`. -/
 theorem reputation_substitutes {b g δ W : ℝ} {c : ℝ → ℝ} (hc : StrictMonoOn c (Set.Icc 0 1))
-    (hb : 0 < b) (hg : 0 ≤ g) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (hW : 0 < W) :
+    (hb : 0 < b) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (hW : 0 < W) :
     ((1 - δ) * g ≤ δ * b →
         ∀ f, ∀ plan, (relation b g δ 0 f).value plan ≤
           (relation b g δ 0 f).value Problem.keepAlways) ∧
-      (δ * b < (1 - δ) * g → ∀ p f, Feasible W p f → p * f ≤ b + g →
+      (δ * b < (1 - δ) * g → ∀ p f, Feasible W p f →
         (∀ plan, (relation b g δ p f).value plan ≤
           (relation b g δ p f).value Problem.keepAlways) →
         (g - δ * b / (1 - δ)) / W ≤ p ∧ 0 < p ∧ c 0 < c p) := by
   have h1 : 0 < 1 - δ := by linarith
-  refine ⟨fun hself f => ?_, fun hneed p f hfeas hpf hkeep => ?_⟩
-  · refine (relational_keeps_iff hb.le hδ0 hδ1 (by simp; linarith)).2 ?_
+  refine ⟨fun hself f => ?_, fun hneed p f hfeas hkeep => ?_⟩
+  · refine (relational_keeps_iff hb.le hδ0 hδ1).2 ?_
     rw [zero_mul, zero_add, le_div_iff₀ h1]
     linarith
   · obtain ⟨hp0, hp1, hf0, hfW⟩ := hfeas
-    have hk := (relational_keeps_iff hb.le hδ0 hδ1 hpf).1 hkeep
+    have hk := (relational_keeps_iff hb.le hδ0 hδ1).1 hkeep
     have hgap : 0 < g - δ * b / (1 - δ) := by
       rw [sub_pos, div_lt_iff₀ h1]; linarith
     have hpW : g - δ * b / (1 - δ) ≤ p * W :=

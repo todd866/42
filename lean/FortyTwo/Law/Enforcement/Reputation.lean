@@ -13,7 +13,7 @@ The shared engine for informal enforcement in `FortyTwo.Law.Enforcement`.
 One person faces the same choice at every *decision epoch*: **keep** faith (pay the debt, deliver
 the goods, stay honest as an agent) or **break** it (cheat). Each action `a` has
 
-* a stage payoff `u a ≥ 0`, and
+* a stage payoff `u a` (keeping pays `≥ 0`; breaking may pay any amount), and
 * a continuation weight `β a ∈ [0, 1)`: the expected discount factor at which the person reaches
   the next decision epoch *still trusted*. Any path on which the person is not trusted again earns
   `0` (the outside option, normalised).
@@ -58,10 +58,10 @@ structure Problem where
   /-- Continuation weight after breaking faith. -/
   βBreak : ℝ
 
-/-- DEFINITION. Standing assumptions: payoffs nonnegative, weights in `[0, 1)`. -/
+/-- DEFINITION. Standing assumptions: the keep payoff is nonnegative (at least the outside
+option), weights lie in `[0, 1)`. The break payoff may have any sign. -/
 structure Problem.Valid (P : Problem) : Prop where
   uKeep_nonneg : 0 ≤ P.uKeep
-  uBreak_nonneg : 0 ≤ P.uBreak
   βKeep_nonneg : 0 ≤ P.βKeep
   βKeep_lt_one : P.βKeep < 1
   βBreak_nonneg : 0 ≤ P.βBreak
@@ -101,11 +101,6 @@ def keepValue : ℝ := P.uKeep / (1 - P.βKeep)
 
 variable {P}
 
-lemma u_nonneg (hP : P.Valid) (a : Bool) : 0 ≤ P.u a := by
-  cases a
-  · exact hP.uKeep_nonneg
-  · exact hP.uBreak_nonneg
-
 lemma β_nonneg (hP : P.Valid) (a : Bool) : 0 ≤ P.β a := by
   cases a
   · exact hP.βKeep_nonneg
@@ -116,7 +111,7 @@ lemma β_le_max (a : Bool) : P.β a ≤ max P.βKeep P.βBreak := by
   · exact le_max_left _ _
   · exact le_max_right _ _
 
-lemma u_le_max (a : Bool) : P.u a ≤ max P.uKeep P.uBreak := by
+lemma abs_u_le_max (a : Bool) : |P.u a| ≤ max |P.uKeep| |P.uBreak| := by
   cases a
   · exact le_max_left _ _
   · exact le_max_right _ _
@@ -133,18 +128,15 @@ lemma weight_le_pow (hP : P.Valid) (plan : ℕ → Bool) (k : ℕ) :
     exact mul_le_mul ih (β_le_max _) (β_nonneg hP _)
       (pow_nonneg (le_trans hP.βKeep_nonneg (le_max_left _ _)) _)
 
-lemma term_nonneg (hP : P.Valid) (plan : ℕ → Bool) (k : ℕ) : 0 ≤ P.term plan k :=
-  mul_nonneg (weight_nonneg hP plan k) (u_nonneg hP _)
-
 /-- Every plan has a well-defined (absolutely convergent) value. -/
 theorem summable_term (hP : P.Valid) (plan : ℕ → Bool) : Summable (P.term plan) := by
   have hm0 : 0 ≤ max P.βKeep P.βBreak := le_trans hP.βKeep_nonneg (le_max_left _ _)
   have hm1 : max P.βKeep P.βBreak < 1 := max_lt hP.βKeep_lt_one hP.βBreak_lt_one
-  refine Summable.of_nonneg_of_le (term_nonneg hP plan) (fun k => ?_)
-    ((summable_geometric_of_lt_one hm0 hm1).mul_left (max P.uKeep P.uBreak))
-  rw [term, mul_comm]
-  exact mul_le_mul (u_le_max _) (weight_le_pow hP plan k) (weight_nonneg hP plan k)
-    (le_trans hP.uKeep_nonneg (le_max_left _ _))
+  refine (Summable.of_nonneg_of_le (fun _ => abs_nonneg _) (fun k => ?_)
+    ((summable_geometric_of_lt_one hm0 hm1).mul_left (max |P.uKeep| |P.uBreak|))).of_abs
+  rw [term, abs_mul, abs_of_nonneg (weight_nonneg hP plan k), mul_comm]
+  exact mul_le_mul (abs_u_le_max _) (weight_le_pow hP plan k) (weight_nonneg hP plan k)
+    (le_trans (abs_nonneg _) (le_max_left _ _))
 
 /-- One-step recursion for the weights. -/
 lemma weight_succ (plan : ℕ → Bool) (k : ℕ) :
@@ -226,7 +218,8 @@ theorem keep_optimal_iff (hP : P.Valid) :
     rw [value_breakOnce hP] at this
     linarith
   · intro hc plan
-    exact Real.tsum_le_of_sum_range_le (term_nonneg hP plan) (fun N => partial_le hP hc N plan)
+    exact le_of_tendsto' (summable_term hP plan).hasSum.tendsto_sum_nat
+      (fun N => partial_le hP hc N plan)
 
 end Problem
 

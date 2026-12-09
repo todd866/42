@@ -101,32 +101,32 @@ lemma one_sub_rehireWeight {δ h : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ < 1) (hh0 :
 
 /-- PROVED (general). With `w, α ≥ 0`, `0 ≤ δ < 1` and a cheat continuation weight `β ∈ [0, 1)`,
 honesty is optimal among all plans iff `(1 - δ)·α ≤ (1 - β)·w`. -/
-theorem honest_iff {w α δ β : ℝ} (hw : 0 ≤ w) (hα : 0 ≤ α) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
+theorem honest_iff {w α δ β : ℝ} (hw : 0 ≤ w) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
     (hβ0 : 0 ≤ β) (hβ1 : β < 1) :
     (∀ plan, (agent w α δ β).value plan ≤ (agent w α δ β).value Problem.keepAlways) ↔
       (1 - δ) * α ≤ (1 - β) * w := by
-  rw [Problem.keep_optimal_iff ⟨hw, hα, hδ0, hδ1, hβ0, hβ1⟩]
+  rw [Problem.keep_optimal_iff ⟨hw, hδ0, hδ1, hβ0, hβ1⟩]
   show α ≤ (1 - β) * (w / (1 - δ)) ↔ _
   have h1 : 0 < 1 - δ := by linarith
   rw [← mul_div_assoc, le_div_iff₀ h1]
   constructor <;> intro h <;> linarith
 
 /-- **PROVED. Multilateral punishment: the minimal premium is `(1 - δ)·α`.** -/
-theorem honest_iff_multilateral {w α δ : ℝ} (hw : 0 ≤ w) (hα : 0 ≤ α) (hδ0 : 0 ≤ δ)
+theorem honest_iff_multilateral {w α δ : ℝ} (hw : 0 ≤ w) (hδ0 : 0 ≤ δ)
     (hδ1 : δ < 1) :
     (∀ plan, (agent w α δ 0).value plan ≤ (agent w α δ 0).value Problem.keepAlways) ↔
       (1 - δ) * α ≤ w := by
-  rw [honest_iff hw hα hδ0 hδ1 le_rfl zero_lt_one, sub_zero, one_mul]
+  rw [honest_iff hw hδ0 hδ1 le_rfl zero_lt_one, sub_zero, one_mul]
 
 /-- **PROVED. Bilateral punishment with rehiring probability `h`: the minimal premium is
 `(1 - δ + δh)·α`.** -/
-theorem honest_iff_bilateral {w α δ h : ℝ} (hw : 0 ≤ w) (hα : 0 ≤ α) (hδ0 : 0 ≤ δ)
+theorem honest_iff_bilateral {w α δ h : ℝ} (hw : 0 ≤ w) (hδ0 : 0 ≤ δ)
     (hδ1 : δ < 1) (hh0 : 0 ≤ h) :
     (∀ plan, (agent w α δ (rehireWeight δ h)).value plan ≤
         (agent w α δ (rehireWeight δ h)).value Problem.keepAlways) ↔
       (1 - δ + δ * h) * α ≤ w := by
   obtain ⟨hb0, hb1⟩ := rehireWeight_bounds hδ0 hδ1 hh0
-  rw [honest_iff hw hα hδ0 hδ1 hb0 hb1, one_sub_rehireWeight hδ0 hδ1 hh0]
+  rw [honest_iff hw hδ0 hδ1 hb0 hb1, one_sub_rehireWeight hδ0 hδ1 hh0]
   have hd : 0 < 1 - δ + δ * h := by nlinarith
   have h1 : 0 < 1 - δ := by linarith
   rw [div_mul_eq_mul_div, le_div_iff₀ hd]

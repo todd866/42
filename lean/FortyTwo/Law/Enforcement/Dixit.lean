@@ -58,32 +58,31 @@ def community (b g δ r : ℝ) : Problem := ⟨b, δ, b + g, δ * (1 - r)⟩
 def Sustainable (b g δ r : ℝ) : Prop :=
   ∀ plan, (community b g δ r).value plan ≤ (community b g δ r).value Problem.keepAlways
 
-lemma community_valid {b g δ r : ℝ} (hb : 0 ≤ b) (hg : 0 ≤ g) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
+lemma community_valid {b g δ r : ℝ} (hb : 0 ≤ b) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
     (hr0 : 0 ≤ r) (hr1 : r ≤ 1) : (community b g δ r).Valid where
   uKeep_nonneg := hb
-  uBreak_nonneg := by show 0 ≤ b + g; linarith
   βKeep_nonneg := hδ0
   βKeep_lt_one := hδ1
   βBreak_nonneg := by show 0 ≤ δ * (1 - r); nlinarith
   βBreak_lt_one := by show δ * (1 - r) < 1; nlinarith
 
 /-- **PROVED. Relational enforcement works iff `δ · reach` clears the threshold.** -/
-theorem community_sustainable_iff {b g δ r : ℝ} (hb : 0 ≤ b) (hg : 0 ≤ g) (hδ0 : 0 ≤ δ)
+theorem community_sustainable_iff {b g δ r : ℝ} (hb : 0 ≤ b) (hδ0 : 0 ≤ δ)
     (hδ1 : δ < 1) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     Sustainable b g δ r ↔ (1 - δ) * g ≤ δ * r * b := by
   unfold Sustainable
-  rw [Problem.keep_optimal_iff (community_valid hb hg hδ0 hδ1 hr0 hr1)]
+  rw [Problem.keep_optimal_iff (community_valid hb hδ0 hδ1 hr0 hr1)]
   show b + g ≤ (1 - δ * (1 - r)) * (b / (1 - δ)) ↔ _
   have h1 : 0 < 1 - δ := by linarith
   rw [← mul_div_assoc, le_div_iff₀ h1]
   constructor <;> intro h <;> nlinarith
 
 /-- PROVED. Sustainability is monotone in reach. -/
-theorem sustainable_mono {b g δ r r' : ℝ} (hb : 0 ≤ b) (hg : 0 ≤ g) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
+theorem sustainable_mono {b g δ r r' : ℝ} (hb : 0 ≤ b) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
     (hr0 : 0 ≤ r) (hrr' : r ≤ r') (hr'1 : r' ≤ 1) (h : Sustainable b g δ r) :
     Sustainable b g δ r' := by
-  rw [community_sustainable_iff hb hg hδ0 hδ1 hr0 (hrr'.trans hr'1)] at h
-  rw [community_sustainable_iff hb hg hδ0 hδ1 (hr0.trans hrr') hr'1]
+  rw [community_sustainable_iff hb hδ0 hδ1 hr0 (hrr'.trans hr'1)] at h
+  rw [community_sustainable_iff hb hδ0 hδ1 (hr0.trans hrr') hr'1]
   have : δ * r * b ≤ δ * r' * b := by
     apply mul_le_mul_of_nonneg_right _ hb
     exact mul_le_mul_of_nonneg_left hrr' hδ0
@@ -142,7 +141,7 @@ theorem critical_group_size {b g δ : ℝ} {φ : ℕ → ℝ} (hb : 0 < b) (hg :
     positivity
   have key : ∀ m, Sustainable b g δ (reach φ m) ↔ θ ≤ reach φ m := by
     intro m
-    rw [community_sustainable_iff hb.le hg.le hδ0.le hδ1 (reach_nonneg h0 m) (reach_le_one h1 m),
+    rw [community_sustainable_iff hb.le hδ0.le hδ1 (reach_nonneg h0 m) (reach_le_one h1 m),
       hθ, div_le_iff₀ (by positivity)]
     constructor <;> intro h <;> linarith
   -- some size fails
@@ -171,9 +170,9 @@ theorem critical_group_size {b g δ : ℝ} {φ : ℕ → ℝ} (hb : 0 < b) (hg :
     rwa [show n - 1 - 1 + 1 = n - 1 by omega] at this
 
 /-- **PROVED. Explicit failure size for geometric decay.** With `φ d = λᵈ`, `0 ≤ λ < 1`,
-`b ≥ 0`, `g ≥ 0`, `0 ≤ δ < 1`: if `(n - 1)·(1 - λ)·(1 - δ)·g > λ·δ·b` (and `n ≥ 2`) then relational
+`b ≥ 0`, `0 ≤ δ < 1`: if `(n - 1)·(1 - λ)·(1 - δ)·g > λ·δ·b` (and `n ≥ 2`) then relational
 enforcement fails in a group of `n`. -/
-theorem geometric_fails_beyond {b g δ lam : ℝ} {n : ℕ} (hb : 0 ≤ b) (hg : 0 ≤ g) (hδ0 : 0 ≤ δ)
+theorem geometric_fails_beyond {b g δ lam : ℝ} {n : ℕ} (hb : 0 ≤ b) (hδ0 : 0 ≤ δ)
     (hδ1 : δ < 1) (hl0 : 0 ≤ lam) (hl1 : lam < 1) (hn : 2 ≤ n)
     (hbig : lam * δ * b < (n - 1 : ℕ) * (1 - lam) * (1 - δ) * g) :
     ¬ Sustainable b g δ (reach (fun d => lam ^ d) (n - 1)) := by
@@ -189,7 +188,7 @@ theorem geometric_fails_beyond {b g δ lam : ℝ} {n : ℕ} (hb : 0 ≤ b) (hg :
     exact_mod_cast this
   have hr := reach_le h0 hs (n - 1)
   rw [htsum] at hr
-  rw [community_sustainable_iff hb hg hδ0 hδ1 (reach_nonneg h0 _) (reach_le_one h1 _)]
+  rw [community_sustainable_iff hb hδ0 hδ1 (reach_nonneg h0 _) (reach_le_one h1 _)]
   intro h
   have h1l : 0 < 1 - lam := by linarith
   -- δ·r·b ≤ δ·b·λ/((1-λ)(n-1)) < (1-δ) g

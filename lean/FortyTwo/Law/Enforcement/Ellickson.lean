@@ -108,7 +108,7 @@ theorem welfare_max_norm_sustainable {b g : Norm → ι → ℝ} {π : ι → �
     fun δ hδ hδ1 i => ?_⟩
   have hδ0 : 0 ≤ δ := le_trans (div_nonneg hGt0 (by linarith)) hδ
   unfold Keeps
-  rw [hsurplus, community_sustainable_iff hspos.le (hG0 i) hδ0 hδ1 zero_le_one le_rfl]
+  rw [hsurplus, community_sustainable_iff hspos.le hδ0 hδ1 zero_le_one le_rfl]
   have hGi : G i ≤ Gt := single_le_sum (fun j _ => hG0 j) (mem_univ i)
   rw [div_le_iff₀ (by linarith)] at hδ
   have : (1 - δ) * G i ≤ (1 - δ) * Gt := mul_le_mul_of_nonneg_left hGi (by linarith)
@@ -127,7 +127,7 @@ theorem inefficient_norm_sustainable :
   intro b g
   refine ⟨by simp [b], fun δ hδ0 hδ1 i => ?_⟩
   unfold Keeps
-  rw [community_sustainable_iff (by simp [b]) (by simp [g]) hδ0 hδ1 zero_le_one le_rfl]
+  rw [community_sustainable_iff (by simp [b]) hδ0 hδ1 zero_le_one le_rfl]
   simp [b, g]
   positivity
 
