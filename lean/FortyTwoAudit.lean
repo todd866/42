@@ -79,6 +79,7 @@ run_cmd do
     `Anthro.Scaling.FlatBound,
     `Anthro.Scaling.Codes,
     `Anthro.Scaling.MeasuredFlat,
+    `Anthro.Scaling.Layers,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
