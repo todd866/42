@@ -5,6 +5,7 @@ Released under MIT license as described in the file LICENSE.
 
 import Anthro.Honour.Deterrence
 import Anthro.Honour.Feud
+import Anthro.Honour.Compensation
 
 /-!
 # Honour, feud and compensation
