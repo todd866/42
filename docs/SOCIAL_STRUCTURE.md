@@ -20,7 +20,8 @@ is a set of individuals, or a ledger they keep, and never acts on its own.
 * **CONDITIONAL**: proved under named premises listed in the row.
 * **DEFINITION**: our formal model of a concept; not a result.
 * **ILLUSTRATION**: a finite worked case; not a general theorem.
-* **BRIDGE**: an upstream or classical result used as given, with its source.
+* **BRIDGE**: a classical result, re-proved here or taken from upstream, with its source.
+  **PROVED** is reserved for statements new to this library.
 * **THESIS**: a claim that the mathematics here does not prove.
 
 Model hypotheses that appear as theorem arguments (for example `0 < r ≤ 1`, or the fitness
@@ -37,15 +38,15 @@ A multilevel society is a chain of coarsening partitions of a finite set of indi
 | Claim | Declaration | Status |
 |---|---|---|
 | A multilevel society is a monotone chain of partitions from singletons to the whole population; mean unit size, mean ratio between adjacent levels, and product of ratios `= N` | `Unification.Anthro.Nested.MultilevelSociety`, `meanLayerSize`, `scalingRatio`, `scalingRatio_eq_branching_factor`, `prod_scalingRatio_eq_card` (upstream `nine-fourths`) | BRIDGE |
-| For `l ≤ m ≤ k`, level `l` refines level `m` | `level_le_of_le` | PROVED |
-| The number of units never increases going up | `unitCount_antitone` | PROVED |
-| An individual's lower-level unit lies inside its higher-level unit | `part_subset_of_le` | PROVED |
+| For `l ≤ m ≤ k`, level `l` refines level `m` | `level_le_of_le` | BRIDGE (partition lattice) |
+| The number of units never increases going up | `unitCount_antitone` | BRIDGE (partition lattice) |
+| An individual's lower-level unit lies inside its higher-level unit | `part_subset_of_le` | BRIDGE (partition lattice) |
 | Child units of a unit; their number | `children`, `childCount` | DEFINITION |
-| A unit's size is the sum of its child units' sizes | `card_eq_sum_children` | PROVED |
-| Units of a level are counted by their parents | `unitCount_eq_sum_childCount` | PROVED |
-| If no unit has more than `b` child units, every level-`l` unit has at most `b^l` members | `card_part_le_pow_of_branching` | PROVED |
-| Under that branching bound, `N ≤ b^k` | `card_le_pow_of_branching` | PROVED |
-| Under that branching bound with `b ≥ 2`, the number of levels is at least `log N / log b` | `depth_ge_log_of_branching` | PROVED |
+| A unit's size is the sum of its child units' sizes | `card_eq_sum_children` | BRIDGE (counting) |
+| Units of a level are counted by their parents | `unitCount_eq_sum_childCount` | BRIDGE (counting) |
+| If no unit has more than `b` child units, every level-`l` unit has at most `b^l` members | `card_part_le_pow_of_branching` | BRIDGE (branching bound for trees) |
+| Under that branching bound, `N ≤ b^k` | `card_le_pow_of_branching` | BRIDGE (branching bound for trees) |
+| Under that branching bound with `b ≥ 2`, the number of levels is at least `log N / log b` | `depth_ge_log_of_branching` | BRIDGE (branching bound for trees) |
 | Mean ratios all `≤ r` give `N ≤ r^k`; all `≥ r ≥ 0` give `r^k ≤ N` | `card_le_pow_of_scalingRatio_le`, `pow_le_card_of_le_scalingRatio` | PROVED |
 | Mean ratios all `≤ r` (with `r > 1`) force `k ≥ log N / log r`; all `≥ r > 1` force `k ≤ log N / log r` | `depth_ge_log_of_scalingRatio_le`, `depth_le_log_of_le_scalingRatio` | PROVED |
 
@@ -112,9 +113,9 @@ doi `10.1126/science.1134829` (argument and estimates; not reproduced).
 | Within each group, `W_g·ΔZ_g = −c·Var_g(z)` | `within_group_change_eq` | PROVED |
 | With `c ≥ 0`, `W_g·ΔZ_g ≤ 0` in every group; `< 0` when `c > 0` and the group varies | `within_group_decline`, `within_group_strict_decline` | PROVED |
 | With `c > 0`, internal variation and positive group-mean fitness `W_g`, the offspring mean trait in the group, `E_g[w·z]/W_g`, is strictly below `Z_g` | `within_group_mean_declines` | PROVED |
-| `w̄·Δz̄ = β·Var_G(Z) − c·Var(z)` (upstream `linear_public_goods_price` with intercept `w₀ − β·z̄`; new here only through the zero-sum rows above) | `competition_price` | PROVED |
-| With `w̄ > 0`, the trait rises overall iff `c·Var(z) < β·Var_G(Z)` | `cooperation_rises_iff` | PROVED |
-| Equivalently, iff `c·E_G[Var_g(z)] < (β − c)·Var_G(Z)`: between-group variance times net competition strength exceeds the expected within-group cost | `cooperation_rises_iff_between_exceeds_within` | PROVED |
+| `w̄·Δz̄ = β·Var_G(Z) − c·Var(z)` (upstream `linear_public_goods_price` with intercept `w₀ − β·z̄`; new here only through the zero-sum rows above) | `competition_price` | BRIDGE (Price 1972 multilevel form) |
+| With `w̄ > 0`, the trait rises overall iff `c·Var(z) < β·Var_G(Z)` | `cooperation_rises_iff` | BRIDGE (Price 1972; Hamilton 1975 [verify]) |
+| Equivalently, iff `c·E_G[Var_g(z)] < (β − c)·Var_G(Z)`: between-group variance times net competition strength exceeds the expected within-group cost | `cooperation_rises_iff_between_exceeds_within` | BRIDGE (Price 1972; Hamilton 1975 [verify]) |
 | With `c > 0` and internal variation, a rise needs `β > c` and `Var_G(Z) > 0` | `rise_requires_competition_and_between_variance` | PROVED |
 
 ## 4. Structural-demographic model (`StructuralDemographic.lean`)
@@ -137,13 +138,13 @@ a ledger kept by the individuals who run the state.
 | Fixed points are exactly the empty state, or `pop = K`, `elite = E*` with `τδ = σμ` (for `r, K, δ ≠ 0`) | `StructuralDemographic.step_eq_self_iff` | PROVED |
 | A fixed point with positive population exists iff `τδ = σμ`; otherwise the fiscal ledger drifts | `StructuralDemographic.interior_fixed_point_iff` | PROVED |
 | For `0 ≤ r ≤ 1`, one step from `[0, K]` stays in `[P, K]`; the population is monotone and bounded by `K` | `StructuralDemographic.pop_le_step_of_le`, `pop_orbit_mono` | PROVED |
-| For `0 < r ≤ 1`, `0 < pop₀ ≤ K`, the population converges to `K` | `StructuralDemographic.pop_orbit_tendsto` | PROVED |
+| For `0 < r ≤ 1`, `0 < pop₀ ≤ K`, the population converges to `K` | `StructuralDemographic.pop_orbit_tendsto` | BRIDGE (logistic map, 0 < r ≤ 1) |
 | Started at capacity, the population stays at `K` and elites follow `E* + (1 − δ)^t (E₀ − E*)` | `StructuralDemographic.pop_orbit_const`, `elite_orbit_closed_form` | PROVED |
 | At capacity, with `0 < δ < 1` and `E₀ ≤ E*`: the elite share ever exceeds `θ` iff `θ < μ/δ`, and once above it stays above | `StructuralDemographic.elite_overproduction_iff` | PROVED |
 | At capacity, with `0 < δ < 1`, `σ ≥ 0`, `E₀ ≤ E*`, `fisc₀ ≥ 0`: the reserve ever goes negative iff `τδ < σμ` | `StructuralDemographic.fiscal_crisis_iff` | PROVED |
 | At capacity (`0 < δ < 1`), every periodic orbit is a fixed point | `StructuralDemographic.periodic_at_capacity_is_fixed` | PROVED |
 | For `0 < r ≤ 1`, `0 < δ < 1`, `0 < pop₀ ≤ K`, every periodic orbit is a fixed point | `StructuralDemographic.periodic_below_capacity_is_fixed` | PROVED |
-| `a(t+1) = c·a(t) + b(t)`, `0 ≤ c < 1`, `b → β` implies `a → β/(1 − c)` | `StructuralDemographic.tendsto_affine_recursion` | PROVED |
+| `a(t+1) = c·a(t) + b(t)`, `0 ≤ c < 1`, `b → β` implies `a → β/(1 − c)` | `StructuralDemographic.tendsto_affine_recursion` | BRIDGE (linear recurrences) |
 | From any `0 < pop₀ ≤ K` (`0 < r ≤ 1`, `0 < δ < 1`), elites converge to `E*` | `StructuralDemographic.elite_orbit_tendsto` | PROVED |
 | From any `0 < pop₀ ≤ K`, `τδ < σμ` forces a fiscal crisis whatever the initial reserve and elite numbers | `StructuralDemographic.fiscal_crisis_of_imbalance` | PROVED |
 | From any `0 < pop₀ ≤ K`, `θ < μ/δ` puts the elite share above `θ` from some time on | `StructuralDemographic.elite_overproduction_eventually` | PROVED |
@@ -198,7 +199,7 @@ equal-weight groups placed symmetrically about population frequency `1/2`.
 |---|---|---|
 | Conformist transmission, migration, the deviation map `f x = (1 − m)·x·(1 + D/2 − 2D x²)`, its orbit, `x*` | `conform`, `migrate`, `culturalStep`, `devOrbit`, `xStar` | DEFINITION |
 | Two equal-weight groups at `1/2 ± x` stay symmetric under conformity then migration, with deviation `f x`, and still average `1/2` | `symmetric_pair_step`, `symmetric_pair_mean` | PROVED |
-| Migration alone, any groups and weights: the population frequency is preserved and the between-group variance is multiplied by exactly `(1 − m)²` | `migrate_mean`, `migrate_between_variance` | PROVED |
+| Migration alone, any groups and weights: the population frequency is preserved and the between-group variance is multiplied by exactly `(1 − m)²` | `migrate_mean`, `migrate_between_variance` | BRIDGE (island-model migration) |
 | After `t` generations of migration alone, `V_t = (1 − m)^{2t} V₀`, which tends to 0 for `0 < m ≤ 1` | `migrateIter` (DEFINITION), `migrate_variance_iterate`, `migrate_variance_tendsto_zero` | PROVED |
 | `f` is monotone on `[0, 1/2]` and maps it into itself (`0 ≤ D ≤ 1`, `0 ≤ m ≤ 1`); every orbit converges to a fixed point | `culturalStep_mono`, `culturalStep_mem`, `devOrbit_tendsto_fixed` | PROVED |
 | Fixed points: `x = 0` or `(1 − m)(1 + D/2) − 1 = 2D(1 − m)x²` | `culturalStep_fixed_iff` | PROVED |
@@ -223,9 +224,9 @@ complicated dynamics*, Nature **261**(5560), 459–467, doi `10.1038/261459a0`).
 
 | Claim | Declaration | Status |
 |---|---|---|
-| Rescaled by `x = rP/((1 + r)K)`, the commoner step is `x ↦ (1 + r)x(1 − x)` | `StructuralDemographic.popStep_conjugate` | PROVED |
+| Rescaled by `x = rP/((1 + r)K)`, the commoner step is `x ↦ (1 + r)x(1 − x)` | `StructuralDemographic.popStep_conjugate` | BRIDGE (May 1976) |
 | Commoner step; 2-cycle points `P± = K(r + 2 ± √(r² − 4))/(2r)`; elite number `E₊` at the `P₊` phase; period-2 state | `StructuralDemographic.popStep`, `popPlus`, `popMinus`, `eliteTwo`, `twoState` | DEFINITION |
-| For `r > 2`, `K > 0`: `0 < P₋ < P₊` and one step swaps them | `StructuralDemographic.popTwoCycle` | PROVED |
+| For `r > 2`, `K > 0`: `0 < P₋ < P₊` and one step swaps them | `StructuralDemographic.popTwoCycle` | BRIDGE (May 1976 (period-2 points of the logistic map)) |
 | Over any two-step return with positive commoner numbers, the ledger returns only if `τδ = σμ` | `StructuralDemographic.two_periodic_forces_balance` | PROVED |
 | Two steps from the period-2 state return commoners and elites, and move the reserve by `Δ = (P₊ + P₋)(τ − σμ/δ)` | `StructuralDemographic.twoState_step_step` | PROVED |
 | **For `r > 2`, `K > 0`, `0 < δ < 1`: a non-fixed state with positive commoners that returns after two steps exists iff `τδ = σμ`** | `StructuralDemographic.two_cycle_iff` | PROVED |
@@ -241,12 +242,12 @@ group-level payoff received by every member of group `g`.
 
 | Claim | Declaration | Status |
 |---|---|---|
-| Weighted means and covariances depend only on values where the weight is non-zero | `wMean_congr_support`, `wCov_congr_support` | PROVED |
-| `w̄·Δz̄ = Cov_G(A, Z) − c·Var(z)` for any group payoff `A` | `group_benefit_price` | PROVED |
-| With `w̄ > 0`, the trait rises iff `c·Var(z) < Cov_G(A, Z)`; `A` need not be zero-sum, so this covers non-zero-sum payoffs | `group_benefit_rises_iff` | PROVED |
-| The linear payoff `β(Z_g − c₀)` has `Cov_G = β·Var_G(Z)`, recovering `cooperation_rises_iff` | `linear_payoff_cov` | PROVED |
-| `2·Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g − a_h)(b_g − b_h)` | `wCov_double_sum` | PROVED |
-| Weighted Chebyshev: a monotone payoff `φ(Z_g)` (or monotone on a set containing all `Z_g`) has `Cov_G(φ∘Z, Z) ≥ 0` | `wCov_comp_monotone_nonneg`, `wCov_comp_monotoneOn_nonneg` | PROVED |
+| Weighted means and covariances depend only on values where the weight is non-zero | `wMean_congr_support`, `wCov_congr_support` | BRIDGE (measure theory) |
+| `w̄·Δz̄ = Cov_G(A, Z) − c·Var(z)` for any group payoff `A` | `group_benefit_price` | BRIDGE (Price equation) |
+| With `w̄ > 0`, the trait rises iff `c·Var(z) < Cov_G(A, Z)`; `A` need not be zero-sum, so this covers non-zero-sum payoffs | `group_benefit_rises_iff` | BRIDGE (Price equation) |
+| The linear payoff `β(Z_g − c₀)` has `Cov_G = β·Var_G(Z)`, recovering `cooperation_rises_iff` | `linear_payoff_cov` | BRIDGE (Price 1972; Hamilton 1975 [verify]) |
+| `2·Cov(a, b) = ∑_g ∑_h Q_g Q_h (a_g − a_h)(b_g − b_h)` | `wCov_double_sum` | BRIDGE (Lagrange-type identity) |
+| Weighted Chebyshev: a monotone payoff `φ(Z_g)` (or monotone on a set containing all `Z_g`) has `Cov_G(φ∘Z, Z) ≥ 0` | `wCov_comp_monotone_nonneg`, `wCov_comp_monotoneOn_nonneg` | BRIDGE (Chebyshev's sum inequality) |
 | With `c > 0`, within-group variation and equal group means, the trait cannot rise, whatever `A` | `rise_requires_between_variance` | PROVED |
 | Contest share `R·Z_g^a / ∑_h Q_h Z_h^a` (Tullock form: G. Tullock, *Efficient Rent Seeking*, in *Efficient Rent-Seeking* (2001), Springer, doi `10.1007/978-1-4757-5055-3_2` [verify the original 1980 publication]) | `contestShare` | DEFINITION |
 | The contest conserves the prize: weighted total `R` (constant-sum) | `contestShare_total` | PROVED |
