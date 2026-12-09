@@ -20,6 +20,12 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let exportedModules : Array Name := #[
+    `Anthro.Decisions,
+    `Anthro.Decisions.ErrorManagementSDT,
+    `Anthro.Decisions.LessIsMore,
+    `Anthro.Decisions.ScoringGap,
+    `Anthro.Decisions.TakeTheBest,
+    `Anthro.Decisions.TwoResolutions,
     `Anthro.LifeHistory,
     `Anthro.LifeHistory.EulerLotka,
     `Anthro.LifeHistory.Grandmother,
