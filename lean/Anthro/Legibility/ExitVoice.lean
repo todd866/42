@@ -26,11 +26,12 @@ pre-decline level:
   `δ > max (e + λ) ((e + λ - c)/(1 - π))`; `exitThreshold_strictMono_loyalty`,
   `exitThreshold_strictMono_cost`: loyalty and exit cost both strictly raise that threshold
   (loyalty delays exit).
-* `voice_window_nonempty_iff`: for `0 < π < 1` some decline makes voice strictly best iff
-  `c < π·(e + λ)`; `voice_best_mono_exitCost`: raising the exit cost never moves a member out of
+* `voice_best_iff_window`: for `0 < π < 1` voice is strictly best iff
+  `c/π < δ < (e + λ - c)/(1 - π)`; `voice_window_nonempty_iff`: some decline makes voice
+  strictly best iff `c < π·(e + λ)`; `voice_best_mono_exitCost`: raising the exit cost never moves a member out of
   voice, and `exit_best_anti_exitCost`: never into exit.
-* `circumscribed_no_exit`: if `e ≥ δ - λ`, exit is never best; when voice is also futile
-  (`π·δ ≤ c`), the member stays (`circumscribed_stays`). Reading `e` as Carneiro's
+* `circumscribed_no_exit`: if `e ≥ δ - λ`, exit is not strictly best; when voice is also futile
+  (`π·δ < c`) and `e > δ - λ`, staying silent is strictly best (`circumscribed_stays`). Reading `e` as Carneiro's
   circumscription (land and neighbours closing the way out) is THESIS.
 -/
 
@@ -115,7 +116,7 @@ theorem exit_best_anti_exitCost {e' : ℝ} (he : p.e ≤ e') (h : ExitBest { p w
   exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
 /-- **When voice is ever used.** For `0 < π < 1`, some decline `δ` makes voice strictly best iff
-`c < π·(e + λ)`; the window is `c/π < δ < (e + λ - c)/(1 - π)`. -/
+`c < π·(e + λ)`. The window itself is `voice_best_iff_window`. -/
 theorem voice_window_nonempty_iff (hπ0 : 0 < p.π) (hπ1 : p.π < 1) :
     (∃ δ : ℝ, VoiceBest { p with δ := δ }) ↔ p.c < p.π * (p.e + p.lam) := by
   have h1 : 0 < 1 - p.π := by linarith
@@ -136,6 +137,14 @@ theorem voice_window_nonempty_iff (hπ0 : 0 < p.π) (hπ1 : p.π < 1) :
           (p.e + p.lam - p.c) / (1 - p.π) := by linarith
       rw [lt_div_iff₀ h1] at this
       linarith
+
+/-- **The voice window.** For `0 < π < 1`, voice is strictly best iff
+`c/π < δ < (e + λ - c)/(1 - π)`. -/
+theorem voice_best_iff_window (hπ0 : 0 < p.π) (hπ1 : p.π < 1) :
+    VoiceBest p ↔ p.c / p.π < p.δ ∧ p.δ < (p.e + p.lam - p.c) / (1 - p.π) := by
+  have h1 : 0 < 1 - p.π := by linarith
+  rw [voice_best_iff, div_lt_iff₀ hπ0, lt_div_iff₀ h1]
+  constructor <;> rintro ⟨a, b⟩ <;> constructor <;> linarith
 
 /-- **Circumscription closes exit**: if `e ≥ δ - λ`, exit is not strictly best. -/
 theorem circumscribed_no_exit (he : p.δ - p.lam ≤ p.e) : ¬ ExitBest p := by

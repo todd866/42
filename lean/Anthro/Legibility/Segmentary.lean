@@ -25,7 +25,8 @@ their `k`-th ancestor share every older one. `group L k x` is the set of persons
 
 ## Results (general tree)
 
-* `group_mono`, `card_group_mono`: segments grow (weakly) with the level of the shared ancestor.
+* `group_mono`, `card_group_mono`: segments are non-decreasing (as sets and in size) in the
+  level of the shared ancestor.
 * `split_level_iff`: if `x`, `y` differ at level `j` and agree at `j+1`, they agree exactly at
   levels `≥ j+1` (`j+1` is their closest shared ancestor).
 * `sides_disjoint`, `sides_subset`, `alliance_card`: in their quarrel the two sides are the
@@ -36,9 +37,10 @@ their `k`-th ancestor share every older one. `group L k x` is the set of persons
 
 * `card_uniform_group`: the level-`k` segment has exactly `b^k` persons (`k ≤ D`).
 * `uniform_quarrel`: two persons whose closest shared ancestor is `j+1` generations up each
-  raise exactly `b^j` allies, `2·b^j` in all.
-* `uniform_coalition_strictMono`: for `b ≥ 2`, the coalition against an outsider strictly grows
-  (as `b^k`) with the level `k` of the shared ancestor; the whole tribe (`k = D`) is everyone.
+  have `b^j` persons on their side, including the principal, `2·b^j` in all.
+* `uniform_coalition_strictMono`: for `b ≥ 2` and `k < l ≤ D`, the level-`l` segment is
+  strictly larger than the level-`k` segment (`b^k < b^l`). Which segment a person raises in a
+  given quarrel is `alliance_card`; the apex segment (`k = D`) is everyone (`uniform_apex`).
 
 The tree counts are PROVED. Sahlins's reading, that this mobilisation pattern suits predatory
 expansion against non-lineage groups, is THESIS.
@@ -74,7 +76,7 @@ theorem anc_eq_of_le (L : Lineage P V) {x y : P} {k l : ℕ} (hkl : k ≤ l)
   | refl => exact h
   | step _ ih => exact L.nested _ _ _ ih
 
-/-- **Segments grow with the level of the shared ancestor.** -/
+/-- **Segments are non-decreasing in the level of the shared ancestor.** -/
 theorem group_mono (L : Lineage P V) (x : P) : Monotone fun k => group L k x := by
   intro k l hkl y hy
   exact mem_group.2 (anc_eq_of_le L hkl (mem_group.1 hy))
@@ -170,8 +172,8 @@ theorem uniform_quarrel {j : ℕ} (hj : j + 1 ≤ D) {x y : Fin D → Fin b}
   rw [(alliance_card (uniform D b) hsplit hjoin).1, hx, hy]
   ring
 
-/-- **The coalition against an outsider grows with the level of the shared ancestor**: for
-`b ≥ 2`, `k < l ≤ D` gives a strictly larger segment (`b^k < b^l`). -/
+/-- **Segment size strictly increases with the level in the uniform tree**: for `b ≥ 2`,
+`k < l ≤ D` gives a strictly larger segment (`b^k < b^l`). -/
 theorem uniform_coalition_strictMono (hb : 2 ≤ b) {k l : ℕ} (hkl : k < l) (hl : l ≤ D)
     (x : Fin D → Fin b) :
     #(group (uniform D b) k x) < #(group (uniform D b) l x) := by

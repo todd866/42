@@ -23,9 +23,13 @@ falls on output still in measured coordinates.
 
 * `shift_iff`: moving all of coordinate `i` beats keeping it (for `s i > 0`) **iff `τ > κ i`**;
   for `τ > κ i` moving everything is the unique best fraction, for `τ < κ i` moving nothing is.
-* `measuredBase_le`, `measuredBase_lt_iff`: after producers respond, the measured base shrinks,
-  strictly iff some measured coordinate with output has `κ i < τ`.
+* `measuredBase_le`, `measuredBase_lt_iff`: the sum of `kept` over `M` is at most the base
+  before, strictly iff some measured coordinate with output has `κ i < τ`. These are facts about
+  `∑ kept` alone and do not mention where moved output goes.
 * `totalOutput_after`: total output is unchanged by the response.
+* `recorded_after`, `recorded_after_lt_iff`: when moved output lands in `j₀ ∉ M`, what the
+  register records after the response is `∑ kept`, and it falls strictly iff some recorded
+  coordinate with output has `κ i < τ`.
 * `add_coordinate_revenue`: adding coordinate `j ∉ M` to the code raises revenue by exactly
   `τ·s j` if `κ j ≥ τ` and by nothing otherwise; so it raises revenue iff `τ > 0`, `s j > 0` and
   `κ j ≥ τ` (the coordinate's reallocation margin `κ j - τ` is non-negative).
@@ -97,7 +101,8 @@ def after (τ : ℝ) (M : Finset (Fin d)) (κ s : Fin d → ℝ) (j₀ : Fin d) 
   (if i ∈ M then kept τ κ s i else s i) +
     (if i = j₀ then ∑ k ∈ M, (s k - kept τ κ s k) else 0)
 
-/-- **The measured base shrinks** (`s ≥ 0`). -/
+/-- **The sum of `kept` over `M` is at most the base before** (`s ≥ 0`). This compares `∑ kept`
+with `∑ s` only; what the register records after the response is `recorded_after`. -/
 theorem measuredBase_le {τ : ℝ} {M : Finset (Fin d)} {κ s : Fin d → ℝ} (hs : ∀ i, 0 ≤ s i) :
     measuredBase τ M κ s ≤ baseBefore M s := by
   unfold measuredBase baseBefore kept
@@ -154,6 +159,16 @@ theorem recorded_after {τ : ℝ} {M : Finset (Fin d)} {κ s : Fin d → ℝ} {j
   intro i hi
   have hne : i ≠ j₀ := fun h => hj₀ (h ▸ hi)
   simp only [hi, hne, ↓reduceIte, add_zero]
+
+/-- **What the register records falls, strictly iff some recorded coordinate is cheap to move.**
+When moved output lands in an unrecorded coordinate `j₀ ∉ M` and `s ≥ 0`, the output recorded in
+`M` after the response is below the base before it iff some `i ∈ M` has `κ i < τ` and
+`s i > 0`. -/
+theorem recorded_after_lt_iff {τ : ℝ} {M : Finset (Fin d)} {κ s : Fin d → ℝ} {j₀ : Fin d}
+    (hj₀ : j₀ ∉ M) (hs : ∀ i, 0 ≤ s i) :
+    ∑ i ∈ M, after τ M κ s j₀ i < baseBefore M s ↔ ∃ i ∈ M, κ i < τ ∧ 0 < s i := by
+  rw [recorded_after hj₀]
+  exact measuredBase_lt_iff hs
 
 /-- **Adding a coordinate to the code.** For `j ∉ M`, revenue rises by exactly `τ·kept j`, which
 is `τ·s j` if `κ j ≥ τ` and `0` otherwise. With `τ > 0` it rises iff `s j > 0` and `κ j ≥ τ`. -/

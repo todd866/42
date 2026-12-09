@@ -17,9 +17,11 @@ hands the rest back in equal parts. Each household then receives
 
 ## Results
 
-* `pooled_mean`, `pooled_variance`: with harvests in `L²`, pairwise independent, each of mean
-  `μ` and variance `σ²`, the payout has mean `(1-s)·μ` and variance `(1-s)²·σ²/n`.
-  Standard facts re-proved (BRIDGE), with no distributional assumption beyond those moments.
+* `pooled_mean`, `pooled_variance`: for `n > 0` harvests in `L²`, each of mean `μ` (and, for
+  the variance, pairwise independent with variance `σ²`), the payout has mean `(1-s)·μ` and
+  variance `(1-s)²·σ²/n`. Proved for this payout from linearity of the integral and the variance
+  of a sum of pairwise independent variables; no distributional assumption beyond those
+  moments.
 * Valuation: each household ranks risky incomes by the certainty equivalent
   `mean - (ρ/2)·variance` (`ρ > 0` measures risk aversion). This is exact for constant absolute
   risk aversion with normally distributed income and a second-order approximation for other
@@ -30,7 +32,8 @@ hands the rest back in equal parts. Each household then receives
 * `risk_neutral_never`: with `ρ = 0` and `s·μ > 0` it is never preferred: the case rests on
   concavity.
 * `free_pooling_preferred`: with `s = 0`, `n ≥ 2`, `ρ > 0`, `σ² > 0` it always is.
-* `preferred_share_bound`: whatever `n`, a preferred share satisfies `s·μ < (ρ/2)·σ²`
+* `preferred_share_bound`: with `ρ ≥ 0` and `σ² ≥ 0`, whatever `n`, a preferred share satisfies
+  `s·μ < (ρ/2)·σ²`
   (the redistributor can never keep more than the whole risk premium of autarky).
 -/
 
