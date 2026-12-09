@@ -305,7 +305,7 @@ theorem maxIntervals_antitone {b b' : ℝ} (hb : 0 < b) (hbb' : b ≤ b') :
     positivity
   nlinarith
 
-/-- PROVED (BRIDGE to Crawford & Sobel 1982, uniform-quadratic case). Informative communication,
+/-- BRIDGE (Crawford & Sobel 1982, uniform-quadratic case). Informative communication,
 a partition equilibrium with at least two intervals, exists iff `b < 1/4`. Equivalently, for
 `b ≥ 1/4` every partition equilibrium is babbling (one interval). -/
 theorem informative_iff {b : ℝ} (hb : 0 < b) :
@@ -323,7 +323,7 @@ theorem informative_iff {b : ℝ} (hb : 0 < b) :
     push_cast
     linarith
 
-/-- PROVED. `maxIntervals b ≥ 2` iff `b < 1/4`. -/
+/-- BRIDGE (Crawford & Sobel 1982). `maxIntervals b ≥ 2` iff `b < 1/4`. -/
 theorem two_le_maxIntervals_iff {b : ℝ} (hb : 0 < b) : 2 ≤ maxIntervals b ↔ b < 1 / 4 := by
   rw [← partitionEq_exists_iff_le_max hb (by norm_num), partitionEq_exists_iff hb (by norm_num)]
   push_cast

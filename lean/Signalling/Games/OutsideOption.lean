@@ -54,11 +54,13 @@ def IsStationaryEqW (δ₁ δ₂ w x₁ x₂ : ℝ) : Prop :=
 /-- DEFINITION. Individual 1's Rubinstein share without an option. -/
 def xstar (δ₁ δ₂ : ℝ) : ℝ := (1 - δ₂) / (1 - δ₁ * δ₂)
 
+/-- PROVED. Auxiliary step. -/
 theorem xstar_mul {δ₁ δ₂ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1) (_h2 : 0 ≤ δ₂) (h2' : δ₂ < 1) :
     xstar δ₁ δ₂ * (1 - δ₁ * δ₂) = 1 - δ₂ := by
   have : 0 < 1 - δ₁ * δ₂ := by nlinarith
   exact div_mul_cancel₀ _ this.ne'
 
+/-- PROVED. Auxiliary step. -/
 theorem one_sub_xstar {δ₁ δ₂ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1) (h2 : 0 ≤ δ₂) (h2' : δ₂ < 1) :
     1 - xstar δ₁ δ₂ = δ₂ * (1 - δ₁ * xstar δ₁ δ₂) := by
   linear_combination -1 * xstar_mul h1 h1' h2 h2'

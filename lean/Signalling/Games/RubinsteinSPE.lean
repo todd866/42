@@ -105,6 +105,7 @@ def stationary : Profile where
 
 variable {δ}
 
+/-- PROVED. Auxiliary step. -/
 theorem prop_append (h : List ℝ) (x : ℝ) : prop (h ++ [x]) = !prop h := by
   unfold prop
   simp only [List.length_append, List.length_singleton]
@@ -114,13 +115,16 @@ theorem prop_append (h : List ℝ) (x : ℝ) : prop (h ++ [x]) = !prop h := by
   · have : (h.length + 1) % 2 = 0 := by omega
     simp [e, this]
 
+/-- PROVED. Auxiliary step. -/
 theorem clip_mem (x : ℝ) : 0 ≤ clip x ∧ clip x ≤ 1 := by
   unfold clip
   exact ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
 
+/-- PROVED. Auxiliary step. -/
 theorem clip_of_mem {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : clip x = x := by
   unfold clip; rw [min_eq_right h1, max_eq_right h0]
 
+/-- PROVED. Auxiliary step. -/
 theorem eq_of_clip {x : ℝ} (h0 : 0 < clip x) (h1 : clip x < 1) : x = clip x := by
   unfold clip at *
   by_cases hx1 : x ≤ 1
@@ -131,33 +135,41 @@ theorem eq_of_clip {x : ℝ} (h0 : 0 < clip x) (h1 : clip x < 1) : x = clip x :=
   · rw [min_eq_left (le_of_lt (not_le.mp hx1)), max_eq_right zero_le_one] at h1
     exact absurd h1 (lt_irrefl 1)
 
+/-- PROVED. Auxiliary step. -/
 theorem share_mem (i : Bool) (h : List ℝ) (x : ℝ) : 0 ≤ share i h x ∧ share i h x ≤ 1 := by
   have := clip_mem x
   unfold share; split_ifs <;> constructor <;> linarith
 
+/-- PROVED. Auxiliary step. -/
 theorem share_add (h : List ℝ) (x : ℝ) : share false h x + share true h x = 1 := by
   unfold share
   cases hp : prop h <;> simp
 
+/-- PROVED. Auxiliary step. -/
 theorem bool_ne {i p : Bool} (h : i ≠ p) : i = !p := by
   cases i <;> cases p <;> simp_all
 
+/-- PROVED. Auxiliary step. -/
 theorem share_prop {h : List ℝ} {p : Bool} (hp : prop h = p) (x : ℝ) :
     share p h x = clip x := by
   simp [share, hp]
 
+/-- PROVED. Auxiliary step. -/
 theorem share_not {h : List ℝ} {p : Bool} (hp : prop h = p) (x : ℝ) :
     share (!p) h x = 1 - clip x := by
   subst hp; simp [share]
 
+/-- PROVED. Auxiliary step. -/
 theorem prop_append' {h : List ℝ} {p : Bool} (hp : prop h = p) (x : ℝ) :
     prop (h ++ [x]) = !p := by
   rw [prop_append, hp]
 
+/-- PROVED. Auxiliary step. -/
 theorem eq_of_clip' {x c : ℝ} (hx : clip x = c) (h0 : 0 < c) (h1 : c < 1) : x = c := by
   rw [← hx]
   exact eq_of_clip (by rw [hx]; exact h0) (by rw [hx]; exact h1)
 
+/-- PROVED. Auxiliary step. -/
 theorem Un_succ (σ : Profile) (i : Bool) (n : ℕ) (h : List ℝ) :
     Un δ σ i (n + 1) h = if σ.acc h (σ.offer h) then share i h (σ.offer h)
       else δ i * Un δ σ i n (h ++ [σ.offer h]) := rfl
@@ -165,6 +177,7 @@ theorem Un_succ (σ : Profile) (i : Bool) (n : ℕ) (h : List ℝ) :
 variable (hδ : ∀ i, 0 < δ i ∧ δ i < 1)
 include hδ
 
+/-- PROVED. Auxiliary step. -/
 theorem Un_mem (σ : Profile) (i : Bool) : ∀ n h, 0 ≤ Un δ σ i n h ∧ Un δ σ i n h ≤ 1
   | 0, _ => by simp [Un]
   | n + 1, h => by
@@ -175,6 +188,7 @@ theorem Un_mem (σ : Profile) (i : Bool) : ∀ n h, 0 ≤ Un δ σ i n h ∧ Un 
     · exact share_mem i h _
     · constructor <;> nlinarith
 
+/-- PROVED. Auxiliary step. -/
 theorem Un_mono (σ : Profile) (i : Bool) : ∀ n h, Un δ σ i n h ≤ Un δ σ i (n + 1) h
   | 0, h => (Un_mem hδ σ i 1 h).1
   | n + 1, h => by
@@ -185,6 +199,7 @@ theorem Un_mono (σ : Profile) (i : Bool) : ∀ n h, Un δ σ i n h ≤ Un δ σ
     · exact le_rfl
     · exact mul_le_mul_of_nonneg_left ih this.1.le
 
+/-- PROVED. Auxiliary step. -/
 theorem Un_sum (σ : Profile) : ∀ n h, Un δ σ false n h + Un δ σ true n h ≤ 1
   | 0, _ => by simp [Un]
   | n + 1, h => by
@@ -198,15 +213,19 @@ theorem Un_sum (σ : Profile) : ∀ n h, Un δ σ false n h + Un δ σ true n h 
     · rw [share_add]
     · nlinarith
 
+/-- PROVED. Auxiliary step. -/
 theorem bdd (σ : Profile) (i : Bool) (h : List ℝ) : BddAbove (range fun n => Un δ σ i n h) :=
   ⟨1, by rintro _ ⟨n, rfl⟩; exact (Un_mem hδ σ i n h).2⟩
 
+/-- PROVED. Auxiliary step. -/
 theorem le_U (σ : Profile) (i : Bool) (n : ℕ) (h : List ℝ) : Un δ σ i n h ≤ U δ σ i h :=
   le_ciSup (bdd hδ σ i h) n
 
+/-- PROVED. Auxiliary step. -/
 theorem U_mem (σ : Profile) (i : Bool) (h : List ℝ) : 0 ≤ U δ σ i h ∧ U δ σ i h ≤ 1 :=
   ⟨by simpa [Un] using le_U hδ σ i 0 h, ciSup_le fun n => (Un_mem hδ σ i n h).2⟩
 
+/-- PROVED. Auxiliary step. -/
 theorem U_sum (σ : Profile) (h : List ℝ) : U δ σ false h + U δ σ true h ≤ 1 := by
   have hmono : ∀ i, Monotone fun n => Un δ σ i n h :=
     fun i => monotone_nat_of_le_succ fun n => Un_mono hδ σ i n h
@@ -222,6 +241,7 @@ theorem U_sum (σ : Profile) (h : List ℝ) : U δ σ false h + U δ σ true h �
     ciSup_le fun m => by linarith [hT m]
   linarith
 
+/-- PROVED. Auxiliary step. -/
 theorem U_sum' (σ : Profile) (p : Bool) (h : List ℝ) : U δ σ p h + U δ σ (!p) h ≤ 1 := by
   cases p
   · exact U_sum hδ σ h
@@ -280,6 +300,7 @@ def setOffer (σ : Profile) (h : List ℝ) (x : ℝ) : Profile where
   acc := σ.acc
 
 omit hδ in
+/-- PROVED. Auxiliary step. -/
 theorem flipAcc_dev (σ : Profile) (h : List ℝ) (x : ℝ) (v : Bool) :
     Dev (!prop h) σ (flipAcc σ h x v) := by
   refine ⟨fun _ _ => rfl, fun g y hg => ?_⟩
@@ -287,11 +308,13 @@ theorem flipAcc_dev (σ : Profile) (h : List ℝ) (x : ℝ) (v : Bool) :
   simp [flipAcc, this]
 
 omit hδ in
+/-- PROVED. Auxiliary step. -/
 theorem setOffer_dev (σ : Profile) (h : List ℝ) (x : ℝ) : Dev (prop h) σ (setOffer σ h x) := by
   refine ⟨fun g hg => ?_, fun _ _ _ => rfl⟩
   have : g ≠ h := by rintro rfl; exact hg rfl
   simp [setOffer, this]
 
+/-- PROVED. Auxiliary step. -/
 theorem W_flipAcc (σ : Profile) (i : Bool) (h : List ℝ) (x : ℝ) (v : Bool) :
     W δ (flipAcc σ h x v) i h x = if v then share i h x else δ i * U δ σ i (h ++ [x]) := by
   unfold W
@@ -304,6 +327,7 @@ theorem W_flipAcc (σ : Profile) (i : Bool) (h : List ℝ) (x : ℝ) (v : Bool) 
   refine ⟨rfl, fun y => ?_⟩
   simp [flipAcc, this]
 
+/-- PROVED. Auxiliary step. -/
 theorem U_setOffer_acc (σ : Profile) (i : Bool) (h : List ℝ) (x : ℝ) (hacc : σ.acc h x = true) :
     U δ (setOffer σ h x) i h = share i h x := by
   rw [U_eq hδ]
@@ -313,12 +337,14 @@ theorem U_setOffer_acc (σ : Profile) (i : Bool) (h : List ℝ) (x : ℝ) (hacc 
   have : (setOffer σ h x).acc h x = true := hacc
   simp [this]
 
+/-- PROVED. Auxiliary step. -/
 theorem xs_pos (i : Bool) : 0 < xs δ i := by
   unfold xs
   have := hδ i
   have := hδ (!i)
   apply div_pos <;> nlinarith
 
+/-- PROVED. Auxiliary step. -/
 theorem xs_lt_one (i : Bool) : xs δ i < 1 := by
   unfold xs
   have := hδ i
@@ -345,30 +371,36 @@ def vals (δ : Bool → ℝ) (σ : Profile) (q : Bool) : Set ℝ :=
   {v | ∃ h, prop h = q ∧ U δ σ q h = v}
 
 omit hδ in
+/-- PROVED. Auxiliary step. -/
 theorem vals_nonempty (σ : Profile) (q : Bool) : (vals δ σ q).Nonempty := by
   cases q
   · exact ⟨_, [], rfl, rfl⟩
   · exact ⟨_, [0], rfl, rfl⟩
 
+/-- PROVED. Auxiliary step. -/
 theorem vals_bdd (σ : Profile) (q : Bool) : BddAbove (vals δ σ q) ∧ BddBelow (vals δ σ q) := by
   refine ⟨⟨1, ?_⟩, ⟨0, ?_⟩⟩ <;> rintro _ ⟨h, _, rfl⟩
   · exact (U_mem hδ σ q h).2
   · exact (U_mem hδ σ q h).1
 
+/-- PROVED. Auxiliary step. -/
 theorem le_M {σ : Profile} {q : Bool} {h : List ℝ} (hp : prop h = q) :
     U δ σ q h ≤ sSup (vals δ σ q) :=
   le_csSup (vals_bdd hδ σ q).1 ⟨h, hp, rfl⟩
 
+/-- PROVED. Auxiliary step. -/
 theorem m_le {σ : Profile} {q : Bool} {h : List ℝ} (hp : prop h = q) :
     sInf (vals δ σ q) ≤ U δ σ q h :=
   csInf_le (vals_bdd hδ σ q).2 ⟨h, hp, rfl⟩
 
+/-- PROVED. Auxiliary step. -/
 theorem m_mem (σ : Profile) (q : Bool) : 0 ≤ sInf (vals δ σ q) ∧ sInf (vals δ σ q) ≤ 1 := by
   refine ⟨le_csInf (vals_nonempty σ q) ?_, ?_⟩
   · rintro _ ⟨h, _, rfl⟩; exact (U_mem hδ σ q h).1
   · obtain ⟨v, h, hp, rfl⟩ := vals_nonempty (δ := δ) σ q
     exact le_trans (m_le hδ hp) (U_mem hδ σ q h).2
 
+/-- PROVED. Auxiliary step. -/
 theorem M_mem (σ : Profile) (q : Bool) : 0 ≤ sSup (vals δ σ q) ∧ sSup (vals δ σ q) ≤ 1 := by
   refine ⟨?_, csSup_le (vals_nonempty σ q) (by rintro _ ⟨h, _, rfl⟩; exact (U_mem hδ σ q h).2)⟩
   obtain ⟨v, h, hp, rfl⟩ := vals_nonempty (δ := δ) σ q
@@ -378,6 +410,7 @@ variable {σ : Profile} (hσ : IsSPE δ σ)
 include hσ
 
 omit hδ in
+/-- PROVED. Auxiliary step. -/
 theorem dev_flip {h : List ℝ} {p : Bool} (hp : prop h = p) (x : ℝ) (v : Bool) :
     Dev (!p) σ (flipAcc σ h x v) := by
   rw [← hp]; exact flipAcc_dev σ h x v
@@ -552,6 +585,7 @@ end Unique
 def V (δ : Bool → ℝ) (i : Bool) (h : List ℝ) : ℝ :=
   if prop h = i then xs δ i else δ i * xs δ i
 
+/-- PROVED. Auxiliary step. -/
 theorem V_nonneg (i : Bool) (h : List ℝ) : 0 ≤ V δ i h := by
   have := xs_pos hδ i
   have := hδ i
@@ -560,12 +594,14 @@ theorem V_nonneg (i : Bool) (h : List ℝ) : 0 ≤ V δ i h := by
   · linarith
   · exact mul_nonneg (by linarith) (by linarith)
 
+/-- PROVED. Auxiliary step. -/
 theorem stationary_acc_path (h : List ℝ) :
     (stationary δ).acc h ((stationary δ).offer h) = true := by
   simp only [stationary]
   rw [clip_of_mem (xs_pos hδ _).le (xs_lt_one hδ _).le, xs_id hδ (prop h)]
   simp
 
+/-- PROVED. Auxiliary step. -/
 theorem U_stationary (i : Bool) (h : List ℝ) : U δ (stationary δ) i h = V δ i h := by
   obtain ⟨p, hp⟩ : ∃ p, prop h = p := ⟨_, rfl⟩
   rw [U_eq hδ]
@@ -584,7 +620,7 @@ theorem U_stationary (i : Bool) (h : List ℝ) : U δ (stationary δ) i h = V δ
     rw [share_not hp, hcl, xs_id hδ p]
     simp
 
-/-- PROVED. The stationary profile is subgame perfect. -/
+/-- BRIDGE (Rubinstein 1982). The stationary profile is subgame perfect. -/
 theorem stationary_isSPE : IsSPE δ (stationary δ) := by
   intro i τ hτ
   have hi := hδ i
@@ -662,7 +698,7 @@ omit hδ
 /-- DEFINITION. The first proposer's share as a function of the two discount factors. -/
 def x1 (d1 d2 : ℝ) : ℝ := (1 - d2) / (1 - d1 * d2)
 
-/-- PROVED. The first proposer's share rises with its own patience. -/
+/-- BRIDGE (Rubinstein 1982). The first proposer's share rises with its own patience. -/
 theorem x1_strictMono_left {d1 d1' d2 : ℝ} (h1 : 0 ≤ d1) (h1' : d1' < 1) (h2 : 0 < d2)
     (h2' : d2 < 1) (hlt : d1 < d1') : x1 d1 d2 < x1 d1' d2 := by
   unfold x1
@@ -671,7 +707,7 @@ theorem x1_strictMono_left {d1 d1' d2 : ℝ} (h1 : 0 ≤ d1) (h1' : d1' < 1) (h2
   rw [div_lt_div_iff₀ a b]
   nlinarith [mul_pos (sub_pos.mpr h2') (mul_pos (sub_pos.mpr hlt) h2)]
 
-/-- PROVED. The first proposer's share falls with the other's patience. -/
+/-- BRIDGE (Rubinstein 1982). The first proposer's share falls with the other's patience. -/
 theorem x1_strictAnti_right {d1 d2 d2' : ℝ} (h1 : 0 ≤ d1) (h1' : d1 < 1)
     (h2' : d2' < 1) (hlt : d2 < d2') : x1 d1 d2' < x1 d1 d2 := by
   unfold x1
@@ -680,7 +716,7 @@ theorem x1_strictAnti_right {d1 d2 d2' : ℝ} (h1 : 0 ≤ d1) (h1' : d1 < 1)
   rw [div_lt_div_iff₀ b a]
   nlinarith
 
-/-- PROVED. With equal discounting the first proposer gets `1/(1 + δ)`. -/
+/-- BRIDGE (Rubinstein 1982). With equal discounting the first proposer gets `1/(1 + δ)`. -/
 theorem x1_equal {d : ℝ} (hd0 : 0 ≤ d) (hd : d < 1) : x1 d d = 1 / (1 + d) := by
   unfold x1
   have : 1 - d ≠ 0 := by linarith
@@ -688,7 +724,7 @@ theorem x1_equal {d : ℝ} (hd0 : 0 ≤ d) (hd : d < 1) : x1 d d = 1 / (1 + d) :
   rw [show 1 - d * d = (1 - d) * (1 + d) by ring, div_mul_cancel_left₀ this]
   rw [one_div]
 
-/-- PROVED. As the common discount factor tends to `1`, the split tends to `1/2`. -/
+/-- BRIDGE (Rubinstein 1982). As the common discount factor tends to `1`, the split tends to `1/2`. -/
 theorem x1_equal_tendsto : Tendsto (fun d : ℝ => 1 / (1 + d)) (𝓝[<] 1) (𝓝 (1 / 2)) := by
   have : Tendsto (fun d : ℝ => 1 / (1 + d)) (𝓝 1) (𝓝 (1 / (1 + 1))) :=
     tendsto_const_nhds.div (tendsto_const_nhds.add tendsto_id) (by norm_num)

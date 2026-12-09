@@ -27,16 +27,16 @@ the prize when the opponent has quit first, less the cost `c · E[min(T, t)]`, a
 `E[min(T, t)] = ∫₀ᵗ G`. This formula is the definition used here; its derivation from the
 distribution of `T` (an integration by parts) is not formalised.
 
-* `exp_equalizer` (PROVED): against the exponential survival function `G t = exp (-(c/V) t)`
+* `exp_equalizer` (BRIDGE): against the exponential survival function `G t = exp (-(c/V) t)`
   every persistence time earns `0`.
-* `expected_payoff_zero` (PROVED): so does every mixed strategy, in particular the exponential
+* `expected_payoff_zero` (BRIDGE): so does every mixed strategy, in particular the exponential
   strategy against itself. The prize is fully dissipated in costs.
 * `equalizer_unique` (BRIDGE, Bishop–Cannings): a continuous survival function against which
   every persistence time earns the same payoff (necessarily `pay 0 = 0`) is the exponential
   one. So the exponential is the only candidate for a symmetric mixed equilibrium among
   continuous survival functions.
 * `exp_mean` (PROVED): the exponential persistence time has mean `V / c`.
-* `beats_pure_mutant` (PROVED): stability against every pure-time mutant `s ≥ 0`: the
+* `beats_pure_mutant` (BRIDGE, pure-time mutants only): stability against every pure-time mutant `s ≥ 0`: the
   exponential strategy does strictly better against `s` than `s` does against itself (the tie
   at `s` splits the prize), `V (2 e^{-cs/V} - 1) > V/2 - c s`.
 
@@ -69,6 +69,7 @@ def pay (V c : ℝ) (G : ℝ → ℝ) (t : ℝ) : ℝ := V * (1 - G t) - c * ∫
 /-- DEFINITION. The exponential survival function with rate `c / V`. -/
 def expG (V c : ℝ) (t : ℝ) : ℝ := exp (-(c / V) * t)
 
+/-- PROVED. Auxiliary step. -/
 theorem integral_expG {V c : ℝ} (hV : 0 < V) (hc : 0 < c) (t : ℝ) :
     ∫ s in (0 : ℝ)..t, expG V c s = (V / c) * (1 - expG V c t) := by
   have hl : c / V ≠ 0 := (div_pos hc hV).ne'
@@ -86,7 +87,7 @@ theorem integral_expG {V c : ℝ} (hV : 0 < V) (hc : 0 < c) (t : ℝ) :
   · apply Continuous.intervalIntegrable
     unfold expG; fun_prop
 
-/-- PROVED. Against the exponential strategy every persistence time earns `0`. -/
+/-- BRIDGE (Maynard Smith 1974). Against the exponential strategy every persistence time earns `0`. -/
 theorem exp_equalizer {V c : ℝ} (hV : 0 < V) (hc : 0 < c) (t : ℝ) :
     pay V c (expG V c) t = 0 := by
   unfold pay
@@ -94,7 +95,7 @@ theorem exp_equalizer {V c : ℝ} (hV : 0 < V) (hc : 0 < c) (t : ℝ) :
   field_simp
   ring
 
-/-- PROVED. Every mixed strategy `μ` over persistence times earns `0` against the exponential
+/-- BRIDGE (Maynard Smith 1974). Every mixed strategy `μ` over persistence times earns `0` against the exponential
 strategy; in particular the exponential strategy against itself. Full rent dissipation. -/
 theorem expected_payoff_zero {V c : ℝ} (hV : 0 < V) (hc : 0 < c) (μ : Measure ℝ) :
     ∫ t, pay V c (expG V c) t ∂μ = 0 := by
@@ -155,7 +156,7 @@ theorem equalizer_unique {V c : ℝ} (hV : 0 < V) (hc : 0 < c) {G : ℝ → ℝ}
   rw [this, hl]
   ring_nf
 
-/-- The tangent bound at `log 2`: `2 e^{-u} ≥ 1 - u + log 2`. -/
+/-- PROVED. The tangent bound at `log 2`: `2 e^{-u} ≥ 1 - u + log 2`. -/
 theorem two_exp_neg_ge (u : ℝ) : 1 - u + log 2 ≤ 2 * exp (-u) := by
   have h := add_one_le_exp (log 2 - u)
   rw [exp_sub, exp_log (by norm_num : (0 : ℝ) < 2)] at h
@@ -164,7 +165,7 @@ theorem two_exp_neg_ge (u : ℝ) : 1 - u + log 2 ≤ 2 * exp (-u) := by
   rw [div_eq_mul_inv] at h
   linarith
 
-/-- PROVED. Stability against pure-time mutants. A mutant that always persists exactly `s` (the inequality holds for every real `s`)
+/-- BRIDGE (Bishop & Cannings 1978, restricted to pure-time mutants). Stability against pure-time mutants. A mutant that always persists exactly `s` (the inequality holds for every real `s`)
 earns `V/2 - c s` against itself (a tie splits the prize) and the exponential strategy earns
 `V G(s) - c ∫₀ˢ G` against it; the latter is strictly larger. -/
 theorem beats_pure_mutant {V c : ℝ} (hV : 0 < V) (hc : 0 < c) (s : ℝ) :
