@@ -295,7 +295,7 @@ theorem hamilton_genotypic {s : Finset ι} {q : ι → ℝ}
     exact (pos_iff_pos_of_mul_pos this).mp hw
 
 /-- PROVED. `r · b - c` does not depend on which least-squares fit is used: any two fits
-give the same value `Cov(w, g) / Var(g)`. -/
+give the same value of `r · b - c`. -/
 theorem hamilton_rb_sub_c_independent_of_fit {s : Finset ι} {q : ι → ℝ}
     (hq : ∑ i ∈ s, q i = 1) (hq0 : ∀ i ∈ s, 0 ≤ q i)
     {w g y : ι → ℝ} {a β₁ β₂ a' β₁' β₂' : ℝ}

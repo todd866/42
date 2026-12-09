@@ -20,6 +20,18 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let exportedModules : Array Name := #[
+    `Anthro.SocialStructure,
+    `Anthro.SocialStructure.FissionFusion,
+    `Anthro.SocialStructure.GroupCompetition,
+    `Anthro.SocialStructure.LayerRatios,
+    `Anthro.SocialStructure.NestedLayers,
+    `Anthro.SocialStructure.StructuralDemographic,
+    `Anthro.Decisions,
+    `Anthro.Decisions.ErrorManagementSDT,
+    `Anthro.Decisions.LessIsMore,
+    `Anthro.Decisions.ScoringGap,
+    `Anthro.Decisions.TakeTheBest,
+    `Anthro.Decisions.TwoResolutions,
     `Anthro.LifeHistory,
     `Anthro.LifeHistory.DualInheritance,
     `Anthro.LifeHistory.EulerLotka,
