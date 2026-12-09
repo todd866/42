@@ -25,8 +25,8 @@ of the others' actions is unique almost surely, uniformly distributed over that 
 actions, and independent across players and across the others' profiles. This file takes that
 best-reply structure as the model: a draw is a choice of best-reply function for every player,
 each draw equally likely. A pure Nash equilibrium is a profile at which every player's action is
-its best reply to the others. The reduction from i.i.d. continuous payoffs to uniform
-independent best replies is not formalised.
+its best reply to the others. `ArgmaxUniform` proves that i.i.d. continuous payoffs make
+each best reply uniform; independence across profiles and players is not formalised.
 
 * `two_player_expected_one`: in an `m × n` two-player game, summed over all `n^m · m^n` draws
   of best-reply functions, the number of pure equilibria totals exactly the number of draws:
@@ -38,8 +38,8 @@ independent best replies is not formalised.
 * `expected_one`: the same for any finite number of players with any finite nonempty action
   sets: the expected number of pure equilibria is exactly `1` (`expected_one_real`).
 
-Not formalised: the probability of no pure equilibrium (which tends to `1/e` in the two-player
-`N × N` case).
+The probability of no pure equilibrium (which tends to `1/e` in the two-player `N × N` case)
+is in `NoEquilibrium`.
 
 ## References
 * M. Dresher, *Probability of a pure equilibrium point in n-person games*, J. Comb. Theory 8
