@@ -313,9 +313,6 @@ not test the badge threshold in section 5. In that dataset, multilevel species c
 100% overlap between core units, because overlap was scored at a different tier for them. Any
 apparent threshold near full overlap therefore marks that coding rule. A test would need
 overlap scored at the same tier for every species.
-**Data.** The between-group signalling data (Dryad doi 10.5061/dryad.1g1jwsv5g; Grueter &
-Lüpold 2024) relate ornamentation to home-range overlap across primates, which bears on the
-badge threshold used in section 5, not directly on the three statements here.
 
 ## Sources
 
