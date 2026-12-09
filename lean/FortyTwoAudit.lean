@@ -52,6 +52,7 @@ run_cmd do
     `Anthro.Property.Bourgeois,
     `Anthro.Property.Tenure,
     `Anthro.Property.MarriageRights,
+    `Anthro.Ritual.CostlyRitual,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,

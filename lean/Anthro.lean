@@ -24,6 +24,7 @@ import Anthro.PoliticalEconomy.WeaponsBadges
 import Anthro.Power
 import Anthro.Property
 import Anthro.Religion
+import Anthro.Ritual
 import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
 import Anthro.Religion.UndefinedGood
