@@ -45,6 +45,7 @@ run_cmd do
     `Signalling.Games.ArgmaxUniform,
     `Signalling.Games.IndependentReplies,
     `Signalling.Games.Selection,
+    `Signalling.Games.FocalPoints,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,

@@ -195,4 +195,29 @@ gives about `5/6` for exponential payoffs and `1/2` for their mirror image (not 
 | `agree_ratio` | For such a law symmetric about `0`: `3 · P(coordination ∧ agree) = 2 · P(coordination)`. | PROVED |
 | `agree_prob` | `P(coordination ∧ agree) = 1/6`. | PROVED |
 | `agree_cond` | Given a coordination game, the payoff-dominant equilibrium is risk dominant with probability exactly `2/3`. | PROVED |
-| (reading) | Payoffs alone do not settle selection: in a third of random coordination games the two standard criteria point to different equilibria, so selection needs a shared code beyond the payoffs. | THESIS |
+| (reading) | Payoffs alone do not settle selection: for symmetric payoff laws, in a third of random coordination games the two standard criteria point to different equilibria, so selection needs a shared code beyond the payoffs. | THESIS |
+
+## 10. Focal points as shared codes (`Signalling.Games.FocalPoints`)
+
+Sources: T. C. Schelling, *The Strategy of Conflict* (1960); R. Sugden, *A theory of focal
+points*, Economic Journal 105 (1995), 533–550 [verify]; V. P. Crawford & H. Haller,
+Econometrica 58 (1990), 571–595 [verify].
+
+A code is a shared labelling of the `N` actions of the pure coordination game (section 6). A
+strategy without access to anything else must be unchanged by every relabelling of actions
+that preserves the code (Crawford and Haller's symmetry condition). The condition matters:
+"symmetric" in the weaker sense of both individuals using the same mixed strategy gives
+coordination `Σ pᵢ² ≥ 1/N`, and a pure strategy gives `1`.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `IsDist`, `Invariant`, `coord`, `cls`, `Focal`, `delta`, `rule` | Mixed strategy; invariance under code-preserving relabellings; probability of a match; class size; the only action with its label; point mass; "pick the uniquely labelled action". | DEFINITION |
+| `const_on_class`, `mul_cls_le`, `delta_dist`, `coord_delta` | Invariant strategies are constant on classes and put at most `1/|class|` on each action. | PROVED |
+| `coord_le` | If every class has at least `m` actions, an invariant strategy coordinates with any strategy with probability at most `1/m`. | PROVED |
+| `no_code_uniform`, `no_code_coord` | With no code the only invariant strategy is uniform, and coordination has probability exactly `1/N`. | BRIDGE |
+| `no_code_eq_coordination` | That equals the fraction of matched profiles in `Coordination.coordination_prob`. | PROVED |
+| `focal_invariant` | The point mass on a focal action is invariant. | PROVED |
+| `rule_coordinates` | With exactly one focal action, the rule is invariant, two followers match with probability `1`, and the match is a strict equilibrium. | PROVED |
+| `code_value` | The code raises the best coordination probability of invariant strategies from `1/N` to `1`. | PROVED |
+| `same_strategy_counterexample` | Without invariance, both picking action `0` coordinates with probability `1 > 1/N`. | ILLUSTRATION |
+| (reading) | Codes are what make selection possible in high-dimensional games; the payoffs alone leave the actions interchangeable. | THESIS |
