@@ -9,9 +9,11 @@ Every clinical reading is **THESIS** and is kept out of theorem statements.
 
 Related work: §4 reuses the smoke-detector rule of `Anthro.Medicine.SmokeDetector`, which
 reduces it to `Unification.Anthro.ErrorManagement` (see [`MEDICINE.md`](MEDICINE.md)). A related
-model, not imported here, is `Anthro.Commons.MultiplicativeLuck`, where the variance of log
-wealth grows under multiplicative factors; §3's `spread_lowers_log` is the companion fact that
-a spread in growth factors lowers expected log growth.
+library module, not imported here, is `Anthro.Commons.MultiplicativeLuck`
+(`lean/Anthro/Commons/MultiplicativeLuck.lean`, `log_wealth_variance`), where the variance of
+log wealth grows linearly in time under independent multiplicative factors; §3's
+`spread_lowers_log` is the companion fact that a spread in growth factors weakly lowers expected
+log growth.
 
 All theorems depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
 `native_decide` or custom axioms (27 theorems checked with `#print axioms`). Citations marked
@@ -125,7 +127,7 @@ Free Press [verify].
 **Model (DEFINITION).** A person's output on different occasions takes values `x i` with
 probabilities `w i ≥ 0` summing to 1 (finite support). The payoff of output `x` is `φ(x)`. A
 mean-preserving spread by factor `λ ≥ 1` replaces each outcome by `m + λ (x i − m)`, where `m`
-is the mean. `cubic a x = a x² − x³/3` is convex for `x < a` and concave for `x > a`.
+is the mean. The example payoff is `cubic a x = a x² − x³/3`.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
@@ -144,9 +146,10 @@ is the mean. `cubic a x = a x² − x³/3` is convex for `x < a` and concave for
 
 `spread_raises` uses only convexity, not differentiability: each original outcome is a
 weighted average of its spread outcome and the mean, and Jensen is applied once to the
-spread outcomes. For the S-shaped payoff the crossover is exactly the inflection point `a`
-and does not depend on the size of the spread. `spread_lowers_log` is the concave case
-for compounding growth: where gains compound, variance costs growth.
+spread outcomes. For the cubic payoff the proved sign change of the two-point spread is at
+`m = a` and does not depend on the size of the spread; no convexity or inflection lemma for
+`cubic` is proved here. `spread_lowers_log` is the concave case for compounding growth: where
+gains compound, a spread weakly lowers expected log growth.
 
 THESIS (not proved): bipolar-type variability in energy and output can pay where returns are
 winner-take-all (a convex region, such as creative or entrepreneurial ventures where only
@@ -201,3 +204,29 @@ would on this reading be lowering `L` in the person's model of the world.
 
 Theorem counts include helper lemmas. Labels on the rows of this document: BRIDGE 2,
 PROVED 19, PROVED (helper) 3, ILLUSTRATION 3, DEFINITION 15, plus four THESIS paragraphs.
+
+---
+
+## Where this runs counter to the program's ontology
+
+The source frameworks reduce a person's mind to a few scalars and a few discrete moves. The
+theorems hold for those reductions and say nothing beyond them.
+
+* **Low mood** is modelled as one effort level against one success function. A mood state
+  reorganises many goals, appraisals and bodily rhythms at once; it is not a dial on a single
+  scalar. What the model gets right: under concave returns, one comparison at zero effort
+  settles whether any effort pays, so withdrawal can be the efficient response to a downgrade.
+* **Social rank** is a two-person game with pure strategies, two roles and a single round,
+  tested against pure mutants. Rank among people is negotiated in many overlapping
+  relationships at once, with histories, and is not a fixed strategy program. What the game
+  gets right: a display after defeat can be stable when escalation costs more than half the
+  prize and attacks on a displayer do not pay.
+* **Variance** treats a person's variable output as draws from a fixed distribution around a
+  mean. Fluctuation in energy and output is part of how a person works, not a disturbance
+  around a true level. What the model gets right: whether variability helps or hurts depends
+  on the shape of the payoff.
+* **Anxiety calibration** inherits the smoke detector's fixed posterior per cue and a single
+  loss `L`. What it gets right: a threshold set for a harsher environment produces a definite,
+  computable excess of false alarms in a safer one.
+
+None of these points is formalised here.

@@ -30,12 +30,12 @@ returns, or compounding as in `log`) they hurt.
   weakly raises expected payoff under a convex `φ` and weakly lowers it under a concave `φ`.
 * `spread_raises` (PROVED): for convex `φ`, a mean-preserving spread by `λ ≥ 1` weakly raises
   expected payoff. `spread_lowers` (PROVED): for concave `φ` it weakly lowers it.
-* `cubic_gain` (PROVED): for the S-shaped payoff `φ(x) = a x² − x³/3` (convex below `a`,
-  concave above), the two-point spread `m ± d` changes expected payoff by exactly `d² (a − m)`.
+* `cubic_gain` (PROVED): for the payoff `φ(x) = a x² − x³/3`, the two-point spread `m ± d`
+  changes expected payoff by exactly `d² (a − m)`.
 * `cubic_crossover` (PROVED): for `d ≠ 0`, that spread helps iff `m < a` and hurts iff
-  `m > a`: the crossover is the inflection point, for every size of spread.
-* `spread_lowers_log` (PROVED): for positive growth factors, a mean-preserving spread lowers
-  expected log growth. This is the concave case behind multiplicative luck.
+  `m > a`: the sign changes at `a`, for every size of spread.
+* `spread_lowers_log` (PROVED): for positive growth factors, a mean-preserving spread weakly
+  lowers expected log growth. This is the concave case behind multiplicative luck.
 -/
 
 namespace Anthro.Mind.Variance
@@ -129,7 +129,7 @@ theorem spread_lowers {t : Finset ι} {w x : ι → ℝ} {φ : ℝ → ℝ} {s :
   simp only [expPay, Pi.neg_apply, mul_neg, sum_neg_distrib, neg_le_neg_iff] at this
   exact this
 
-/-- DEFINITION. The S-shaped payoff `a x² − x³/3`: convex below `a`, concave above. -/
+/-- DEFINITION. The cubic payoff `a x² − x³/3`. -/
 noncomputable def cubic (a x : ℝ) : ℝ := a * x ^ 2 - x ^ 3 / 3
 
 /-- PROVED. The two-point spread `m ± d` (probability `1/2` each) changes expected payoff by
