@@ -40,10 +40,12 @@ a best response (`BestResponse`, a NAMED PREMISE); the Bellman equations are not
 * `stationary_fund_iff`, `stationary_spec_iff`: the unique steady states. Under fundamental
   strategies, all type-`0` traders hold good `1`, half of type `1` hold good `2`, all type `2`
   hold good `0`. Under speculative strategies, the shares are `√2/2`, `√2 - 1` and `1`.
-* `fundamental_iff`: the fundamental profile is an equilibrium iff `c 2 - c 1 > u/6`.
-* `speculative_iff`: the speculative profile is an equilibrium iff `c 2 - c 1 < (√2 - 1) u / 3`.
-* `medium_of_exchange_iff`: good `2` is accepted by type `0` as a medium of exchange (in the
-  speculative equilibrium) iff `c 2 - c 1 < (√2 - 1) u / 3`.
+* `fundamental_iff` (conditional on the rule): the fundamental profile is an equilibrium iff
+  `c 2 - c 1 > u/6`.
+* `speculative_iff` (conditional on the rule): the speculative profile is an equilibrium iff
+  `c 2 - c 1 < (√2 - 1) u / 3`.
+* `medium_of_exchange_iff` (conditional on the rule): among the two profiles, type `0` accepts
+  good `2` as a medium of exchange in some equilibrium iff `c 2 - c 1 < (√2 - 1) u / 3`.
 
 Since `(√2 - 1)/3 < 1/6`, for `c 2 - c 1` between `(√2 - 1) u/3` and `u/6` neither profile is
 an equilibrium (Kiyotaki and Wright then turn to mixed strategies, not formalised here).
@@ -235,8 +237,8 @@ lemma bestResponse_iff (acc : Profile) (p : Fin 3 → Fin 3 → ℝ) (c : Fin 3 
         | exact h (2, 0, 1) (by simp)
         | exact h (2, 1, 0) (by simp)
 
-/-- BRIDGE (Kiyotaki and Wright 1989, model A, fundamental equilibrium), proved here from the
-named decision rule. With `c 0 < c 1 < c 2` and `u > 0`, the fundamental profile is a
+/-- CONDITIONAL on the named decision rule `BestResponse` (Kiyotaki and Wright 1989, model A,
+fundamental equilibrium). With `c 0 < c 1 < c 2` and `u > 0`, the fundamental profile is a
 steady-state equilibrium iff `c 2 - c 1 > u / 6`. -/
 theorem fundamental_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c 1 < c 2)
     (hu : 0 < u) :
@@ -264,8 +266,8 @@ theorem fundamental_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c
       simp [mk]
       first | linarith | (push Not; linarith) | nlinarith
 
-/-- BRIDGE (Kiyotaki and Wright 1989, model A, speculative equilibrium), proved here from the
-named decision rule. With `c 0 < c 1 < c 2` and `u > 0`, the speculative profile is a
+/-- CONDITIONAL on the named decision rule `BestResponse` (Kiyotaki and Wright 1989, model A,
+speculative equilibrium). With `c 0 < c 1 < c 2` and `u > 0`, the speculative profile is a
 steady-state equilibrium iff `c 2 - c 1 < (√2 - 1) u / 3`. -/
 theorem speculative_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c 1 < c 2)
     (hu : 0 < u) :
@@ -298,14 +300,19 @@ theorem speculative_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c
       simp [mk]
       nlinarith
 
-/-- PROVED. Good `2`, the costliest to store, is accepted by type-`0` traders who do not
-consume it (a medium of exchange) in a steady-state equilibrium of the speculative profile
-iff `c 2 - c 1 < (√2 - 1) u / 3`. -/
+/-- CONDITIONAL on `BestResponse`. Among the two profiles studied, an equilibrium in which
+type-`0` traders accept good `2` (which they do not consume, and which is the costliest to
+store) in exchange for good `1` exists iff `c 2 - c 1 < (√2 - 1) u / 3`: good `2` becomes a
+medium of exchange exactly under this storage-cost inequality. -/
 theorem medium_of_exchange_iff {c : Fin 3 → ℝ} {u : ℝ} (h01 : c 0 < c 1) (h12 : c 1 < c 2)
     (hu : 0 < u) :
-    (spec 0 1 2 = true ∧ (0 : Fin 3) ≠ 2 ∧ Equilibrium spec c u) ↔
+    (∃ acc, (acc = fund ∨ acc = spec) ∧ acc 0 1 2 = true ∧ Equilibrium acc c u) ↔
       c 2 - c 1 < (Real.sqrt 2 - 1) * u / 3 := by
   rw [← speculative_iff h01 h12 hu]
-  exact ⟨fun h => h.2.2, fun h => ⟨by decide, by decide, h⟩⟩
+  constructor
+  · rintro ⟨acc, rfl | rfl, hacc, heq⟩
+    · exact absurd hacc (by decide)
+    · exact heq
+  · exact fun h => ⟨spec, Or.inr rfl, by decide, h⟩
 
 end FortyTwo.Economics.KiyotakiWright

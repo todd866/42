@@ -88,7 +88,8 @@ lemma tail_succ (p : ℝ) (n j : ℕ) :
   unfold tail
   rw [Finset.sum_range_succ', if_neg (by omega), add_zero]
   have e1 : ∀ i ∈ range (n + 1),
-      (if j + 1 ≤ i + 1 then ((n + 1).choose (i + 1) : ℝ) * p ^ (i + 1) * (1 - p) ^ (n + 1 - (i + 1))
+      (if j + 1 ≤ i + 1 then
+          ((n + 1).choose (i + 1) : ℝ) * p ^ (i + 1) * (1 - p) ^ (n + 1 - (i + 1))
         else 0) =
       p * (if j ≤ i then (n.choose i : ℝ) * p ^ i * (1 - p) ^ (n - i) else 0) +
         (if j ≤ i then (n.choose (i + 1) : ℝ) * p ^ (i + 1) * (1 - p) ^ (n - i) else 0) := by
@@ -186,7 +187,8 @@ lemma one_sub_majAcc_le {p : ℝ} (hp : 1 / 2 ≤ p) (hp1 : p ≤ 1) (m : ℕ) :
   have hp0 : 0 ≤ p := by linarith
   have e : 1 - majAcc p m =
       ∑ k ∈ range (2 * m + 2),
-        if k < m + 1 then ((2 * m + 1).choose k : ℝ) * p ^ k * (1 - p) ^ (2 * m + 1 - k) else 0 := by
+        if k < m + 1 then ((2 * m + 1).choose k : ℝ) * p ^ k * (1 - p) ^ (2 * m + 1 - k)
+        else 0 := by
     rw [show (1 : ℝ) - majAcc p m = tail p (2 * m + 1) 0 - majAcc p m by rw [tail_zero]]
     unfold majAcc tail
     rw [← Finset.sum_sub_distrib]

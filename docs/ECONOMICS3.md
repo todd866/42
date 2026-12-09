@@ -48,23 +48,25 @@ wait get `R(1 - f r₁)/(1 - f)` if `f r₁ ≤ 1`, else nothing.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `Bank`, `early`, `late`, `NoRunEq`, `RunEq`, `lateStar`, `earlySusp`, `earlyIns`, `lateIns` | Parameters; payoffs to withdrawing and waiting; the two equilibrium conditions; the no-run date-2 payment; payoffs under suspension and under insurance. | DEFINITION | Diamond and Dybvig (1983) |
-| `noRun_iff` | With `λ r₁ ≤ 1`, no-run is an equilibrium iff `r₁ ≤ R(1 - λ r₁)/(1 - λ)`. | BRIDGE | Diamond and Dybvig (1983) |
-| `noRun_iff'` | Equivalently `r₁ ≤ R / (1 + λ(R - 1))`. | PROVED | |
-| `run_equilibrium` | If `r₁ > 1`, everyone withdrawing is an equilibrium. | BRIDGE | same |
+| `Bank`, `early`, `late`, `NoRunEq`, `RunEq`, `lateStar`, `earlySusp`, `earlyIns`, `lateIns` | Parameters; payoffs to withdrawing and waiting; no-run equilibrium (patient depositors weakly prefer to wait); self-fulfilling run (for all `f` close enough to 1, waiting is weakly worse); the no-run date-2 payment; payoffs under suspension and under insurance. | DEFINITION | Diamond and Dybvig (1983) |
+| `noRun_iff` | With `λ r₁ ≤ 1`, no-run is an equilibrium iff `r₁ ≤ R(1 - λ r₁)/(1 - λ)` (the definitions unfolded). | PROVED (helper) | |
+| `noRun_iff'` | With `λ r₁ ≤ 1`, no-run is an equilibrium iff `r₁ ≤ R / (1 + λ(R - 1))`. | BRIDGE | Diamond and Dybvig (1983) |
+| `run_iff` | A run is self-fulfilling iff `r₁ > 1`. | BRIDGE | same |
+| `run_equilibrium` | If `r₁ > 1`, a run is self-fulfilling (one direction of `run_iff`). | PROVED (helper) | |
 | `two_equilibria` | If `1 < r₁ ≤ R/(1 + λ(R - 1))`, both no-run and run are equilibria. | BRIDGE | same |
 | `no_run_pressure` | If `r₁ ≤ 1`, at every partial run `0 ≤ f < 1` waiting is strictly better than withdrawing. | PROVED | |
 | `suspension_eliminates_run` | With suspension at `λ` and `r₁ < R(1 - λ r₁)/(1 - λ)`, waiting is strictly better whatever fraction asks to withdraw. | BRIDGE | same |
-| `insurance_eliminates_run` | Under insurance (guaranteed payoffs), with the same strict inequality, waiting is strictly better whatever others do; the run is not an equilibrium. | PROVED | modelled on Diamond and Dybvig (1983) |
+| `insurance_eliminates_run` | Under insurance modelled as guaranteed payoffs, with the same strict inequality, waiting is strictly better whatever others do. The conclusion is the hypothesis read through the definitions. | ILLUSTRATION | modelled on Diamond and Dybvig (1983) |
 
-Exact conditions, together: runs are possible exactly when `r₁ > 1` (the contract provides
-liquidity insurance beyond the liquidation value; `run_equilibrium` and `no_run_pressure`), and
-the good equilibrium coexists exactly when `r₁ ≤ R/(1 + λ(R - 1))`.
+Exact conditions, together: a run is self-fulfilling exactly when `r₁ > 1` (`run_iff`: the
+contract provides liquidity insurance beyond the liquidation value), and the no-run equilibrium
+exists exactly when `r₁ ≤ R/(1 + λ(R - 1))` (`noRun_iff'`).
 
 Limits. At `f = 1` with `r₁ ≤ 1` the late payoff `R(1 - r₁)/0` is undefined in the continuum, so
-that case is stated through partial runs. Optimality of the contract is not formalised.
-Insurance is modelled by its guaranteed payoffs, not by the tax that finances it, so
-`insurance_eliminates_run` is close to its definition and is labelled PROVED, not BRIDGE.
+the run equilibrium is defined through near-total withdrawal (`RunEq`). Optimality of the
+contract is not formalised. Deposit insurance is modelled by its guaranteed payoffs, not by the
+tax that finances it, so its elimination of runs is not proved here (`insurance_eliminates_run`
+is an ILLUSTRATION); suspension of convertibility is.
 
 Source: D. W. Diamond and P. H. Dybvig (1983), "Bank runs, deposit insurance, and liquidity",
 *Journal of Political Economy* 91(3), 401–419. Prior art (searched 9 Dec 2026, Mathlib and web):
@@ -114,9 +116,9 @@ and types I, II, III are indices 0, 1, 2 here.)
 | `eq_mk`, `mk_admissible`, `stationary_fund_mk`, `stationary_spec_mk`, `bestResponse_iff` | Coordinates for distributions; the steady-state equations of each profile, computed from the matching dynamics; reduction of best responses to six choices. | PROVED (helper) | |
 | `stationary_fund_iff` | Under fundamental strategies the steady state is unique: all of type 0 hold good 1, half of type 1 hold good 2, all of type 2 hold good 0. | PROVED | matches Kiyotaki and Wright (1989) [verify] |
 | `stationary_spec_iff` | Under speculative strategies the steady state is unique, with shares `√2/2`, `√2 - 1` and `1`. | PROVED | matches Kiyotaki and Wright (1989) [verify] |
-| `fundamental_iff` | The fundamental profile is an equilibrium iff `c 2 - c 1 > u/6`. | BRIDGE | Kiyotaki and Wright (1989), model A [verify: threshold] |
-| `speculative_iff` | The speculative profile is an equilibrium iff `c 2 - c 1 < (√2 - 1) u/3`. | BRIDGE | Kiyotaki and Wright (1989), model A [verify: threshold] |
-| `medium_of_exchange_iff` | Good 2, the costliest to store, is accepted by type-0 traders who do not consume it, in an equilibrium of the speculative profile, iff `c 2 - c 1 < (√2 - 1) u/3`. | PROVED | corollary of `speculative_iff` |
+| `fundamental_iff` | Given the decision rule, the fundamental profile is an equilibrium iff `c 2 - c 1 > u/6`. | CONDITIONAL (on `BestResponse`) | Kiyotaki and Wright (1989), model A [verify: threshold, and whether their condition carries a discount factor] |
+| `speculative_iff` | Given the decision rule, the speculative profile is an equilibrium iff `c 2 - c 1 < (√2 - 1) u/3`. | CONDITIONAL (on `BestResponse`) | same [verify] |
+| `medium_of_exchange_iff` | Given the decision rule, among the two profiles, an equilibrium in which type-0 traders accept good 2 (which they do not consume and which is costliest to store) for good 1 exists iff `c 2 - c 1 < (√2 - 1) u/3`. | CONDITIONAL (on `BestResponse`) | corollary of `speculative_iff` |
 
 What is proved and what is assumed. The steady states are derived from the random-matching
 dynamics (both existence and uniqueness), and every best-response condition is checked for all
@@ -131,7 +133,8 @@ Political Economy* 97(4), 927–954. Prior art: see below.
 
 ## Prior art (searched 9 Dec 2026)
 
-Local Mathlib (including `Archive/` and `Counterexamples/`) contains none of these results. Web
+Local Mathlib (including `Archive/` and `Counterexamples/`), grepped for `Condorcet`, `jury theorem`,
+`Coase`, `Dybvig`, `Kiyotaki` and `bank run`, contains none of these results. Web
 searches found no Lean formalisation of the Coase theorem, Diamond–Dybvig, Kiyotaki–Wright or the
 Condorcet jury theorem (one query per topic; not exhaustive). Related: D. Lü, "The Coase theorem
 and ideal exchanges" (arXiv 2504.11484) gives a set-theoretic formal proof of a Coase theorem under
@@ -143,14 +146,13 @@ rather than a protocol [verify]. The Lean 4 libraries EconCSLib (two independent
 
 ## Label counts (this document)
 
-Headline results: BRIDGE 9 (`coase_theorem`, `noRun_iff`, `run_equilibrium`, `two_equilibria`,
-`suspension_eliminates_run`, `condorcet_strictMono`, `condorcet_tendsto_one`, `fundamental_iff`,
-`speculative_iff`); PROVED 11 (`split_payoffs`, `efficient_of_surplus_gt_cost`,
-`inefficiency_persists`, `noRun_iff'`, `no_run_pressure`, `insurance_eliminates_run`,
-`majAcc_succ_sub`, `correlated_accuracy`, `stationary_fund_iff`, `stationary_spec_iff`,
-`medium_of_exchange_iff`); NAMED PREMISE 1 (`BestResponse`, on which `fundamental_iff`,
-`speculative_iff` and `medium_of_exchange_iff` rest). Helpers and definitions as labelled in the
-tables.
+Headline results: BRIDGE 7 (`coase_theorem`, `noRun_iff'`, `run_iff`, `two_equilibria`,
+`suspension_eliminates_run`, `condorcet_strictMono`, `condorcet_tendsto_one`); PROVED 8
+(`split_payoffs`, `efficient_of_surplus_gt_cost`, `inefficiency_persists`, `no_run_pressure`,
+`majAcc_succ_sub`, `correlated_accuracy`, `stationary_fund_iff`, `stationary_spec_iff`);
+CONDITIONAL 3 (`fundamental_iff`, `speculative_iff`, `medium_of_exchange_iff`, all on the NAMED
+PREMISE `BestResponse`); ILLUSTRATION 1 (`insurance_eliminates_run`). Helpers and definitions as
+labelled in the tables.
 
 Not done: the Kiyotaki–Wright decision rule from the Bellman equations, type-specific costs,
 model B and mixed equilibria; Diamond–Dybvig contract optimality and the tax financing of

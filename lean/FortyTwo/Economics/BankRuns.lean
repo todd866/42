@@ -27,28 +27,28 @@ who waited. When a fraction `f` of all depositors withdraws at date 1:
 
 ## Main results
 
-* `noRun_iff`: with `λ r₁ ≤ 1`, "only the impatient withdraw" is an equilibrium iff
-  `r₁ ≤ R (1 - λ r₁)/(1 - λ)`, equivalently `r₁ ≤ R / (1 + λ (R - 1))` (`noRun_iff'`).
-* `run_equilibrium`: if `r₁ > 1`, "everyone withdraws" is an equilibrium.
+* `noRun_iff'`: with `λ r₁ ≤ 1`, "only the impatient withdraw" is an equilibrium iff
+  `r₁ ≤ R / (1 + λ (R - 1))`, i.e. `r₁ ≤ R (1 - λ r₁)/(1 - λ)`.
+* `run_iff`: a run is self-fulfilling iff `r₁ > 1`.
 * `two_equilibria`: if `1 < r₁ ≤ R / (1 + λ (R - 1))`, both are equilibria (the
   Diamond–Dybvig multiplicity).
-* `no_run_pressure`: if `r₁ ≤ 1`, at every partial run `f ∈ [λ, 1)` waiting is strictly better,
-  so a run cannot be sustained: `r₁ > 1` (liquidity insurance) is exactly what opens the door
-  to runs.
-* `suspension_eliminates_run`: if the deposit contract suspends payment once a fraction `λ` has withdrawn,
-  and `r₁ < R (1 - λ r₁)/(1 - λ)`, waiting is strictly better for a patient depositor whatever
-  others do; the run equilibrium disappears.
-* `insurance_eliminates_run`: under deposit insurance, modelled (as in Diamond–Dybvig) as a
-  guarantee that withdrawers get `r₁` and those who wait get the no-run amount
-  `R (1 - λ r₁)/(1 - λ)` whatever others do, the same conclusion holds.
+* `no_run_pressure`: if `r₁ ≤ 1`, at every partial run `f < 1` waiting is strictly better; this
+  is the hard half of `run_iff`: `r₁ > 1` (liquidity insurance beyond the liquidation value) is
+  exactly what makes runs self-fulfilling.
+* `suspension_eliminates_run`: if the deposit contract suspends payment once a fraction `λ` has
+  withdrawn, and `r₁ < R (1 - λ r₁)/(1 - λ)`, waiting is strictly better for a patient depositor
+  whatever others do; the run equilibrium disappears.
+* `insurance_eliminates_run` (ILLUSTRATION): with deposit insurance modelled as guaranteed
+  payoffs, the same conclusion is immediate from the definitions.
 
 ## Scope
 
-The continuum makes an individual's own choice irrelevant to the payoffs; at `f = 1` with
-`r₁ ≤ 1` the late payoff `R (1 - r₁)/0` is undefined, which is why the case `r₁ ≤ 1` is
-stated through partial runs (`no_run_pressure`). Optimality of the contract (that the
-first-best has `r₁ > 1` under relative risk aversion above one) is not formalised; insurance is
-modelled by its guaranteed payoffs, not by the tax scheme that finances it.
+The continuum makes an individual's own choice irrelevant to the payoffs. At `f = 1` with
+`r₁ ≤ 1` the late payoff `R (1 - r₁)/0` is undefined, so the run equilibrium (`RunEq`) is
+defined through near-total withdrawal: waiting is weakly worse for every `f` close enough to
+`1`. Optimality of the contract (that the first-best has `r₁ > 1` under relative risk aversion
+above one) is not formalised; insurance is modelled by its guaranteed payoffs, not by the tax
+that finances it.
 
 ## References
 
@@ -83,17 +83,20 @@ noncomputable def late (f : ℝ) : ℝ := if f * B.r₁ ≤ 1 then B.R * (1 - f 
 depositors weakly prefer to wait. -/
 def NoRunEq : Prop := B.early B.lam ≤ B.late B.lam
 
-/-- DEFINITION. The run outcome (everyone withdraws) is an equilibrium: a patient depositor
-weakly prefers to withdraw. -/
-def RunEq : Prop := B.late 1 ≤ B.early 1
+/-- DEFINITION. A run is self-fulfilling: once withdrawals are close enough to total
+(`f₀ < f < 1`), a patient depositor weakly prefers to withdraw too. (At `f = 1` itself the
+continuum payoff to waiting is undefined when `r₁ ≤ 1`, so the run equilibrium is stated through
+near-total withdrawal.) -/
+def RunEq : Prop := ∃ f₀ < 1, ∀ f, f₀ < f → f < 1 → B.late f ≤ B.early f
 
-/-- BRIDGE (Diamond and Dybvig 1983), proved here. With `λ r₁ ≤ 1`, no-run is an equilibrium
-iff `r₁ ≤ R (1 - λ r₁)/(1 - λ)`. -/
+/-- PROVED (helper). With `λ r₁ ≤ 1`, no-run is an equilibrium iff
+`r₁ ≤ R (1 - λ r₁)/(1 - λ)` (the definitions unfolded). -/
 theorem noRun_iff (h : B.lam * B.r₁ ≤ 1) :
     B.NoRunEq ↔ B.r₁ ≤ B.R * (1 - B.lam * B.r₁) / (1 - B.lam) := by
   simp only [NoRunEq, early, late, if_pos h]
 
-/-- PROVED. The same condition, in closed form: `r₁ ≤ R / (1 + λ (R - 1))`. -/
+/-- BRIDGE (Diamond and Dybvig 1983), proved here. With `λ r₁ ≤ 1`, the no-run outcome is an
+equilibrium iff `r₁ ≤ R / (1 + λ (R - 1))`. -/
 theorem noRun_iff' (h : B.lam * B.r₁ ≤ 1) :
     B.NoRunEq ↔ B.r₁ ≤ B.R / (1 + B.lam * (B.R - 1)) := by
   have h1 : 0 < 1 - B.lam := by linarith [B.lam_lt_one]
@@ -101,26 +104,8 @@ theorem noRun_iff' (h : B.lam * B.r₁ ≤ 1) :
   rw [B.noRun_iff h, le_div_iff₀ h1, le_div_iff₀ h2]
   constructor <;> intro hh <;> nlinarith
 
-/-- BRIDGE (Diamond and Dybvig 1983), proved here. If the contract promises more than the
-liquidation value (`r₁ > 1`), everyone withdrawing is an equilibrium: the assets run out, waiting
-yields nothing, withdrawing yields `1` in expectation. -/
-theorem run_equilibrium (hr : 1 < B.r₁) : B.RunEq := by
-  have : ¬ (1 : ℝ) * B.r₁ ≤ 1 := by linarith
-  simp only [RunEq, early, late, if_neg this]
-  norm_num
-
-/-- BRIDGE (Diamond and Dybvig 1983), proved here. If `1 < r₁ ≤ R / (1 + λ (R - 1))`, both
-no-run and run are equilibria. -/
-theorem two_equilibria (hr : 1 < B.r₁) (hR : B.r₁ ≤ B.R / (1 + B.lam * (B.R - 1))) :
-    B.NoRunEq ∧ B.RunEq := by
-  have h2 : 0 < 1 + B.lam * (B.R - 1) := by nlinarith [B.lam_pos, B.R_gt_one]
-  have hl : B.lam * B.r₁ ≤ 1 := by
-    rw [le_div_iff₀ h2] at hR
-    nlinarith [B.lam_pos, B.lam_lt_one, B.R_gt_one]
-  exact ⟨(B.noRun_iff' hl).2 hR, B.run_equilibrium hr⟩
-
-/-- PROVED. If `r₁ ≤ 1`, at every partial run `λ ≤ f < 1` waiting is strictly better than
-withdrawing, so no run can be sustained. -/
+/-- PROVED. If `r₁ ≤ 1`, at every partial run `0 ≤ f < 1` waiting is strictly better than
+withdrawing. -/
 theorem no_run_pressure (hr : B.r₁ ≤ 1) {f : ℝ} (hf0 : 0 ≤ f) (hf1 : f < 1) :
     B.early f < B.late f := by
   have hfr : f * B.r₁ ≤ 1 := by nlinarith [B.r₁_pos]
@@ -134,6 +119,40 @@ theorem no_run_pressure (hr : B.r₁ ≤ 1) {f : ℝ} (hf0 : 0 ≤ f) (hf1 : f <
   have e : B.r₁ * (1 - f) ≤ 1 - f := by nlinarith
   linarith
 
+/-- BRIDGE (Diamond and Dybvig 1983), proved here. A run is self-fulfilling iff the contract
+promises more than the liquidation value, `r₁ > 1`. Then, once withdrawals exceed `1 / r₁` the
+assets run out, waiting yields nothing and withdrawing yields `1 / f > 0` in expectation. -/
+theorem run_iff : B.RunEq ↔ 1 < B.r₁ := by
+  constructor
+  · rintro ⟨f₀, hf₀, h⟩
+    by_contra hr
+    push Not at hr
+    set f := (max f₀ 0 + 1) / 2 with hf
+    have hm : max f₀ 0 < 1 := max_lt hf₀ one_pos
+    have := h f (by have := le_max_left f₀ 0; linarith) (by linarith)
+    have := B.no_run_pressure hr (f := f) (by have := le_max_right f₀ 0; linarith) (by linarith)
+    linarith
+  · intro hr
+    refine ⟨1 / B.r₁, by rw [div_lt_one B.r₁_pos]; exact hr, fun f hf hf1 => ?_⟩
+    have hf0 : 0 < f := lt_trans (by positivity) hf
+    have hfr : ¬ f * B.r₁ ≤ 1 := by
+      rw [div_lt_iff₀ B.r₁_pos] at hf; linarith
+    simp only [early, late, if_neg hfr]
+    positivity
+
+/-- PROVED. If `r₁ > 1`, the run is self-fulfilling (one direction of `run_iff`). -/
+theorem run_equilibrium (hr : 1 < B.r₁) : B.RunEq := B.run_iff.2 hr
+
+/-- BRIDGE (Diamond and Dybvig 1983), proved here. If `1 < r₁ ≤ R / (1 + λ (R - 1))`, both
+the no-run outcome and a self-fulfilling run are equilibria. -/
+theorem two_equilibria (hr : 1 < B.r₁) (hR : B.r₁ ≤ B.R / (1 + B.lam * (B.R - 1))) :
+    B.NoRunEq ∧ B.RunEq := by
+  have h2 : 0 < 1 + B.lam * (B.R - 1) := by nlinarith [B.lam_pos, B.R_gt_one]
+  have hl : B.lam * B.r₁ ≤ 1 := by
+    rw [le_div_iff₀ h2] at hR
+    nlinarith [B.lam_pos, B.lam_lt_one, B.R_gt_one]
+  exact ⟨(B.noRun_iff' hl).2 hR, B.run_equilibrium hr⟩
+
 /-! ### Suspension of convertibility and deposit insurance -/
 
 /-- DEFINITION. The no-run date-2 payment `R (1 - λ r₁)/(1 - λ)`. -/
@@ -144,8 +163,9 @@ the first `λ` are paid `r₁` and the rest are paid at date 2 with those who wa
 depositor who asks to withdraw is served with probability `λ / f`. -/
 noncomputable def earlySusp (f : ℝ) : ℝ := B.lam / f * B.r₁ + (1 - B.lam / f) * B.lateStar
 
-/-- BRIDGE (Diamond and Dybvig 1983, suspension of convertibility), proved here. With suspension at `λ` (the model presumes
-`λ r₁ ≤ 1`, so the first `λ` can be paid; the inequality below does not use it), if `r₁ < R (1 - λ r₁)/(1 - λ)` then for every fraction `f ≥ λ` of
+/-- BRIDGE (Diamond and Dybvig 1983, suspension of convertibility), proved here. With
+suspension at `λ` (the model presumes `λ r₁ ≤ 1`, so the first `λ` can be paid; the inequality
+below does not use it), if `r₁ < R (1 - λ r₁)/(1 - λ)` then for every fraction `f ≥ λ` of
 withdrawal requests, a patient depositor strictly prefers waiting (`lateStar`) to asking to
 withdraw. Hence the run is not an equilibrium and no-run is the only one. -/
 theorem suspension_eliminates_run (hlt : B.r₁ < B.lateStar) {f : ℝ} (hf : B.lam ≤ f) :
@@ -162,12 +182,12 @@ def earlyIns (_f : ℝ) : ℝ := B.r₁
 /-- DEFINITION. Insured date-2 payoff. -/
 noncomputable def lateIns (_f : ℝ) : ℝ := B.lateStar
 
-/-- PROVED. Under deposit insurance, if `r₁ < R (1 - λ r₁)/(1 - λ)`, waiting is strictly
-better for a patient depositor whatever others do, so the run is not an equilibrium. -/
+/-- ILLUSTRATION. Under deposit insurance modelled as guaranteed payoffs, if
+`r₁ < R (1 - λ r₁)/(1 - λ)`, waiting is strictly better whatever others do. The conclusion is
+the hypothesis read through the definitions: insurance is modelled here, not derived from the
+tax that finances it. -/
 theorem insurance_eliminates_run (hlt : B.r₁ < B.lateStar) :
-    (∀ f, B.earlyIns f < B.lateIns f) ∧ ¬ (B.lateIns 1 ≤ B.earlyIns 1) := by
-  refine ⟨fun f => hlt, fun h => ?_⟩
-  exact absurd h (not_le.2 hlt)
+    ∀ f, B.earlyIns f < B.lateIns f := fun _ => hlt
 
 end Bank
 
