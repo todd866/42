@@ -1,5 +1,5 @@
 {
-  "verified_utc": "2026-12-07T15:53:08Z",
+  "verified_utc": "2026-12-09T02:42:00Z",
   "policy": "Public-domain and openly licensed sources only. Zero copyrighted translations ingested. Every formal reading is labelled CONJECTURE.",
   "sources": {
     "sefaria_tanakh": {
@@ -444,6 +444,116 @@
       "source_sha256": "75e7698dfaa67a376327cc8e1401a80b4d21920e9f84378fbbaa0a0e790f315b",
       "verified_utc": "2026-12-07T15:53:08Z",
       "notes": "Verified worldwide Public Domain translation by Ernest Flagg Henderson (1861-1928, >95 yrs p.m.a.; 1892 publication). Project Gutenberg #50040 (Leonard Doyle 1948, d. 1986) was intentionally skipped to ensure unambiguous worldwide PD. Cached SHA-256 = 75e7698dfaa67a376327cc8e1401a80b4d21920e9f84378fbbaa0a0e790f315b."
+    },
+    "gutenberg_macbeth": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "William Shakespeare, Macbeth (1623), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/1533",
+      "translator": null,
+      "translation_year": 1623,
+      "source_sha256": "8411b1fe0fcde7c6d6e52956e8a89d1c288f4333033ed6d8a6230c39c0f6bf78",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Public Domain play (First Folio, 1623) via Project Gutenberg #1533. Cached full-text SHA-256 = 8411b1fe0fcde7c6d6e52956e8a89d1c288f4333033ed6d8a6230c39c0f6bf78."
+    },
+    "gutenberg_julius_caesar": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "William Shakespeare, Julius Caesar (1623), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/1522",
+      "translator": null,
+      "translation_year": 1623,
+      "source_sha256": "40fedfbb18ad6721caeac013e2660b001cb857e06b3e7c7d6faea0b6437d8573",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Public Domain play (First Folio, 1623) via Project Gutenberg #1522. Cached full-text SHA-256 = 40fedfbb18ad6721caeac013e2660b001cb857e06b3e7c7d6faea0b6437d8573."
+    },
+    "gutenberg_king_lear": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "William Shakespeare, King Lear (1608), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/1532",
+      "translator": null,
+      "translation_year": 1608,
+      "source_sha256": "ef31892fa1f2bec339afa228f6be38ca12215b997f37a566fe0d5d01810ce499",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Public Domain play (Quarto 1608, First Folio 1623) via Project Gutenberg #1532. Cached full-text SHA-256 = ef31892fa1f2bec339afa228f6be38ca12215b997f37a566fe0d5d01810ce499."
+    },
+    "gutenberg_othello": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "William Shakespeare, Othello (1622), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/1531",
+      "translator": null,
+      "translation_year": 1622,
+      "source_sha256": "f5e81173e471222491e08f6f2100cfdbdb35d1b8936ab03871d488d0ef061454",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Public Domain play (Quarto 1622, First Folio 1623) via Project Gutenberg #1531. Cached full-text SHA-256 = f5e81173e471222491e08f6f2100cfdbdb35d1b8936ab03871d488d0ef061454."
+    },
+    "gutenberg_pride_and_prejudice": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Jane Austen, Pride and Prejudice (1813), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/1342",
+      "translator": null,
+      "translation_year": 1813,
+      "source_sha256": "7c13190c04773de0a919e38450ecaac1673fbd572a60bad784ff8421acdfec18",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Public Domain novel (1813; Austen d. 1817) via Project Gutenberg #1342, which reproduces the 1894 George Allen edition with a preface by George Saintsbury (d. 1933) and illustrations by Hugh Thomson (d. 1920); only Austen's text is quoted. Cached full-text SHA-256 = 7c13190c04773de0a919e38450ecaac1673fbd572a60bad784ff8421acdfec18."
+    },
+    "gutenberg_count_of_monte_cristo": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Alexandre Dumas, The Count of Monte Cristo, trans. anonymous (unnamed in the source) (1846), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/1184",
+      "translator": "anonymous (unnamed in the source)",
+      "translation_year": 1846,
+      "source_sha256": "0e6b8e75bb986632bdc9804e624d1eb2abb9659481f1ff6b7a17bd5bfcecd955",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Project Gutenberg #1184 does not name its translator. The text is the anonymous English translation usually identified as the one first published by Chapman and Hall in 1846 (Dumas d. 1870). An anonymous work published before 1929 is public domain in the US, and one published before 1955 is public domain in Australia. The translator's identity is not verified here. Cached full-text SHA-256 = 0e6b8e75bb986632bdc9804e624d1eb2abb9659481f1ff6b7a17bd5bfcecd955."
+    },
+    "gutenberg_great_expectations": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Charles Dickens, Great Expectations (1861), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/1400",
+      "translator": null,
+      "translation_year": 1861,
+      "source_sha256": "93885e8339a9e2470e4bf28a0bb360f406644c576fda65c3fc74b368fa8fe7ea",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Public Domain novel (1861; Dickens d. 1870) via Project Gutenberg #1400. Cached full-text SHA-256 = 93885e8339a9e2470e4bf28a0bb360f406644c576fda65c3fc74b368fa8fe7ea."
+    },
+    "gutenberg_middlemarch": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "George Eliot, Middlemarch (1872), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/145",
+      "translator": null,
+      "translation_year": 1872,
+      "source_sha256": "3ac8deb4421fa408d5f0d43674af12620e819b37a9c8c80fd88c6a98e094bcfb",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Public Domain novel (1871-72; Eliot d. 1880) via Project Gutenberg #145. Cached full-text SHA-256 = 3ac8deb4421fa408d5f0d43674af12620e819b37a9c8c80fd88c6a98e094bcfb."
+    },
+    "gutenberg_thucydides_crawley": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Thucydides, History of the Peloponnesian War, Book V, Ch. XVII (the Melian Conference), trans. Richard Crawley (1874), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/7142",
+      "translator": "Richard Crawley",
+      "translation_year": 1874,
+      "source_sha256": "df9b2cfc7396f93284838960a6c742dd3933f0dc779a4ec57dd9c9599317e9f7",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Public Domain translation (Richard Crawley, 1874; d. 1893) via Project Gutenberg #7142. All passages lie in Book V, Chapter XVII. Cached full-text SHA-256 = df9b2cfc7396f93284838960a6c742dd3933f0dc779a4ec57dd9c9599317e9f7."
+    },
+    "gutenberg_odyssey_butcher_lang": {
+      "name": "Public Domain",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Homer, Odyssey, trans. S. H. Butcher and Andrew Lang (1879), Public Domain",
+      "source_url": "https://www.gutenberg.org/ebooks/1728",
+      "translator": "S. H. Butcher and Andrew Lang",
+      "translation_year": 1879,
+      "source_sha256": "0af93530796fa80328391270305592759b3d06cfa4e7dae26d7cc1d305720e13",
+      "verified_utc": "2026-12-09T02:42:00Z",
+      "notes": "Public Domain prose translation by S. H. Butcher (d. 1910) and Andrew Lang (d. 1912), first published 1879; Project Gutenberg #1728 reproduces the third edition. The Gutenberg header names only Butcher; the title page names both. Cached full-text SHA-256 = 0af93530796fa80328391270305592759b3d06cfa4e7dae26d7cc1d305720e13."
     }
   }
 }
