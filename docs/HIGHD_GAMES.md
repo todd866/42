@@ -82,3 +82,68 @@ large enough to make `a_c` the strict best reply.
 | `example_threshold` | The premises hold for target `down` with bond `2`, the device changes the reply, and the threshold is `1`. | PROVED |
 | `example_buy_iff` | The two plays are subgame perfect and buying is strictly better iff `κ < 1`. | PROVED |
 | (reading) | A commitment is a recorded, priced change to one's own future payoffs; `κ` is the price of writing the record. Any Landauer-style reading of that price is not carried by a theorem. | THESIS |
+
+## 4. Uniform best replies from i.i.d. continuous payoffs (`Signalling.Games.ArgmaxUniform`)
+
+Closes the first gap in section 1, for a single player and a single profile of the others.
+Not formalised: independence of best replies across profiles and players (they are functions of
+disjoint blocks of independent payoffs).
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `Wins`, `Ties`, `Exchangeable` | Entry `i` strictly largest; two entries equal; law invariant under coordinate permutations. | DEFINITION |
+| `measurable_perm`, `measurableSet_wins`, `wins_preimage`, `wins_disjoint`, `compl_ties_subset` | Measurability; swapping `i` and `j` maps one winning event to the other; winning events are disjoint and cover the tie-free set. | PROVED |
+| `argmax_uniform` | Exchangeable law, ties of probability `0`: each index is the strict argmax with probability exactly `1/n`. | BRIDGE |
+| `pi_exchangeable` | I.i.d. coordinates are exchangeable. | BRIDGE |
+| `pi_no_ties` | If every point has probability `0` under the common law, ties have probability `0`. | BRIDGE |
+| `iid_argmax_uniform` | So with i.i.d. continuous payoffs each action is the unique best reply with probability `1/n`. | BRIDGE |
+
+## 5. No pure equilibrium: the `1/e` limit (`Signalling.Games.NoEquilibrium`)
+
+Closes the second gap in section 1. Same model as section 1, two players, `N × N`.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `load`, `pNo`, `P` | Rows whose best reply is column `j`; fraction of draws with no pure equilibrium; its conditional value given the column player's replies. | DEFINITION |
+| `sum_load`, `load_le`, `card_ne`, `card_noNE`, `one_sub_nonneg`, `prod_exp`, `exp_mul_le`, `one_sub_sum_le_prod`, `update_card`, `pair_card`, `sum_sq_eq` | Counting and inequality lemmas. | PROVED |
+| `noNE_iff` | A draw has no pure equilibrium iff `c (r j) ≠ j` for every column `j`. | PROVED |
+| `pNo_eq` | Exact formula: `pNo N = N^{-N} Σ_c ∏_j (1 − load c j / N)`. | PROVED |
+| `P_le`, `pNo_le` | `pNo N ≤ 1/e` for every `N ≥ 1`. | PROVED |
+| `sum_sq_load` | `Σ_c Σ_j (load c j)² = N^N (2N − 1)`. | PROVED |
+| `P_ge`, `pNo_ge` | `pNo N ≥ (1/e)(1 − (2N − 1)/N²)` for every `N ≥ 1`. | PROVED |
+| `pNo_tendsto` | The probability of no pure equilibrium tends to `1/e`. | BRIDGE |
+
+## 6. Coordination failure grows with the number of actions (`Signalling.Games.Coordination`)
+
+Model: two individuals; matching on action `i` pays both `d i > 0`, mismatching pays `0`. If the
+`d i` are distinct one equilibrium is payoff-dominant, and individuals who share that selection
+rule coordinate; the `1/N` below is for individuals with no common selection rule.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `u`, `IsPureNE` | Common payoff; pure Nash equilibrium. | DEFINITION |
+| `diag_strict` | Every matched profile is a strict Nash equilibrium. | PROVED |
+| `pureNE_iff` | The pure Nash equilibria are exactly the matched profiles. | PROVED |
+| `coordination_prob` | Two individuals picking equilibrium actions uniformly and independently reach an equilibrium with probability exactly `1/N`. | PROVED |
+| `miscoordination_prob` | They miss with probability `1 − 1/N`. | PROVED |
+| (reading) | The selection problem grows with dimension: with many actions and no shared low-dimensional record to select by, coordination fails almost surely. | THESIS |
+
+## 7. Commitment through an imperfect record (`Signalling.Games.OpaqueCommitment`)
+
+Sources: K. Bagwell, *Commitment and observability in games*, Games Econ. Behav. 8 (1995),
+271–280; E. van Damme & S. Hurkens, Games Econ. Behav. 21 (1997), 282–308. The follower sees a
+signal of the leader's action through an upstream `SelfOpaque.SelfChannel`. Pure strategies
+only; mixed equilibria of the imperfectly observed game, which can approximate the commitment payoff, are not
+formalised.
+
+| Declaration | Statement in words | Label |
+|---|---|---|
+| `U`, `IsPureEq`, `FullSupport` | Expected payoff over the signal; pure equilibrium of the imperfectly observed game; every signal possible under every action. | DEFINITION |
+| `U_const` | Against a follower who ignores the signal, payoffs are the simultaneous-game payoffs. | PROVED |
+| `follower_best_reply` | With full support, the follower best-replies to the equilibrium action after every signal. | BRIDGE |
+| `collapse` | With full support and a unique best reply `b`, the follower always plays `b`, `(a, b)` is a pure Nash equilibrium of the simultaneous game, and the leader earns `u₁ a b`. | BRIDGE |
+| `simultaneous_to_opaque` | Every pure Nash equilibrium of the simultaneous game is a pure equilibrium of the imperfectly observed game, for every channel. | BRIDGE |
+| `example_observed` | In `exGame` with the identity channel, the leader has a pure equilibrium paying `2`. | PROVED |
+| `example_opaque` | With any full-support channel, every pure equilibrium has the leader playing up and earning `1`. | PROVED |
+| `example_opaque_exists` | A full-support channel with such an equilibrium exists. | PROVED |
+| (reading) | A commitment works only through a record the other can read; through an opaque record its value is lost. | THESIS |

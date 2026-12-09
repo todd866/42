@@ -41,7 +41,7 @@ run_cmd do
     `Signalling.Games.PricedRecord,
     `Signalling.Games.NoEquilibrium,
     `Signalling.Games.Coordination,
-    `Signalling.Games.NoisyCommitment,
+    `Signalling.Games.OpaqueCommitment,
     `Signalling.Games.ArgmaxUniform,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,

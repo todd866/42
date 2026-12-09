@@ -9,7 +9,7 @@ import Unification.Signalling.SelfOpaque
 set_option linter.unusedSectionVars false
 
 /-!
-# Commitment seen through a noisy record loses its value (pure strategies)
+# Commitment seen through an imperfect record loses its value (pure strategies)
 
 The leader chooses an action `a`; the follower does not see `a` but a signal `s` drawn from a
 channel `κ.kernel a` (upstream `SelfOpaque.SelfChannel`), and chooses `σ s`. Payoffs are
@@ -21,14 +21,14 @@ from which neither gains by deviating.
   reply to the leader's equilibrium action.
 * `collapse`: if moreover that best reply `b` is unique, the follower plays `b` after every
   signal, `(a, b)` is a pure Nash equilibrium of the simultaneous game, and the leader earns
-  `u₁ a b`. `simultaneous_to_noisy` is the converse: every pure Nash equilibrium of the
-  simultaneous game is a pure equilibrium of the noisy game, whatever the channel.
-* `example_observed`, `example_noisy`: in `Commitment.exGame`, with the identity channel
+  `u₁ a b`. `simultaneous_to_opaque` is the converse: every pure Nash equilibrium of the
+  simultaneous game is a pure equilibrium of the imperfectly observed game, whatever the channel.
+* `example_observed`, `example_opaque`: in `Commitment.exGame`, with the identity channel
   (the follower sees the action) the leader has a pure equilibrium paying `2`; with any
   full-support channel every pure equilibrium pays her `1`, the simultaneous-game payoff.
 
-So a full-support noisy record of the commitment returns the leader to the simultaneous game,
-in pure strategies. Not formalised: mixed-strategy equilibria of the noisy game, which can
+So a full-support imperfect record of the commitment returns the leader to the simultaneous game,
+in pure strategies. Not formalised: mixed-strategy equilibria of the imperfectly observed game, which can
 approximate the commitment payoff (van Damme & Hurkens 1997).
 
 ## References
@@ -39,7 +39,7 @@ approximate the commitment payoff (van Damme & Hurkens 1997).
 
 open Finset Unification.Landauer Unification.Signalling.SelfOpaque
 
-namespace Unification.Signalling.GameTheory.NoisyCommitment
+namespace Unification.Signalling.GameTheory.OpaqueCommitment
 
 noncomputable section
 
@@ -50,7 +50,7 @@ signal. -/
 def U (κ : SelfChannel A ι) (u : A → B → ℝ) (a : A) (σ : ι → B) : ℝ :=
   ∑ s, (κ.kernel a).prob s * u a (σ s)
 
-/-- DEFINITION. Pure equilibrium of the noisy leader game. -/
+/-- DEFINITION. Pure equilibrium of the imperfectly observed leader game. -/
 def IsPureEq (κ : SelfChannel A ι) (u₁ u₂ : A → B → ℝ) (a : A) (σ : ι → B) : Prop :=
   (∀ a', U κ u₁ a' σ ≤ U κ u₁ a σ) ∧ (∀ σ', U κ u₂ a σ' ≤ U κ u₂ a σ)
 
@@ -103,8 +103,8 @@ theorem collapse {κ : SelfChannel A ι} (hfs : FullSupport κ) {u₁ u₂ : A �
     · exact (huniq b' hb).le
 
 /-- BRIDGE. Every pure Nash equilibrium of the simultaneous game is a pure equilibrium of the
-noisy game, for every channel. -/
-theorem simultaneous_to_noisy (κ : SelfChannel A ι) {u₁ u₂ : A → B → ℝ} {a : A} {b : B}
+imperfectly observed game, for every channel. -/
+theorem simultaneous_to_opaque (κ : SelfChannel A ι) {u₁ u₂ : A → B → ℝ} {a : A} {b : B}
     (h₁ : ∀ a', u₁ a' b ≤ u₁ a b) (h₂ : ∀ b', u₂ a b' ≤ u₂ a b) :
     IsPureEq κ u₁ u₂ a (fun _ => b) := by
   refine ⟨fun a' => by rw [U_const, U_const]; exact h₁ a', fun σ' => ?_⟩
@@ -132,9 +132,9 @@ theorem example_observed :
   · rw [hU]; simp [exGame]
 
 open Commitment in
-/-- PROVED. With any full-support channel, every pure equilibrium of the noisy game has the
+/-- PROVED. With any full-support channel, every pure equilibrium of the imperfectly observed game has the
 leader playing "up" and earning `1`, the payoff of the simultaneous game. -/
-theorem example_noisy {ι : Type*} [Fintype ι] [DecidableEq ι] {κ : SelfChannel (Fin 2) ι}
+theorem example_opaque {ι : Type*} [Fintype ι] [DecidableEq ι] {κ : SelfChannel (Fin 2) ι}
     (hfs : FullSupport κ) {a : Fin 2} {σ : ι → Fin 2} (h : IsPureEq κ exGame.u₁ exGame.u₂ a σ) :
     a = 0 ∧ U κ exGame.u₁ a σ = 1 := by
   have huniq : ∀ b', b' ≠ a → exGame.u₂ a b' < exGame.u₂ a a := by
@@ -154,12 +154,12 @@ theorem example_noisy {ι : Type*} [Fintype ι] [DecidableEq ι] {κ : SelfChann
 open Commitment in
 /-- PROVED (non-vacuity). The channel that reports a uniformly random bit whatever the action
 has full support, and "up" with the follower always playing "left" is a pure equilibrium of
-the noisy game under it. -/
-theorem example_noisy_exists :
+the imperfectly observed game under it. -/
+theorem example_opaque_exists :
     FullSupport (⟨fun _ => ProbDist.uniform⟩ : SelfChannel (Fin 2) (Fin 2)) ∧
       IsPureEq (⟨fun _ => ProbDist.uniform⟩ : SelfChannel (Fin 2) (Fin 2)) exGame.u₁ exGame.u₂ 0
         (fun _ => 0) := by
-  refine ⟨fun a s => ?_, simultaneous_to_noisy _ (fun a' => ?_) (fun b' => ?_)⟩
+  refine ⟨fun a s => ?_, simultaneous_to_opaque _ (fun a' => ?_) (fun b' => ?_)⟩
   · show (0 : ℝ) < (Fintype.card (Fin 2) : ℝ)⁻¹
     norm_num
   · fin_cases a' <;> simp [exGame]
@@ -167,11 +167,11 @@ theorem example_noisy_exists :
 
 end
 
-end Unification.Signalling.GameTheory.NoisyCommitment
+end Unification.Signalling.GameTheory.OpaqueCommitment
 
-#print axioms Unification.Signalling.GameTheory.NoisyCommitment.follower_best_reply
-#print axioms Unification.Signalling.GameTheory.NoisyCommitment.collapse
-#print axioms Unification.Signalling.GameTheory.NoisyCommitment.simultaneous_to_noisy
-#print axioms Unification.Signalling.GameTheory.NoisyCommitment.example_observed
-#print axioms Unification.Signalling.GameTheory.NoisyCommitment.example_noisy
-#print axioms Unification.Signalling.GameTheory.NoisyCommitment.example_noisy_exists
+#print axioms Unification.Signalling.GameTheory.OpaqueCommitment.follower_best_reply
+#print axioms Unification.Signalling.GameTheory.OpaqueCommitment.collapse
+#print axioms Unification.Signalling.GameTheory.OpaqueCommitment.simultaneous_to_opaque
+#print axioms Unification.Signalling.GameTheory.OpaqueCommitment.example_observed
+#print axioms Unification.Signalling.GameTheory.OpaqueCommitment.example_opaque
+#print axioms Unification.Signalling.GameTheory.OpaqueCommitment.example_opaque_exists

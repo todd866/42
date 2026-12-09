@@ -23,7 +23,7 @@ import Signalling.Games.Commitment
 import Signalling.Games.PricedRecord
 import Signalling.Games.NoEquilibrium
 import Signalling.Games.Coordination
-import Signalling.Games.NoisyCommitment
+import Signalling.Games.OpaqueCommitment
 import Signalling.Games.ArgmaxUniform
 
 /-!
