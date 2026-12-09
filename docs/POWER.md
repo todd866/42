@@ -20,7 +20,8 @@ empire is a set of individuals, and the decisions in the models are individual d
 * **NAMED PREMISE**: an assumption the model makes and does not derive.
 * **DEFINITION**: our formal model of a concept; not a result.
 * **ILLUSTRATION**: a finite worked case; not a general theorem.
-* **BRIDGE**: an upstream or classical result used as given, with its source.
+* **BRIDGE**: a classical result, re-proved here (or taken from upstream), with its source.
+  **PROVED** is reserved for statements new to this library.
 * **THESIS**: a claim that the mathematics here does not prove.
 
 Model hypotheses that appear as theorem arguments (signs of rates, `0 ≤ q < 1`, and so on) are
@@ -40,16 +41,16 @@ not test them against battles.
 
 | Claim | Declaration | Status |
 |---|---|---|
-| Square law: `a·x(t)² - b·y(t)²` is constant | `square_law_invariant` | PROVED |
-| Square law: if `y` is eliminated at `T` with `x T ≥ 0`, then `x T = √(x₀² - (b/a)·y₀²)` (`a > 0`) | `square_law_survivors` | PROVED |
-| Square law: if `a·x₀² > b·y₀²` (`a > 0`, `b ≥ 0`), at every time `x(t)² ≥ x₀² - (b/a)y₀² > 0`, so `x` is never annihilated | `square_law_never_annihilated` | PROVED |
-| Square law winner: with `a, b, x₀, y₀ > 0` and `a·x₀² > b·y₀²`, `y` is eliminated at a finite `T ≥ 0`, `x > 0` on `[0, T]`, and `x T = √(x₀² - (b/a)·y₀²)` | `square_law_winner` | PROVED |
-| Converse: if `y` is eliminated at some time while `x > 0` (`a > 0`), then `a·x₀² > b·y₀²`; with the row above, the winner condition is an iff | `square_law_winner_converse` | PROVED |
-| Equal quality (`a = b > 0`): the larger group eliminates the smaller and keeps `√(x₀² - y₀²)` | `square_law_equal_quality` | PROVED |
-| Against a group `k` times larger the winning condition holds iff `a > k²·b`: numbers count squared | `square_law_size_vs_quality` | PROVED |
-| Linear law: `a·x(t) - b·y(t)` is constant | `linear_law_invariant` | PROVED |
-| Linear law: if `a·x₀ > b·y₀`, then whenever `y(t) ≥ 0`, `x(t) ≥ x₀ - (b/a)·y₀ > 0` | `linear_law_never_annihilated` | PROVED |
-| Linear law: if `y(t) → 0` then `x(t) → x₀ - (b/a)·y₀` | `linear_law_limit` | PROVED |
+| Square law: `a·x(t)² - b·y(t)²` is constant | `square_law_invariant` | BRIDGE |
+| Square law: if `y` is eliminated at `T` with `x T ≥ 0`, then `x T = √(x₀² - (b/a)·y₀²)` (`a > 0`) | `square_law_survivors` | BRIDGE |
+| Square law: if `a·x₀² > b·y₀²` (`a > 0`, `b ≥ 0`), at every time `x(t)² ≥ x₀² - (b/a)y₀² > 0`, so `x` is never annihilated | `square_law_never_annihilated` | BRIDGE |
+| Square law winner: with `a, b, x₀, y₀ > 0` and `a·x₀² > b·y₀²`, `y` is eliminated at a finite `T ≥ 0`, `x > 0` on `[0, T]`, and `x T = √(x₀² - (b/a)·y₀²)` | `square_law_winner` | BRIDGE |
+| Converse: if `y` is eliminated at some time while `x > 0` (`a > 0`), then `a·x₀² > b·y₀²`; with the row above, the winner condition is an iff | `square_law_winner_converse` | BRIDGE |
+| Equal quality (`a = b > 0`): the larger group eliminates the smaller and keeps `√(x₀² - y₀²)` | `square_law_equal_quality` | BRIDGE |
+| Against a group `k` times larger the winning condition holds iff `a > k²·b`: numbers count squared | `square_law_size_vs_quality` | BRIDGE |
+| Linear law: `a·x(t) - b·y(t)` is constant | `linear_law_invariant` | BRIDGE |
+| Linear law: if `a·x₀ > b·y₀`, then whenever `y(t) ≥ 0`, `x(t) ≥ x₀ - (b/a)·y₀ > 0` | `linear_law_never_annihilated` | BRIDGE |
+| Linear law: if `y(t) → 0` then `x(t) → x₀ - (b/a)·y₀` | `linear_law_limit` | BRIDGE |
 | Linear-law winner: if `a > 0`, `b ≥ 0`, `a·x₀ > b·y₀` and `y(t) ≥ 0` for `t ≥ 0`, then `y(t) ≤ y₀·e^{-(a·x₀ - b·y₀)t}`, `y → 0` and `x → x₀ - (b/a)·y₀`. Premise: `y` stays nonnegative (assumed, not derived) | `linear_law_winner` | CONDITIONAL |
 
 Under the linear law `y = 0` is invariant, so the weaker side is never eliminated at a finite time;
