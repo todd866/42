@@ -72,9 +72,9 @@ numbers: the real critical size for measles (a few hundred thousand) comes from 
 fade-out in the troughs between epidemics, which this deterministic criterion does not model.
 
 THESIS (not proved): that "a population threshold for persistence" is one shape shared by
-the Tasmania threshold `N* = exp(α/β − γ)` (`CULTURE.md` §1), the ratchet and language
-thresholds `n* = log λ / log(1 − ρ)` (§2, §5), and the critical community size `N_c`: in each,
-a code or a pathogen persists only when the population carrying it replaces losses faster than
+the Tasmania threshold `N* = exp(α/β − γ)` (`CULTURE.md` §1), the ratchet threshold
+`n* = log λ / log(1 − s)` (§2), the language threshold `n* = log λ / log(1 − ρ)` (§5),
+and the critical community size `N_c`: in each, a code or a pathogen persists only when the population carrying it replaces losses faster than
 they occur.
 
 ## 3. Group living and pathogen load — `Anthro.Epidemics.GroupSize`
@@ -106,7 +106,7 @@ as `B`. These identifications are hypotheses.
 | `caring_spreads_iff` | Under Hamilton's assumptions (least-squares fit, frequency weights, positive mean fitness, varying genetic value, no transmission bias) and `−β₁ = C + qD`, `β₂ = B`: caring spreads iff `r B > C + qD` | CONDITIONAL | Hamilton 1964 [verify] |
 | `threshold_relatedness` | For `B > 0`: `r B > C + qD` iff `r > (C + qD)/B` | ILLUSTRATION | — |
 | `threshold_rises_with_risk` | For `B, D > 0`, the threshold relatedness rises strictly with `q` | PROVED | — |
-| `care_stops_iff` | For `B, D > 0`, the threshold is below `1` (some relative can qualify) iff `q < (B − C)/D` | ILLUSTRATION | — |
+| `care_stops_iff` | For `B, D > 0`, `(C + qD)/B < 1` iff `q < (B − C)/D` | ILLUSTRATION | — |
 
 ---
 

@@ -31,8 +31,8 @@ benefits of the act: `-β₁ = C + q D` and `β₂ = B`. Those identifications a
   `r > (C + q D)/B`.
 * `threshold_rises_with_risk` (PROVED): for `B, D > 0`, the threshold relatedness rises strictly
   with infection risk `q`.
-* `care_stops_iff` (ILLUSTRATION, a rearrangement): for `B, D > 0` the threshold relatedness is
-  below `1` iff `q < (B - C)/D`; at higher risk no relative (`r ≤ 1`) qualifies.
+* `care_stops_iff` (ILLUSTRATION, a rearrangement): for `B, D > 0`, `(C + q D)/B < 1` iff
+  `q < (B - C)/D`.
 -/
 
 namespace Anthro.Epidemics.KinCare
@@ -53,8 +53,7 @@ theorem caring_spreads_iff {s : Finset ι} {w₀ : ι → ℝ}
     0 < traitChange s w₀ w g g' ↔ C + qi * D < relatedness s w₀ g y * B := by
   rw [hamilton_genotypic hq hq0 hLS hw hvar htrans, hcost, hben]
 
-/-- ILLUSTRATION (rearrangement). For `B > 0`, caring pays iff relatedness exceeds
-`(C + q D)/B`. -/
+/-- ILLUSTRATION (rearrangement). For `B > 0`, `C + q D < r B` iff `r > (C + q D)/B`. -/
 theorem threshold_relatedness {r B C D qi : ℝ} (hB : 0 < B) :
     C + qi * D < r * B ↔ (C + qi * D) / B < r := by
   rw [div_lt_iff₀ hB]
@@ -64,8 +63,7 @@ theorem threshold_rises_with_risk {B C D q₁ q₂ : ℝ} (hB : 0 < B) (hD : 0 <
     (C + q₁ * D) / B < (C + q₂ * D) / B :=
   div_lt_div_of_pos_right (by nlinarith) hB
 
-/-- ILLUSTRATION (rearrangement). The threshold is below `1` (some relative can qualify) iff
-`q < (B - C)/D` (`B, D > 0`). -/
+/-- ILLUSTRATION (rearrangement). `(C + q D)/B < 1` iff `q < (B - C)/D` (`B, D > 0`). -/
 theorem care_stops_iff {B C D qi : ℝ} (hB : 0 < B) (hD : 0 < D) :
     (C + qi * D) / B < 1 ↔ qi < (B - C) / D := by
   rw [div_lt_one hB, lt_div_iff₀ hD]
