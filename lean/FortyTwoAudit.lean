@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import FortyTwo
+import Throughline
 import Lean
 
 /-!
@@ -24,6 +25,11 @@ run_cmd do
     `FortyTwo.Law,
     `Anthro.Honour,
     `Anthro.Ritual,
+    `Throughline.Contest,
+    `Throughline.Hamilton,
+    `Throughline.Luck,
+    `Throughline.Segmentary,
+    `Throughline.Threshold,
     `Anthro.Legibility,
     `Anthro.Property,
     `FortyTwo.Economics,

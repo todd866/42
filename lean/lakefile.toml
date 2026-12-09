@@ -1,5 +1,5 @@
 name = "FortyTwo"
-defaultTargets = ["Signalling", "Anthro", "Ethics", "FortyTwo", "FortyTwoAudit"]
+defaultTargets = ["Signalling", "Anthro", "Ethics", "FortyTwo", "Throughline", "FortyTwoAudit"]
 
 [[require]]
 name = "whole"
@@ -21,3 +21,6 @@ name = "FortyTwo"
 
 [[lean_lib]]
 name = "FortyTwoAudit"
+
+[[lean_lib]]
+name = "Throughline"
