@@ -7,6 +7,7 @@ import Anthro.Culture.Internalisation
 import Anthro.Culture.Language
 import Anthro.Culture.Markers
 import Anthro.Culture.Ratchet
+import Anthro.Culture.Stranding
 import Anthro.Culture.Tasmania
 import Anthro.Culture.Writing
 
