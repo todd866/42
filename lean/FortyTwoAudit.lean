@@ -53,6 +53,7 @@ run_cmd do
     `Signalling.Games.LocalConventions,
     `Signalling.Games.ChainStore,
     `Signalling.Games.KrepsWilson,
+    `Signalling.Games.FudenbergLevine,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
