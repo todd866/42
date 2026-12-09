@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 
 import Signalling.ByResolution
+import Signalling.Games
 import Signalling.PhysicsLinks.Honesty
 import Signalling.Resolution
 
