@@ -27,10 +27,28 @@ measured-flatness module (a status measure that ignores a coordinate). `Anthro.B
    largest flat group) it is a sufficient condition (`code_unbounded_of_lt`).
 2. Hierarchy: cohesion changes meaning. Flat cohesion is every pair tied; hierarchical cohesion
    is connection through chains of ties of length at most `2d`. The tie structure is counted
-   level by level (`ties`), not built as a graph, so connectivity is stated, not proved. A ring
-   with two ties each is also unbounded under the budget; what a hierarchy adds is short chains.
+   level by level (`ties`), not built as a graph, so connectivity is stated, not proved.
 3. Layers: the constant ratio is exact for layer increments; for cumulative circles, which are
    what Zhou et al. measure, it holds only in the limit, approached from above.
+
+## Where this runs counter to the program's ontology
+
+* **A time-budget cap on group size bounds flat all-pairs bonding only.** The bound
+  `N ≤ ⌊T/τ⌋ + 1` (`flat_feasible_iff`) is the capacity of a group in which every person keeps
+  a tie to every other. It says nothing about groups held together by ranks, titles, shared
+  codes or chains of ties, and `hierarchy_cohesive`, `tree_flat_ratio` and `beyond_flat_iff`
+  show exactly how far past the flat bound such groups reach under the same budget. Reading
+  `⌊T/τ⌋ + 1` as a limit on human group size is therefore a statement about one tie structure,
+  not about people.
+* **Flat pairwise interaction as the baseline.** The model counts ties as pairwise, equal-cost
+  and fixed per period. Persons are high-dimensional agents and a tie is a low-dimensional
+  record of what passes between them; the cost `τ` is a proxy for that. The results hold inside
+  the proxy.
+* **Layers by geometric cost decay.** The nested-layer ratio is derived from a stipulated cost
+  law, so it is a consequence of that law and not an independent account of the observed ratio.
+* **What the source gets right.** Social time is finite, and a flat group's capacity is linear
+  in `T/τ`. The formalisation keeps that result and shows that hierarchy and codes change the
+  scaling, as the empirical literature on nested group sizes also suggests.
 
 ## 1. The flat bound and hierarchy (`FlatBound.lean`)
 
@@ -43,10 +61,10 @@ Time `T ≥ 0` per period; a tie costs `τ > 0` per period to each of its two pe
 | `Person`, `treeSize` | Persons of a `b`-ary hierarchy of depth `d` (a level and a path from the top); `1 + b + ⋯ + b^d` | DEFINITION |
 | `ties`, `TreeFeasible` | A person at level `i` keeps a tie to their superior (if `i > 0`) and to `b` subordinates (if `i < d`); everyone within budget | DEFINITION |
 | `card_person` | The hierarchy has exactly `treeSize b d` persons | PROVED |
-| `treeSize_mul`, `treeSize_succ` | `(b - 1)·treeSize b d + 1 = b^(d+1)`, i.e. `(b^(d+1) - 1)/(b - 1)` persons; one more level gives `b·treeSize + 1` | BRIDGE (geometric series) |
+| `treeSize_mul`, `treeSize_succ` | For `b ≥ 1`, `(b - 1)·treeSize b d + 1 = b^(d+1)` (for `b ≥ 2` this is `(b^(d+1) - 1)/(b - 1)` persons; at `b = 1` the quotient is undefined and there are `d + 1`); one more level gives `b·treeSize + 1` | BRIDGE (geometric series) |
 | `tree_feasible_of` | Every person keeps at most `b + 1` ties (`ties_le`), so `(b + 1)τ ≤ T` puts the hierarchy within budget at every depth | PROVED |
 | `tree_feasible_iff`, `widest_span` | For `d ≥ 2`, within budget iff `(b + 1)τ ≤ T`, iff `b + 1 ≤ ⌊T/τ⌋` | PROVED |
-| `hierarchy_cohesive` | Under `(b + 1)τ ≤ T` the hierarchy of `(b^(d+1) - 1)/(b - 1)` persons is within everyone's budget; cohesion is the per-person budget only, connection through chains is not formalised | PROVED-WEAKER |
+| `hierarchy_cohesive` | For `b ≥ 1` under `(b + 1)τ ≤ T` the hierarchy, of size fixed by `(b - 1)·size + 1 = b^(d+1)`, is within everyone's budget; cohesion is the per-person budget only, connection through chains is not formalised | PROVED-WEAKER |
 | `tree_reaches` | For `b ≥ 2` within budget, depth `⌈log_b N⌉` reaches any target size `N` | PROVED |
 | `tree_flat_ratio` | Within budget, hierarchy size over the flat maximum is exactly `(b^(d+1) - 1)/((b - 1)(⌊T/τ⌋ + 1))`: exponential in depth against linear in `T/τ` | PROVED |
 | `tree_beats_flat` | With `⌊T/τ⌋ ≥ 3` and the widest span, every depth `d ≥ 2` gives a feasible hierarchy strictly larger than the flat maximum | PROVED |

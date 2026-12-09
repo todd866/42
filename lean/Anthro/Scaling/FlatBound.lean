@@ -9,9 +9,10 @@ import Mathlib.Tactic
 # The flat bound, and how hierarchy changes it
 
 R. I. M. Dunbar (1993), "Coevolution of neocortical size, group size and language in humans",
-*Behavioral and Brain Sciences* 16(4):681–694. The same time-budget arithmetic (ties feasible iff
-`N ≤ ⌊T/τ⌋`) is in the Demography time-budget module of the public 42 repository; it is restated
-here for the flat group.
+*Behavioral and Brain Sciences* 16(4):681–694. The same time-budget arithmetic (a person can
+keep `N` ties iff `N ≤ ⌊T/τ⌋`) is in the Demography time-budget module of the public 42
+repository; it is restated here for the flat group, where each of `N` persons keeps `N - 1`
+ties, so the flat group size is `⌊T/τ⌋ + 1`.
 
 Each person has social time `T ≥ 0` per period and must spend `τ > 0` per period on each tie
 they keep.
@@ -31,10 +32,12 @@ In a `b`-ary hierarchy of depth `d`, the persons at level `i` (`0 ≤ i ≤ d`) 
 to their `b` subordinates (if `i < d`), and no others. Cohesion here means connected through
 chains of ties of length at most `2d` (up to a common superior and down), not every pair tied.
 
-* `hierarchy_cohesive`: under `(b + 1)·τ ≤ T` the hierarchy is within everyone's budget and has
-  `(b^(d+1) - 1)/(b - 1)` persons.
+* `hierarchy_cohesive`: for `b ≥ 1`, under `(b + 1)·τ ≤ T` the hierarchy is within everyone's
+  budget and `(b - 1)·|Person b d| + 1 = b^(d+1)` (for `b ≥ 2` this is
+  `(b^(d+1) - 1)/(b - 1)` persons; at `b = 1` the quotient is undefined and the hierarchy has
+  `d + 1` persons).
 * `card_person`: the hierarchy has `treeSize b d = 1 + b + ⋯ + b^d` persons;
-  `treeSize_mul`: `(b - 1)·treeSize b d + 1 = b^(d+1)`.
+  `treeSize_mul`: for `b ≥ 1`, `(b - 1)·treeSize b d + 1 = b^(d+1)`.
 * `tree_feasible_of`: if `(b + 1)·τ ≤ T` every person is within budget, at every depth;
   `tree_feasible_iff`: for `d ≥ 2` that condition is also necessary, so the widest feasible span
   is `b = ⌊T/τ⌋ - 1` (`widest_span`).
@@ -186,7 +189,8 @@ theorem tree_beats_flat {T τ : ℝ} (hT : 0 ≤ T) (hτ : 0 < τ) (hm : 3 ≤ �
 
 /-- **The hierarchy is cohesive at its closed-form size.** Under `(b + 1)·τ ≤ T` every person
 of the depth-`d` hierarchy is within budget, and the hierarchy has `(b^(d+1) - 1)/(b - 1)`
-persons, stated as `(b - 1)·|Person b d| + 1 = b^(d+1)`. Cohesion here is the per-person budget;
+persons for `b ≥ 2`, stated for `b ≥ 1` as `(b - 1)·|Person b d| + 1 = b^(d+1)` (at `b = 1` the
+quotient is undefined). Cohesion here is the per-person budget;
 connection through chains of ties is not formalised. -/
 theorem hierarchy_cohesive {T τ : ℝ} (hτ : 0 < τ) {b : ℕ} (hb : 1 ≤ b)
     (h : ((b : ℝ) + 1) * τ ≤ T) (d : ℕ) :

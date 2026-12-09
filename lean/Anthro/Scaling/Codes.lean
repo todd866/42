@@ -15,20 +15,20 @@ pair needs a tie, at `τ` per period to each of its two members. Each person has
 So a code-holder pays `κ` plus `τ` for each person outside `H`; a person outside `H` pays `τ`
 for each of the other `N - 1` (`load`).
 
-## Main results (PROVED)
+## Main results (labels as in `docs/SCALING.md`)
 
-* `all_code_feasible_iff`: when everyone carries the code, the group is within budget iff
+* `all_code_feasible_iff` (ILLUSTRATION): when everyone carries the code, the group is within budget iff
   `κ ≤ T`, for every `N`. Group size is then not bounded by the time budget at all.
-* `code_unbounded`: if `κ ≤ T`, there are groups within budget of every size.
-* `code_cheaper_iff`: per person, the universal code costs less than the flat group's ties iff
-  `κ < τ·(N - 1)`: the code pays for itself once the group exceeds `κ/τ + 1`.
-* `code_unbounded_of_lt`: in particular, `κ < τ·⌊T/τ⌋` (the code costs less than the ties of a
+* `code_unbounded` (ILLUSTRATION): if `κ ≤ T`, there are groups within budget of every size.
+* `code_cheaper_iff` (ILLUSTRATION): per person, the universal code costs less than the flat
+  group's ties iff `κ < τ·(N - 1)`.
+* `code_unbounded_of_lt` (PROVED): in particular, `κ < τ·⌊T/τ⌋` (the code costs less than the ties of a
   largest flat group) already gives groups within budget of every size; `κ ≤ T` is the sharp
   condition.
-* `beyond_flat_iff`: above the flat bound (`N > ⌊T/τ⌋ + 1`) a group is within budget iff
+* `beyond_flat_iff` (PROVED): above the flat bound (`N > ⌊T/τ⌋ + 1`) a group is within budget iff
   everyone carries the code and `κ ≤ T`. A partial code does not help: one person without it
   must tie to all `N - 1` others.
-* `beyond_flat_code_cheaper`: above the flat bound, a feasible code is always cheaper per person
+* `beyond_flat_code_cheaper` (PROVED): above the flat bound, a feasible code is always cheaper per person
   than the flat ties.
 
 The code-substitution module of the 42 main tree and the reliable-badge module `Anthro.Badge`

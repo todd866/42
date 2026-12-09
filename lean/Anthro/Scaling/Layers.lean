@@ -21,15 +21,15 @@ in layer `k` costs `τ₀ / r^k` per period (`r > 1`, `τ₀ > 0`): each layer o
 per tie (geometric cost decay). The size of layer `k` is the most ties (as a real quantity) that
 `B` buys there; the circle up to layer `k` is the cumulative sum.
 
-## Main results (PROVED)
+## Main results (labels as in `docs/SCALING.md`)
 
-* `layer_max`: layer `k` holds at most `B r^k / τ₀` ties, and that is attained.
-* `layer_ratio`: **each layer is exactly `r` times the one inside it.**
-* `cumulative_closed`: the circle up to layer `k` has `(B/τ₀)(r^(k+1) - 1)/(r - 1)`.
-* `cumulative_ratio`: successive circles have ratio exactly `(r^(k+2) - 1)/(r^(k+1) - 1)`;
+* `layer_max` (PROVED): layer `k` holds at most `B r^k / τ₀` ties, and that is attained.
+* `layer_ratio` (ILLUSTRATION, the stipulated cost ratio inverted): **each layer is exactly `r` times the one inside it.**
+* `cumulative_closed` (BRIDGE, geometric series): the circle up to layer `k` has `(B/τ₀)(r^(k+1) - 1)/(r - 1)`.
+* `cumulative_ratio` (PROVED): successive circles have ratio exactly `(r^(k+2) - 1)/(r^(k+1) - 1)`;
   `cumulative_ratio_gt`: this always exceeds `r`; `cumulative_ratio_tendsto`: it tends to `r`.
 
-* `nested_ratio`: the three together.
+* `nested_ratio` (PROVED-WEAKER): the three together.
 
 So the constant ratio is exact for layer increments and holds for cumulative circles (what Zhou
 et al. measure) only in the limit, approached from above.
