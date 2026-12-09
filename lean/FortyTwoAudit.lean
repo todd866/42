@@ -78,6 +78,8 @@ run_cmd do
     `FortyTwo.GraeberWengrow.ValueTheory,
     `FortyTwo.GraeberWengrow.WengrowMonsters,
     `FortyTwo.Guardrails,
+    `FortyTwo.Law.Enforcement.Becker,
+    `FortyTwo.Law.Enforcement.Reputation,
     `FortyTwo.Law.GuardrailBridge,
     `FortyTwo.Law.Medicolegal.Causation,
     `FortyTwo.Law.Medicolegal.Consent,

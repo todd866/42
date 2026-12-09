@@ -1,0 +1,14 @@
+/-
+Copyright (c) 2026 Ian Todd. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+-/
+
+import FortyTwo.Law.Enforcement.Reputation
+import FortyTwo.Law.Enforcement.Becker
+
+/-!
+# FortyTwo.Law: crime, enforcement and informal order
+
+Aggregator for the enforcement modules under `FortyTwo/Law/Enforcement/`. The medicolegal modules
+are imported individually from `FortyTwo.lean`. See `docs/LAW.md`.
+-/
