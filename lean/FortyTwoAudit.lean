@@ -71,6 +71,7 @@ run_cmd do
     `Anthro.Cities.KulaCycle,
     `Anthro.Assemblies.Council,
     `Anthro.Assemblies.MedianVoter,
+    `Anthro.Assemblies.Sortition,
     `Signalling.ByResolution,
     `Signalling.PhysicsLinks.Honesty,
     `Signalling.Resolution,
