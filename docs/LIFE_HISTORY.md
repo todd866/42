@@ -6,7 +6,7 @@ schedules and real numbers, in [`lean/Anthro/LifeHistory/`](../lean/Anthro/LifeH
 faithfully and proved, so that later modules can build on them. None of them carries the
 programme's own thesis; they are the classical layer it starts from.
 
-All declarations in this library (sections 2–5) depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`,
+All declarations in this library (sections 2–6) depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`,
 `admit`, `native_decide` or custom axioms. Citations marked [verify] have not been checked
 against the source for volume, page or exact wording.
 
@@ -156,12 +156,11 @@ under his parameters, and those parameters remain disputed [verify]. The theorem
 
 ## 6. Two-channel (gene–culture) inheritance — `Anthro.LifeHistory.DualInheritance`
 
-THESIS (the owner's framing; not a theorem): genes are the low-dimensional anchor of a
-high-dimensional self. The anchor is the unit of heritability, but selection acts on the
-whole self (the phenotype), and a large part of that self passes on through culture rather
-than genes. The theorems below are what this framing licenses in a finite-population Price
-model. They do not formalise the self's dimensionality: there the phenotype is one real
-number per individual, split as `z = g + c`.
+THESIS (not a theorem): genes are the low-dimensional anchor of a high-dimensional self.
+The anchor is the unit of heritability, but selection acts on the whole self (the
+phenotype), and a large part of that self passes on through culture rather than genes. The
+theorems below do not use this claim. They are a one-dimensional finite-population Price
+model: the phenotype is one real number per individual, split as `z = g + c`.
 
 Setting: finite population `s`, frequency weights `q`. Individual `i` has fitness `w i`,
 genetic value `g i`, cultural value `c i` and phenotype `z = g + c`. Offspring of `i` have
@@ -174,7 +173,7 @@ Boyd & Richerson 1985, *Culture and the Evolutionary Process* [verify].
 |---|---|---|---|
 | `phenotype`, `culturalResponse` | `z = g + c`; cultural response `R_c = Cov(w, c) + E[w(c' − c)]` | DEFINITION | — |
 | `traitChange_add` | `Δz̄ = Δḡ + Δc̄` | PROVED | — |
-| `price_two_channel` | `w̄ Δz̄ = Cov(w, g) + Cov(w, c) + E[w(g' − g)] + E[w(c' − c)]`: selection and transmission, each split into a genetic and a cultural part | BRIDGE | Price 1970; Cavalli-Sforza & Feldman 1981 [verify] |
+| `price_two_channel` | `w̄ Δz̄ = Cov(w, g) + Cov(w, c) + E[w(g' − g)] + E[w(c' − c)]`: selection and transmission, each split into a genetic and a cultural part (exact, four terms, no remainder) | PROVED | corollary of Price 1970 |
 | `price_two_channel_div` | The same, divided by `w̄`, grouped as genetic change plus cultural change | PROVED | — |
 | `phenotype_change_genic_identity` | For any least-squares fit of `w` on own and partner genetic value: `w̄ Δz̄ = Var(g)(r b − c_H) + E[w(g' − g)] + R_c` | PROVED | builds on `hamilton_genotypic_identity` (§2) |
 | `genic_prediction_exact_iff` | The gene-level Hamilton quantity (plus genetic transmission) equals `w̄ Δz̄` iff `R_c = 0` | PROVED | — |
@@ -182,26 +181,27 @@ Boyd & Richerson 1985, *Culture and the Evolutionary Process* [verify].
 | `sign_robust_iff` | A term `G` predicts the sign of `G + R` for every value of `G` iff `R = 0` (elementary) | PROVED | — |
 | `wCov_residual_phenotype`, `queller_premise_phenotype_iff` | For a least-squares fit on genetic predictors, `Cov(residual, z) = Cov(residual, c)`. So Queller's premise for the phenotype holds iff the residual is uncorrelated with the cultural value | PROVED | Queller 1992 [verify] |
 | `wCov_culture_decomp` | `Cov(w, c) = β₁ Cov(g, c) + β₂ Cov(y, c) + Cov(residual, c)`: the part predicted through the genetic regressors plus the part carried by culture alone | PROVED | — |
-| `phenotype_hamilton_of_cultural_premise` | Queller's phenotypic rule for the whole phenotype: mean phenotype rises iff `r_z b > c_H`, with `r_z = Cov(y, z)/Cov(g, z)` | CONDITIONAL | Queller 1992 [verify] |
+| `phenotype_hamilton_of_cultural_premise` | For a least-squares fit of `w` on genetic predictors `g, y` (own and partner genetic value), with `Cov(residual, c) = 0`, `Cov(g, z) > 0`, `w̄ > 0` and `E[w(z' − z)] = 0`: mean phenotype rises iff `r_z b > c_H`, with `r_z = Cov(y, z)/Cov(g, z)`. This is not Queller's phenotypic rule, which uses phenotypic predictors and concludes about mean genetic value | CONDITIONAL | — |
 | `affineRule` | Cultural rule `c' = v c + o M + δ` (vertical weight `v`, oblique or horizontal weight `o` on a model value `M`, bias `δ`) | DEFINITION | Cavalli-Sforza & Feldman 1981 [verify] |
 | `traitChange_affineRule` | Under the affine rule, `Δc̄ = v c̄_w + o M + δ − c̄` (`c̄_w` the fitness-weighted parental mean) | PROVED | — |
 | `reversal_iff` | Faithful genes, affine culture: mean phenotype falls iff `v c̄_w + o M + δ < c̄ − Cov(w, g)/w̄` (exact condition on the cultural weights) | PROVED | — |
 | `exists_rule_against_genes` | For every population with `w̄ > 0`, every genetic gradient `Cov(w, g) > 0`, every `v`, `δ` and every `o > 0`, some model value `M` makes mean phenotype fall while mean genetic value rises | PROVED | — |
-| `prestige_reversal_iff` | Copying an existing individual `j` (`v = 0`, `o = 1`, `δ = 0`, `M = c j`) reverses the phenotype iff `c j < c̄ − Cov(w, g)/w̄` | PROVED | Boyd & Richerson 1985 (prestige bias) [verify] |
+| `prestige_reversal_iff` | Pure oblique copying of the cultural value of index `j` (`v = 0`, `o = 1`, `δ = 0`, `M = c j`; any `j : ι`, not required to be in `s`) reverses the phenotype iff `c j < c̄ − Cov(w, g)/w̄`. Despite the name, this is not a model of prestige (indirect) bias | PROVED | — |
 | `linearRule`, `meanStep`, `stationary` | Rule `c' = φ (v c + κ c̄ + p P) + δ` (fidelity `φ`, vertical `v`, conformist `κ`, prestige `p` on model value `P`, bias `δ`); the induced map on the mean; `x* = (φ(vS + pP) + δ)/(1 − φ(1 − p))` | DEFINITION | Boyd & Richerson 1985 [verify] |
 | `cultural_mean_update` | The offspring mean under `linearRule` is `meanStep` applied to the parental mean, with selection differential `S = Cov(w, c)/w̄`. Derived from the individual rule | PROVED | — |
 | `iterate_closed_form`, `stationary_unique_fixed` | Weights summing to one and `φ(1 − p) ≠ 1`: after `t` generations the mean is `x* + (φ(1 − p))^t (x₀ − x*)`; `x*` is the unique fixed point | CONDITIONAL | — |
 | `contraction_of` | `φ, p ∈ [0, 1]` with `φ < 1` or `p > 0` gives `0 ≤ φ(1 − p) < 1` | PROVED | — |
-| `tendsto_stationary` | Under those conditions the mean cultural value converges to `x*` from any start | CONDITIONAL | — |
+| `tendsto_stationary` | With `v + κ + p = 1`, `φ, p ∈ [0, 1]`, `φ < 1` or `p > 0`, and `S` the same in every generation, the mean cultural value converges to `x*` from any start | CONDITIONAL | — |
 | `stationary_eq_model` | Perfect fidelity, no bias, no selection on culture, any `p > 0`: `x* = P`, whatever the vertical and conformist weights | PROVED | — |
-| `no_prestige_drift` | Perfect fidelity and no prestige: the mean moves by `v S + δ` each generation and has no stationary value | CONDITIONAL | — |
+| `no_prestige_drift` | Perfect fidelity, `p = 0`, `v + κ = 1`, constant `S`: after `t` generations the mean is `x₀ + t(vS + δ)`. So every start is fixed if `vS + δ = 0`, and there is no fixed point otherwise | CONDITIONAL | — |
 
 NAMED PREMISES:
-* `phenotype_hamilton_of_cultural_premise` assumes `Cov(residual, c) = 0`, `Cov(g, z) > 0`,
-  `w̄ > 0` and no transmission bias in the phenotype. The theorem `queller_premise_phenotype_iff`
-  shows the first premise is exactly Queller's premise for `z`. The cultural channel fails it
-  in two separate ways: through selection, when `Cov(residual, c) ≠ 0`; and through
-  transmission, when `E[w(c' − c)] ≠ 0`.
+* `phenotype_hamilton_of_cultural_premise` assumes a least-squares fit on the genetic
+  predictors `g, y`, `Cov(residual, c) = 0`, `Cov(g, z) > 0`, `w̄ > 0` and
+  `E[w(z' − z)] = 0` (no transmission bias in the phenotype, genetic and cultural channels
+  together: `E[w(g' − g)] + E[w(c' − c)] = 0`). By `queller_premise_phenotype_iff` the first
+  premise is equivalent to `Cov(residual, z) = 0`. A nonzero `E[w(c' − c)]` breaks the last
+  premise only if genetic transmission does not offset it.
 * `iterate_closed_form`, `stationary_unique_fixed`, `tendsto_stationary` and
   `no_prestige_drift` treat `S`, the selection differential on culture, as the same in every
   generation (`S = 0` when culture is not under selection). This is a modelling premise.
@@ -214,7 +214,7 @@ What this shows and what it does not:
   requires `R_c = 0`: agreement for every possible genic term.
 * `exists_rule_against_genes` lets the model value `M` be any real number, which may lie
   outside the current range of `c` (an innovation, or a model from outside the population).
-  `prestige_reversal_iff` gives the condition when the model is an existing individual.
+  `prestige_reversal_iff` gives the condition when the model value is `c j` for an index `j`.
 * Genetic transmission is taken as faithful in §6's reversal results (`g' = g`). The
   two-channel identities allow any `g'`.
 * Mean phenotype is `ḡ + c̄` (`traitChange_add`). So the stationary cultural mean is the
@@ -304,6 +304,6 @@ fitness. Charnov's life-history invariants were not attempted.
 | `Leslie` | 8 | 3 |
 | `SmithFretwell` | 3 | 1 |
 
-Labels on the rows of this document (sections 2–8, this library only): BRIDGE 12, PROVED 43,
+Labels on the rows of this document (sections 2–8, this library only): BRIDGE 11, PROVED 44,
 CONDITIONAL 8, DEFINITION 12 (rows naming several declarations count once). Section 1 lists 6
 upstream BRIDGE rows with no new Lean. Three THESIS statements are in prose (§5, §6, §7).
