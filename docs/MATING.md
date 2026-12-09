@@ -11,7 +11,7 @@ Related work: [`EPIDEMICS.md`](EPIDEMICS.md), [`CULTURE.md`](CULTURE.md) and
 [`LIFE_HISTORY.md`](LIFE_HISTORY.md). Nothing here imports those modules.
 
 All theorems depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
-`native_decide` or custom axioms (34 theorems checked with `#print axioms`). Citations marked
+`native_decide` or custom axioms (35 theorems checked with `#print axioms`). Citations marked
 [verify] have not been checked against the source for volume, page or exact wording.
 
 Status legend as in [`LIFE_HISTORY.md`](LIFE_HISTORY.md). Each row carries one label:
@@ -42,7 +42,7 @@ than all before" succeeds with probability `P(m) = (m/n) · T(m)`, where
 | `mstar_isMax` | For `n ≥ 2` and every `m ≤ n − 1`: `P(m) ≤ P(m*)` | BRIDGE | Lindley 1961 [verify] |
 | `tail_ge_log` | For `1 ≤ m ≤ n`: `log n − log m ≤ T(m)` | PROVED | — |
 | `tail_le_log` | For `2 ≤ m ≤ n`: `T(m) ≤ log(n − 1) − log(m − 1)` | PROVED | — |
-| `mstar_bounds` | For `n ≥ 2`: `n/e − 1 ≤ m* < (n − 1)/e + 1` | PROVED | — |
+| `mstar_bounds` | For `n ≥ 2`: `n/e − 1 ≤ m* < (n − 1)/e + 1` | PROVED (helper) | — |
 | `mstar_div_tendsto` | `m*/n → 1/e` as `n → ∞` | BRIDGE | Lindley 1961 [verify] |
 | `rstar_div_tendsto` | `r*/n → 1/e` with `r* = m* + 1` | BRIDGE | — |
 | `Pstar_tendsto` | The optimal success probability `P(m*)` tends to `1/e` | BRIDGE | Lindley 1961 [verify] |
@@ -59,7 +59,8 @@ above make no claim about it.
 
 Bateman 1948, *Intra-sexual selection in …* [title abridged], Heredity 2, 349–368 [verify];
 Arnold 1994, *Bateman's principles and the measurement of sexual selection in …* [title
-abridged], American Naturalist 144, S126–S149 [verify]; Arnold & Duffy 1994 [verify].
+abridged], American Naturalist 144, S126–S149; Arnold & Duffy 1994 [title not located;
+verify].
 
 Model (DEFINITION): a finite set of people of one sex. Person `i` has mating success `x i`
 (number of mates) and reproductive success `y i` (offspring summed over mates). With
@@ -75,7 +76,7 @@ gradient on mating success is the same slope computed on relative fitness `y/ȳ`
 | `dev_mul` | Scaling a variable scales its deviations | PROVED (helper) | — |
 | `constant_fecundity` | If every mating yields `c` offspring and mating success varies, `β = c` and every residual is `0` | PROVED | — |
 | `selGrad_eq` | The selection gradient on mating success equals `β/ȳ` | PROVED | — |
-| `steeper_stronger` | Two sexes with equal total offspring (each child has one parent in each), equal numbers and positive total offspring: the sex with the steeper Bateman gradient has the strictly larger selection gradient on mating success | BRIDGE | Arnold 1994 [verify] |
+| `steeper_stronger` | Two sexes with equal total offspring (each child has one parent in each), equal numbers and positive total offspring: the sex with the steeper Bateman gradient has the strictly larger selection gradient on mating success | BRIDGE | Arnold 1994 |
 
 ## 3. Fisherian runaway, linearised — `Anthro.Mating.Runaway`
 
@@ -92,7 +93,7 @@ only through the genetic covariance `B`. One generation: `z′ = z + G·s`, `p�
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
 | `sel`, `step`, `traj` | Net selection, one generation, `t` generations | DEFINITION | — |
-| `equilibrium_iff` | For `a, G > 0`: a state is fixed iff `p = (c/a)·z` (the line of equilibria) | PROVED | Lande 1981 [verify] |
+| `equilibrium_iff` | For `a, G > 0`: a state is fixed iff `p = (c/a)·z` (the line of equilibria) | BRIDGE | Lande 1981 [verify] |
 | `s_step` | `s′ = (1 + aB − cG)·s` | PROVED | — |
 | `s_iter` | `s_t = (1 + aB − cG)^t · s_0` | PROVED | — |
 | `trajectory_line` | Every trajectory moves on a straight line of slope `B/G`: `B(z_t − z_0) = G(p_t − p_0)` | PROVED | — |
@@ -127,7 +128,8 @@ model it moves with `V`, which changes the transient.
 | `stationary_eq` | For `h²ρ ≠ 1`: `V` is a fixed point iff `V = V₀/(1 − h²ρ)`, an inflation by `1/(1 − h²ρ)` over random mating | BRIDGE | Fisher 1918; Crow & Felsenstein 1968 [verify] |
 | `iter_eq` | For `h²ρ ≠ 1`: `V_t − V* = ((1 + h²ρ)/2)^t · (V_0 − V*)` | PROVED | — |
 | `tendsto_stationary` | For `−1 < h²ρ < 1`: `V_t → V*` from any start | PROVED | — |
-| `inflates_iff` | For `0 < h² ≤ 1`, `V₀ > 0` and `ρ < 1`: `V* > V₀` iff `ρ > 0`; disassortative mating deflates the variance | PROVED | — |
+| `inflates_iff` | For `0 < h² ≤ 1`, `V₀ > 0` and `ρ < 1`: `V* > V₀` iff `ρ > 0` | PROVED | — |
+| `deflates_iff` | Same conditions: `V* < V₀` iff `ρ < 0` (disassortative mating) | PROVED | — |
 
 ---
 
@@ -138,9 +140,9 @@ model it moves with `V`, which changes the transient.
 | `Secretary` | 15 | 3 |
 | `Bateman` | 6 | 8 |
 | `Runaway` | 9 | 3 |
-| `Assortative` | 4 | 3 |
+| `Assortative` | 5 | 3 |
 
 Theorem counts include helper lemmas (the Secretary helpers `T_eq`, `T_anti`, `T_nonneg`,
 `T_one_ge`, `exists_stop` and `mstar_spec` are not tabled). Labels on the rows of this
-document: BRIDGE 9, PROVED 16, PROVED (helper) 2, ILLUSTRATION 1, NAMED PREMISE 1,
+document: BRIDGE 10, PROVED 15, PROVED (helper) 3, ILLUSTRATION 1, NAMED PREMISE 1,
 DEFINITION 4.

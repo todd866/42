@@ -26,7 +26,7 @@ responds only through the genetic covariance `B` between trait and preference. O
 
 ## Main results
 
-* `equilibrium_iff` (PROVED): `(z, p)` is fixed iff `p = (c/a)·z`, a line of equilibria.
+* `equilibrium_iff` (BRIDGE, Lande 1981): `(z, p)` is fixed iff `p = (c/a)·z`, a line of equilibria.
 * `s_step`, `s_iter` (PROVED): `s' = (1 + aB - cG)·s`, so `s_t = (1 + aB - cG)^t · s_0`.
 * `trajectory_line` (PROVED): every trajectory moves on a straight line of slope `B/G`.
 * `runaway_iff` (BRIDGE, Lande 1981): if `s_0 ≠ 0`, `B ≥ 0` and `cG < 2`, the distance from the
@@ -52,7 +52,7 @@ def step (a c G B : ℝ) (v : ℝ × ℝ) : ℝ × ℝ :=
 /-- DEFINITION. The state after `t` generations. -/
 def traj (a c G B : ℝ) (v : ℝ × ℝ) (t : ℕ) : ℝ × ℝ := (step a c G B)^[t] v
 
-/-- PROVED. A state is an equilibrium iff it lies on the line `p = (c/a)·z`. -/
+/-- BRIDGE (Lande 1981). A state is an equilibrium iff it lies on the line `p = (c/a)·z`. -/
 theorem equilibrium_iff {a c G B : ℝ} (ha : 0 < a) (hG : 0 < G) (v : ℝ × ℝ) :
     step a c G B v = v ↔ v.2 = c / a * v.1 := by
   obtain ⟨z, p⟩ := v

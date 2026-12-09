@@ -34,7 +34,8 @@ the transient; the classical stationary result is read with the stationary `h²`
 * `iter_eq` (PROVED): `V_t - V* = ((1 + r)/2)^t · (V_0 - V*)`.
 * `tendsto_stationary` (PROVED): for `-1 < h²ρ < 1` the variance converges to `V*` from any start.
 * `inflates_iff` (PROVED): for `0 < h² ≤ 1`, `0 < V₀` and `ρ < 1`, assortative mating
-  inflates the variance (`V* > V₀`) iff `ρ > 0`; disassortative mating deflates it.
+  inflates the variance (`V* > V₀`) iff `ρ > 0`.
+* `deflates_iff` (PROVED): under the same conditions, `V* < V₀` iff `ρ < 0`.
 -/
 
 namespace Anthro.Mating.Assortative
@@ -106,6 +107,27 @@ theorem inflates_iff {h2 ρ V₀ : ℝ} (hh : 0 < h2) (hh1 : h2 ≤ 1) (hV : 0 <
     exact pos_of_mul_pos_right this hh.le
   · intro h
     have : 0 < V₀ * (h2 * ρ) := mul_pos hV (mul_pos hh h)
+    nlinarith
+
+/-- PROVED. Under the same conditions, disassortative mating (`ρ < 0`) deflates the stationary
+additive variance below its random-mating value, and only then. -/
+theorem deflates_iff {h2 ρ V₀ : ℝ} (hh : 0 < h2) (hh1 : h2 ≤ 1) (hV : 0 < V₀)
+    (hhi : ρ < 1) :
+    Vstar h2 ρ V₀ < V₀ ↔ ρ < 0 := by
+  have hr : h2 * ρ < 1 := by
+    rcases le_or_gt ρ 0 with h | h
+    · nlinarith
+    · nlinarith
+  have hd : 0 < 1 - h2 * ρ := by linarith
+  unfold Vstar
+  rw [div_lt_iff₀ hd]
+  constructor
+  · intro h
+    by_contra hne
+    push Not at hne
+    nlinarith [mul_nonneg hV.le (mul_nonneg hh.le hne)]
+  · intro h
+    have : 0 < V₀ * (h2 * -ρ) := mul_pos hV (mul_pos hh (by linarith))
     nlinarith
 
 end Anthro.Mating.Assortative

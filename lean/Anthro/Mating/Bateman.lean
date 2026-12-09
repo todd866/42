@@ -16,8 +16,8 @@ import Mathlib.Tactic.LinearCombination
 
 Classical sources: Bateman (1948, *Intra-sexual selection in …* [title abridged], Heredity 2,
 349–368 [verify]); Arnold (1994, *Bateman's principles and the measurement of sexual selection
-in …* [title abridged], American Naturalist 144, S126–S149 [verify]); Arnold & Duffy (1994
-[verify]). Applied to human societies only.
+in …* [title abridged], American Naturalist 144, S126–S149); Arnold & Duffy (1994 [title
+not located; verify]). Applied to human societies only.
 
 ## Model
 

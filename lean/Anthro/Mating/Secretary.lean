@@ -13,20 +13,21 @@ import Mathlib.Topology.Algebra.Order.Field
 
 Classical results: Lindley (1961, *Dynamic programming and decision theory*, Applied Statistics
 10, 39–51 [verify]); Ferguson (1989, *Who solved the secretary problem?*, Statistical Science
-4, 282–296 [verify]). Applied to mate search by Todd & Miller (1999 [verify]); human mate search
-only here.
+4, 282–296 [verify]). Applied to mate search by Todd & Miller (1999, *From pride and
+prejudice to persuasion: satisficing in mate search* [verify]); human mate search only here.
 
 ## Model
 
 `n ≥ 2` candidates are met one at a time in uniformly random order; each can be ranked against
 those already met; a rejected candidate cannot be recalled; the searcher wants the best. The
-rule "reject the first `m ≥ 1`, then take the first candidate better than all before" (with
-`r = m + 1` candidates seen up to and including the first eligible one) succeeds with probability
+rule "reject the first `m ≥ 1`, then take the first candidate better than all before"
+succeeds with probability
 
   `P(m) = (m/n) · ∑_{j=m}^{n-1} 1/j`,  and `P(0) = 1/n`.
 
-That formula is the classical success probability; its derivation from random permutations is
-not formalised here (NAMED PREMISE). Everything below is proved about it.
+Here `r = m + 1` is the position of the first candidate who can be taken. That formula is the
+classical success probability; it is assumed, and its derivation from random permutations is
+not formalised here. Everything below is proved about it.
 
 ## Main results
 
@@ -50,8 +51,8 @@ noncomputable section
 /-- DEFINITION. Tail sum `T(m) = ∑_{j=m}^{n-1} 1/j`. -/
 def T (n m : ℕ) : ℝ := ∑ j ∈ Ico m n, (1 : ℝ) / j
 
-/-- DEFINITION. Success probability of rejecting the first `m` (NAMED PREMISE: this is the
-classical formula). -/
+/-- DEFINITION. Success probability of rejecting the first `m`; the classical formula,
+assumed rather than derived. -/
 def P (n m : ℕ) : ℝ := if m = 0 then 1 / n else (m / n) * T n m
 
 /-- PROVED (helper). Peeling off the first term. -/
