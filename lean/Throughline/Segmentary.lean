@@ -16,7 +16,8 @@ separately.
 
 * `lineageSociety`: a lineage whose generation-0 ancestor identifies each person and whose
   generation-`D` ancestor is shared by everyone is a `MultilevelSociety` of depth `D`
-  (DEFINITION, built with the upstream `MultilevelSociety.ofSetoidChain`).
+  (DEFINITION, built with the upstream `MultilevelSociety.ofMapChain`, which applies
+  `ofSetoidChain` to `mapKerSetoid`).
 * `part_eq_group`: its level-`l` unit containing `x` is exactly the segment `group L l x`
   (PROVED).
 * `segment_card_le_pow`: hence the branching bound of `NestedLayers` applies to segments:
@@ -32,12 +33,13 @@ open Finset Unification.Anthro.Nested Unification.Anthro.Legibility.Segmentary
 variable {P V : Type*} [Fintype P] [DecidableEq P] [DecidableEq V]
 
 /-- DEFINITION. Persons related at level `l`: they share their `l`-th ancestor.
-Proof: the general lemma `Unification.Anthro.Nested.mapKerSetoid` in the upstream package `whole`. -/
+Alias of `Unification.Anthro.Nested.mapKerSetoid` in the upstream package `whole`. -/
 abbrev ancSetoid (L : Lineage P V) (l : ℕ) : Setoid P :=
   Unification.Anthro.Nested.mapKerSetoid (L.anc l)
 
 /-- DEFINITION. A segmentary lineage as a multilevel society of depth `D`.
-Proof: the general lemma `Unification.Anthro.Nested.MultilevelSociety.ofMapChain` in the upstream package `whole`. -/
+Built with `Unification.Anthro.Nested.MultilevelSociety.ofMapChain` in the upstream package
+`whole` (which applies `ofSetoidChain` to `mapKerSetoid`). -/
 def lineageSociety (L : Lineage P V) (D : ℕ)
     (hbot : ∀ x y : P, L.anc 0 x = L.anc 0 y ↔ x = y)
     (htop : ∀ x y : P, L.anc D x = L.anc D y) :

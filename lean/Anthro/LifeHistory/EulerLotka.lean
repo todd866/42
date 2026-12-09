@@ -73,6 +73,44 @@ Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_strictAnti` in 
 theorem lotka_strictAnti {m : Fin n → ℝ} (h : Admissible m) : StrictAnti (lotka m) :=
   Unification.Spine.LeslieMatrix.charSum_strictAnti ⟨h.nonneg, h.total_pos⟩
 
+-- Local proofs retained while `charSum_le_of_nonneg`, `one_le_charSum_at`, and
+-- `charSum_le_one_at` remain `private` in `Unification.Spine.LeslieMatrix` (`v2026.12.09-spine`).
+
+lemma lotka_le_of_nonneg {m : Fin n → ℝ} (h : Admissible m) {r : ℝ} (hr : 0 ≤ r) :
+    lotka m r ≤ netReproductiveRate m * exp (-r) := by
+  unfold lotka netReproductiveRate
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro x _
+  apply mul_le_mul_of_nonneg_left _ (h.nonneg x)
+  apply exp_le_exp.mpr
+  have : (0 : ℝ) ≤ (x : ℝ) := by positivity
+  nlinarith
+
+lemma one_le_lotka_at {m : Fin n → ℝ} (h : Admissible m) {x₀ : Fin n} (hx₀ : 0 < m x₀) :
+    1 ≤ lotka m (log (m x₀) / ((x₀ : ℝ) + 1)) := by
+  have hpos : (0 : ℝ) < (x₀ : ℝ) + 1 := by positivity
+  generalize ha : log (m x₀) / ((x₀ : ℝ) + 1) = a
+  have hterm : m x₀ * exp (-(a * ((x₀ : ℝ) + 1))) = 1 := by
+    rw [← ha, div_mul_cancel₀ _ hpos.ne', exp_neg, exp_log hx₀]
+    exact mul_inv_cancel₀ hx₀.ne'
+  have hle : m x₀ * exp (-(a * ((x₀ : ℝ) + 1))) ≤ lotka m a := by
+    unfold lotka
+    exact Finset.single_le_sum (f := fun x : Fin n => m x * exp (-(a * ((x : ℝ) + 1))))
+      (fun x _ => mul_nonneg (h.nonneg x) (exp_pos _).le) (Finset.mem_univ x₀)
+  linarith
+
+lemma lotka_le_one_at {m : Fin n → ℝ} (h : Admissible m) :
+    lotka m (max 0 (log (netReproductiveRate m))) ≤ 1 := by
+  have hR := h.total_pos
+  refine (lotka_le_of_nonneg h (le_max_left _ _)).trans ?_
+  have : exp (-(max 0 (log (netReproductiveRate m)))) ≤ exp (-(log (netReproductiveRate m))) :=
+    exp_le_exp.mpr (neg_le_neg (le_max_right _ _))
+  calc netReproductiveRate m * exp (-(max 0 (log (netReproductiveRate m))))
+        ≤ netReproductiveRate m * exp (-(log (netReproductiveRate m))) :=
+        mul_le_mul_of_nonneg_left this hR.le
+    _ = 1 := by rw [exp_neg, exp_log hR]; exact mul_inv_cancel₀ hR.ne'
+
 /-- PROVED (BRIDGE: Euler–Lotka). A non-negative finite maternity schedule with positive total
 has exactly one real growth rate `r` solving `∑ₓ m x · exp (-r (x+1)) = 1`.
 Proof: the general lemma `Unification.Spine.LeslieMatrix.charSum_existsUnique` in the upstream package `whole`. -/

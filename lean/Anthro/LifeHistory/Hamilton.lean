@@ -24,7 +24,7 @@ restated here.
 
 ## Least squares is a definition, the normal equations are derived
 
-`IsLeastSquares` says the coefficients `(a, β₁, β₂)` minimise the weighted sum of squared
+`IsLeastSquares` says the coefficients `(a, β₁, β₂)` minimise the weighted mean of squared
 residuals over all coefficient triples. `isLeastSquares_iff_normalEquations` proves this is
 equivalent to the three normal equations, and `normalEquations_cramer` exhibits the solution
 when the predictors are not collinear (so least-squares fits exist).
@@ -67,13 +67,13 @@ Alias of `Unification.Anthro.Regression.residual` in the upstream package `whole
 abbrev residual (w x y : ι → ℝ) (a β₁ β₂ : ℝ) : ι → ℝ :=
   Unification.Anthro.Regression.residual w x y a β₁ β₂
 
-/-- DEFINITION. Weighted sum of squared residuals.
+/-- DEFINITION. Weighted mean of squared residuals.
 Alias of `Unification.Anthro.Regression.sse` in the upstream package `whole`. -/
 abbrev sse (s : Finset ι) (q : ι → ℝ) (w x y : ι → ℝ) (a β₁ β₂ : ℝ) : ℝ :=
   Unification.Anthro.Regression.sse s q w x y a β₁ β₂
 
 /-- DEFINITION. `(a, β₁, β₂)` is a least-squares fit of `w` on `x, y` (with intercept):
-it minimises the weighted sum of squared residuals over all coefficient triples.
+it minimises the weighted mean of squared residuals over all coefficient triples.
 Alias of `Unification.Anthro.Regression.IsLeastSquares` in the upstream package `whole`. -/
 abbrev IsLeastSquares (s : Finset ι) (q : ι → ℝ) (w x y : ι → ℝ) (a β₁ β₂ : ℝ) : Prop :=
   Unification.Anthro.Regression.IsLeastSquares s q w x y a β₁ β₂
@@ -101,7 +101,7 @@ lemma wMean_sq_nonneg {s : Finset ι} {q : ι → ℝ} (hq0 : ∀ i ∈ s, 0 ≤
     0 ≤ wMean s q (fun i => d i ^ 2) :=
   Unification.Anthro.Regression.wMean_sq_nonneg hq0 d
 
-/-- PROVED. Least squares (minimum of the squared-residual sum) is equivalent to the normal
+/-- PROVED. Least squares (minimum of the weighted mean of squared residuals) is equivalent to the normal
 equations, for non-negative weights.
 Proof: the general lemma `Unification.Anthro.Regression.isLeastSquares_iff_normalEquations` in the upstream package `whole`. -/
 theorem isLeastSquares_iff_normalEquations {s : Finset ι} {q : ι → ℝ}
@@ -151,7 +151,7 @@ theorem normalEquations_cramer {s : Finset ι} {q : ι → ℝ} (hq : ∑ i ∈ 
   Unification.Anthro.Regression.normalEquations_cramer hq w x y hD
 
 /-- PROVED. Least-squares fits exist when the predictors are not collinear (non-negative
-weights): the Cramer coefficients minimise the weighted squared-residual sum.
+weights): the Cramer coefficients minimise the weighted mean of squared residuals.
 Proof: the general lemma `Unification.Anthro.Regression.isLeastSquares_cramer` in the upstream package `whole`. -/
 theorem isLeastSquares_cramer {s : Finset ι} {q : ι → ℝ}
     (hq : ∑ i ∈ s, q i = 1) (hq0 : ∀ i ∈ s, 0 ≤ q i) (w x y : ι → ℝ)
