@@ -173,6 +173,7 @@ run_cmd do
     `FortyTwo.Law.Enforcement.Ellickson,
     `FortyTwo.Law.Enforcement.Holdup,
     `FortyTwo.Law.Enforcement.Lockin,
+    `FortyTwo.Law.Enforcement.Plea,
     `FortyTwo.Law.Enforcement.Protection,
     `FortyTwo.Law.Enforcement.Reputation,
     `FortyTwo.Law.Enforcement.Trust,

@@ -15,6 +15,7 @@ import FortyTwo.Law.Enforcement.Dixit
 import FortyTwo.Law.Enforcement.Ellickson
 import FortyTwo.Law.Enforcement.Holdup
 import FortyTwo.Law.Enforcement.Lockin
+import FortyTwo.Law.Enforcement.Plea
 import FortyTwo.Law.Enforcement.Protection
 import FortyTwo.Law.Enforcement.Trust
 
