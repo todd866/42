@@ -16,6 +16,7 @@ import FortyTwo.Economics.Matching
 import FortyTwo.Economics.MatchingIncentives
 import FortyTwo.Economics.May
 import FortyTwo.Economics.PublicGood
+import FortyTwo.Economics.Reputation
 import FortyTwo.Economics.RevenueEquivalence
 import FortyTwo.Economics.Ricardo
 import FortyTwo.Economics.Welfare

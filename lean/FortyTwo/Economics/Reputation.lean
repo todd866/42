@@ -49,7 +49,8 @@ distribution, so this is a modelling choice (labelled NAMED PREMISE in the docum
 ## References
 
 * S. Tadelis (1999), "What's in a name? Reputation as a tradeable asset", *American Economic
-  Review* 89(3), 548–563 [verify].
+  Review* 89(3), 548–563, doi 10.1257/aer.89.3.548 (bibliography checked; only the
+  abstract was read).
 * J. G. Ibrahim and M.-H. Chen (2000), "Power prior distributions for regression models",
   *Statistical Science* 15(1), 46–60 [verify] (the discounted prior).
 -/
@@ -91,12 +92,16 @@ theorem expected_posterior_mean (a b θ' : ℝ) (n : ℕ) :
   unfold postMean
   have h1 := sum_mul_choose θ' (1 - θ') n
   have h0 : ∑ k ∈ range (n + 1), (n.choose k : ℝ) * θ' ^ k * (1 - θ') ^ (n - k) = 1 := by
-    have := (add_pow θ' (1 - θ') n).symm
+    have := add_pow θ' (1 - θ') n
     rw [show θ' + (1 - θ') = 1 by ring, one_pow] at this
-    rw [← this]; exact Finset.sum_congr rfl fun k _ => by ring
+    refine Eq.trans ?_ this.symm
+    exact Finset.sum_congr rfl fun k _ => by ring
   rw [show θ' + (1 - θ') = 1 by ring, one_pow, mul_one] at h1
-  simp_rw [div_eq_mul_inv]
-  rw [← Finset.sum_mul]
+  have e1 : ∀ k ∈ range (n + 1),
+      (n.choose k : ℝ) * θ' ^ k * (1 - θ') ^ (n - k) * ((a + k) / (a + b + n)) =
+        (n.choose k : ℝ) * θ' ^ k * (1 - θ') ^ (n - k) * (a + k) / (a + b + n) :=
+    fun k _ => by rw [mul_div_assoc]
+  rw [Finset.sum_congr rfl e1, ← Finset.sum_div]
   congr 1
   have e : ∀ k ∈ range (n + 1), (n.choose k : ℝ) * θ' ^ k * (1 - θ') ^ (n - k) * (a + k) =
       a * ((n.choose k : ℝ) * θ' ^ k * (1 - θ') ^ (n - k)) +
@@ -174,6 +179,7 @@ theorem repairTime_ge_record {a₀ b₀ θb θ' m : ℝ} (hμ : a₀ ≤ (a₀ +
   have := Nat.lt_floor_add_one (threshold (recordA a₀ θb L) (recordB b₀ θb L) θ' m)
   rw [threshold_record _ _ _ _ _ _ hd.ne'] at this
   simp only [repairTime]; push_cast
+  rw [threshold_record _ _ _ _ _ _ hd.ne']
   linarith
 
 /-! ### When reliability investment pays -/
@@ -261,10 +267,10 @@ theorem rename_full_link (a b θ' m : ℝ) (n k : ℕ) :
   simp
 
 /-- PROVED. When the old record is bad (prior mean at most `m < θ'`), the repair time after a
-rename is monotone in the link weight `λ ≥ 0`: a rename helps only to the extent the link is
+rename is monotone in the link weight `λ`: a rename helps only to the extent the link is
 broken. -/
 theorem rename_mono {a b θ' m : ℝ} (hμ : a ≤ (a + b) * m) (hm : m < θ') {l l' : ℝ}
-    (hl : 0 ≤ l) (hll : l ≤ l') :
+    (hll : l ≤ l') :
     repairTime (l * a) (l * b) θ' m ≤ repairTime (l' * a) (l' * b) θ' m := by
   have hd : 0 < θ' - m := by linarith
   have h0 : 0 ≤ threshold a b θ' m := div_nonneg (by linarith) hd.le

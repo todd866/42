@@ -27,3 +27,41 @@ Limits. Diamond and Dybvig levy the tax on date-1 wealth and use the revenue to 
 wait; withholding at source is an equivalent accounting only if the tax revenue earns the long
 return `R`, as the un-liquidated investment does here. The impatient are taxed too when `f > λ`
 (as in their scheme). The earlier `insurance_eliminates_run` remains an ILLUSTRATION.
+
+## 2. Slow reputations (`FortyTwo.Economics.Reputation`)
+
+Buyers hold a `Beta(a, b)` belief about a product's reliability and see one outcome per period;
+prior strength `a + b` counts the past outcomes the belief is worth. The decisions to invest
+belong to the owners and the managers they hire.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `sum_mul_choose` | `∑ k C(n,k) x^k y^(n-k) = n x (x+y)^(n-1)`. | PROVED (helper) | binomial identity |
+| `postMean`, `expMean`, `threshold`, `repairTime`, `recordA`, `recordB` | Posterior mean; its expectation; the repair threshold; first period the expected mean exceeds `m`; prior after a record of length `L`. | DEFINITION | |
+| `expected_posterior_mean` | If reliability is now `θ'`, the expected posterior mean after `n` periods is exactly `(a + θ' n)/(a + b + n)`. | BRIDGE | Beta–Bernoulli conjugacy, standard |
+| `repair_iff` | With prior mean at most `m < θ'`, the expected posterior mean exceeds `m` iff `n ≥ ⌊((a+b)m - a)/(θ'-m)⌋ + 1`. | PROVED | |
+| `repair_threshold_scales` | With prior mean `μ₀` and strength `s`, the threshold is `s (m - μ₀)/(θ' - m)`: proportional to prior strength. | PROVED | |
+| `threshold_record` | A record of `L` periods with success share `θb` adds `L (m - θb)/(θ' - m)` to the threshold. | PROVED (helper) | |
+| `repairTime_mono_record` | With `θb ≤ m < θ'`, the repair time is monotone in the length of the bad record. | PROVED | |
+| `repairTime_ge_record` | The repair time is at least `L (m - θb)/(θ' - m)`: linear in the record length. | PROVED | |
+| `premiumPV`, `premiumPV_eq` | Present value of `π` per period from `T` on; equals `δ^T π/(1-δ)`. | DEFINITION; PROVED (helper) | |
+| `pays_iff` | Investment `I` now, premium `π` from period `T`: pays iff `I < δ^T π/(1-δ)`. | BRIDGE | delayed perpetuity, standard |
+| `pays_iff_record` | The same with `T` the repair time after a bad record of length `L`. | PROVED | |
+| `managerPV`, `manager_pv` | Tenure-`H` manager's value `∑_{t=T}^{H-1} δ^t π`, equal to `π(δ^T - δ^H)/(1-δ)` if `T ≤ H`, else 0. | DEFINITION; PROVED | |
+| `manager_never_invests` | If `H ≤ T` the manager declines any investment with `I > 0`. | PROVED | |
+| `horizon_gap` | Owners' value minus the manager's is exactly `δ^{max T H} π/(1-δ)`. | PROVED | |
+| `underinvestment` | If `H ≤ T` and `0 < I < δ^T π/(1-δ)`, the owners gain but the manager declines. | PROVED | |
+| `rename_threshold` | A rename linked with weight `λ` (prior `Beta(λa, λb)`) scales the threshold by `λ`: effective strength `λ(a+b)`. | PROVED (under the NAMED PREMISE below) | |
+| `rename_full_link` | A fully linked rename leaves the posterior and the repair time unchanged. | PROVED | |
+| `rename_mono` | After a bad record, the repair time is monotone in the link weight: a rename helps only as far as the link is broken. | PROVED | |
+| (modelling choice) | A partial link is a discounted ("power") prior `Beta(λa, λb)`. A probability-`λ` mixture of the old prior and a fresh one is not a Beta distribution, so this is a premise, not a derivation. | NAMED PREMISE | power priors, Ibrahim and Chen (2000) [verify] |
+| (reading) | Names as tradable reputation assets: when ownership changes are unseen, a good name is worth buying (Tadelis 1999). Not formalised here; the rename theorems are about linking, not about a market in names. | THESIS | Tadelis (1999), AER 89(3) 548–563 |
+
+Scope. The "expected number of periods" is the first period in which the *expected* posterior
+mean exceeds `m`; the expected first-passage time of the random posterior is not computed. A
+bad record is entered through its expected success count `θb L` (not a random draw).
+
+Prior art. Mathlib has the Beta distribution (`Mathlib/Probability/Distributions/Beta.lean`) but
+no conjugate updating, reputation or perpetuity results. Web: Tadelis (1999), doi
+10.1257/aer.89.3.548, confirmed bibliographically (abstract only); no Lean formalisation of
+reputation found.
