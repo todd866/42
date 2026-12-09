@@ -9,7 +9,7 @@ import Mathlib.Tactic
 # Believed monitoring as cheap enforcement (stylised)
 
 In the spirit of D. D. P. Johnson and J. M. Bering (2006), "Hand of God, mind of man: punishment
-and cognition in the evolution of cooperation", *Evolutionary Psychology* 4:219–233 [verify];
+and cognition in the evolution of cooperation", *Evolutionary Psychology* 4(1), doi 10.1177/147470490600400119;
 the deterrence condition is G. S. Becker (1968), "Crime and punishment: an economic approach",
 *Journal of Political Economy* 76(2):169–217, doi 10.1086/259394. Only the incentive structure is
 modelled.

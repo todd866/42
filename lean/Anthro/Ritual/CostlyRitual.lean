@@ -9,7 +9,7 @@ import Mathlib.Tactic
 # Costly ritual as a commitment signal (stylised)
 
 R. Sosis and E. R. Bressler (2003), "Cooperation and commune longevity: a test of the costly
-signaling theory of religion", *Cross-Cultural Research* 37(2):211–239 [verify DOI];
+signaling theory of religion", *Cross-Cultural Research* 37(2):211–239, doi 10.1177/1069397103037002003;
 W. Irons (2001), "Religion as a hard-to-fake sign of commitment", in R. M. Nesse (ed.),
 *Evolution and the Capacity for Commitment*, Russell Sage Foundation [verify]. Only the incentive
 structure is modelled; nothing here is a claim about any religion.
