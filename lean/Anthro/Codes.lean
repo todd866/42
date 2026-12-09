@@ -9,6 +9,7 @@ import Anthro.Codes.Landau
 import Anthro.Codes.MeasuredFlatness
 import Anthro.Codes.Prestige
 import Anthro.Codes.WinnerLoser
+import Anthro.Codes.WinnerLoserRandom
 
 /-!
 # Codes: roles, hierarchy, dominance and measured flatness

@@ -15,8 +15,21 @@ costs time. The `codes` branch was cut from `hbe`; the `demography` branch was m
 afterwards, so it carries the TimeBudget scope paragraph and the later corrections there.
 
 All theorems depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
-`native_decide` or custom axioms (54 theorems checked with `#print axioms`). Citations marked
+`native_decide` or custom axioms (62 theorems checked with `#print axioms`). Citations marked
 [verify] have not been checked against the source for volume, page or exact wording.
+
+**The three core results, in one place.**
+
+* Group size is unbounded at a fixed time budget when role categories are unbounded:
+  `reach_unbounded` (§1). Without codes it is capped at `⌊T/τ⌋` (`ties_only_bounded`).
+* Exact crossover for adopting a code: a code beats personal ties per unit of time iff
+  `n_r/σ > 1/τ` (`code_beats_ties_iff`, §1).
+* Exact reachable size when hierarchy and codes compose: `b^k (b + ∑ n_r)` (`unitSize_eq`,
+  §2). It is at least the flat size `b` and the codes-only size `b + S` (`combined_ge`), and
+  strictly above codes only when `b ≥ 2` and `k ≥ 1` (`combined_gt_codes`).
+* Prestige threshold: deference `d` is traded for access to a model worth copying iff
+  `a ≤ d ≤ g`, and some such `d` exists iff `a ≤ g` (`prestige_exists_iff`, §5). The copier
+  gains strictly iff `d < g`.
 
 Status legend as in [`LIFE_HISTORY.md`](LIFE_HISTORY.md). Each row carries one label:
 **PROVED**, **PROVED-WEAKER**, **CONDITIONAL**, **DEFINITION**, **ILLUSTRATION**,
@@ -111,9 +124,36 @@ Dugatkin 1997 [verify] discuss winner and loser effects; this exact model is sta
 | `ofStanding_transitive` | The contest tournament of distinct standings is transitive | PROVED | — |
 | `ofStanding_landau` | With `w + ℓ ≥ 0`, distinct initial standings and `n ≥ 2`: after `t` rounds the contest tournament equals the initial one, and Landau's `h = 1` | PROVED | — |
 
-Not modelled: contests whose outcome is uncertain, standings that are tied, or a group whose
-membership changes. With certain outcomes, any distinct initial order is absorbing at once; the
-model says nothing about how an order forms when outcomes are uncertain.
+Not modelled here: standings that are tied, or a group whose membership changes. Because the
+higher standing always wins, any distinct initial order is absorbing from the first round;
+this model says nothing about how an order forms. §4a treats uncertain contests.
+
+### 4a. Uncertain contests with a winner effect — `Anthro.Codes.WinnerLoserRandom`
+
+Model (DEFINITION): a group stands in a given linear order with `m` pairs. Every pair meets
+once per round, contests are independent, and when the order has stood for `k` rounds the
+higher-ranked party wins each contest with probability `1 − (1 − q) r^k`. Here `q` is the base
+win probability of the higher-ranked party (`1/2 < q` in the intended reading) and `r ∈ [0, 1]`
+is the winner effect: each round of confirmed order multiplies the chance of an upset by `r`
+(`r = 1` is no winner effect). The probability that the order persists for `t` rounds is
+defined as `∏_{k<t} (1 − (1 − q) r^k)^m`. This product is the independence assumption written
+out, not derived from a probability space.
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `persist` | Probability that the order persists for `t` rounds | DEFINITION | — |
+| `first_round` | The first round confirms the order with probability `q^m` | PROVED | — |
+| `persist_no_effect` | With no winner effect, persistence for `t` rounds has probability `q^(m t)` | PROVED | — |
+| `persist_tendsto_zero` | With no winner effect, `0 ≤ q < 1` and `m ≥ 1`, persistence probability tends to `0`: every order is eventually overturned | PROVED | — |
+| `persist_antitone` | With `q, r ∈ [0, 1]`, persistence probability never rises with `t` | PROVED | — |
+| `persist_ge` | With `0 ≤ r < 1`, `0 ≤ q ≤ 1` and `m(1 − q) ≤ 1 − r`: for every `t`, persistence probability is at least `1 − m(1 − q)/(1 − r)` | PROVED | — |
+| `persist_bounded_below` | If moreover `m(1 − q) < 1 − r`, persistence probability stays above a fixed positive constant for all `t`: the order persists forever with positive probability | PROVED | — |
+
+The contrast is the result: without a winner effect every order is eventually overturned;
+with a strong enough winner effect relative to group size (`m(1 − q) < 1 − r`), an order, once
+confirmed, persists forever with probability bounded away from zero. The bound is sufficient,
+not necessary. Not proved: the probability that a particular order forms from equal standings,
+since that needs the full chain over all `n!` orders and is not treated here.
 
 ## 5. Prestige and dominance deference — `Anthro.Codes.Prestige`
 
@@ -187,9 +227,10 @@ would not establish that assumption. `DEMOGRAPHY.md` §3 carries the same caveat
 | `HierarchyCodes` | 5 | 1 |
 | `Landau` | 21 | 10 |
 | `WinnerLoser` | 7 | 4 |
+| `WinnerLoserRandom` | 8 | 1 |
 | `Prestige` | 5 | 2 |
 | `MeasuredFlatness` | 10 | 4 |
 
 Theorem counts include helper lemmas, which carry the label PROVED (helper) in the Lean and
-are not tabled. Labels on the rows of this document: PROVED 28, BRIDGE 6, ILLUSTRATION 5,
-DEFINITION 6, plus three THESIS paragraphs.
+are not tabled. Labels on the rows of this document: PROVED 34, BRIDGE 6, ILLUSTRATION 5,
+DEFINITION 7, plus three THESIS paragraphs.

@@ -45,6 +45,7 @@ run_cmd do
     `Anthro.Codes.MeasuredFlatness,
     `Anthro.Codes.Prestige,
     `Anthro.Codes.WinnerLoser,
+    `Anthro.Codes.WinnerLoserRandom,
     `Anthro.Demography,
     `Anthro.Demography.MarriagePayments,
     `Anthro.Demography.QuantityQuality,
