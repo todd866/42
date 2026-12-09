@@ -17,6 +17,7 @@ import FortyTwo.Law.Enforcement.Holdup
 import FortyTwo.Law.Enforcement.Lockin
 import FortyTwo.Law.Enforcement.Plea
 import FortyTwo.Law.Enforcement.Protection
+import FortyTwo.Law.Enforcement.Record
 import FortyTwo.Law.Enforcement.Trust
 
 /-!
