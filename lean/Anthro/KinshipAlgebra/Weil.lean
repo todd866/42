@@ -31,6 +31,9 @@ a class). Both `w` and `c` are permutations. Hence:
   acts transitively.
 * `mbd_class`, `mbd_iff_commute`: a man's mother's brother's daughter (matrilateral cross-cousin)
   is of class `c (w (c⁻¹ x))`; marriage with her is permitted for every man iff `w c = c w`.
+* `weilF`, `weilG`, `weil_mbd_iff`, `weil_form_iff`: in Weil's own variables (son map `f`,
+  daughter map `g` on marriage types) the condition is `f g = g f`, and it is equivalent to
+  `w c = c w`.
 * `fzd_class`, `fzd_iff`: the father's sister's daughter (patrilateral cross-cousin) is of class
   `c (w⁻¹ (c⁻¹ x))`; marriage with her is permitted for every man iff `c w⁻¹ c⁻¹ = w`.
 * `bilateral_involution`: if both are permitted then `w² = 1`: restricted (two-way) exchange.
@@ -120,6 +123,46 @@ theorem mbd_iff_commute {w c : Perm α} :
 
 /-- **The father's sister's daughter**: the father's sister shares the father's class `c⁻¹ x`. -/
 theorem fzd_class (w c : Perm α) (x : α) : childOfWoman w c (c⁻¹ x) = c (w⁻¹ (c⁻¹ x)) := rfl
+
+/-! ### Weil's own form
+
+Weil indexes marriage types by the husband's class. A son of a marriage of type `x` contracts a
+marriage of type `f x`; a daughter, one of type `g x`. In the notation above `f = c` and
+`g = w⁻¹ * c` (a daughter is of class `c x` and her husband of class `w⁻¹ (c x)`). -/
+
+/-- Weil's son map on marriage types. -/
+def weilF (_w c : Perm α) : Perm α := c
+
+/-- Weil's daughter map on marriage types. -/
+def weilG (w c : Perm α) : Perm α := w⁻¹ * c
+
+/-- In Weil's form: the son of a type-`x` marriage marries type `f x`; his mother's brother is a
+son of the type-`g⁻¹ x` marriage, married in type `f (g⁻¹ x)`, whose daughter marries in type
+`g (f (g⁻¹ x))`. **Matrilateral cross-cousin marriage for every type iff `f g = g f`.** -/
+theorem weil_mbd_iff (f g : Perm α) : (∀ x, f x = g (f (g⁻¹ x))) ↔ f * g = g * f := by
+  constructor
+  · intro h; ext y
+    have := h (g y)
+    simpa [Perm.mul_apply] using this
+  · intro h x
+    have := congrArg (fun k : Perm α => k (g⁻¹ x)) h
+    simpa [Perm.mul_apply] using this
+
+/-- **Weil's condition is the commutation of `w` and `c`.** -/
+theorem weil_form_iff (w c : Perm α) :
+    weilF w c * weilG w c = weilG w c * weilF w c ↔ c * w = w * c := by
+  unfold weilF weilG
+  constructor
+  · intro h
+    have h' : c * w⁻¹ = w⁻¹ * c := by
+      have := congrArg (· * c⁻¹) h
+      simpa [mul_assoc] using this
+    have := congrArg (fun k => w * k * w) h'
+    simpa [mul_assoc] using this.symm
+  · intro h
+    have h' : c * w⁻¹ = w⁻¹ * c := by
+      rw [mul_inv_eq_iff_eq_mul, mul_assoc, h, ← mul_assoc, inv_mul_cancel, one_mul]
+    rw [← mul_assoc, h', mul_assoc]
 
 /-- **Patrilateral cross-cousin marriage iff `c w⁻¹ c⁻¹ = w`.** -/
 theorem fzd_iff {w c : Perm α} :

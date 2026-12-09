@@ -13,7 +13,10 @@ C. Lévi-Strauss (1949), *Les Structures élémentaires de la parenté*, Paris: 
 Universitaires de France, parts I–II (échange restreint, échange généralisé).
 
 A finite set `α` of `k` lineages. Women of lineage `x` marry men of lineage `w x`, for a
-permutation `w`. Persons marry; the lineages are labels, not agents.
+permutation `w`. Persons marry; the lineages are labels, not agents. (This `w` runs from the
+wife-giving to the wife-taking lineage, the inverse direction of the class map `w` in
+`Weil.lean`; the results are the same for `w` and `w⁻¹`.) Here the set acted on is taken to be
+the lineages themselves.
 
 * Restricted exchange: `w` is an involution: every group gives to the group it receives from.
 * Generalised exchange: `A → B → C → … → A`, a single cycle through all `k` groups.
