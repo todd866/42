@@ -1,0 +1,20 @@
+/-
+Copyright (c) 2026 Ian Todd. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+-/
+
+import FortyTwo.Economics.Arrow
+import FortyTwo.Economics.Auctions
+import FortyTwo.Economics.Lemons
+import FortyTwo.Economics.Matching
+import FortyTwo.Economics.MatchingIncentives
+import FortyTwo.Economics.May
+import FortyTwo.Economics.Welfare
+
+/-!
+# Economics
+
+Aggregator for classical economics results stated faithfully and proved in finite settings
+(auctions, matching, social choice, adverse selection, welfare). See `docs/ECONOMICS.md`
+for the declaration table, labels and sources.
+-/
