@@ -3,6 +3,8 @@ Copyright (c) 2026 Ian Todd. All rights reserved.
 Released under MIT license as described in the file LICENSE.
 -/
 
+import Signalling.Games.Commitment
+import Unification.Signalling.SelfOpaque
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fin.Basic
@@ -19,9 +21,10 @@ Timeline. (1) Player 1 may buy a commitment device at cost `κ`: a public record
 forfeit a bond `β` if she later plays anything other than a target action `a_c`. (2) Player 2
 sees whether the device was bought and chooses `b`. (3) Player 1 sees `b` and chooses `a`.
 Payoffs `u₁ a b` and `u₂ a b`; with the device, player 1's stage-3 payoff is
-`u₁ a b − β·[a ≠ a_c]`. This is the setting of `SelfForecast`, where the bond `c` of `bondLaw`
-turns a sender whose later action is not fixed into one whose later action is; here the bond's
-effect on the other player's response is priced.
+`u₁ a b − β·[a ≠ a_c]`. This is the setting of `SelfForecast`: `chosen_isReply` shows that
+upstream `SelfOpaque.chosen T c` (keep unless the temptation `T` exceeds the bond `c`) is
+exactly a stage-3 best-reply rule of this model with target `keep` and bond `c`; here the
+bond's effect on the other player's response is priced.
 
 Premises about the game (generic payoffs, stated as hypotheses, not conclusions):
 * without the device, player 1's best reply to each `b` is unique, `r₀ b`;
@@ -36,6 +39,9 @@ Results:
 * `buy_iff`: player 1 strictly prefers buying the device iff
   `κ < Δ = u₁ a_c b_c − u₁ (r₀ b₀) b₀`, and is indifferent iff `κ = Δ`. The bond is never paid
   on the path; only the set-up cost `κ` is.
+* `spe_without`, `spe_with`: under the premises those plays exist, so the threshold theorem is
+  not vacuous.
+* `chosen_isReply`: the upstream keep/break rule `SelfOpaque.chosen` is a best-reply rule.
 * `example_threshold`: in the 2 × 2 game of `Commitment.exGame`, with player 1 moving last, the
   premises hold for target `down` and bond `2`, the device changes player 1's reply, and
   `Δ = 1`.
@@ -122,12 +128,60 @@ theorem buy_iff {r₀ : B → A} {b₀ bc : B} {ac : A} {β κ : ℝ}
   simp only [later, ↓reduceIte, sub_zero]
   constructor <;> constructor <;> intro h <;> linarith
 
+/-- PROVED (non-vacuity). Without the device, `(r₀, b₀)` is a subgame-perfect play. -/
+theorem spe_without {r₀ : B → A} {b₀ : B} (hr₀ : ∀ b a, a ≠ r₀ b → u₁ a b < u₁ (r₀ b) b)
+    (hb₀ : ∀ b, b ≠ b₀ → u₂ (r₀ b) b < u₂ (r₀ b₀) b₀) :
+    IsReply1 u₁ none r₀ ∧ IsChoice2 u₂ r₀ b₀ := by
+  refine ⟨fun b a => ?_, fun b => ?_⟩
+  · by_cases h : a = r₀ b
+    · rw [h]
+    · exact (hr₀ b a h).le
+  · by_cases h : b = b₀
+    · rw [h]
+    · exact (hb₀ b h).le
+
+/-- PROVED (non-vacuity). With the device, `(a_c always, b_c)` is a subgame-perfect play. -/
+theorem spe_with {ac : A} {bc : B} {β : ℝ} (hβ : ∀ a b, a ≠ ac → u₁ a b - β < u₁ ac b)
+    (hbc : ∀ b, b ≠ bc → u₂ ac b < u₂ ac bc) :
+    IsReply1 u₁ (some (ac, β)) (fun _ => ac) ∧ IsChoice2 u₂ (fun _ => ac) bc := by
+  refine ⟨fun b a => ?_, fun b => ?_⟩
+  · by_cases h : a = ac
+    · rw [h]
+    · simp only [later, h, ↓reduceIte, sub_zero]
+      exact (hβ a b h).le
+  · by_cases h : b = bc
+    · rw [h]
+    · exact (hbc b h).le
+
+/-! ### The keep/break rule of `SelfOpaque` -/
+
+/-- DEFINITION. The tempted circumstance of `SelfOpaque`: breaking (`1`) is worth `T` more
+than keeping (`0`), whatever player 2 did. -/
+def temptU (T : ℚ) (a : Fin 2) (_ : B) : ℝ := if a = 1 then (T : ℝ) else 0
+
+/-- PROVED. Upstream `SelfOpaque.chosen T c`, applied to the tempted circumstance, is a stage-3
+best-reply rule when keeping is the target and `c` is the bond. -/
+theorem chosen_isReply (T c : ℚ) :
+    IsReply1 (temptU (B := B) T) (some (0, (c : ℝ)))
+      (fun _ => Unification.Signalling.SelfOpaque.chosen T c 1) := by
+  intro b a
+  simp only [Unification.Signalling.SelfOpaque.chosen]
+  by_cases h : c < T
+  · have hR : (c : ℝ) < T := by exact_mod_cast h
+    simp only [h, ↓reduceIte]
+    fin_cases a <;> simp [later, temptU]
+    linarith
+  · have hR : (T : ℝ) ≤ c := by exact_mod_cast (not_lt.mp h)
+    simp only [h, ↓reduceIte]
+    fin_cases a <;> simp [later, temptU]
+    linarith
+
 /-! ### The example -/
 
 /-- DEFINITION. The payoffs of `Commitment.exGame`: player 1 `0` (up) or `1` (down), player 2
 `0` (left) or `1` (right). -/
-def exU₁ (a b : Fin 2) : ℝ := (if a = 0 then 1 else 0) + (if b = 1 then 2 else 0)
-def exU₂ (a b : Fin 2) : ℝ := if a = b then 1 else 0
+def exU₁ : Fin 2 → Fin 2 → ℝ := Commitment.exGame.u₁
+def exU₂ : Fin 2 → Fin 2 → ℝ := Commitment.exGame.u₂
 
 /-- PROVED. With player 1 moving last, the premises hold for `r₀ = up`, `b₀ = left`, target
 `a_c = down`, `b_c = right` and bond `β = 2`; the device changes player 1's reply; and the
@@ -139,11 +193,11 @@ theorem example_threshold :
       (∀ a b, a ≠ (1 : Fin 2) → exU₁ a b - 2 < exU₁ 1 b) ∧
       (0 : Fin 2) ≠ 1 ∧
       exU₁ 1 1 - exU₁ 0 0 = 1 := by
-  refine ⟨?_, ?_, ?_, ?_, by decide, by norm_num [exU₁]⟩
-  · intro b a ha; fin_cases a <;> fin_cases b <;> simp_all [exU₁]
-  · intro b hb; fin_cases b <;> simp_all [exU₂]
-  · intro b hb; fin_cases b <;> simp_all [exU₂]
-  · intro a b ha; fin_cases a <;> fin_cases b <;> simp_all [exU₁]
+  refine ⟨?_, ?_, ?_, ?_, by decide, by norm_num [exU₁, Commitment.exGame]⟩
+  · intro b a ha; fin_cases a <;> fin_cases b <;> simp_all [exU₁, Commitment.exGame]
+  · intro b hb; fin_cases b <;> simp_all [exU₂, Commitment.exGame]
+  · intro b hb; fin_cases b <;> simp_all [exU₂, Commitment.exGame]
+  · intro a b ha; fin_cases a <;> fin_cases b <;> simp_all [exU₁, Commitment.exGame]
 
 /-- PROVED (non-vacuity). In the example the plays `(up always, left)` without the device and
 `(down always, right)` with it are subgame perfect, and buying is strictly better iff
@@ -156,13 +210,13 @@ theorem example_buy_iff (κ : ℝ) :
   obtain ⟨hr, hb0, hbc, hβ, -, hΔ⟩ := example_threshold
   have h₀ : IsReply1 exU₁ none (fun _ => (0 : Fin 2)) ∧ IsChoice2 exU₂ (fun _ => (0 : Fin 2)) 0 := by
     refine ⟨fun b a => ?_, fun b' => ?_⟩
-    · fin_cases a <;> fin_cases b <;> simp [later, exU₁]
-    · fin_cases b' <;> simp [exU₂]
+    · fin_cases a <;> fin_cases b <;> simp [later, exU₁, Commitment.exGame]
+    · fin_cases b' <;> simp [exU₂, Commitment.exGame]
   have h₁ : IsReply1 exU₁ (some (1, 2)) (fun _ => (1 : Fin 2)) ∧
       IsChoice2 exU₂ (fun _ => (1 : Fin 2)) 1 := by
     refine ⟨fun b a => ?_, fun b' => ?_⟩
-    · fin_cases a <;> fin_cases b <;> simp [later, exU₁]
-    · fin_cases b' <;> simp [exU₂]
+    · fin_cases a <;> fin_cases b <;> simp [later, exU₁, Commitment.exGame]
+    · fin_cases b' <;> simp [exU₂, Commitment.exGame]
   refine ⟨h₀, h₁, ?_⟩
   have := (buy_iff (κ := κ) hr hb0 hbc hβ h₀ h₁).1
   rw [hΔ] at this
@@ -175,5 +229,8 @@ end Unification.Signalling.GameTheory.PricedRecord
 #print axioms Unification.Signalling.GameTheory.PricedRecord.choice_without
 #print axioms Unification.Signalling.GameTheory.PricedRecord.choice_with
 #print axioms Unification.Signalling.GameTheory.PricedRecord.buy_iff
+#print axioms Unification.Signalling.GameTheory.PricedRecord.spe_without
+#print axioms Unification.Signalling.GameTheory.PricedRecord.spe_with
+#print axioms Unification.Signalling.GameTheory.PricedRecord.chosen_isReply
 #print axioms Unification.Signalling.GameTheory.PricedRecord.example_threshold
 #print axioms Unification.Signalling.GameTheory.PricedRecord.example_buy_iff

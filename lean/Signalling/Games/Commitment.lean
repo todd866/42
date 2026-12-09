@@ -19,7 +19,9 @@ value is its supremum over all `p`.
   at least her equilibrium payoff `u₁(p, q)`.
 * `nash_le_stackelberg`: so the Stackelberg value is at least every Nash payoff of the leader.
 * `example_strict`: a 2 × 2 game with a Nash equilibrium (`example_nash`) in which every Nash
-  equilibrium pays the leader `1` while committing to her dominated action pays her `2`.
+  equilibrium pays the leader `1` while committing to her dominated action pays her at least
+  `2`; so (`example_stackelberg_strict`) every Nash payoff is strictly below the Stackelberg
+  value.
 
 ## References
 * T. C. Schelling, *The Strategy of Conflict*, Harvard University Press (1960).
@@ -171,6 +173,17 @@ theorem example_strict :
     refine le_trans ?_ this
     simp [colPayoff, exGame, pure_prob]
 
+/-- PROVED. In the example every Nash payoff of the leader is strictly below the Stackelberg
+value. -/
+theorem example_stackelberg_strict (p q : MixedStrategy (Fin 2)) (h : exGame.IsNash p q) :
+    bilinearPayoff exGame.u₁ p q < stackelbergValue exGame := by
+  obtain ⟨hNash, h2⟩ := example_strict
+  rw [hNash p q h]
+  have := le_ciSup (f := commitValue exGame)
+    ⟨_, fun _ ⟨p', hp'⟩ => hp' ▸ commitValue_le exGame p'⟩ (MixedStrategy.pure 1)
+  unfold stackelbergValue
+  linarith
+
 end
 
 end Unification.Signalling.GameTheory.Commitment
@@ -180,3 +193,4 @@ end Unification.Signalling.GameTheory.Commitment
 #print axioms Unification.Signalling.GameTheory.Commitment.nash_le_stackelberg
 #print axioms Unification.Signalling.GameTheory.Commitment.example_nash
 #print axioms Unification.Signalling.GameTheory.Commitment.example_strict
+#print axioms Unification.Signalling.GameTheory.Commitment.example_stackelberg_strict

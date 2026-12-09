@@ -11,6 +11,7 @@ import Mathlib.Logic.Equiv.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
@@ -32,8 +33,8 @@ independent best replies is not formalised.
   the expected number of pure equilibria is exactly `1`, for every `m` and `n`
   (`two_player_expected_one_real`).
 * `two_player_profile_prob`: each fixed profile is an equilibrium in exactly a
-  `1/(m n)` fraction of draws, so the expected fraction of profiles that are equilibria is
-  `1/(m n)`; for `N × N` games this is `1/N²`.
+  `1/(m n)` fraction of draws; `two_player_expected_fraction`: the expected fraction of
+  profiles that are equilibria is `1/(m n)`; `square_profile_prob`: `1/N²` for `N × N`.
 * `expected_one`: the same for any finite number of players with any finite nonempty action
   sets: the expected number of pure equilibria is exactly `1` (`expected_one_real`).
 
@@ -144,6 +145,14 @@ theorem two_player_expected_one_real [Nonempty A] [Nonempty B] :
   have hpos : (0 : ℝ) < Fintype.card (Draw A B) := by exact_mod_cast Fintype.card_pos
   rw [← Nat.cast_sum, h, div_self hpos.ne']
 
+/-- BRIDGE. The expected fraction of profiles that are pure equilibria is exactly
+`1/(|A| |B|)`. -/
+theorem two_player_expected_fraction [Nonempty A] [Nonempty B] :
+    (∑ d : Draw A B, (numNE2 d : ℝ) / (Fintype.card A * Fintype.card B)) /
+        Fintype.card (Draw A B) = 1 / (Fintype.card A * Fintype.card B) := by
+  rw [← Finset.sum_div, div_div, mul_comm ((Fintype.card A : ℝ) * Fintype.card B), ← div_div,
+    two_player_expected_one_real]
+
 /-- BRIDGE. In an `N × N` game each profile is an equilibrium with probability `1/N²`. -/
 theorem square_profile_prob {N : ℕ} (hN : 0 < N) (ij : Fin N × Fin N) :
     ((univ.filter fun d : Draw (Fin N) (Fin N) => IsNE2 d ij).card : ℝ) /
@@ -233,6 +242,7 @@ end Unification.Signalling.GameTheory.RandomGames
 #print axioms Unification.Signalling.GameTheory.RandomGames.two_player_profile_prob
 #print axioms Unification.Signalling.GameTheory.RandomGames.two_player_expected_one
 #print axioms Unification.Signalling.GameTheory.RandomGames.two_player_expected_one_real
+#print axioms Unification.Signalling.GameTheory.RandomGames.two_player_expected_fraction
 #print axioms Unification.Signalling.GameTheory.RandomGames.square_profile_prob
 #print axioms Unification.Signalling.GameTheory.RandomGames.profile_prob
 #print axioms Unification.Signalling.GameTheory.RandomGames.expected_one

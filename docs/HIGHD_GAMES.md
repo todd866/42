@@ -31,6 +31,7 @@ best replies); that reduction is not formalised. The probability of no pure equi
 | `card_draws_NE2` | Draws in which a fixed profile is an equilibrium factor into the two players' fibres. | PROVED |
 | `two_player_profile_prob` | In an `m × n` game each profile is an equilibrium in exactly a `1/(mn)` fraction of draws. | BRIDGE |
 | `two_player_expected_one`, `two_player_expected_one_real` | The expected number of pure equilibria is exactly `1`, for every `m, n`. | BRIDGE |
+| `two_player_expected_fraction` | The expected fraction of profiles that are pure equilibria is exactly `1/(mn)`. | BRIDGE |
 | `square_profile_prob` | In an `N × N` game each profile is an equilibrium with probability `1/N²`. | BRIDGE |
 | `Others`, `BR`, `restrict`, `IsNE`, `numNE` | Any finite number of players: draws, pure equilibria, their number. | DEFINITION |
 | `card_draws_NE` | The draws making a fixed profile an equilibrium factor over players. | PROVED |
@@ -53,15 +54,18 @@ ties broken in the leader's favour.
 | `support_isFollowerBR` | In a Nash equilibrium every column played with positive probability is a pure best reply. | BRIDGE |
 | `nash_le_commitValue` | Committing to her equilibrium strategy gives the leader at least her Nash payoff. | BRIDGE |
 | `nash_le_stackelberg` | The Stackelberg value is at least the leader's payoff in every Nash equilibrium. | BRIDGE |
-| `exGame`, `ex_u₁`, `ex_u₂`, `pure_prob` | A 2 × 2 game in which the leader's `up` strictly dominates `down` and the follower wants to match; its payoff formulas. | DEFINITION |
+| `exGame` | A 2 × 2 game in which the leader's `up` strictly dominates `down` and the follower wants to match. | DEFINITION |
+| `ex_u₁`, `ex_u₂`, `pure_prob` | Its payoff formulas in mixed strategies; the point mass. | PROVED |
 | `example_nash` | `(up, left)` is a Nash equilibrium. | PROVED |
 | `example_strict` | Every Nash equilibrium pays the leader `1`; committing to `down` pays at least `2`. | PROVED |
+| `example_stackelberg_strict` | So every Nash payoff of the leader is strictly below the Stackelberg value. | PROVED |
 
 ## 3. Commitment as a priced record (`Signalling.Games.PricedRecord`)
 
 Timeline: player 1 may buy, at cost `κ`, a public device that forfeits a bond `β` unless she
-later plays `a_c`; player 2 sees the record and moves; player 1 then moves. The bond plays the
-role of `c` in `SelfForecast.bondLaw`. Premises (generic payoffs, stated as hypotheses): unique
+later plays `a_c`; player 2 sees the record and moves; player 1 then moves. `chosen_isReply`
+shows the upstream keep/break rule `SelfOpaque.chosen T c` used by `SelfForecast.bondLaw` is a
+best-reply rule of this model, with target `keep` and bond `c`. Premises (generic payoffs, stated as hypotheses): unique
 best replies `r₀` without the device, unique choices `b₀` and `b_c` for player 2, and a bond
 large enough to make `a_c` the strict best reply.
 
@@ -70,8 +74,11 @@ large enough to make `a_c` the strict best reply.
 | `later`, `IsReply1`, `IsChoice2` | Player 1's stage-3 payoff with or without the device; subgame-perfect replies and choices. | DEFINITION |
 | `reply_without`, `reply_with` | Player 1's later reply is `r₀` without the device and `a_c` with it, so the device changes the reply to `b` exactly when `r₀ b ≠ a_c`. | PROVED |
 | `choice_without`, `choice_with` | Player 2 then chooses `b₀`, respectively `b_c`. | PROVED |
-| `buy_iff` | In every subgame-perfect play, buying is strictly better iff `κ < u₁ a_c b_c − u₁ (r₀ b₀) b₀`, and indifferent iff equal. The bond is never paid on the path. | PROVED |
-| `exU₁`, `exU₂` | The payoffs of `exGame`, with player 1 moving last. | DEFINITION |
+| `spe_without`, `spe_with` | Under the premises, `(r₀, b₀)` and `(a_c always, b_c)` are subgame-perfect plays, so `buy_iff` is not vacuous. | PROVED |
+| `temptU` | The tempted circumstance of `SelfOpaque`: breaking is worth `T` more than keeping. | DEFINITION |
+| `chosen_isReply` | `SelfOpaque.chosen T c` is a stage-3 best-reply rule with target `keep` and bond `c`. | PROVED |
+| `buy_iff` | In every subgame-perfect play, buying is strictly better iff `κ < u₁ a_c b_c − u₁ (r₀ b₀) b₀`, and indifferent iff equal. The gain counts player 1's own change of action as well as player 2's changed response. The bond is never paid on the path. | PROVED |
+| `exU₁`, `exU₂` | The payoffs of `Commitment.exGame` (defined as them), with player 1 moving last. | DEFINITION |
 | `example_threshold` | The premises hold for target `down` with bond `2`, the device changes the reply, and the threshold is `1`. | PROVED |
 | `example_buy_iff` | The two plays are subgame perfect and buying is strictly better iff `κ < 1`. | PROVED |
 | (reading) | A commitment is a recorded, priced change to one's own future payoffs; `κ` is the price of writing the record. Any Landauer-style reading of that price is not carried by a theorem. | THESIS |
