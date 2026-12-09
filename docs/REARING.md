@@ -12,7 +12,7 @@ Related work: [`MATING.md`](MATING.md) (the secretary formula, whose derivation 
 [`DEMOGRAPHY.md`](DEMOGRAPHY.md) (the time-budget model, reused in §2, with its scope).
 
 All theorems depend only on `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
-`native_decide` or custom axioms (38 theorems checked with `#print axioms`). Citations marked
+`native_decide` or custom axioms (40 theorems checked with `#print axioms`). Citations marked
 [verify] have not been checked against the source for volume, page or exact wording.
 
 Status legend as in [`LIFE_HISTORY.md`](LIFE_HISTORY.md). Each row carries one label:
@@ -42,16 +42,18 @@ first `m` and takes the first later record; it succeeds when that record is the 
 | `mem_B_swap`, `card_B_eq`, `card_E_eq` | Swapping two positions is the symmetry that makes those places equally likely | PROVED (helper) | — |
 | `succProb_eq` | For `1 ≤ m ≤ n`: the success probability is `P(m) = (m/(n + 1)) · ∑_{k=m}^{n} 1/k`, the formula of `Anthro.Mating.Secretary` | BRIDGE | Lindley 1961 [verify] |
 | `succProb_zero` | With cutoff `0` the rule takes the first candidate and succeeds with probability `1/(n + 1)`, matching `P(0)` | PROVED | — |
+| `succProb_optimal` | For `n ≥ 1` and every cutoff `m ≤ n`: the derived success probability at `m` is at most that at `m*` (the cutoff of `Anthro.Mating.Secretary`) | BRIDGE | Lindley 1961 [verify] |
 
 With `r = m + 1` and `k` counted from 1 this is the textbook statement: the best is at place
 `k ≥ r` with probability `1/(n + 1)`, and is then chosen iff the best of the first `k − 1` lies
-in the first `r − 1` places, which has probability `(r − 1)/(k − 1)`. With this module the
-success formula in [`MATING.md`](MATING.md) is no longer a premise.
+in the first `r − 1` places, which has probability `(r − 1)/(k − 1)`. The success formula
+used in [`MATING.md`](MATING.md) is derived here.
 
 ## 2. Cooperative breeding and pooled care — `Anthro.Rearing.Alloparenting`
 
 Hrdy 2009, *Mothers and Others: The Evolutionary Origins of Mutual Understanding*, Harvard
-University Press [verify]; Hamilton 1964 [verify]; Hawkes, O'Connell, Blurton Jones, Alvarez &
+University Press [verify]; Hamilton 1964, *The genetical evolution of social behaviour. I*,
+Journal of Theoretical Biology 7, 1–16 [verify]; Hawkes, O'Connell, Blurton Jones, Alvarez &
 Charnov 1998, *Grandmothering, menopause, and the evolution of human life histories*, PNAS 95,
 1336–1339 [verify].
 
@@ -74,11 +76,12 @@ particular household.
 |---|---|---|---|
 | `helping_spreads_iff` | Under Hamilton's assumptions (least-squares fit, frequency weights, positive mean fitness, varying genetic value, no transmission bias) and `−β₁ = C`, `β₂ = B`: helping spreads iff `r B > C` | CONDITIONAL | Hamilton 1964 [verify] |
 | `threshold_relatedness` | For `B > 0`: `r B > C` iff `r > C/B` | ILLUSTRATION | — |
-| `pooled`, `bmax`, `interval` | `Tm + k·Th`; `(Tm + k·Th)/(τ D)`; `τ D/(Tm + k·Th)` | DEFINITION | — |
+| Steady state | The number of dependents equals the birth rate times the length of dependence `D` (assumed, not derived) | NAMED PREMISE | — |
+| `pooled`, `bmax`, `interval` | `Tm + k·Th`; `capacity (Tm + k·Th) τ / D = (Tm + k·Th)/(τ D)`; `τ D/(Tm + k·Th)` | DEFINITION | — |
 | `pooled_capacity` | Care capacity of mother and `k` helpers is the mother's plus `k` times one helper's (instance of `capacity_linear`) | ILLUSTRATION | — |
 | `rate_feasible_iff` | For `τ, D > 0`: `b` is feasible iff `b ≤ bmax k` | PROVED | — |
 | `bmax_isGreatest` | For `τ, D > 0`: `bmax k` is the highest feasible birth rate | PROVED | — |
-| `bmax_eq` | `bmax k = bmax 0 + k · Th/(τ D)`: each helper raises the highest birth rate by exactly `Th/(τ D)` | ILLUSTRATION | — |
+| `bmax_eq` | `bmax k = bmax 0 + k · (Th/τ)/D`: each helper raises the highest birth rate by exactly one helper's care capacity over the length of dependence (from `pooled_capacity`) | PROVED | — |
 | `interval_eq` | The shortest interbirth interval `τ D/(Tm + k·Th)` is `1/bmax k` | ILLUSTRATION | — |
 | `interval_shortening` | For `Tm > 0`, `Th ≥ 0`: `k` helpers shorten it by exactly `τ D k Th / (Tm (Tm + k Th))` | ILLUSTRATION | — |
 | `dependents_feasible_iff` | For `Tm, Th ≥ 0`, `τ > 0`: `N` dependents can be cared for at once iff `N ≤ ⌊(Tm + k·Th)/τ⌋` (instance of `groom_feasible_iff`) | ILLUSTRATION | — |
@@ -95,29 +98,31 @@ among …* [title abridged], PNAS 88, 1134–1137 [verify] (its growth law only)
 *Growth rates and life histories in twenty-two small-scale societies*, American Journal of
 Human Biology 18, 295–311 [verify].
 
-Model (DEFINITION): a person grows by `dW/dt = A·W^{3/4}` from `W(0) = 0` until maturity at age
-`α`, then reproduces at rate `A·W(α)^{3/4}`. Mortality is `M > 0` at every age, so survival to
-maturity is `e^{−Mα}` and expected adult life `1/M`. Lifetime reproduction is
-`R₀(α) = e^{−Mα} · A·W(α)^{3/4}/M`. More generally `F(α) = K · α^b · e^{−Mα}`. Populations
-that differ in adult mortality `M` are compared at their optimal `α`.
+Model (DEFINITION): a person is born at size `W₀ = a⁴` (`a ≥ 0`) and grows by
+`dW/dt = A·W^{3/4}` until maturity at age `α`, so `W(t) = (a + A t/4)^4`; then reproduces at
+rate `A·W(α)^{3/4}`. Mortality is `M > 0` at every age, so survival to maturity is `e^{−Mα}`
+and expected adult life `1/M`. Lifetime reproduction is `R₀(α) = e^{−Mα} · A·W(α)^{3/4}/M`.
+More generally `F(α) = K · α^b · e^{−Mα}`. Populations that differ in adult mortality `M` are
+compared at their optimal `α`.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
-| `F`, `W`, `R0` | `K α^b e^{−Mα}`; `(A t/4)^4`; `e^{−Mα} A W(α)^{3/4}/M` | DEFINITION | — |
-| `log_ineq`, `F_eq_exp`, `W_rpow` | Log-fitness inequality; exponential form; `W^{3/4} = (A t/4)^3` | PROVED (helper) | — |
+| `F`, `W`, `R0` | `K α^b e^{−Mα}`; `(a + A t/4)^4`; `e^{−Mα} A W(α)^{3/4}/M` | DEFINITION | — |
+| `log_ineq`, `F_eq_exp`, `W_rpow` | Log-fitness inequality; exponential form; `W^{3/4} = (a + A t/4)^3` | PROVED (helper) | — |
 | `F_le` | For `K, b, M, α > 0`: `F(α) ≤ F(b/M)` | PROVED | — |
 | `F_lt` | Strict unless `α = b/M` | PROVED | — |
-| `alphaM_invariant` | Any maximiser `α > 0` satisfies `α · M = b`, for every `K` and `M` | PROVED | — |
-| `growth_hasDerivAt` | For `A > 0`, `t ≥ 0`: `W` solves `dW/dt = A·W^{3/4}` | PROVED | — |
-| `R0_eq` | For `A, α > 0`: `R₀` is `F` with `K = A⁴/(64 M)` and `b = 3` | PROVED | — |
-| `charnov_alphaM` | For `A, M > 0`: the optimal age at maturity satisfies `α · M = 3` | PROVED | — |
+| `alphaM_invariant` | For `K, b, M > 0`: any maximiser `α > 0` of `F` over positive ages satisfies `α · M = b`, for every `K` and `M` | PROVED | — |
+| `growth_hasDerivAt` | For `A > 0`, `a ≥ 0`, `t ≥ 0`: `W` solves `dW/dt = A·W^{3/4}` | PROVED | — |
+| `R0_eq` | For `A, α > 0`, `a ≥ 0`: `R₀(α) = e^{4aM/A} · F(α + 4a/A)` with `K = A⁴/(64 M)`, `b = 3` | PROVED | — |
+| `charnov_alphaM_general` | For `A, M, α > 0`, `a ≥ 0`, and an optimum at a positive age (`4a/A < 3/M`): a maximiser of `R₀` satisfies `α · M = 3 (1 − δ^{1/4})`, with `δ = W(0)/W(α)` the size at birth relative to adult size | PROVED | — |
+| `charnov_alphaM` | From zero size at birth (`a = 0`): `α · M = 3` | PROVED | — |
 
-**Which case is proved.** This is a special case of Charnov's model, so it is labelled PROVED
-rather than BRIDGE: mortality before maturity equals adult mortality, and offspring size and
-density dependence are left out. In it the invariance of `α·M` holds for the stated reason
-(the optimum scales as `1/M`), and the constant is the exponent of `α` in lifetime output,
-`3` under the `3/4` growth law. Charnov's own model separates juvenile from adult mortality and
-gives a different constant [verify]; that model is not formalised here.
+**Which case is proved.** One mortality rate at every age, the `3/4` growth law, and no
+offspring-size trade-off or density dependence. Under these assumptions `α · M` is the same
+in every population with the same relative birth size `δ`, whatever its mortality `M` and
+growth constant `A`. The rows are labelled PROVED rather than BRIDGE because the published
+model's assumptions (in particular on mortality before maturity) have not been checked
+against this one [verify].
 
 ## 4. Weaning age and the interbirth interval — `Anthro.Rearing.Weaning`
 
@@ -131,7 +136,9 @@ conceive and the next birth follows after a fixed `c > 0`, so the interbirth int
 `w + c`. A weaned child survives with probability `(w + f)/(w + f + h)`, rising with the
 provisioning received in units of nursing time, with half-saturation `h > 0`. Food sharing by
 others, `0 ≤ f < c`, adds to the child's provisioning in the same units. The mother's rate of
-producing surviving children is `R(w) = (w + f)/((w + f + h)(w + c))`.
+producing surviving children is `R(w) = (w + f)/((w + f + h)(w + c))`. This is a
+provisioning-time model rather than an energy budget: food from others substitutes one for one
+for nursing time by assumption, and the length of childhood after weaning is not modelled.
 
 | Declaration | Statement in words | Label | Source |
 |---|---|---|---|
@@ -157,11 +164,12 @@ after weaning is not modelled.
 
 | Module | Theorems | Definitions |
 |---|---|---|
-| `SecretaryDerived` | 12 | 5 |
+| `SecretaryDerived` | 13 | 5 |
 | `Alloparenting` | 9 | 3 |
-| `Charnov` | 9 | 3 |
+| `Charnov` | 10 | 3 |
 | `Weaning` | 8 | 3 |
 
 Theorem counts include helper lemmas (`E_eq_biUnion`, `B_disjoint`, `mul_swap_swap` and
-`sum_fin_filter` are not tabled). Labels on the rows of this document: BRIDGE 1, PROVED 19,
-PROVED (helper) 3, CONDITIONAL 1, ILLUSTRATION 6, DEFINITION 4, plus two THESIS paragraphs.
+`sum_fin_filter` are not tabled). Labels on the rows of this document: BRIDGE 2, PROVED 21,
+PROVED (helper) 3, CONDITIONAL 1, ILLUSTRATION 5, NAMED PREMISE 1, DEFINITION 4, plus two
+THESIS paragraphs.

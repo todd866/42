@@ -10,7 +10,8 @@ import Anthro.Demography.TimeBudget
 # Cooperative breeding and alloparenting
 
 Hrdy (2009, *Mothers and Others: The Evolutionary Origins of Mutual Understanding*, Harvard
-University Press [verify]); Hamilton (1964 [verify]); Hawkes, O'Connell, Blurton Jones, Alvarez
+University Press [verify]); Hamilton (1964, *The genetical evolution of social behaviour.
+I*, Journal of Theoretical Biology 7, 1–16 [verify]); Hawkes, O'Connell, Blurton Jones, Alvarez
 & Charnov (1998, *Grandmothering, menopause, and the evolution of human life histories*, PNAS
 95, 1336–1339 [verify]). Hamilton's rule is reused from `Anthro.LifeHistory.Hamilton`, and the
 care-time budget from `Anthro.Demography.TimeBudget`.
@@ -26,7 +27,8 @@ rule the cost of a trait is `-β₁` and its benefit `β₂`; the model's readin
 mother has care time `Tm > 0` per period and each of `k` helpers gives `Th ≥ 0`. Care time is
 interchangeable among carers and costs the same per child, as in the time-budget model. In a
 steady state the number of dependents is the birth rate times `D` (each child is dependent for
-`D` periods), so a birth rate `b` is feasible iff `b · D · τ ≤ Tm + k·Th`.
+`D` periods); this steady-state relation is assumed, not derived. So a birth rate `b` is
+feasible iff `b · D · τ ≤ Tm + k·Th`.
 
 The time-budget model's scope applies here: one uniform cost per unit of care, no economies of
 scale and no coordination cost, and every carer's time counted in full. Pooled care in a real
@@ -41,8 +43,8 @@ household is organised by codes (who cares for whom, and when) that the model om
   plus `k` times one helper's (reusing `capacity_linear`).
 * `rate_feasible_iff`, `bmax_isGreatest` (PROVED): `b` is feasible iff
   `b ≤ bmax k = (Tm + k·Th)/(τ D)`, so `bmax k` is the highest feasible birth rate.
-* `bmax_eq` (ILLUSTRATION): `bmax k = bmax 0 + k · Th/(τ D)`, an exact rise of `Th/(τ D)` per
-  helper.
+* `bmax_eq` (PROVED, from `pooled_capacity`): `bmax k = bmax 0 + k · (Th/τ)/D`, an exact
+  rise of one helper's care capacity over the length of dependence per helper.
 * `interval_eq`, `interval_shortening` (ILLUSTRATION): the shortest interbirth interval
   `1/bmax k` is `τ D / (Tm + k·Th)`, shorter than the mother's alone by
   `τ D k Th / (Tm (Tm + k Th))`.
@@ -75,8 +77,9 @@ theorem threshold_relatedness {r B C : ℝ} (hB : 0 < B) : C < r * B ↔ C / B <
 /-- DEFINITION. Pooled care time per period of the mother and `k` helpers. -/
 def pooled (Tm Th : ℝ) (k : ℕ) : ℝ := Tm + k * Th
 
-/-- DEFINITION. Highest feasible birth rate with `k` helpers. -/
-noncomputable def bmax (Tm Th τ D : ℝ) (k : ℕ) : ℝ := pooled Tm Th k / (τ * D)
+/-- DEFINITION. Highest feasible birth rate with `k` helpers: the pooled care capacity
+(children who can be cared for at once) divided by the length of dependence. -/
+noncomputable def bmax (Tm Th τ D : ℝ) (k : ℕ) : ℝ := capacity (pooled Tm Th k) τ / D
 
 /-- DEFINITION. Shortest feasible interbirth interval with `k` helpers. -/
 noncomputable def interval (Tm Th τ D : ℝ) (k : ℕ) : ℝ := τ * D / pooled Tm Th k
@@ -92,26 +95,27 @@ theorem pooled_capacity (Tm Th τ : ℝ) (k : ℕ) :
 /-- PROVED. A birth rate `b` is feasible (`b · D · τ ≤ Tm + k·Th`) iff `b ≤ bmax k`. -/
 theorem rate_feasible_iff {Tm Th τ D b : ℝ} (hτ : 0 < τ) (hD : 0 < D) (k : ℕ) :
     b * D * τ ≤ pooled Tm Th k ↔ b ≤ bmax Tm Th τ D k := by
-  unfold bmax
-  rw [le_div_iff₀ (mul_pos hτ hD)]
-  constructor <;> intro h <;> linarith
+  unfold bmax capacity
+  rw [le_div_iff₀ hD, le_div_iff₀ hτ]
 
 /-- PROVED. `bmax k` is the highest feasible birth rate with `k` helpers. -/
 theorem bmax_isGreatest {Tm Th τ D : ℝ} (hτ : 0 < τ) (hD : 0 < D) (k : ℕ) :
     IsGreatest {b : ℝ | b * D * τ ≤ pooled Tm Th k} (bmax Tm Th τ D k) :=
   ⟨(rate_feasible_iff hτ hD k).mpr le_rfl, fun _ hb => (rate_feasible_iff hτ hD k).mp hb⟩
 
-/-- ILLUSTRATION (rearrangement). Each helper raises the highest feasible birth rate by
-exactly `Th/(τ D)`. -/
+/-- PROVED (from `pooled_capacity`). Each helper raises the highest feasible birth rate by
+exactly one helper's care capacity divided by the length of dependence, `(Th/τ)/D`. -/
 theorem bmax_eq (Tm Th τ D : ℝ) (k : ℕ) :
-    bmax Tm Th τ D k = bmax Tm Th τ D 0 + k * (Th / (τ * D)) := by
-  unfold bmax pooled; push_cast; ring
+    bmax Tm Th τ D k = bmax Tm Th τ D 0 + k * (capacity Th τ / D) := by
+  unfold bmax
+  rw [pooled_capacity, pooled_capacity]
+  push_cast; ring
 
 /-- ILLUSTRATION (rearrangement). The shortest interbirth interval with `k` helpers,
 `τ D / (Tm + k·Th)`, is the reciprocal of the highest birth rate. -/
 theorem interval_eq (Tm Th τ D : ℝ) (k : ℕ) :
     interval Tm Th τ D k = 1 / bmax Tm Th τ D k := by
-  unfold interval bmax; rw [one_div_div]
+  unfold interval bmax capacity; rw [one_div_div, div_div_eq_mul_div]; ring
 
 /-- ILLUSTRATION (rearrangement). Pooled care by `k` helpers shortens the interbirth interval
 by exactly `τ D k Th / (Tm (Tm + k Th))`. -/

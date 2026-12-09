@@ -32,6 +32,9 @@ candidate who beats everyone before (a *record*). It succeeds when that candidat
   `Anthro.Mating.Secretary`.
 * `succProb_zero` (PROVED): with no candidates passed over, success has probability
   `1/(n+1)`, matching `P(0)`.
+* `succProb_optimal` (BRIDGE, Lindley 1961): for `n ≥ 1`, the cutoff `m*` of
+  `Anthro.Mating.Secretary` maximises the derived success probability over every cutoff
+  `m ≤ n`.
 -/
 
 namespace Anthro.Rearing.SecretaryDerived
@@ -245,6 +248,20 @@ theorem succProb_zero : succProb n 0 = P (n + 1) 0 := by
   have : (0 : ℝ) < n.factorial := by exact_mod_cast Nat.factorial_pos n
   push_cast
   field_simp
+
+/-- BRIDGE (Lindley 1961). For `n ≥ 1` candidates beyond the first, the cutoff `m*` maximises
+the success probability over uniformly random orders among all cutoffs `m ≤ n`. -/
+theorem succProb_optimal (hn : 1 ≤ n) {m : ℕ} (hm : m ≤ n) :
+    succProb n m ≤ succProb n (mstar (n + 1)) := by
+  have hn2 : 2 ≤ n + 1 := by omega
+  obtain ⟨h1, -, h3, -⟩ := mstar_spec hn2
+  have hP : ∀ m', m' ≤ n → succProb n m' = P (n + 1) m' := by
+    intro m' hm'
+    rcases Nat.eq_zero_or_pos m' with rfl | hpos
+    · exact succProb_zero
+    · exact succProb_eq hpos hm'
+  rw [hP m hm, hP _ (by omega)]
+  exact mstar_isMax hn2 (by omega)
 
 end
 
