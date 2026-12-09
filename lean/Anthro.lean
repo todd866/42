@@ -12,6 +12,7 @@ import Anthro.Decisions
 import Anthro.Foraging
 import Anthro.LifeHistory
 import Anthro.Commons
+import Anthro.Legibility
 import Anthro.PoliticalEconomy.AuthorityGradient
 import Anthro.PoliticalEconomy.ChannelSaturation
 import Anthro.PoliticalEconomy.DebtCodeLayer
