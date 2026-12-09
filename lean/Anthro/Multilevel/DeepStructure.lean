@@ -164,8 +164,6 @@ theorem tribeCount_no_bonds (hno : ∀ i, ¬ pop.bonded i) (D : Set ι) :
 /-- PROVED-WEAKER. For a dispersal schedule `D δ` of sets monotone in a rate `δ`, the number of
 tribes falls weakly as `δ` rises. What is missing: expected counts under a random dispersal
 process are not treated. -/
-/-- PROVED. For a dispersal schedule monotone in a rate `δ`, the number of tribes falls weakly
-as `δ` rises. -/
 theorem tribeCount_antitone_rate {R : Type*} [Preorder R] {D : R → Set ι} (hD : Monotone D) :
     Antitone fun δ => tribeCount pop (D δ) :=
   fun _ _ hδ => tribeCount_antitone pop (hD hδ)
