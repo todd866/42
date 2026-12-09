@@ -22,6 +22,7 @@ run_cmd do
   let exportedModules : Array Name := #[
     `Anthro.Commons,
     `Anthro.Commons.Tragedy,
+    `Anthro.Commons.Ostrom,
     `Anthro.Power,
     `Anthro.Power.Lanchester,
     `Anthro.Power.ReverseDominance,
