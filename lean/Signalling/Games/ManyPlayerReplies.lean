@@ -249,9 +249,9 @@ theorem ae_mem_drawSet (hn : ∀ k, 0 < n k) : ∀ᵐ ω ∂(law n ν), ω ∈ �
   · refine measure_iUnion_null fun k => measure_iUnion_null fun o => ?_
     rw [law_eval n ν k o IndependentReplies.measurableSet_ties, pi_no_ties]
 
-/-- BRIDGE. The expected number of pure equilibria of the payoff game is the average, over
-uniformly drawn best-reply functions, of the number of equilibria of the draw: the quantity
-`RandomGames.expected_one` evaluates. -/
+/-- PROVED. The expected number of pure equilibria of the payoff game is the average, over
+uniformly drawn best-reply functions, of the number of equilibria of the draw. Its numerator is
+the sum that `RandomGames.expected_one` evaluates. -/
 theorem expected_eq_model (hn : ∀ k, 0 < n k) :
     ∫⁻ ω, (numPureNE n ω : ℝ≥0∞) ∂(law n ν) =
       (∑ F : BR (Act n), (numNE (Act n) F : ℝ≥0∞)) * ((Fintype.card (BR (Act n)) : ℝ≥0∞))⁻¹ := by

@@ -283,7 +283,9 @@ theorem half_lt : (ν.prod ν) {q : ℝ × ℝ | q.2 < q.1} = 2⁻¹ ∧
   have hA2 : (ν.prod ν) A = 2⁻¹ := ENNReal.eq_inv_of_mul_eq_one_left (by rw [mul_comm]; exact h2)
   exact ⟨hA2, hAB.trans hA2⟩
 
-/-- BRIDGE. Each box has probability `(1/2)^(N−1)`. -/
+/-- PROVED (cf. Moon 1968). Each box (action `i` wins every off-diagonal comparison) has
+probability `(1/2)^(N−1)`. It equals the risk-dominance event only on `Below c`
+(`winner_iff_box`). -/
 theorem box_prob (i : Fin N) : law ν (Box i) = (2⁻¹ : ℝ≥0∞) ^ (N - 1) := by
   classical
   rw [law, Box, Measure.pi_pi]
@@ -326,7 +328,8 @@ theorem below_ae {c : ℝ} (hc : LawBelow ν c) : law ν (Below (N := N) c)ᶜ =
 /-- DEFINITION. Some action risk-dominates every other. -/
 def WinnerExists (c : ℝ) : Set (Omega N) := {ω | ∃ i, RDWinner (game c ω) i}
 
-/-- BRIDGE (random tournaments). With all matched payoffs equal to `c` and off-diagonal payoffs
+/-- PROVED (cf. random tournaments, Moon 1968). With all matched payoffs equal to `c` and
+off-diagonal payoffs
 i.i.d. below `c` from a law with no point masses, an action that risk-dominates every other
 exists with probability exactly `N / 2^(N−1)`. -/
 theorem winner_prob {c : ℝ} (hc : LawBelow ν c) :

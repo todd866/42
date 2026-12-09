@@ -23,9 +23,10 @@ both picking uniformly within a smallest class achieves it.
   `FocalPoints`) gives certainty.
 * `refine_cls_le`, `refine_value`: refining a code never lowers its value.
 
-So the value of a code is set by how fine its finest class is. The labels themselves are shared,
-not only the partition: if only the partition were shared, classes of equal size would be
-interchangeable too (two singleton classes would give `1/2`, not `1`).
+So the value of a code is set by how fine its finest class is. The model assumes the labels
+themselves are shared, not only the partition. Remark, not proved here: if only the partition
+were shared, classes of equal size would be interchangeable too (two singleton classes would
+give `1/2`, not `1`).
 
 ## References
 * M. Bacharach, *Variable universe games*, in K. Binmore, A. Kirman & P. Tani (eds.),
