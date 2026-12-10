@@ -56,7 +56,7 @@ Inside the time stage (not a joint with measurement):
 
 **THESIS.**
 
-No direct import from the upper stage into the lower. Shortest import path: `Anthro.PoliticalEconomy.ChannelSaturation` → `Anthro.PoliticalEconomy.Tiers` → `Anthro.Badge` → `Signalling.PhysicsLinks.Honesty` → `Unification.Signalling.Record` → `Unification.TimeFromReversibleWhole`.
+No direct import from the upper stage into the lower. Shortest import path: `Anthro.PoliticalEconomy.DebtCodeLayer` → `Anthro.PoliticalEconomy.PoliticalReligion` → `Anthro.PoliticalEconomy.WeaponsBadges` → `Signalling.PhysicsLinks.Honesty` → `Unification.Signalling.Record` → `Unification.TimeFromReversibleWhole`.
 
 No theorem in the upper stage uses a theorem in the lower stage.
 
