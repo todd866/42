@@ -392,6 +392,7 @@ run_cmd do
     `FortyTwo.Law.War.NegativeSum,
     `FortyTwo.Law.War.PrivateInfo,
     `FortyTwo.Law.War.Conflict,
+    `FortyTwo.Law.War.TacitUnderdetermination,
     `FortyTwo.Law.War.Threats,
     `FortyTwo.Law.War.PowerTransition,
     `FortyTwo.Law.War.Trap,
