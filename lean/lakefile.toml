@@ -4,7 +4,7 @@ defaultTargets = ["Signalling", "Anthro", "Ethics", "FortyTwo", "Throughline", "
 [[require]]
 name = "whole"
 git = "https://github.com/todd866/nine-fourths.git"
-rev = "v2026.12.10-night"
+rev = "v2026.12.10-day"
 subDir = "lean/mathlib"
 
 [[lean_lib]]
