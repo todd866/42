@@ -2,12 +2,12 @@
 
 Lean library: [`lean/Anthro/Script/`](../lean/Anthro/Script/), aggregator
 [`lean/Anthro/Script.lean`](../lean/Anthro/Script.lean). Namespaces
-`Unification.Anthro.Script.{Unicity, Inventory, Mnemonic}`. Build with
+`Unification.Anthro.Script.{Unicity, Inventory, Mnemonic, Signatures}`. Build with
 `cd lean && lake build Anthro.Script`.
 
 Every module ends with an axiom audit: each declaration depends only on `propext`,
 `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, `native_decide` or custom axioms. The
-three modules and the aggregator are also listed in `lean/FortyTwoAudit.lean`. Citations marked
+four modules and the aggregator are also listed in `lean/FortyTwoAudit.lean`. Citations marked
 [verify] have not been checked against the source for volume, page or exact wording.
 
 This topic asks what can be said, with proofs, about a script nobody can read. The statements are
@@ -15,11 +15,13 @@ about abstract objects: **records** (sign sequences on a support), **readings** 
 reader proposes for a record), **keys** (a reader's assignment of meanings to signs),
 **groupings** of drawn glyphs into signs, and **readouts** from an utterance to its record. They
 say when a record cannot pick out its reading, what readers who disagree about the sign list can
-still agree on, and what is lost when a record was a memory aid and its readers are gone.
+still agree on, and what is lost when a record was a memory aid and its readers are gone. Section
+5 turns 42's anthropology categories into **signatures**: patterns in a record that a reader can
+look for without knowing the script, with a detector (`tools/script_signatures.py`).
 
 The case is rongorongo, the script of Rapa Nui (Easter Island). Facts about it appear only in
-§4, as cited ILLUSTRATION and THESIS rows, and never inside a theorem statement. Nothing here is,
-or claims to be, a decipherment.
+section 4 and in the ILLUSTRATION run in the Data section, never inside a theorem statement.
+Nothing here is, or claims to be, a decipherment.
 
 Scope: human readers only, kept as individuals. A key, a grouping or a reciter state is what one
 person holds. Groups enter only as partition cells (a cell of glyph tokens, a fibre of
@@ -178,13 +180,188 @@ cite; all are marked [verify].
 
 ---
 
+## 5. Signatures: patterns that can be found without the key (`Signatures.lean`)
+
+Model (DEFINITION): a **record** is a list `l : List α` over an unknown sign alphabet `α`. A
+**relabelling** is a bijection `σ : Equiv.Perm α`, or an equivalence `e : α ≃ β`, acting by
+`List.map`. A **key-free observable** is a predicate or statistic that every relabelling leaves
+unchanged. A **key** is `k : α ≃ M` into meanings; the **reading** of `l` is `l.map k`. Nobody
+knows which key is right, so any verdict a reader can defend must come out the same under every
+key: `keyIndependent_iff_keyFree` says such verdicts are exactly the relabelling-invariant ones.
+This is why a calendar can be found in a script nobody reads: "the same sign recurs every `p`
+places" does not use the meaning of any sign.
+
+Each template below is a small exact predicate on `List α`. Its invariance is proved for every
+equivalence `α ≃ β` (`*_map_iff`), hence it is key-free (`*_keyFree`).
+
+| Declaration | Statement in words | Label | Source |
+|---|---|---|---|
+| `KeyFree`, `KeyFreeStat` | A predicate / statistic on records that every relabelling leaves unchanged | DEFINITION | — |
+| `Equivariant` | A record map that commutes with relabelling | DEFINITION | — |
+| `keyFree_const`, `KeyFree.and`, `KeyFree.or`, `KeyFree.not` | **Key-free predicates are closed under `∧`, `∨`, `¬`** | PROVED | — |
+| `KeyFree.iInter`, `KeyFree.iUnion` | and under `∀`, `∃` over parameters that are not signs (periods, lengths) | PROVED | — |
+| `KeyFreeStat.comp`, `KeyFreeStat.pred` | Any function of a key-free statistic, and any test `F l ∈ S`, is key-free | PROVED | — |
+| `KeyFree.comp_equivariant`, `KeyFreeStat.comp_equivariant` | **Composing with a relabelling-equivariant record map keeps key-freeness** | PROVED | — |
+| `equivariant_reverse`, `equivariant_take`, `equivariant_drop`, `keyFreeStat_length` | Reversal, prefixes and suffixes are equivariant; length is key-free | PROVED | — |
+| `canon` | First-occurrence form: each sign replaced by the position of its first occurrence | DEFINITION | — |
+| `idxOf_map_of_injective` | An injective relabelling preserves first-occurrence positions | PROVED (helper) | — |
+| `canon_map`, `keyFreeStat_canon` | **The first-occurrence form is key-free**, so every function of it is (the detector computes every score on it) | PROVED | — |
+| `KeyIndependent` | A verdict on readings gives the same answer under every two keys | DEFINITION | — |
+| `keyFree_of_keyIndependent` | A key-independent verdict is relabelling-invariant on readings | PROVED | — |
+| `recordVerdict_keyFree` | **If the reading is `key ∘ record` and the verdict may not depend on the key, the verdict on records is relabelling-invariant** | PROVED | — |
+| `keyIndependent_of_keyFree`, `keyIndependent_iff_keyFree` | Conversely; key-independent ⇔ key-free whenever some key exists | PROVED | — |
+| `map_iff_of_forward` | A property carried forward along every equivalence is preserved and reflected (helper for the templates) | PROVED (helper) | — |
+| `Periodic`, `Cycle`, `Calendar` | (a) Period `p`; a block of length `p > 0` repeated at least once; a cycle with optionally one intercalated cell (`l = u ++ x :: v`, `u ++ v` a cycle) | DEFINITION | — |
+| `Periodic.map`, `Cycle.map`, `Calendar.map`, `periodic_map_iff`, `cycle_map_iff`, `calendar_map_iff`, `calendar_keyFree`, `hasCalendar_keyFree` | Invariance and key-freeness of (a) | PROVED | — |
+| `Periodic.drop_prefix` | After its first block a periodic record restarts: `l.drop p` is a prefix of `l` | PROVED | — |
+| `Chain`, `HasChain` | (b) `n₀ L n₁ L … n_{k-1}` with one linker `L` and distinct names `nᵢ ≠ L`; contains such a chain of at least `k` names | DEFINITION | — |
+| `map_intersperse`, `Chain.map`, `chain_map_iff`, `HasChain.map`, `hasChain_map_iff`, `hasChain_keyFree` | Invariance and key-freeness of (b) | PROVED | — |
+| `chain_length`, `count_intersperse`, `chain_count_linker`, `count_intersperse_of_ne`, `chain_count_name` | A chain of `k ≥ 1` names has `2k − 1` cells, the linker fills `k − 1`, every name at most one | PROVED | — |
+| `chain_linker_freq` | **Linker frequency bound**: with `k ≥ 2` names, `length ≤ 3 · count L` | PROVED | — |
+| `chain_linker_most_frequent` | With `k ≥ 3` names the linker is strictly the commonest sign | PROVED | — |
+| `Slot`, `SlotFormula` | (c) Two blocks equal except in exactly one position; the record contains two such blocks with a frame of at least `m` cells | DEFINITION | — |
+| `Slot.symm`, `Slot.length_eq`, `Slot.ne`, `Slot.map`, `SlotFormula.map`, `slotFormula_map_iff`, `slotFormula_keyFree` | Basic facts, invariance and key-freeness of (c) | PROVED | — |
+| `Reciprocal`, `HasReciprocal`, `pairCount`, `Balanced` | (d) Distinct `A`, `B` occurring both as `A·B` and `B·A`; bigram count; `#AB = #BA` | DEFINITION | — |
+| `Reciprocal.symm`, `Reciprocal.map`, `hasReciprocal_map_iff`, `hasReciprocal_keyFree`, `pairCount_map`, `balanced_map_iff`, `keyFree_balanced` | Invariance and key-freeness of (d) | PROVED | — |
+| `Seasons`, `TwoRegime` | (e) A Boolean pattern splits into `≥ k` constant segments of `≥ m` cells, neighbours different; some two-colouring `c` of the signs makes `l.map c` satisfy a pattern test `Q` | DEFINITION | — |
+| `twoRegime_map_iff`, `twoRegime_keyFree`, `seasonal_keyFree` | Invariance and key-freeness of (e), for every pattern test `Q` | PROVED | — |
+| `SectionCycle` | (f) The record follows an injective successor map `f` with `f^[p] = id` on the signs used | DEFINITION | — |
+| `SectionCycle.map`, `sectionCycle_map_iff`, `sectionCycle_keyFree` | Invariance and key-freeness of (f) | PROVED | — |
+| `getElem_add_of_isChain`, `SectionCycle.periodic` | **A section cycle of order `p` is a calendar of period `p`** | PROVED | — |
+| `kariera_descent_sectionCycle` | A record of sections following Kariera patrilineal descent `kariera_c` is a section cycle of order 2 | ILLUSTRATION | `Anthro.KinshipAlgebra.Sections` |
+
+### Signatures: the map from 42 categories to templates
+
+| 42 category (docs, module) | Template | Lean predicate | Detector score (`tools/script_signatures.py`) |
+|---|---|---|---|
+| Cyclic circulation: the Kula necklace is held by each partner once in every `n` steps ([`GIFTS.md`](GIFTS.md), `Anthro.Gifts.Kula.necklace_visits_once`); the seasonal round ([`PLEISTOCENE.md`](PLEISTOCENE.md), `Anthro.Pleistocene.SeasonalSnapshot`). 42 has no calendar module of its own | (a) cycle / calendar, one intercalation allowed | `Calendar p`, `Cycle p`, `Periodic p` | `cycle`: longest stretch with `c[t] = c[t+p]`, maximised over `p ∈ [2, 40]`, allowing one inserted cell; ≥ `p` matched cells means two full blocks |
+| Descent and lineage ([`KINSHIP_ALGEBRA.md`](KINSHIP_ALGEBRA.md): descent as a map on classes); inheritance along a line ([`PROPERTY.md`](PROPERTY.md), `Anthro.Property.Inheritance`) | (b) chain / genealogy | `Chain L`, `HasChain k` | `chain`: most names in a stretch `n₀ L n₁ L …` with one linker and distinct names |
+| A shared ritual formula as a code ([`RITUAL.md`](RITUAL.md) §4, `Anthro.Ritual.RitualReach`); parallel passages (§1, `Unicity.parallelKeys`) | (c) formula with one slot | `Slot`, `SlotFormula m` | `slot`: number of pairs of length-6 windows at Hamming distance exactly 1 |
+| Gift and counter-gift ([`GIFTS.md`](GIFTS.md), `Anthro.Gifts.GiftExchange.equal_returns_close`, `Anthro.Gifts.Kula.two_way_on_each_edge`) | (d) reciprocal pairs | `Reciprocal A B`, `pairCount`, `Balanced A B` | `reciprocal`: `∑_{A≠B} min(#AB, #BA)` |
+| Seasonal switching between two social forms ([`GRAEBER_WENGROW.md`](GRAEBER_WENGROW.md) §2, `FortyTwo.GraeberWengrow.DawnOfEverything.SeasonalSwitching`) | (e) two-regime alternation | `TwoRegime (Seasons m k)` | `regime`: `1 − changes/(N−1)` for the best two-colouring found (each colour ≥ 20% of tokens), seeded local search |
+| Section and subsection systems ([`KINSHIP_ALGEBRA.md`](KINSHIP_ALGEBRA.md), `Anthro.KinshipAlgebra.Sections`) | (f) section cycle | `SectionCycle p` | `section`: longest stretch with a one-to-one successor relation, minus its distinct signs |
+
+### The detector
+
+`tools/script_signatures.py` (standard library only) reads a sign sequence, one record line per
+input line, and scores each template on the first-occurrence form of the record (Lean `canon`),
+so every score is key-free by construction (`keyFreeStat_canon`). Two null models:
+
+* **Random relabelling**: a random bijection of the sign alphabet. Every score must be unchanged;
+  the tool reports PASS or FAIL per template (the empirical face of `KeyFree`).
+* **Frequency-preserving shuffle**: a random permutation of positions (`--scope record`) or of
+  positions within each line (`--scope line`, which also keeps each line's own frequencies).
+  `p = (1 + #{null ≥ observed})/(1 + B)`.
+
+Both shuffles destroy all sequential structure at once, so a small p-value says "not a bag of
+signs", not "this is a calendar". The `regime` search is a heuristic; the same search runs on
+every null record, so its p-value is valid for the statistic as computed.
+
+Tests (`python3 tools/test_script_signatures.py`, 19 tests, fixed seed 20261218): a synthetic
+text of 1,450 tokens over 40 signs with a planted 30-cell cycle repeated three times with one
+intercalated cell, a planted chain of 10 names and a planted slot formula (frame 7, five fillers)
+is detected (period 30, 60 matched cells; 10 names; 42 slot pairs; each p = 0.005 against 199
+shuffles), a shuffle of the same text is not (p > 0.01 for all three), every score is unchanged
+under random relabelling, and a text alternating between two disjoint sign sets is detected by
+`regime`.
+
+### Prior art
+
+All entries [verify].
+
+* **Mamari lunar calendar** (text C). Barthel (1958) identified the lunar sequence; J. Guy (1990),
+  "The lunar calendar of tablet Mamari", *Journal de la Société des Océanistes* 91(2), 135–149,
+  doi:10.3406/jso.1990.2882, worked out its structure (night names, intercalated nights). The
+  calendar is a single pass of about thirty nights, not a repeated block. [verify]
+* **Gv genealogy**. N. A. Butinov and Y. V. Knorozov (1957), "Preliminary report on the study of
+  the written language of Easter Island", *Journal of the Polynesian Society* 66(1), 5–17, read a
+  repeated pattern on the verso of the Small Santiago tablet (text G) as a genealogy. [verify]
+* **Pozdniakov's statistics**. K. Pozdniakov (1996), "Les bases du déchiffrement de l'écriture de
+  l'île de Pâques", *Journal de la Société des Océanistes* 103(2), 289–303,
+  doi:10.3406/jso.1996.1995; K. Pozdniakov and I. Pozdniakov (2007) (§4): reduction of Barthel's
+  inventory and comparison of glyph and syllable statistics. [verify]
+* **Sproat's concordance**. R. Sproat (2003), *Approximate string matches in the rongorongo
+  corpus*, <https://richardsproat.com/ror/>: suffix-array search for approximate parallel
+  passages over a "reduced" Barthel transcription taken from rongorongo.org; longest match
+  reported 125 glyphs, between the Great Santiago (H) and the Small St Petersburg (Q) tablets.
+  [verify]
+* **arXiv 2610.08861**. H. Zenil and A. Uthamacumaran (2026), "Reconstruction of Geometric and
+  Structural Aspects of Undeciphered Messages by Information-theoretic Methods": algorithmic
+  information dynamics on Phaistos, khipu, rongorongo, Indus and Voynich. For rongorongo (13
+  tablets, 11,666 tokens, the rongopy transcription) it reports traversal regularity and that
+  comparative structural prediction is indistinguishable from its matched null. [verify]
+
+---
+
 ## Data
 
-No corpus data is included in this repository. Transcriptions of the corpus in Barthel's encoding
-exist (rongorongo.org; R. Sproat's rongorongo concordance [verify]), but their licences have not
-been checked, and rongorongo.org refused automated access when we tried. A data step is planned
-only after a licence check, and any data added will carry its licence in `data/licences.json` as
-the open corpus in this repository does.
+**No corpus data is included in this repository.** Checked 18 December 2026:
+
+| Source | What it is | Stated terms | Decision |
+|---|---|---|---|
+| C.E.I.P.P. numerical transliteration (rongorongo.org, discontinued; copy of the site as of 2005-02-27 at <http://www.kohaumotu.org/rongorongo_org/>, per-object pages `translit/a.html` … `z.html`, Mamari at `translit/mamari.html`) | Barthel's numerical transliteration as cross-checked and corrected by the Commission Rongorongo of the C.E.I.P.P., one line per tablet line, 25 objects | `copy.html`: "There are no restrictions on copying and distributing the contents of this site as long as the sources are acknowledged and the distribution is non-profit. … Drawings and transliteration of the corpus: C.E.I.P.P." | A stated permission, but non-commercial only. That is not an open licence, and this repository's data policy (`README.md`, `data/licences.json`: "Public-domain and openly licensed sources only") does not admit it. **Not included.** Used once, outside the repository, for the ILLUSTRATION run below (non-profit use with acknowledgement, as permitted) |
+| C.E.I.P.P. concordance (`rongorongo_org/concord/`, `concord1.zip`, `concord2.zip`) | KWIC concordance of the same transliteration | as above | Not downloaded |
+| kohaumotu.org (P. Spaelti): corpus pages, XML tablet files, parallel-text alignments | Barthel and Fischer transcriptions, with tracings | `Rongorongo/copyright.html`: material drawn from Barthel (1958) and Fischer (1997), "as far as I know under copyright", reproduced "under the assumption that this constitutes fair use"; attribution asked; commercial use needs the copyright holders' permission. No licence | Not included. Plain `curl` returned HTTP 200 for the HTML pages we requested; we did not try the XML files and did not work around any block |
+| `jgregoriods/rongopy` (J. G. de Souza, GitHub) | `ga_lstm/tablets/*.csv`, `tablets*.json`: per-line transcription in the C.E.I.P.P. Barthel format; a Barthel→Horley (2021) re-encoding map | Repository licence GPL-3.0; no provenance or licence statement for the transcription itself, which matches the C.E.I.P.P. format | Not included: the GPL covers de Souza's work; it does not show that the transcription was relicensed by its holder |
+| arXiv 2610.08861 (Zenil and Uthamacumaran 2026) | Uses the rongopy transcription (its ref. [6]): 13 tablets, 11,666 tokens | "Data and code availability": "The historical source corpora are available from the repositories cited in Methods … Repository links to the historical corpora identify the input sources; they do not constitute a deposit of the analysis code." No new deposit, no new licence | Points back to rongopy |
+| R. Sproat (2003), approximate-match concordance (<https://richardsproat.com/ror/>) | Match listings over a reduced Barthel transcription "retrieved from the excellent rongorongo website" | No licence stated; the corpus itself is not distributed | Not a corpus source |
+| M. Harris (2010), MRes thesis, Birkbeck [verify]; Harris and Melka (2011a, b), *Journal of Quantitative Linguistics* 18 [verify] | Corpus-linguistic analyses | No public data deposit found | Not a corpus source |
+
+**What access would be needed** to include a corpus: a written grant from the C.E.I.P.P. (the
+holder of Barthel's bequest and of the corrected transliteration) placing the transliteration
+under an open licence (CC BY, or CC0), or an owner decision that a non-profit, attribution-only
+permission is acceptable for `data/script/` as a recorded exception to the data policy. A licence
+from P. Horley for the Horley (2021) encoding would be needed for that encoding.
+
+### ILLUSTRATION: the detector on the C.E.I.P.P. transliteration (not in the repository)
+
+Input, fetched 18 December 2026 to a scratch directory outside the repository: the 26
+`translit/*.html` pages above, 269 tablet lines. Reduction, after Sproat (2003): every Barthel
+compound is split at `-`, `.`, `:` and `'`, letter suffixes and `!`/`?` marks are dropped,
+leading zeros removed, and `0` (illegible) dropped. Result: 14,082 tokens, 632 sign types.
+Barthel's line order. Run: `python3 tools/script_signatures.py ALL.txt --label --nulls 199`
+(`--scope record`, and again with `--scope line`), seed 42, plus each object with more than 200
+tokens (A, B, C, D, E, G, H, I, K, N, P, Q, R, S) on its own with `--scope line`. Every score
+passed the relabelling check (5 random keys).
+Sources acknowledged as asked: transliteration by the Commission Rongorongo, C.E.I.P.P.
+
+Whole corpus (199 shuffles, smallest possible p = 0.005):
+
+| Template | Score | Null max, record / line | p, record / line | Where | Reading |
+|---|---|---|---|---|---|
+| cycle | 21 matched cells (best period 25, one intercalation) | 5 / 9 | 0.005 / 0.005 | **Mamari, Ca07–Ca08**: `390 41 378 41 670 8 78 711` followed by runs of `40` of varying length, recurring every 12–13 cells | The most regular repetition in the whole corpus lies in the Mamari passage published as a lunar calendar (Barthel 1958; Guy 1990) [verify]. The detector had no key and was not told where to look. This rediscovers a known result; it is not a new one |
+| slot | 1,158 window pairs at Hamming distance 1 | 3 / 134 | 0.005 / 0.005 | many objects | Repetition with one varying position is everywhere, as the parallel passages and formulae already documented by Barthel, Pozdniakov and Sproat lead one to expect |
+| section | 8 cells beyond the first pass | 4 / 9 | 0.005 / 0.010 | Er07: `92 50 6 670` three times | A short exact repetition; no claim beyond that |
+| chain | 7 names, linker `3` | 6 / 9 | 0.005 / 0.075 | Ab03: `8 3 600 3 40 3 50 3 441 3 670 3 99` | Not robust: gone under the within-line null |
+| regime | 0.6997 | 0.6938 / 0.7017 | 0.005 / 0.050 | — | Weak; consistent with tablets and lines having their own vocabularies |
+| reciprocal | 2,580 | — (null median 2,885 / 2,922) | 1.000 / 1.000 | — | **Null result, in the other direction**: fewer reversed pairs than in shuffles. Ordered sign pairs are rarely followed by their reverse; no gift-exchange signature |
+
+Per object (`--scope line`, 199 shuffles each; 14 objects × 6 templates = 84 tests, so about one
+p ≤ 0.01 is expected by chance alone). Detected at p ≤ 0.01:
+
+* **cycle** in A, B, C, E, G, H, P, S (p = 0.005) and Q (0.010). In C (Mamari) it is the
+  calendar passage above. Not in D, I, K, N, R.
+* **chain** in A (7 names, linker `3`), B (6 names, linker `330`, p = 0.010), and H, P and Q (6
+  names, linker `3`, lines Hr03 / Pr03 / Qr03, `42 3 50 3 93 3 27 3 86 3 60`): the last is one
+  passage of the known H–P–Q parallel text, so one observation, not three. **Not** in G: the
+  strict one-linker template finds no chain on the Small Santiago tablet (best 4 names,
+  p = 0.84). The most chain-like stretch of G verso in this transliteration, and our candidate
+  for the passage Butinov and Knorozov read as a genealogy (which lines they meant: [verify]), is
+  Gv06 `76 200 280 730 76 200 730 517 76 200 517 222`: a two-sign linker and overlapping pairs
+  `(a, b), (b, c), (c, d)`, each name written twice. Distinct names, the template's condition,
+  exclude it. Not in I (Santiago staff; best 5 names with linker `76`,
+  p = 0.76), K or N.
+* **slot** in every object tested except R (p = 1.0) and I (p = 0.03).
+* **section** in A, B, E, H, P, Q, S (H, P, Q: the same `62 6 1` ×3 in the parallel text).
+* **regime** in C, Q, S (0.005), E and K (0.010); borderline in G (0.015) and P (0.045); not in
+  A, B, D, H, I, N, R.
+* **reciprocal**: an excess in A, B, H, P, Q, S (0.005) and E (0.010), a deficit in G, I and K
+  (p = 1.0). Mixed, and probably driven by repeated passages; not read as a signature.
+
+What this does and does not show. Every p-value is against a frequency-preserving shuffle, which
+destroys all order at once; small p-values say the record is not a bag of signs. The one result
+that matches a template's intended reading is the cycle on Mamari, and it was already known.
+Nothing here proposes a reading of any sign.
 
 ## Care
 
@@ -204,6 +381,15 @@ the case rows only say where the general statements touch the published facts.
   readings a record of each length must admit.
 * **The calendar as a crib**: model the Mamari calendar sequence as an anchor `K' ⊆ Ks` and
   measure the improvement factor `|K'|/|Ks|` from `avgReadings_anchor`.
+* **A pair-chain template**: `L a₀ a₁ L a₁ a₂ L a₂ a₃ …` (each name written twice, a linker of
+  one or more signs), the shape of Gv06 above, with its invariance and a linker-frequency bound
+  as for `Chain`; then rerun on G.
+* **Stronger nulls**: a shuffle that keeps bigram counts (a first-order Markov null), so that a
+  small p-value means more than "not a bag of signs"; and a correction for the 84 per-object
+  tests.
+* **Licensed data**: ask the C.E.I.P.P. for an open licence for the transliteration (Data), then
+  commit it under `data/script/` with a `SOURCE.md` and rerun the ILLUSTRATION from the
+  repository.
 
 ---
 
@@ -214,10 +400,13 @@ the case rows only say where the general statements touch the published facts.
 | `Unicity` | 21 | 8 |
 | `Inventory` | 13 | 3 |
 | `Mnemonic` | 16 | 7 |
+| `Signatures` | 67 | 19 |
 
-Counted from the `theorem` and `def` declarations in the source (50 theorems, 18 definitions);
-`lean/FortyTwoAudit.lean` applies its own filter for auxiliary names and reports 22 / 12 / 16
+Counted from the `theorem` and `def` declarations in the source (117 theorems, 37 definitions);
+`lean/FortyTwoAudit.lean` applies its own filter for auxiliary names and reports 22 / 12 / 16 / 70
 theorems. Theorem counts include the two helper lemmas `mem_readings` and `mem_fibre`. On the
 tables of §1–3 every theorem row is PROVED except two BRIDGE rows (`entropy_coarsen_le`, and the
 unicity-distance row over `exists_ambiguous` and `avgReadings_eq`); definitions carry DEFINITION.
-§4 has 4 ILLUSTRATION and 3 THESIS rows. There are no NAMED PREMISE rows.
+§4 has 4 ILLUSTRATION and 3 THESIS rows. On the table of §5 every theorem row is PROVED (two
+marked helper) except one ILLUSTRATION row (`kariera_descent_sectionCycle`). There are no NAMED
+PREMISE rows.

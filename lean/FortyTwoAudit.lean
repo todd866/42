@@ -126,6 +126,7 @@ run_cmd do
     `Anthro.Script.Unicity,
     `Anthro.Script.Inventory,
     `Anthro.Script.Mnemonic,
+    `Anthro.Script.Signatures,
     `Anthro.Property.Inheritance,
     `Anthro.Property.Bourgeois,
     `Anthro.Property.Tenure,
