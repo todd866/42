@@ -12,26 +12,26 @@
   "upstream-9/4"
  ],
  "stats": {
-  "modules_42": 425,
-  "modules_42_non_aggregator": 376,
+  "modules_42": 429,
+  "modules_42_non_aggregator": 379,
   "modules_upstream_reached": 31,
-  "declarations_42": 7017,
-  "theorems_42": 4077,
-  "import_edges": 906,
-  "use_edges": 563,
-  "cross_domain_theorem_uses": 2513,
-  "isolated": 213,
-  "isolated_without_throughline": 214,
+  "declarations_42": 7085,
+  "theorems_42": 4127,
+  "import_edges": 911,
+  "use_edges": 565,
+  "cross_domain_theorem_uses": 2522,
+  "isolated": 215,
+  "isolated_without_throughline": 216,
   "spine": {
-   "gap": 221,
+   "gap": 223,
    "gap-bridged": 1,
    "import-spine": 36,
-   "theorem-spine": 117
+   "theorem-spine": 118
   },
   "spine_without_throughline": {
-   "gap": 221,
+   "gap": 223,
    "import-spine": 36,
-   "theorem-spine": 112
+   "theorem-spine": 113
   }
  },
  "nodes": [
@@ -1924,6 +1924,46 @@
    "aggregator": false,
    "declarations": 15,
    "theorems": 10
+  },
+  {
+   "id": "Anthro.Script",
+   "domain": "anthro",
+   "group": "Anthro.Script",
+   "path": "lean/Anthro/Script.lean",
+   "upstream": false,
+   "aggregator": true,
+   "declarations": 0,
+   "theorems": 0
+  },
+  {
+   "id": "Anthro.Script.Inventory",
+   "domain": "anthro",
+   "group": "Anthro.Script",
+   "path": "lean/Anthro/Script/Inventory.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 16,
+   "theorems": 13
+  },
+  {
+   "id": "Anthro.Script.Mnemonic",
+   "domain": "anthro",
+   "group": "Anthro.Script",
+   "path": "lean/Anthro/Script/Mnemonic.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 23,
+   "theorems": 16
+  },
+  {
+   "id": "Anthro.Script.Unicity",
+   "domain": "anthro",
+   "group": "Anthro.Script",
+   "path": "lean/Anthro/Script/Unicity.lean",
+   "upstream": false,
+   "aggregator": false,
+   "declarations": 29,
+   "theorems": 21
   },
   {
    "id": "Anthro.Selectorate",
@@ -4849,6 +4889,11 @@
   },
   {
    "source": "Anthro",
+   "target": "Anthro.Script",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro",
    "target": "Anthro.Selectorate",
    "kind": "import"
   },
@@ -6335,6 +6380,26 @@
   {
    "source": "Anthro.Scaling.Codes",
    "target": "Anthro.Scaling.FlatBound",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Script",
+   "target": "Anthro.Script.Inventory",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Script",
+   "target": "Anthro.Script.Mnemonic",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Script",
+   "target": "Anthro.Script.Unicity",
+   "kind": "import"
+  },
+  {
+   "source": "Anthro.Script.Inventory",
+   "target": "Unification.Signalling.SelfOpaque",
    "kind": "import"
   },
   {
@@ -11740,6 +11805,33 @@
    ],
    "used_theorems": [
     "Unification.Anthro.Scaling.FlatBound.flat_feasible_iff"
+   ]
+  },
+  {
+   "source": "Anthro.Script.Inventory",
+   "target": "Unification.Landauer",
+   "kind": "uses",
+   "count": 4,
+   "used": [
+    "Unification.Landauer.ProbDist",
+    "Unification.Landauer.ProbDist.uniform",
+    "Unification.Landauer.shannonEntropy"
+   ],
+   "used_theorems": []
+  },
+  {
+   "source": "Anthro.Script.Inventory",
+   "target": "Unification.Signalling.SelfOpaque",
+   "kind": "uses",
+   "count": 5,
+   "used": [
+    "Unification.Signalling.SelfOpaque.push",
+    "Unification.Signalling.SelfOpaque.push_comp",
+    "Unification.Signalling.SelfOpaque.shannonEntropy_push_le"
+   ],
+   "used_theorems": [
+    "Unification.Signalling.SelfOpaque.push_comp",
+    "Unification.Signalling.SelfOpaque.shannonEntropy_push_le"
    ]
   },
   {
@@ -24280,6 +24372,42 @@
    "Unification.Alignment.Readout.FaithfulReadout"
   ],
   [
+   "Unification.Anthro.Script.Inventory.entropy_coarsen_le",
+   "Unification.Landauer.shannonEntropy"
+  ],
+  [
+   "Unification.Anthro.Script.Inventory.entropy_coarsen_le",
+   "Unification.Signalling.SelfOpaque.shannonEntropy_push_le"
+  ],
+  [
+   "Unification.Anthro.Script.Inventory.entropy_coarsest",
+   "Unification.Landauer.shannonEntropy"
+  ],
+  [
+   "Unification.Anthro.Script.Inventory.entropy_coarsest",
+   "Unification.Signalling.SelfOpaque.push"
+  ],
+  [
+   "Unification.Anthro.Script.Inventory.freq",
+   "Unification.Landauer.ProbDist"
+  ],
+  [
+   "Unification.Anthro.Script.Inventory.freq",
+   "Unification.Landauer.ProbDist.uniform"
+  ],
+  [
+   "Unification.Anthro.Script.Inventory.freq",
+   "Unification.Signalling.SelfOpaque.push"
+  ],
+  [
+   "Unification.Anthro.Script.Inventory.freq_coarsen",
+   "Unification.Signalling.SelfOpaque.push"
+  ],
+  [
+   "Unification.Anthro.Script.Inventory.freq_coarsen",
+   "Unification.Signalling.SelfOpaque.push_comp"
+  ],
+  [
    "Unification.Anthro.SocialBrain.LayerAudit.ratio_three_vs_four_incompatible",
    "Unification.Anthro.Nested.MultilevelSociety"
   ],
@@ -28131,7 +28259,7 @@
     "ethics": 0,
     "bridge": 7,
     "core": 19,
-    "upstream-9/4": 132
+    "upstream-9/4": 135
    },
    "economics": {
     "anthro": 3,
@@ -28233,7 +28361,7 @@
      "ethics": 0,
      "bridge": 3,
      "core": 9,
-     "upstream-9/4": 51
+     "upstream-9/4": 52
     },
     "economics": {
      "anthro": 2,
@@ -28334,7 +28462,7 @@
      "ethics": 0,
      "bridge": 4,
      "core": 10,
-     "upstream-9/4": 81
+     "upstream-9/4": 83
     },
     "economics": {
      "anthro": 1,
@@ -28535,6 +28663,8 @@
    "Anthro.Scaling.FlatBound",
    "Anthro.Scaling.Layers",
    "Anthro.Scaling.MeasuredFlat",
+   "Anthro.Script.Mnemonic",
+   "Anthro.Script.Unicity",
    "Anthro.Selectorate.Core",
    "Anthro.Selectorate.Forecast",
    "Anthro.Selectorate.Handbook",
@@ -28836,7 +28966,7 @@
      "anthro",
      "upstream-9/4"
     ],
-    "links": 132
+    "links": 135
    }
   ]
  },
@@ -28851,7 +28981,7 @@
     "ethics": 0,
     "bridge": 7,
     "core": 19,
-    "upstream-9/4": 132
+    "upstream-9/4": 135
    },
    "economics": {
     "anthro": 3,
@@ -28953,7 +29083,7 @@
      "ethics": 0,
      "bridge": 3,
      "core": 9,
-     "upstream-9/4": 51
+     "upstream-9/4": 52
     },
     "economics": {
      "anthro": 2,
@@ -29054,7 +29184,7 @@
      "ethics": 0,
      "bridge": 4,
      "core": 10,
-     "upstream-9/4": 81
+     "upstream-9/4": 83
     },
     "economics": {
      "anthro": 1,
@@ -29256,6 +29386,8 @@
    "Anthro.Scaling.FlatBound",
    "Anthro.Scaling.Layers",
    "Anthro.Scaling.MeasuredFlat",
+   "Anthro.Script.Mnemonic",
+   "Anthro.Script.Unicity",
    "Anthro.Selectorate.Core",
    "Anthro.Selectorate.Forecast",
    "Anthro.Selectorate.Handbook",
@@ -29557,23 +29689,23 @@
      "anthro",
      "upstream-9/4"
     ],
-    "links": 132
+    "links": 135
    }
   ]
  },
  "spine": {
   "counts": {
-   "gap": 221,
+   "gap": 223,
    "gap-bridged": 1,
    "import-spine": 36,
-   "theorem-spine": 117
+   "theorem-spine": 118
   },
   "by_domain": {
    "anthro": {
-    "gap": 109,
+    "gap": 111,
     "gap-bridged": 1,
     "import-spine": 21,
-    "theorem-spine": 59
+    "theorem-spine": 60
    },
    "bridge": {
     "import-spine": 9,
@@ -30932,6 +31064,30 @@
     "bridged_by": []
    },
    "Anthro.Scaling.MeasuredFlat": {
+    "import_path": null,
+    "theorem_path": null,
+    "status": "gap",
+    "bridged_by": []
+   },
+   "Anthro.Script.Inventory": {
+    "import_path": [
+     "Anthro.Script.Inventory",
+     "Unification.Signalling.SelfOpaque"
+    ],
+    "theorem_path": [
+     "Anthro.Script.Inventory",
+     "Unification.Signalling.SelfOpaque"
+    ],
+    "status": "theorem-spine",
+    "bridged_by": []
+   },
+   "Anthro.Script.Mnemonic": {
+    "import_path": null,
+    "theorem_path": null,
+    "status": "gap",
+    "bridged_by": []
+   },
+   "Anthro.Script.Unicity": {
     "import_path": null,
     "theorem_path": null,
     "status": "gap",
@@ -33114,6 +33270,19 @@
     "rank": 17
    },
    {
+    "module": "Anthro.Script.Mnemonic",
+    "domain": "anthro",
+    "bridged_by": [],
+    "sibling_on_spine": true,
+    "nearest_upstream": "Unification.Saturation",
+    "shared_words": [
+     "consistent",
+     "separates"
+    ],
+    "score": 6.87,
+    "rank": 18
+   },
+   {
     "module": "Ethics.GewirthPGC",
     "domain": "ethics",
     "bridged_by": [],
@@ -33124,7 +33293,7 @@
      "non"
     ],
     "score": 6.87,
-    "rank": 18
+    "rank": 19
    },
    {
     "module": "FortyTwo.GraeberWengrow.Debt",
@@ -33137,7 +33306,7 @@
      "merges"
     ],
     "score": 6.87,
-    "rank": 19
+    "rank": 20
    },
    {
     "module": "FortyTwo.Literature.KingLear",
@@ -33150,7 +33319,7 @@
      "more"
     ],
     "score": 6.87,
-    "rank": 20
+    "rank": 21
    },
    {
     "module": "FortyTwo.Literature.MelianDialogue",
@@ -33163,7 +33332,7 @@
      "without"
     ],
     "score": 6.87,
-    "rank": 21
+    "rank": 22
    },
    {
     "module": "FortyTwo.Literature.Othello",
@@ -33176,7 +33345,7 @@
      "sender"
     ],
     "score": 6.87,
-    "rank": 22
+    "rank": 23
    },
    {
     "module": "Signalling.Games.CrawfordSobel",
@@ -33189,7 +33358,7 @@
      "receiver"
     ],
     "score": 6.87,
-    "rank": 23
+    "rank": 24
    },
    {
     "module": "Signalling.Games.FocalPoints",
@@ -33202,7 +33371,7 @@
      "delta"
     ],
     "score": 6.87,
-    "rank": 24
+    "rank": 25
    },
    {
     "module": "Signalling.Games.OutsideOption",
@@ -33215,7 +33384,7 @@
      "outside"
     ],
     "score": 6.87,
-    "rank": 25
+    "rank": 26
    },
    {
     "module": "Anthro.Commons.Tragedy",
@@ -33228,7 +33397,7 @@
      "optimum"
     ],
     "score": 6.17,
-    "rank": 26
+    "rank": 27
    },
    {
     "module": "Anthro.Family.TriversWillard",
@@ -33241,7 +33410,7 @@
      "optimum"
     ],
     "score": 6.17,
-    "rank": 27
+    "rank": 28
    },
    {
     "module": "Anthro.LifeHistory.SexRatio",
@@ -33254,7 +33423,7 @@
      "fraction"
     ],
     "score": 6.17,
-    "rank": 28
+    "rank": 29
    },
    {
     "module": "Anthro.LifeHistory.SmithFretwell",
@@ -33267,7 +33436,7 @@
      "optimum"
     ],
     "score": 6.17,
-    "rank": 29
+    "rank": 30
    },
    {
     "module": "Anthro.Mind.SocialRank",
@@ -33280,7 +33449,7 @@
      "cheap"
     ],
     "score": 6.17,
-    "rank": 30
+    "rank": 31
    },
    {
     "module": "Anthro.Multilevel.BachelorThreat",
@@ -33293,7 +33462,7 @@
      "gain"
     ],
     "score": 6.17,
-    "rank": 31
+    "rank": 32
    },
    {
     "module": "Anthro.Multilevel.Infanticide",
@@ -33306,7 +33475,20 @@
      "gain"
     ],
     "score": 6.17,
-    "rank": 32
+    "rank": 33
+   },
+   {
+    "module": "Anthro.Script.Unicity",
+    "domain": "anthro",
+    "bridged_by": [],
+    "sibling_on_spine": true,
+    "nearest_upstream": "Unification.Anthro.Nested",
+    "shared_words": [
+     "avg",
+     "subset"
+    ],
+    "score": 6.17,
+    "rank": 34
    },
    {
     "module": "Anthro.SocialBrain.Confounds",
@@ -33319,7 +33501,7 @@
      "slope"
     ],
     "score": 6.17,
-    "rank": 33
+    "rank": 35
    },
    {
     "module": "Anthro.SocialStructure.StructuralDemographic",
@@ -33332,7 +33514,7 @@
      "periodic"
     ],
     "score": 6.17,
-    "rank": 34
+    "rank": 36
    },
    {
     "module": "Anthro.States.Circumscription",
@@ -33345,7 +33527,7 @@
      "after"
     ],
     "score": 6.17,
-    "rank": 35
+    "rank": 37
    },
    {
     "module": "FortyTwo.GraeberWengrow.BullshitJobs",
@@ -33358,7 +33540,7 @@
      "status"
     ],
     "score": 6.17,
-    "rank": 36
+    "rank": 38
    },
    {
     "module": "FortyTwo.GraeberWengrow.WengrowMonsters",
@@ -33371,7 +33553,7 @@
      "status"
     ],
     "score": 6.17,
-    "rank": 37
+    "rank": 39
    },
    {
     "module": "Signalling.Games.ChainStore",
@@ -33384,7 +33566,7 @@
      "chain"
     ],
     "score": 6.17,
-    "rank": 38
+    "rank": 40
    },
    {
     "module": "Signalling.Games.GroupSelection",
@@ -33397,7 +33579,7 @@
      "price"
     ],
     "score": 6.17,
-    "rank": 39
+    "rank": 41
    },
    {
     "module": "Signalling.Games.KrepsWilsonEq",
@@ -33410,7 +33592,7 @@
      "succ"
     ],
     "score": 6.17,
-    "rank": 40
+    "rank": 42
    },
    {
     "module": "Signalling.Games.ManyPlayerReplies",
@@ -33423,7 +33605,7 @@
      "indep"
     ],
     "score": 6.17,
-    "rank": 41
+    "rank": 43
    },
    {
     "module": "Signalling.Games.PublicGoods",
@@ -33436,7 +33618,7 @@
      "free"
     ],
     "score": 6.17,
-    "rank": 42
+    "rank": 44
    },
    {
     "module": "Anthro.Cities.Schelling",
@@ -33449,7 +33631,7 @@
      "succ"
     ],
     "score": 5.48,
-    "rank": 43
+    "rank": 45
    },
    {
     "module": "Anthro.Mind.LowMood",
@@ -33462,7 +33644,7 @@
      "update"
     ],
     "score": 5.48,
-    "rank": 44
+    "rank": 46
    },
    {
     "module": "Anthro.Multilevel.Socioecology",
@@ -33475,7 +33657,7 @@
      "gain"
     ],
     "score": 5.48,
-    "rank": 45
+    "rank": 47
    },
    {
     "module": "Anthro.SocialBrain.Extrapolation",
@@ -33488,7 +33670,7 @@
      "weighted"
     ],
     "score": 5.48,
-    "rank": 46
+    "rank": 48
    },
    {
     "module": "Signalling.Games.IndependentReplies",
@@ -33501,7 +33683,7 @@
      "snd"
     ],
     "score": 5.48,
-    "rank": 47
+    "rank": 49
    },
    {
     "module": "Anthro.Ageing.Soma",
@@ -33513,7 +33695,7 @@
      "optimal"
     ],
     "score": 3.43,
-    "rank": 48
+    "rank": 50
    },
    {
     "module": "Anthro.Behaviour.EmbodiedCapital",
@@ -33525,7 +33707,7 @@
      "optimal"
     ],
     "score": 3.43,
-    "rank": 49
+    "rank": 51
    },
    {
     "module": "Anthro.Behaviour.RiskSensitive",
@@ -33537,7 +33719,7 @@
      "tie"
     ],
     "score": 3.43,
-    "rank": 50
+    "rank": 52
    },
    {
     "module": "Anthro.Cities.Scaling",
@@ -33549,7 +33731,7 @@
      "per"
     ],
     "score": 3.43,
-    "rank": 51
+    "rank": 53
    },
    {
     "module": "Anthro.Culture.Tasmania",
@@ -33561,7 +33743,7 @@
      "delta"
     ],
     "score": 3.43,
-    "rank": 52
+    "rank": 54
    },
    {
     "module": "Anthro.Decisions.TakeTheBest",
@@ -33573,7 +33755,7 @@
      "first"
     ],
     "score": 3.43,
-    "rank": 53
+    "rank": 55
    },
    {
     "module": "Anthro.Decisions.TwoResolutions",
@@ -33585,7 +33767,7 @@
      "bayes"
     ],
     "score": 3.43,
-    "rank": 54
+    "rank": 56
    },
    {
     "module": "Anthro.Demography.MarriagePayments",
@@ -33597,7 +33779,7 @@
      "stable"
     ],
     "score": 3.43,
-    "rank": 55
+    "rank": 57
    },
    {
     "module": "Anthro.Demography.TimeBudget",
@@ -33609,7 +33791,7 @@
      "feasible"
     ],
     "score": 3.43,
-    "rank": 56
+    "rank": 58
    },
    {
     "module": "Anthro.Epidemics.CommunitySize",
@@ -33621,7 +33803,7 @@
      "critical"
     ],
     "score": 3.43,
-    "rank": 57
+    "rank": 59
    },
    {
     "module": "Anthro.Epidemics.FinalSize",
@@ -33633,7 +33815,7 @@
      "size"
     ],
     "score": 3.43,
-    "rank": 58
+    "rank": 60
    },
    {
     "module": "Anthro.Family.OperationalSexRatio",
@@ -33645,7 +33827,7 @@
      "more"
     ],
     "score": 3.43,
-    "rank": 59
+    "rank": 61
    },
    {
     "module": "Anthro.Medicine.Mismatch",
@@ -33657,7 +33839,7 @@
      "exceeds"
     ],
     "score": 3.43,
-    "rank": 60
+    "rank": 62
    },
    {
     "module": "Anthro.Power.Lanchester",
@@ -33669,7 +33851,7 @@
      "size"
     ],
     "score": 3.43,
-    "rank": 61
+    "rank": 63
    },
    {
     "module": "Anthro.Power.ReverseDominance",
@@ -33681,7 +33863,7 @@
      "stable"
     ],
     "score": 3.43,
-    "rank": 62
+    "rank": 64
    },
    {
     "module": "Anthro.Rearing.Charnov",
@@ -33693,7 +33875,7 @@
      "general"
     ],
     "score": 3.43,
-    "rank": 63
+    "rank": 65
    },
    {
     "module": "Anthro.Rearing.SecretaryDerived",
@@ -33705,7 +33887,7 @@
      "optimal"
     ],
     "score": 3.43,
-    "rank": 64
+    "rank": 66
    },
    {
     "module": "Anthro.Rearing.Weaning",
@@ -33717,7 +33899,7 @@
      "key"
     ],
     "score": 3.43,
-    "rank": 65
+    "rank": 67
    },
    {
     "module": "Anthro.SocialStructure.SecularCycles",
@@ -33729,7 +33911,7 @@
      "minus"
     ],
     "score": 3.43,
-    "rank": 66
+    "rank": 68
    },
    {
     "module": "Anthro.States.FlatPower",
@@ -33741,7 +33923,7 @@
      "stable"
     ],
     "score": 3.43,
-    "rank": 67
+    "rank": 69
    },
    {
     "module": "Anthro.States.Olson",
@@ -33753,7 +33935,7 @@
      "optimal"
     ],
     "score": 3.43,
-    "rank": 68
+    "rank": 70
    },
    {
     "module": "Ethics.GodelOntological",
@@ -33765,7 +33947,7 @@
      "consistent"
     ],
     "score": 3.43,
-    "rank": 69
+    "rank": 71
    },
    {
     "module": "Ethics.InputOutput",
@@ -33777,7 +33959,7 @@
      "out"
     ],
     "score": 3.43,
-    "rank": 70
+    "rank": 72
    },
    {
     "module": "FortyTwo.Literature.GreatExpectations",
@@ -33789,7 +33971,7 @@
      "conjecture"
     ],
     "score": 3.43,
-    "rank": 71
+    "rank": 73
    },
    {
     "module": "FortyTwo.Literature.JuliusCaesar",
@@ -33801,7 +33983,7 @@
      "stable"
     ],
     "score": 3.43,
-    "rank": 72
+    "rank": 74
    },
    {
     "module": "FortyTwo.Literature.Middlemarch",
@@ -33813,7 +33995,7 @@
      "conjecture"
     ],
     "score": 3.43,
-    "rank": 73
+    "rank": 75
    },
    {
     "module": "FortyTwo.Literature.PrideAndPrejudice",
@@ -33825,7 +34007,7 @@
      "stable"
     ],
     "score": 3.43,
-    "rank": 74
+    "rank": 76
    },
    {
     "module": "Signalling.Games.AgreeToDisagree",
@@ -33837,7 +34019,7 @@
      "post"
     ],
     "score": 3.43,
-    "rank": 75
+    "rank": 77
    },
    {
     "module": "Signalling.Games.ArgmaxUniform",
@@ -33849,7 +34031,7 @@
      "disjoint"
     ],
     "score": 3.43,
-    "rank": 76
+    "rank": 78
    },
    {
     "module": "Signalling.Games.CodeReach",
@@ -33861,7 +34043,7 @@
      "coord"
     ],
     "score": 3.43,
-    "rank": 77
+    "rank": 79
    },
    {
     "module": "Signalling.Games.Connections",
@@ -33873,7 +34055,7 @@
      "stable"
     ],
     "score": 3.43,
-    "rank": 78
+    "rank": 80
    },
    {
     "module": "Signalling.Games.Contagion",
@@ -33885,7 +34067,7 @@
      "tree"
     ],
     "score": 3.43,
-    "rank": 79
+    "rank": 81
    },
    {
     "module": "Signalling.Games.Coordination",
@@ -33897,7 +34079,7 @@
      "coordination"
     ],
     "score": 3.43,
-    "rank": 80
+    "rank": 82
    },
    {
     "module": "Signalling.Games.CorrelatedEq",
@@ -33909,7 +34091,7 @@
      "mix"
     ],
     "score": 3.43,
-    "rank": 81
+    "rank": 83
    },
    {
     "module": "Signalling.Games.EmailGame",
@@ -33921,7 +34103,7 @@
      "prefers"
     ],
     "score": 3.43,
-    "rank": 82
+    "rank": 84
    },
    {
     "module": "Signalling.Games.FolkTheorem",
@@ -33933,7 +34115,7 @@
      "pay"
     ],
     "score": 3.43,
-    "rank": 83
+    "rank": 85
    },
    {
     "module": "Signalling.Games.FudenbergLevine",
@@ -33945,7 +34127,7 @@
      "delta"
     ],
     "score": 3.43,
-    "rank": 84
+    "rank": 86
    },
    {
     "module": "Signalling.Games.ImperfectMonitoring",
@@ -33957,7 +34139,7 @@
      "post"
     ],
     "score": 3.43,
-    "rank": 85
+    "rank": 87
    },
    {
     "module": "Signalling.Games.IndirectReciprocity",
@@ -33969,7 +34151,7 @@
      "disc"
     ],
     "score": 3.43,
-    "rank": 86
+    "rank": 88
    },
    {
     "module": "Signalling.Games.KeyPlayer",
@@ -33981,7 +34163,7 @@
      "effort"
     ],
     "score": 3.43,
-    "rank": 87
+    "rank": 89
    },
    {
     "module": "Signalling.Games.KrepsWilson",
@@ -33993,7 +34175,7 @@
      "posterior"
     ],
     "score": 3.43,
-    "rank": 88
+    "rank": 90
    },
    {
     "module": "Signalling.Games.Lewis",
@@ -34005,7 +34187,7 @@
      "pooling"
     ],
     "score": 3.43,
-    "rank": 89
+    "rank": 91
    },
    {
     "module": "Signalling.Games.MultiSelection",
@@ -34017,7 +34199,7 @@
      "coord"
     ],
     "score": 3.43,
-    "rank": 90
+    "rank": 92
    },
    {
     "module": "Signalling.Games.NoEquilibrium",
@@ -34029,7 +34211,7 @@
      "load"
     ],
     "score": 3.43,
-    "rank": 91
+    "rank": 93
    },
    {
     "module": "Signalling.Games.RandomGames",
@@ -34041,7 +34223,7 @@
      "restrict"
     ],
     "score": 3.43,
-    "rank": 92
+    "rank": 94
    },
    {
     "module": "Signalling.Games.Rubinstein",
@@ -34053,7 +34235,7 @@
      "beats"
     ],
     "score": 3.43,
-    "rank": 93
+    "rank": 95
    },
    {
     "module": "Signalling.Games.Selection",
@@ -34065,7 +34247,7 @@
      "coord"
     ],
     "score": 3.43,
-    "rank": 94
+    "rank": 96
    },
    {
     "module": "Signalling.Games.StackelbergReply",
@@ -34077,7 +34259,7 @@
      "reply"
     ],
     "score": 3.43,
-    "rank": 95
+    "rank": 97
    },
    {
     "module": "Signalling.Games.WarOfAttrition",
@@ -34089,7 +34271,7 @@
      "beats"
     ],
     "score": 3.43,
-    "rank": 96
+    "rank": 98
    },
    {
     "module": "Signalling.Games.WeakTies",
@@ -34101,7 +34283,7 @@
      "weak"
     ],
     "score": 3.43,
-    "rank": 97
+    "rank": 99
    },
    {
     "module": "Anthro.Commons.Ostrom",
@@ -34113,7 +34295,7 @@
      "gain"
     ],
     "score": 2.74,
-    "rank": 98
+    "rank": 100
    },
    {
     "module": "Anthro.Culture.Internalisation",
@@ -34125,7 +34307,7 @@
      "regime"
     ],
     "score": 2.74,
-    "rank": 99
+    "rank": 101
    },
    {
     "module": "Anthro.Epidemics.GroupSize",
@@ -34137,7 +34319,7 @@
      "optimum"
     ],
     "score": 2.74,
-    "rank": 100
+    "rank": 102
    },
    {
     "module": "Anthro.Medicine.Fever",
@@ -34149,7 +34331,7 @@
      "optimum"
     ],
     "score": 2.74,
-    "rank": 101
+    "rank": 103
    },
    {
     "module": "Anthro.Cities.KulaCycle",
@@ -34159,7 +34341,7 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 102
+    "rank": 104
    },
    {
     "module": "Anthro.Family.PolygynyThreshold",
@@ -34169,7 +34351,7 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 103
+    "rank": 105
    },
    {
     "module": "Anthro.Medicine.Resistance",
@@ -34179,7 +34361,7 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 104
+    "rank": 106
    },
    {
     "module": "FortyTwo.Economics.Matching",
@@ -34194,7 +34376,7 @@
      "succ"
     ],
     "score": 11.66,
-    "rank": 105
+    "rank": 107
    },
    {
     "module": "Anthro.Codes.CodeSubstitution",
@@ -34208,7 +34390,7 @@
      "swap"
     ],
     "score": 9.61,
-    "rank": 106
+    "rank": 108
    },
    {
     "module": "Anthro.Honour.HostMeal",
@@ -34222,7 +34404,7 @@
      "separating"
     ],
     "score": 9.61,
-    "rank": 107
+    "rank": 109
    },
    {
     "module": "Anthro.Scaling.FlatBound",
@@ -34236,7 +34418,7 @@
      "hierarchy"
     ],
     "score": 9.61,
-    "rank": 108
+    "rank": 110
    },
    {
     "module": "FortyTwo.Economics.PropertyRights",
@@ -34250,7 +34432,7 @@
      "value"
     ],
     "score": 9.61,
-    "rank": 109
+    "rank": 111
    },
    {
     "module": "FortyTwo.Law.Enforcement.Holdup",
@@ -34264,7 +34446,7 @@
      "value"
     ],
     "score": 9.61,
-    "rank": 110
+    "rank": 112
    },
    {
     "module": "FortyTwo.Law.Enforcement.Lockin",
@@ -34278,7 +34460,7 @@
      "value"
     ],
     "score": 9.61,
-    "rank": 111
+    "rank": 113
    },
    {
     "module": "FortyTwo.Law.GuardrailBridge",
@@ -34292,7 +34474,7 @@
      "dominates"
     ],
     "score": 9.61,
-    "rank": 112
+    "rank": 114
    },
    {
     "module": "FortyTwo.Law.Medicolegal.Causation",
@@ -34306,7 +34488,7 @@
      "does"
     ],
     "score": 9.61,
-    "rank": 113
+    "rank": 115
    },
    {
     "module": "Anthro.Appetite.SetPoint",
@@ -34320,7 +34502,7 @@
      "trajectory"
     ],
     "score": 8.92,
-    "rank": 114
+    "rank": 116
    },
    {
     "module": "Anthro.Assemblies.Sortition",
@@ -34333,7 +34515,7 @@
      "size"
     ],
     "score": 6.87,
-    "rank": 115
+    "rank": 117
    },
    {
     "module": "Anthro.KinshipAlgebra.Weil",
@@ -34346,7 +34528,7 @@
      "involution"
     ],
     "score": 6.87,
-    "rank": 116
+    "rank": 118
    },
    {
     "module": "Anthro.Legibility.ExitVoice",
@@ -34359,7 +34541,7 @@
      "stay"
     ],
     "score": 6.87,
-    "rank": 117
+    "rank": 119
    },
    {
     "module": "Anthro.Legibility.TaxCode",
@@ -34372,7 +34554,7 @@
      "kept"
     ],
     "score": 6.87,
-    "rank": 118
+    "rank": 120
    },
    {
     "module": "Anthro.Ritual.CRED",
@@ -34385,7 +34567,7 @@
      "replicator"
     ],
     "score": 6.87,
-    "rank": 119
+    "rank": 121
    },
    {
     "module": "Anthro.Ritual.RitualReach",
@@ -34398,7 +34580,7 @@
      "reach"
     ],
     "score": 6.87,
-    "rank": 120
+    "rank": 122
    },
    {
     "module": "FortyTwo.Law.Enforcement.Displacement",
@@ -34411,7 +34593,7 @@
      "more"
     ],
     "score": 6.87,
-    "rank": 121
+    "rank": 123
    },
    {
     "module": "FortyTwo.Law.Enforcement.Reputation",
@@ -34424,7 +34606,7 @@
      "keep"
     ],
     "score": 6.87,
-    "rank": 122
+    "rank": 124
    },
    {
     "module": "FortyTwo.Law.Medicolegal.ConsentCode",
@@ -34437,7 +34619,7 @@
      "outcome"
     ],
     "score": 6.87,
-    "rank": 123
+    "rank": 125
    },
    {
     "module": "FortyTwo.Law.War.TacitUnderdetermination",
@@ -34450,7 +34632,7 @@
      "size"
     ],
     "score": 6.87,
-    "rank": 124
+    "rank": 126
    },
    {
     "module": "Anthro.Assemblies.MedianVoter",
@@ -34463,7 +34645,7 @@
      "abs"
     ],
     "score": 6.17,
-    "rank": 125
+    "rank": 127
    },
    {
     "module": "Anthro.Codes.HierarchyCodes",
@@ -34476,7 +34658,7 @@
      "hierarchy"
     ],
     "score": 6.17,
-    "rank": 126
+    "rank": 128
    },
    {
     "module": "Anthro.Codes.Landau",
@@ -34489,7 +34671,7 @@
      "ext"
     ],
     "score": 6.17,
-    "rank": 127
+    "rank": 129
    },
    {
     "module": "Anthro.Codes.MeasuredFlatness",
@@ -34502,7 +34684,7 @@
      "chain"
     ],
     "score": 6.17,
-    "rank": 128
+    "rank": 130
    },
    {
     "module": "Anthro.Foraging.FoodSharing",
@@ -34515,7 +34697,7 @@
      "marginal"
     ],
     "score": 6.17,
-    "rank": 129
+    "rank": 131
    },
    {
     "module": "Anthro.Foraging.PreyChoice",
@@ -34528,7 +34710,7 @@
      "gain"
     ],
     "score": 6.17,
-    "rank": 130
+    "rank": 132
    },
    {
     "module": "Anthro.Legibility.BigMan",
@@ -34541,7 +34723,7 @@
      "free"
     ],
     "score": 6.17,
-    "rank": 131
+    "rank": 133
    },
    {
     "module": "Anthro.Property.Tenure",
@@ -34554,7 +34736,7 @@
      "gain"
     ],
     "score": 6.17,
-    "rank": 132
+    "rank": 134
    },
    {
     "module": "Anthro.Ritual.BelievedMonitoring",
@@ -34567,7 +34749,7 @@
      "paid"
     ],
     "score": 6.17,
-    "rank": 133
+    "rank": 135
    },
    {
     "module": "Anthro.Selectorate.Forecast",
@@ -34580,7 +34762,7 @@
      "weighted"
     ],
     "score": 6.17,
-    "rank": 134
+    "rank": 136
    },
    {
     "module": "FortyTwo.Economics.Arrow",
@@ -34593,7 +34775,7 @@
      "ext"
     ],
     "score": 6.17,
-    "rank": 135
+    "rank": 137
    },
    {
     "module": "FortyTwo.Economics.Coase",
@@ -34606,7 +34788,7 @@
      "dominates"
     ],
     "score": 6.17,
-    "rank": 136
+    "rank": 138
    },
    {
     "module": "FortyTwo.Economics.Reputation",
@@ -34619,7 +34801,7 @@
      "time"
     ],
     "score": 6.17,
-    "rank": 137
+    "rank": 139
    },
    {
     "module": "FortyTwo.Law.Enforcement.Dixit",
@@ -34632,7 +34814,7 @@
      "succ"
     ],
     "score": 6.17,
-    "rank": 138
+    "rank": 140
    },
    {
     "module": "FortyTwo.Law.Enforcement.Plea",
@@ -34645,7 +34827,7 @@
      "separating"
     ],
     "score": 6.17,
-    "rank": 139
+    "rank": 141
    },
    {
     "module": "FortyTwo.Law.War.Ambiguity",
@@ -34658,7 +34840,7 @@
      "value"
     ],
     "score": 6.17,
-    "rank": 140
+    "rank": 142
    },
    {
     "module": "FortyTwo.Law.War.Threats",
@@ -34671,7 +34853,7 @@
      "separating"
     ],
     "score": 6.17,
-    "rank": 141
+    "rank": 143
    },
    {
     "module": "FortyTwo.Law.War.Trap",
@@ -34684,7 +34866,7 @@
      "succ"
     ],
     "score": 6.17,
-    "rank": 142
+    "rank": 144
    },
    {
     "module": "Anthro.Assemblies.Council",
@@ -34697,7 +34879,7 @@
      "subset"
     ],
     "score": 5.48,
-    "rank": 143
+    "rank": 145
    },
    {
     "module": "Anthro.Foraging.IdealFree",
@@ -34710,7 +34892,7 @@
      "gain"
     ],
     "score": 5.48,
-    "rank": 144
+    "rank": 146
    },
    {
     "module": "Anthro.Selectorate.Loyalty",
@@ -34723,7 +34905,7 @@
      "value"
     ],
     "score": 5.48,
-    "rank": 145
+    "rank": 147
    },
    {
     "module": "FortyTwo.Economics.EfficiencyWage",
@@ -34736,7 +34918,7 @@
      "value"
     ],
     "score": 5.48,
-    "rank": 146
+    "rank": 148
    },
    {
     "module": "Anthro.Appetite.Rebound",
@@ -34748,7 +34930,7 @@
      "return"
     ],
     "score": 3.43,
-    "rank": 147
+    "rank": 149
    },
    {
     "module": "Anthro.Assemblies.Insurance",
@@ -34760,7 +34942,7 @@
      "size"
     ],
     "score": 3.43,
-    "rank": 148
+    "rank": 150
    },
    {
     "module": "Anthro.Codes.Prestige",
@@ -34772,7 +34954,7 @@
      "stable"
     ],
     "score": 3.43,
-    "rank": 149
+    "rank": 151
    },
    {
     "module": "Anthro.Codes.WinnerLoser",
@@ -34784,7 +34966,7 @@
      "rank"
     ],
     "score": 3.43,
-    "rank": 150
+    "rank": 152
    },
    {
     "module": "Anthro.Codes.WinnerLoserRandom",
@@ -34796,7 +34978,7 @@
      "first"
     ],
     "score": 3.43,
-    "rank": 151
+    "rank": 153
    },
    {
     "module": "Anthro.Foraging.MarginalValue",
@@ -34808,7 +34990,7 @@
      "first"
     ],
     "score": 3.43,
-    "rank": 152
+    "rank": 154
    },
    {
     "module": "Anthro.Gifts.GiftExchange",
@@ -34820,7 +35002,7 @@
      "balance"
     ],
     "score": 3.43,
-    "rank": 153
+    "rank": 155
    },
    {
     "module": "Anthro.Gifts.Kula",
@@ -34832,7 +35014,7 @@
      "reaches"
     ],
     "score": 3.43,
-    "rank": 154
+    "rank": 156
    },
    {
     "module": "Anthro.Gifts.Potlatch",
@@ -34844,7 +35026,7 @@
      "dissipation"
     ],
     "score": 3.43,
-    "rank": 155
+    "rank": 157
    },
    {
     "module": "Anthro.Gifts.Reciprocity",
@@ -34856,7 +35038,7 @@
      "group"
     ],
     "score": 3.43,
-    "rank": 156
+    "rank": 158
    },
    {
     "module": "Anthro.Honour.Deterrence",
@@ -34868,7 +35050,7 @@
      "pays"
     ],
     "score": 3.43,
-    "rank": 157
+    "rank": 159
    },
    {
     "module": "Anthro.Honour.FeudScale",
@@ -34880,7 +35062,7 @@
      "binary"
     ],
     "score": 3.43,
-    "rank": 158
+    "rank": 160
    },
    {
     "module": "Anthro.KinshipAlgebra.Sections",
@@ -34892,7 +35074,7 @@
      "first"
     ],
     "score": 3.43,
-    "rank": 159
+    "rank": 161
    },
    {
     "module": "Anthro.Mating.Assortative",
@@ -34904,7 +35086,7 @@
      "stationary"
     ],
     "score": 3.43,
-    "rank": 160
+    "rank": 162
    },
    {
     "module": "Anthro.Mating.Bateman",
@@ -34916,7 +35098,7 @@
      "decomp"
     ],
     "score": 3.43,
-    "rank": 161
+    "rank": 163
    },
    {
     "module": "Anthro.Property.Bourgeois",
@@ -34928,7 +35110,7 @@
      "valid"
     ],
     "score": 3.43,
-    "rank": 162
+    "rank": 164
    },
    {
     "module": "Anthro.Property.Inheritance",
@@ -34940,7 +35122,7 @@
      "size"
     ],
     "score": 3.43,
-    "rank": 163
+    "rank": 165
    },
    {
     "module": "Anthro.Regimes.Democratisation",
@@ -34952,7 +35134,7 @@
      "base"
     ],
     "score": 3.43,
-    "rank": 164
+    "rank": 166
    },
    {
     "module": "Anthro.Regimes.Tipping",
@@ -34964,7 +35146,7 @@
      "stable"
     ],
     "score": 3.43,
-    "rank": 165
+    "rank": 167
    },
    {
     "module": "Anthro.Ritual.CostlyRitual",
@@ -34976,7 +35158,7 @@
      "stays"
     ],
     "score": 3.43,
-    "rank": 166
+    "rank": 168
    },
    {
     "module": "Anthro.Scaling.Codes",
@@ -34988,7 +35170,7 @@
      "feasible"
     ],
     "score": 3.43,
-    "rank": 167
+    "rank": 169
    },
    {
     "module": "Anthro.Scaling.Layers",
@@ -35000,7 +35182,7 @@
      "layer"
     ],
     "score": 3.43,
-    "rank": 168
+    "rank": 170
    },
    {
     "module": "Anthro.Scaling.MeasuredFlat",
@@ -35012,7 +35194,7 @@
      "sample"
     ],
     "score": 3.43,
-    "rank": 169
+    "rank": 171
    },
    {
     "module": "Anthro.Selectorate.Core",
@@ -35024,7 +35206,7 @@
      "tie"
     ],
     "score": 3.43,
-    "rank": 170
+    "rank": 172
    },
    {
     "module": "Anthro.Selectorate.Handbook",
@@ -35036,7 +35218,7 @@
      "take"
     ],
     "score": 3.43,
-    "rank": 171
+    "rank": 173
    },
    {
     "module": "Anthro.Selectorate.Survival",
@@ -35048,7 +35230,7 @@
      "private"
     ],
     "score": 3.43,
-    "rank": 172
+    "rank": 174
    },
    {
     "module": "FortyTwo.Economics.Auctions",
@@ -35060,7 +35242,7 @@
      "second"
     ],
     "score": 3.43,
-    "rank": 173
+    "rank": 175
    },
    {
     "module": "FortyTwo.Economics.BankRuns",
@@ -35072,7 +35254,7 @@
      "run"
     ],
     "score": 3.43,
-    "rank": 174
+    "rank": 176
    },
    {
     "module": "FortyTwo.Economics.BilateralTrade",
@@ -35084,7 +35266,7 @@
      "strategy"
     ],
     "score": 3.43,
-    "rank": 175
+    "rank": 177
    },
    {
     "module": "FortyTwo.Economics.Bondareva",
@@ -35096,7 +35278,7 @@
      "weights"
     ],
     "score": 3.43,
-    "rank": 176
+    "rank": 178
    },
    {
     "module": "FortyTwo.Economics.Condorcet",
@@ -35108,7 +35290,7 @@
      "accuracy"
     ],
     "score": 3.43,
-    "rank": 177
+    "rank": 179
    },
    {
     "module": "FortyTwo.Economics.GibbardSatterthwaite",
@@ -35120,7 +35302,7 @@
      "strategy"
     ],
     "score": 3.43,
-    "rank": 178
+    "rank": 180
    },
    {
     "module": "FortyTwo.Economics.KiyotakiWright",
@@ -35132,7 +35314,7 @@
      "response"
     ],
     "score": 3.43,
-    "rank": 179
+    "rank": 181
    },
    {
     "module": "FortyTwo.Economics.MatchingIncentives",
@@ -35144,7 +35326,7 @@
      "reach"
     ],
     "score": 3.43,
-    "rank": 180
+    "rank": 182
    },
    {
     "module": "FortyTwo.Economics.May",
@@ -35156,7 +35338,7 @@
      "more"
     ],
     "score": 3.43,
-    "rank": 181
+    "rank": 183
    },
    {
     "module": "FortyTwo.Economics.PrincipalAgent",
@@ -35168,7 +35350,7 @@
      "effort"
     ],
     "score": 3.43,
-    "rank": 182
+    "rank": 184
    },
    {
     "module": "FortyTwo.Economics.PublicGood",
@@ -35180,7 +35362,7 @@
      "feasible"
     ],
     "score": 3.43,
-    "rank": 183
+    "rank": 185
    },
    {
     "module": "FortyTwo.Economics.RevenueEquivalence",
@@ -35192,7 +35374,7 @@
      "first"
     ],
     "score": 3.43,
-    "rank": 184
+    "rank": 186
    },
    {
     "module": "FortyTwo.Economics.Ricardo",
@@ -35204,7 +35386,7 @@
      "feasible"
     ],
     "score": 3.43,
-    "rank": 185
+    "rank": 187
    },
    {
     "module": "FortyTwo.Economics.Tournament",
@@ -35216,7 +35398,7 @@
      "spread"
     ],
     "score": 3.43,
-    "rank": 186
+    "rank": 188
    },
    {
     "module": "FortyTwo.Economics.Welfare",
@@ -35228,7 +35410,7 @@
      "first"
     ],
     "score": 3.43,
-    "rank": 187
+    "rank": 189
    },
    {
     "module": "FortyTwo.Law.Enforcement.Becker",
@@ -35240,7 +35422,7 @@
      "feasible"
     ],
     "score": 3.43,
-    "rank": 188
+    "rank": 190
    },
    {
     "module": "FortyTwo.Law.Enforcement.Community",
@@ -35252,7 +35434,7 @@
      "honest"
     ],
     "score": 3.43,
-    "rank": 189
+    "rank": 191
    },
    {
     "module": "FortyTwo.Law.Enforcement.Compliance",
@@ -35264,7 +35446,7 @@
      "relation"
     ],
     "score": 3.43,
-    "rank": 190
+    "rank": 192
    },
    {
     "module": "FortyTwo.Law.Enforcement.Constitution",
@@ -35276,7 +35458,7 @@
      "pays"
     ],
     "score": 3.43,
-    "rank": 191
+    "rank": 193
    },
    {
     "module": "FortyTwo.Law.Enforcement.Contagion",
@@ -35288,7 +35470,7 @@
      "kernel"
     ],
     "score": 3.43,
-    "rank": 192
+    "rank": 194
    },
    {
     "module": "FortyTwo.Law.Enforcement.Corruption",
@@ -35300,7 +35482,7 @@
      "wage"
     ],
     "score": 3.43,
-    "rank": 193
+    "rank": 195
    },
    {
     "module": "FortyTwo.Law.Enforcement.Protection",
@@ -35312,7 +35494,7 @@
      "optimal"
     ],
     "score": 3.43,
-    "rank": 194
+    "rank": 196
    },
    {
     "module": "FortyTwo.Law.Enforcement.Record",
@@ -35324,7 +35506,7 @@
      "rises"
     ],
     "score": 3.43,
-    "rank": 195
+    "rank": 197
    },
    {
     "module": "FortyTwo.Law.Enforcement.Trust",
@@ -35336,7 +35518,7 @@
      "needs"
     ],
     "score": 3.43,
-    "rank": 196
+    "rank": 198
    },
    {
     "module": "FortyTwo.Law.Medicolegal.Consent",
@@ -35348,7 +35530,7 @@
      "independent"
     ],
     "score": 3.43,
-    "rank": 197
+    "rank": 199
    },
    {
     "module": "FortyTwo.Law.War.Bargaining",
@@ -35360,7 +35542,7 @@
      "side"
     ],
     "score": 3.43,
-    "rank": 198
+    "rank": 200
    },
    {
     "module": "FortyTwo.Law.War.Escalation",
@@ -35372,7 +35554,7 @@
      "effort"
     ],
     "score": 3.43,
-    "rank": 199
+    "rank": 201
    },
    {
     "module": "FortyTwo.Law.War.Legitimacy",
@@ -35384,7 +35566,7 @@
      "stable"
     ],
     "score": 3.43,
-    "rank": 200
+    "rank": 202
    },
    {
     "module": "FortyTwo.Law.War.Linkage",
@@ -35396,7 +35578,7 @@
      "fails"
     ],
     "score": 3.43,
-    "rank": 201
+    "rank": 203
    },
    {
     "module": "FortyTwo.Law.War.NegativeSum",
@@ -35408,7 +35590,7 @@
      "negative"
     ],
     "score": 3.43,
-    "rank": 202
+    "rank": 204
    },
    {
     "module": "FortyTwo.Law.War.PowerTransition",
@@ -35420,7 +35602,7 @@
      "prefers"
     ],
     "score": 3.43,
-    "rank": 203
+    "rank": 205
    },
    {
     "module": "FortyTwo.Law.War.PrivateInfo",
@@ -35432,7 +35614,7 @@
      "optimal"
     ],
     "score": 3.43,
-    "rank": 204
+    "rank": 206
    },
    {
     "module": "Anthro.Appetite.Ratchet",
@@ -35444,7 +35626,7 @@
      "succ"
     ],
     "score": 2.74,
-    "rank": 205
+    "rank": 207
    },
    {
     "module": "Anthro.Honour.Feud",
@@ -35456,7 +35638,7 @@
      "cont"
     ],
     "score": 2.74,
-    "rank": 206
+    "rank": 208
    },
    {
     "module": "Anthro.KinshipAlgebra.Exchange",
@@ -35468,7 +35650,7 @@
      "order"
     ],
     "score": 2.74,
-    "rank": 207
+    "rank": 209
    },
    {
     "module": "Anthro.Mating.Runaway",
@@ -35480,7 +35662,7 @@
      "trajectory"
     ],
     "score": 2.74,
-    "rank": 208
+    "rank": 210
    },
    {
     "module": "Anthro.Mating.Secretary",
@@ -35492,7 +35674,7 @@
      "succ"
     ],
     "score": 2.74,
-    "rank": 209
+    "rank": 211
    },
    {
     "module": "Anthro.Property.MarriageRights",
@@ -35504,7 +35686,7 @@
      "floor"
     ],
     "score": 2.74,
-    "rank": 210
+    "rank": 212
    },
    {
     "module": "FortyTwo.Economics.Lemons",
@@ -35516,7 +35698,7 @@
      "value"
     ],
     "score": 2.74,
-    "rank": 211
+    "rank": 213
    },
    {
     "module": "FortyTwo.Economics.NashBargaining",
@@ -35528,7 +35710,7 @@
      "gain"
     ],
     "score": 2.74,
-    "rank": 212
+    "rank": 214
    },
    {
     "module": "FortyTwo.Economics.Shapley",
@@ -35540,7 +35722,7 @@
      "value"
     ],
     "score": 2.74,
-    "rank": 213
+    "rank": 215
    },
    {
     "module": "FortyTwo.Law.War.Conflict",
@@ -35552,7 +35734,7 @@
      "gain"
     ],
     "score": 2.74,
-    "rank": 214
+    "rank": 216
    },
    {
     "module": "FortyTwo.Law.War.Triangle",
@@ -35564,7 +35746,7 @@
      "both"
     ],
     "score": 2.74,
-    "rank": 215
+    "rank": 217
    },
    {
     "module": "Anthro.Appetite.BingeCycle",
@@ -35574,7 +35756,7 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 216
+    "rank": 218
    },
    {
     "module": "Anthro.Honour.Compensation",
@@ -35584,7 +35766,7 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 217
+    "rank": 219
    },
    {
     "module": "Anthro.Regimes.Coups",
@@ -35594,7 +35776,7 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 218
+    "rank": 220
    },
    {
     "module": "FortyTwo.Law.Enforcement.Ellickson",
@@ -35604,7 +35786,7 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 219
+    "rank": 221
    },
    {
     "module": "FortyTwo.Law.War.Balance",
@@ -35614,7 +35796,7 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 220
+    "rank": 222
    },
    {
     "module": "FortyTwo.Law.War.Commitment",
@@ -35624,21 +35806,21 @@
     "nearest_upstream": null,
     "shared_words": [],
     "score": 0.0,
-    "rank": 221
+    "rank": 223
    }
   ]
  },
  "spine_without_throughline": {
   "counts": {
-   "gap": 221,
+   "gap": 223,
    "import-spine": 36,
-   "theorem-spine": 112
+   "theorem-spine": 113
   },
   "by_domain": {
    "anthro": {
-    "gap": 109,
+    "gap": 111,
     "import-spine": 21,
-    "theorem-spine": 59
+    "theorem-spine": 60
    },
    "bridge": {
     "import-spine": 9,
