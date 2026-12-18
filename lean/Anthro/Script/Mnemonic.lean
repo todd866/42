@@ -213,6 +213,20 @@ theorem card_failed_ge [DecidableEq U] (r : U → R) (Us : Finset U) (d : R → 
   rw [heq]
   omega
 
+/-- **The Mamari nights.** In Guy's reading of the Mamari calendar (Ca6–Ca9) each crescent
+marks one night, and the corpus writes the night slots with two crescent signs (040, 041).
+Thomson (1891) records a distinct name for each night of the month. Take 28 named nights written
+with two signs: any decoder from the signs alone gets at least 26 night names wrong. The
+counts are from the Barthel-coded corpus. The night names and Guy's reading are named
+premises [verify Thomson's list]. -/
+theorem mamari_nights (r : Fin 28 → Fin 2) (d : Fin 2 → Fin 28) :
+    26 ≤ (univ.filter fun u => d (r u) ≠ u).card := by
+  have h := card_failed_ge r univ d
+  have h2 : (univ.image r).card ≤ 2 := by
+    simpa using card_le_univ (univ.image r)
+  simp only [card_univ, Fintype.card_fin] at h
+  omega
+
 end Unification.Anthro.Script.Mnemonic
 
 open Lean in
