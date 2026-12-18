@@ -218,7 +218,7 @@ marks one night, and the corpus writes the night slots with two crescent signs (
 Thomson (1891) records a distinct name for each night of the month. Take 28 named nights written
 with two signs: any decoder from the signs alone gets at least 26 night names wrong. The
 counts are from the Barthel-coded corpus. The night names and Guy's reading are named
-premises [verify Thomson's list]. -/
+premises: Thomson 1891 (dated by Guy 1990); Rjabchikov, arXiv:1405.6092; arXiv:2512.17525. -/
 theorem mamari_nights (r : Fin 28 → Fin 2) (d : Fin 2 → Fin 28) :
     26 ≤ (univ.filter fun u => d (r u) ≠ u).card := by
   have h := card_failed_ge r univ d
