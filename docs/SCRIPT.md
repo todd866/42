@@ -293,6 +293,18 @@ All entries [verify].
 
 ---
 
+## 6. First corpus pass (lead session, 18 Dec 2026): ILLUSTRATION only
+
+The corpus was a local, uncommitted copy of Philip Spaelti's XML transcription in Barthel codes (kohaumotu.org/Rongorongo/xml): 25 tablets, 314 lines, about 15,400 sign tokens once ligatures are split. It is derived from Barthel (1958) and Fischer (1997) under fair use, so no corpus data is committed here (see Data). Below are short code excerpts and derived counts, with attribution.
+
+| Result | Label | Note |
+|---|---|---|
+| The Mamari calendar is reproduced. In Ca6–Ca9 the formula `390 041 (378\|315\|375) 041 670 008 078 711` occurs 8 times, separated by runs of crescent `040`. | ILLUSTRATION | This is the known calendar passage (Guy) and checks the parse. The detector in §5 also ranks it the strongest cycle in the corpus. |
+| On the Keiti recto, Er1–Er6, a formula anchored by `300 028 004 430 022 380 203` repeats 9 times. Its variable part is a pair of crescents from {040, 041}, and all four ordered pairs occur. A list linked by 203 or 063 follows. | ILLUSTRATION | **Rediscovery.** Pozdniakov (2011 preprint, "Tablet Keiti and calendar-like structures in Rapanui script") tabulates these "alpha-alpha" sequences. He rejects Wieczorek's calendar reading because he treats crescent orientation as allographic [verify]. |
+| Sign substitutions in parallel passages (line pairs from different tablets sharing at least 10 glyphs) give 30 candidate equivalence classes. Most are Barthel's near-variants (045~046, 048~049, 254~256, 280~290), which validates the method. The cross-family candidates are 002~021 (10 swaps, chance about 0.08), 400~600 (8, about 0.05), 056~084 (6, about 0.001), 050~132, 072~117 and 010~052. | ILLUSTRATION | These are candidate readings written two ways, by allography or homophony. The null model ignores copy structure, and Pozdniakov's 52-sign reduction probably overlaps. |
+| Crescents 040~041 swap 2 times against 16 aligned identical copies. | ILLUSTRATION | Leans toward Pozdniakov's allograph reading. The numbers are small. |
+| Corpus-wide alternating "genealogy" chains and runs of three or more show no excess over line-shuffles. | ILLUSTRATION | Null result. |
+
 ## Data
 
 **No corpus data is included in this repository.** Checked 18 December 2026:
