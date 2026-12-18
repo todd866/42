@@ -7,6 +7,7 @@ import Anthro.Script.Unicity
 import Anthro.Script.Inventory
 import Anthro.Script.Mnemonic
 import Anthro.Script.Signatures
+import Anthro.Script.HumanEconomy
 
 /-!
 # Script: mathematical anthropology of an undeciphered script

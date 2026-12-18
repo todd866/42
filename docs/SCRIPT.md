@@ -316,6 +316,72 @@ The corpus was a local, uncommitted copy of Philip Spaelti's XML transcription i
 | People-as-tokens battery. Without H/P/Q, against within-line shuffles: frames whose slot takes 3 or more different figures are 3.0× chance (z = +10), objects 1.6×, birds and fish at chance. Figure, object, figure triples are enriched (z = +7.9) and runs of three figures avoided (z = −2.6). The best linker between figures is **076** (59 against 26.5, z = +7.4; Santiago staff 46 against 21), which Butinov and Knorozov read as a patronymic; the test found it unprompted. But A-076-B, B-076-C chains are at chance (2 against 1.8), the left and right sets are not role-split, and X 076 X is 5× chance. | ILLUSTRATION | Lists of figures separated by linking objects, with 076 the main linker: the shape of a register of persons. It does not show parent-child chaining. Polynesian names recurring across generations could explain X 076 X, but that is speculation. |
 | Corpus-wide alternating "genealogy" chains and runs of three or more show no excess over line-shuffles. | ILLUSTRATION | Null result. |
 
+## 7. A human-economy register? (Graeber, *Debt*): the case, tested
+
+**Thesis (THESIS).** Some rongorongo texts may store the information of a human economy in
+Graeber's sense (*Debt*, 2011, ch. 6). That information is registers of persons and of the
+relations that place them: unions, persons given and taken, persons killed. The tablets would
+then be ledgers kept as memory aids by the literate ruling families and priests, read aloud by a
+reciter (§3). They would not be written language. This section states what such a register
+predicts, proves which predictions a non-reader can check (`Anthro.Script.HumanEconomy`), and
+reports the corpus tests. It argues *might be*. It does not argue *is*.
+
+### Ethnography
+
+| Statement | Label | Source |
+|---|---|---|
+| Islanders named tablet types by content. *Kōhau ika*, "lines of fishes", were lists of persons killed in war, with *ika* "fish" also meaning "war casualty". *Kōhau raŋa* were lists of war refugees. *Kōhau taꞌu* were annals. | NAMED PREMISE | Wikipedia, *Rongorongo*, § Etymology, after Englert [verify Englert 1993] |
+| Some tablets supposedly recorded "how many men [a chief] had killed, how many chickens he had stolen" | NAMED PREMISE | Routledge 1919: 251, via Wikipedia note [verify] |
+| Many human skulls are inscribed with the single fish glyph 700, read as *ika* "war casualty" | NAMED PREMISE | Wikipedia, *Rongorongo* (uncited there) [verify] |
+| Literacy was a privilege of the ruling families and priests. Tablets were valued possessions with proper names | NAMED PREMISE | Wikipedia, *Rongorongo* [verify] |
+
+In a human economy a killing opens a blood debt that only a life can close
+(`closing_needs_persons`). A list of the war dead is then a ledger of open person debts. A list
+of unions is a ledger of persons given and received.
+
+### Declarations
+
+| Declaration | Statement | Label |
+|---|---|---|
+| `Transfer`, `personBalance`, `personCount` | Transfers of persons or goods between parties; the balance counts persons | DEFINITION |
+| `personBalance_goods`, `abs_balance_le_persons` | Goods leave the person balance unchanged; a list moves it by at most its number of person transfers | PROVED |
+| `closing_needs_persons` | Closing a person debt of size `b` takes at least `|b|` person transfers, whatever goods change hands | PROVED |
+| `register`, `leftOf`, `rightOf`, `RoleSplit`, `Clean` | A register written `a r b`; the signs before and after `r`; no sign on both sides | DEFINITION |
+| `leftOf_register`, `rightOf_register` | In a clean register, the signs before `r` are the first parties and those after it the second | PROVED |
+| `register_roleSplit` | A register between two disjoint classes has a role split around its relation sign | PROVED |
+| `leftOf_map`, `rightOf_map`, `roleSplit_map_iff`, `roleSplit_keyFree` | The role split survives every relabelling: a non-reader can test for it | PROVED |
+
+### Predictions and corpus tests
+
+All p-values are against within-line shuffles, from the lead session's analysis of the
+Barthel-coded corpus (§6; corpus not committed). Results without the H/P/Q parallel text are
+given where stated.
+
+| # | A human-economy register predicts | Rival reading it separates from | Result | Label |
+|---|---|---|---|---|
+| 1 | Persons are the changing entries of fixed frames | liturgy, calendar | Frames whose slot takes 3 or more different **figures** are 3.0× chance (z = +10, no H/P/Q). Objects 1.6×, birds and fish at chance | ILLUSTRATION: **pass** |
+| 2 | Persons are separated by relation signs | prose | Figure, object, figure is enriched (z = +7.9) and figure, figure, figure avoided (z = −2.6) | ILLUSTRATION: **pass** |
+| 3 | One relation sign dominates between persons | prose | **076** links figures 2.2× chance (z = +7.4) and marks 26 lists of 3 or more different entries (z = +8.6). It was found unprompted; it is Butinov and Knorozov's patronymic and Fischer's phallus | ILLUSTRATION: **pass** |
+| 4 | The relation joins two disjoint classes (`register_roleSplit`) | a list of names alone | On the Santiago staff 076 is the strongest role-splitting sign: left/right overlap 0.450 against 0.709, z = −15.7, the next sign at −8.8. Figures and birds stand before it, objects and the 53x figures after | ILLUSTRATION: **pass** |
+| 5 | Relations run one way and are not exchanged back | exchange ledger (balanced gift and counter-gift) | Reversed pairs are rarer than chance (§5 reciprocal, p = 1.0 in the excess direction); 0 reversed 076 figure pairs | ILLUSTRATION: **pass** |
+| 6 | No single overall ranking of persons | hierarchy ledger (Graeber's precedent logic) | Strong pairwise order (z > 8) but no global rank: 51.6% against 51.4%, held out 48–51% | ILLUSTRATION: **pass**. Separates debt and exchange from rank |
+| 7 | Registers are not prose of the language | written Rapa Nui | Syllabic, word-sign and mixed EM tests are all disfavoured against positive controls (§6) | ILLUSTRATION: consistent |
+| 8 | Genealogy chains (an issue later appears as a partner) | genealogy | At chance: 2 against 1.8; issue Z later as X, 3 against 2.0 | ILLUSTRATION: **fail** for pure genealogy |
+| 9 | The *ika* sign marks persons (700 attached to entries) | — | 700 forms no lists and follows figures less than chance (52 against 63) | ILLUSTRATION: **fail** in this form |
+| 10 | Tallies of persons | — | Identical figures repeat back to back above chance (z = +2.7) while objects avoid it (z = −9.6) | ILLUSTRATION: partial |
+| 11 | The only text understood elsewhere needs a reciter | full writing | Mamari: 28 named nights written with 2 signs (`mamari_nights`) | PROVED bound on NAMED PREMISES |
+
+**Reading (THESIS).** Seven predictions pass and two fail, with one partial and one proved
+bound. The pattern of passes is specific: it separates a person register from liturgy, prose,
+the exchange ledger and the hierarchy ledger. The two failures limit the claim. The register is
+not a pure genealogy, and the fish sign does not act as a person marker in this transliteration.
+What the tests support: **the tablets carry a record structure of exactly the kind a
+human-economy register leaves**. That is a fixed frame with changing person entries, joined by a
+one-way relation sign between two classes, without global rank. Islanders described the content
+of some tablets as lists of persons killed, lists of refugees and tallies of men killed. So
+rongorongo *might be* information storage for a human economy. Which persons, which relation,
+and whether 076 means union, killing or giving cannot be settled from the record (§3).
+
 ## Data
 
 **No corpus data is included in this repository.** Checked 18 December 2026:
@@ -422,14 +488,15 @@ the case rows only say where the general statements touch the published facts.
 |---|---|---|
 | `Unicity` | 21 | 8 |
 | `Inventory` | 13 | 3 |
-| `Mnemonic` | 16 | 7 |
+| `Mnemonic` | 17 | 7 |
 | `Signatures` | 67 | 19 |
+| `HumanEconomy` | 14 | 10 |
 
-Counted from the `theorem` and `def` declarations in the source (117 theorems, 37 definitions);
+Counted from the `theorem` and `def` declarations in the source (132 theorems, 47 definitions);
 `lean/FortyTwoAudit.lean` applies its own filter for auxiliary names and reports 22 / 12 / 16 / 70
 theorems. Theorem counts include the two helper lemmas `mem_readings` and `mem_fibre`. On the
 tables of §1–3 every theorem row is PROVED except two BRIDGE rows (`entropy_coarsen_le`, and the
 unicity-distance row over `exists_ambiguous` and `avgReadings_eq`); definitions carry DEFINITION.
 §4 has 4 ILLUSTRATION and 3 THESIS rows. On the table of §5 every theorem row is PROVED (two
-marked helper) except one ILLUSTRATION row (`kariera_descent_sectionCycle`). There are no NAMED
-PREMISE rows.
+marked helper) except one ILLUSTRATION row (`kariera_descent_sectionCycle`). §7's declaration table is PROVED or DEFINITION throughout. Its ethnography rows are NAMED
+PREMISE, and its corpus rows are ILLUSTRATION, with one THESIS reading.
