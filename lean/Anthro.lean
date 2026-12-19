@@ -52,6 +52,7 @@ import Anthro.Religion.ClassicalPilots
 import Anthro.Religion.RulingsAndDrift
 import Anthro.Religion.UndefinedGood
 import Anthro.Ritual
+import Anthro.Script
 import Anthro.SocialStructure
 import Anthro.States
 import Anthro.Selectorate
