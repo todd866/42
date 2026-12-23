@@ -4,6 +4,8 @@
 
 **Status (v0.4.0):** Built directly on top of upstream [`nine-fourths`](https://github.com/todd866/nine-fourths/tree/v2026.12.07-42) (tag `v2026.12.07-42`, Lake package `whole` at `lean/mathlib`).
 
+**Work in progress** on the wider programme lives in the [Workshop](https://github.com/todd866/workshop).
+
 If `9/4` is the mathematical layer of this research programme, `42` is the meaning-of-life layer: the spiritual, religious, ethical, ontological, legal, and political-economy structure of social life, formalised in Lean 4 and game theory.
 
 The central thesis is a two-sided discipline. First, a large share of human social, ethical, legal, and religious structure is genuinely **low-dimensional**: partitions of individuals into nested groups, enforcement budgets, honour thresholds, costly badges, scapegoating incentives under debt stress, political religions, authority gradients, layered decision stacks, coupled synchrony and channel capacity, rule lifecycles and informal workarounds, pedagogical projections in religious legal reasoning, dimension-limited readouts, mission command, append-only audit logs, command vetoes, deontic and contrary-to-duty override rules, informed-consent codes, and AI guardrail taxonomies. Those low-dimensional structures can be stated cleanly and checked mechanically in Lean 4. Second, the formalism makes explicit **where the high-dimensional whole that we cannot measure exists**. The whole enters here as an object the formalism refers to, bounds from outside, and proves no finite low-dimensional rule set can capture, while refusing to pretend that a finite definition can exhaust it.
