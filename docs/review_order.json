@@ -1,0 +1,274 @@
+[
+  {
+    "name": "CoalitionOrigin.veto",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.wins",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.product_law",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.odds",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.amplification",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.negate",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.invisible",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.lower_orders",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.admissible",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.endpoints",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.edge",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.identified",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.parity_boundary",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.even_margin",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.odd_turnout",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "CoalitionOrigin.proper_support",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "MarginalGame.affine",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "MarginalGame.invisible_shift",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "MarginalGame.parity",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "MarginalGame.endpoints_exist",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "MarginalGame.origin",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "MarginalGame.extremes",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "MarginalGame.immunity",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "MarginalGame.omitted",
+    "status": "proved",
+    "domains": [
+      "game theory",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.budget",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.symmetric",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.cancel",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.highest",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.identifiedPay",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.invariance",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.hideTwo",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.positive",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.crossing",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  },
+  {
+    "name": "KPIReviewOrder.baseline",
+    "status": "proved",
+    "domains": [
+      "organisational economics",
+      "political economy"
+    ]
+  }
+]

@@ -55,6 +55,8 @@ Every declaration across all exported `42` modules is checked by `lean/FortyTwoA
 
 ## Module Guide
 
+[Promotion incentives and AI procurement](docs/REVIEW_ORDER.md) examines how much joint information determines a promotion equilibrium.
+
 ### Signalling Extensions (`Signalling.*`, importing `Unification.Signalling.*` from `nine-fourths`)
 
 - **`Signalling.PhysicsLinks.Honesty`** — Links Spence–Grafen signalling (`Unification.Signalling.Classical`) to Clausius/Landauer irreversibility (`Unification.Landauer`): fully retractable signals carry zero heat floor and pool, whereas irreversible one-bit commitments carry at least `k_B T ln 2`.
