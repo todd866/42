@@ -4,6 +4,8 @@
 
 **Status (v0.4.0):** Built directly on top of upstream [`nine-fourths`](https://github.com/todd866/nine-fourths/tree/v2026.12.07-42) (tag `v2026.12.07-42`, Lake package `whole` at `lean/mathlib`).
 
+**New here?** Start with [Dimensional Unification](https://github.com/todd866/dimensional-unification). It explains the idea behind this work in plain words and lists the related repositories.
+
 **Work in progress** on the wider programme lives in the [Workshop](https://github.com/todd866/workshop).
 
 If `9/4` is the mathematical layer of this research programme, `42` is the meaning-of-life layer: the spiritual, religious, ethical, ontological, legal, and political-economy structure of social life, formalised in Lean 4 and game theory.
