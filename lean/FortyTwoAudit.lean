@@ -441,6 +441,9 @@ run_cmd do
     `FortyTwo.Literature.GreatExpectations,
     `FortyTwo.Literature.Middlemarch,
     `FortyTwo.PoliticalEconomy,
+    `FortyTwo.ReviewOrder.CoalitionOrigin,
+    `FortyTwo.ReviewOrder.MarginalGame,
+    `FortyTwo.ReviewOrder.KPIReviewOrder,
     `FortyTwo.Primitives,
     `FortyTwo.Traditions.CrossTradition
   ]
